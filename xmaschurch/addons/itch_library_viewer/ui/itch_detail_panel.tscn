@@ -1,0 +1,84 @@
+[gd_scene format=3 uid="uid://djii5q2mbrbgm"]
+
+[ext_resource type="Script" uid="uid://da8rj5bq67e83" path="res://addons/itch_library_viewer/ui/itch_detail_panel.gd" id="1_detail"]
+[ext_resource type="Script" uid="uid://birxkkrnd4gmq" path="res://addons/itch_library_viewer/ui/itch_cover_rect.gd" id="2_cover"]
+
+[node name="ItchDetailPanel" type="VBoxContainer" unique_id=1080378889]
+script = ExtResource("1_detail")
+
+[node name="EmptyLabel" type="Label" parent="." unique_id=694260889]
+unique_name_in_owner = true
+modulate = Color(1, 1, 1, 0.5)
+layout_mode = 2
+size_flags_vertical = 3
+text = "Select an item to see its files."
+horizontal_alignment = 1
+vertical_alignment = 1
+autowrap_mode = 2
+
+[node name="Scroll" type="ScrollContainer" parent="." unique_id=1871210604]
+layout_mode = 2
+size_flags_vertical = 3
+horizontal_scroll_mode = 0
+vertical_scroll_mode = 2
+
+[node name="Content" type="VBoxContainer" parent="Scroll" unique_id=407079473]
+unique_name_in_owner = true
+visible = false
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_constants/separation = 8
+
+[node name="Cover" type="TextureRect" parent="Scroll/Content" unique_id=2083531431]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 3
+expand_mode = 1
+script = ExtResource("2_cover")
+
+[node name="TitleLabel" type="Label" parent="Scroll/Content" unique_id=489865615]
+unique_name_in_owner = true
+layout_mode = 2
+text = "Title"
+autowrap_mode = 2
+
+[node name="AuthorLabel" type="Label" parent="Scroll/Content" unique_id=1015139769]
+unique_name_in_owner = true
+modulate = Color(1, 1, 1, 0.7)
+layout_mode = 2
+autowrap_mode = 2
+
+[node name="MetaLabel" type="Label" parent="Scroll/Content" unique_id=130791692]
+unique_name_in_owner = true
+modulate = Color(1, 1, 1, 0.55)
+layout_mode = 2
+autowrap_mode = 2
+
+[node name="Description" type="Label" parent="Scroll/Content" unique_id=164472426]
+unique_name_in_owner = true
+layout_mode = 2
+autowrap_mode = 2
+
+[node name="OpenPageButton" type="Button" parent="Scroll/Content" unique_id=1913931014]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 0
+text = "View on itch.io"
+
+[node name="Separator" type="HSeparator" parent="Scroll/Content" unique_id=1857586068]
+layout_mode = 2
+
+[node name="FilesLabel" type="Label" parent="Scroll/Content" unique_id=1056091462]
+layout_mode = 2
+text = "Files"
+
+[node name="FilesStatus" type="Label" parent="Scroll/Content" unique_id=585308025]
+unique_name_in_owner = true
+modulate = Color(1, 1, 1, 0.6)
+layout_mode = 2
+autowrap_mode = 2
+
+[node name="UploadsBox" type="VBoxContainer" parent="Scroll/Content" unique_id=523550960]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_constants/separation = 6

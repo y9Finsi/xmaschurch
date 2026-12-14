@@ -1,0 +1,129 @@
+[gd_scene load_steps=6 format=3]
+
+[ext_resource type="Script" path="res://addons/itch_library_viewer/ui/itch_main_panel.gd" id="1_main"]
+[ext_resource type="PackedScene" path="res://addons/itch_library_viewer/ui/itch_setup_panel.tscn" id="2_setup"]
+[ext_resource type="PackedScene" path="res://addons/itch_library_viewer/ui/itch_toolbar.tscn" id="3_toolbar"]
+[ext_resource type="Script" path="res://addons/itch_library_viewer/ui/itch_library_grid.gd" id="4_grid"]
+[ext_resource type="PackedScene" path="res://addons/itch_library_viewer/ui/itch_detail_panel.tscn" id="5_detail"]
+
+[node name="ItchMainPanel" type="Control"]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+script = ExtResource("1_main")
+
+[node name="Margin" type="MarginContainer" parent="."]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/margin_left = 10
+theme_override_constants/margin_top = 10
+theme_override_constants/margin_right = 10
+theme_override_constants/margin_bottom = 10
+
+[node name="StateStack" type="Control" parent="Margin"]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+
+[node name="SetupPanel" parent="Margin/StateStack" instance=ExtResource("2_setup")]
+unique_name_in_owner = true
+layout_mode = 1
+
+[node name="StatusPanel" type="CenterContainer" parent="Margin/StateStack"]
+unique_name_in_owner = true
+visible = false
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Column" type="VBoxContainer" parent="Margin/StateStack/StatusPanel"]
+custom_minimum_size = Vector2(320, 0)
+layout_mode = 2
+theme_override_constants/separation = 10
+
+[node name="StatusTitle" type="Label" parent="Margin/StateStack/StatusPanel/Column"]
+unique_name_in_owner = true
+layout_mode = 2
+text = "Loading…"
+horizontal_alignment = 1
+autowrap_mode = 2
+
+[node name="StatusDetail" type="Label" parent="Margin/StateStack/StatusPanel/Column"]
+unique_name_in_owner = true
+modulate = Color(1, 1, 1, 0.7)
+layout_mode = 2
+horizontal_alignment = 1
+autowrap_mode = 2
+
+[node name="StatusButton" type="Button" parent="Margin/StateStack/StatusPanel/Column"]
+unique_name_in_owner = true
+visible = false
+layout_mode = 2
+size_flags_horizontal = 4
+text = "Retry"
+
+[node name="LibraryRoot" type="VBoxContainer" parent="Margin/StateStack"]
+unique_name_in_owner = true
+visible = false
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/separation = 8
+
+[node name="Toolbar" parent="Margin/StateStack/LibraryRoot" instance=ExtResource("3_toolbar")]
+unique_name_in_owner = true
+layout_mode = 2
+
+[node name="EmptyFilterBox" type="HBoxContainer" parent="Margin/StateStack/LibraryRoot"]
+unique_name_in_owner = true
+visible = false
+layout_mode = 2
+theme_override_constants/separation = 8
+
+[node name="EmptyFilterLabel" type="Label" parent="Margin/StateStack/LibraryRoot/EmptyFilterBox"]
+unique_name_in_owner = true
+modulate = Color(1, 1, 1, 0.7)
+layout_mode = 2
+size_flags_horizontal = 3
+text = "No items match the current search and filters."
+autowrap_mode = 2
+
+[node name="ClearFiltersButton" type="Button" parent="Margin/StateStack/LibraryRoot/EmptyFilterBox"]
+unique_name_in_owner = true
+layout_mode = 2
+text = "Clear filters"
+
+[node name="Split" type="HSplitContainer" parent="Margin/StateStack/LibraryRoot"]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_vertical = 3
+split_offset = -340
+
+[node name="LibraryGrid" type="ItemList" parent="Margin/StateStack/LibraryRoot/Split"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(160, 0)
+layout_mode = 2
+size_flags_horizontal = 3
+max_columns = 0
+same_column_width = true
+icon_mode = 0
+script = ExtResource("4_grid")
+
+[node name="DetailPanel" parent="Margin/StateStack/LibraryRoot/Split" instance=ExtResource("5_detail")]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(200, 0)
+layout_mode = 2

@@ -1,0 +1,5 @@
+[gd_scene format=3 uid="uid://8jwd0cqoonmh"]
+
+[ext_resource type="PackedScene" uid="uid://6nc8kqerqd8g" path="res://assets/retroworld/3D_Retro_World 0.01/GLTF/Vegetation/Trees/Picea Abies/Picea_Abies_A.glb" id="1_ygpps"]
+
+[node name="Picea_Abies_A" unique_id=2142163693 instance=ExtResource("1_ygpps")]

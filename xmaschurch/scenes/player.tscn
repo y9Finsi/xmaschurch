@@ -1,0 +1,97 @@
+[gd_scene format=3 uid="uid://s11bgofq382e"]
+
+[ext_resource type="Script" uid="uid://b337k2rukjs06" path="res://scenes/player.gd" id="1_3vyb7"]
+[ext_resource type="Shader" uid="uid://1f0a2e7ixics" path="res://shaders/vhs.gdshader" id="2_g2els"]
+[ext_resource type="Script" path="res://addons/phantom_camera/scripts/phantom_camera_host/phantom_camera_host.gd" id="3_pcam_host"]
+[ext_resource type="Script" path="res://addons/phantom_camera/scripts/phantom_camera/phantom_camera_3d.gd" id="4_pcam3d"]
+[ext_resource type="PackedScene" path="res://scenes/ui/pause_menu.tscn" id="5_pause_menu"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_u8vuu"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_3vyb7"]
+shader = ExtResource("2_g2els")
+shader_parameter/grain_amount = 0.04
+shader_parameter/scanline_amount = 0.12
+shader_parameter/vignette_strength = 0.45
+shader_parameter/chromatic_aberration = 0.0018
+
+[node name="Player" type="CharacterBody3D" unique_id=1089739829]
+script = ExtResource("1_3vyb7")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=1948173065]
+shape = SubResource("BoxShape3D_u8vuu")
+
+[node name="Head" type="Node3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.6, 0)
+
+[node name="RayCast3D" type="RayCast3D" parent="Head" unique_id=844969496]
+target_position = Vector3(0, 0, -3)
+
+[node name="PlayerPhantomCamera" type="Node3D" parent="Head"]
+script = ExtResource("4_pcam3d")
+priority = 10
+
+[node name="Camera3D" type="Camera3D" parent="." unique_id=2077484688]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.6, 0)
+
+[node name="PhantomCameraHost" type="Node" parent="Camera3D"]
+script = ExtResource("3_pcam_host")
+
+[node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=1265146300]
+
+[node name="StatusLabel" type="Label" parent="CanvasLayer" unique_id=1916700513]
+offset_left = 20.0
+offset_top = 20.0
+offset_right = 240.0
+offset_bottom = 48.0
+text = "День 0"
+
+[node name="PromptLabel" type="Label" parent="CanvasLayer" unique_id=1589118900]
+anchors_preset = 7
+anchor_left = 0.5
+anchor_top = 1.0
+anchor_right = 0.5
+anchor_bottom = 1.0
+offset_left = -94.0
+offset_top = -50.0
+offset_right = 94.0
+offset_bottom = -27.0
+grow_horizontal = 2
+grow_vertical = 0
+text = "[E] Взаимодействовать"
+
+[node name="Crosshair" type="ColorRect" parent="CanvasLayer" unique_id=243297651]
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -2.0
+offset_top = -2.0
+offset_right = 2.0
+offset_bottom = 2.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+color = Color(1, 1, 1, 0.6)
+
+[node name="ColorRect" type="ColorRect" parent="CanvasLayer" unique_id=1960434367]
+material = SubResource("ShaderMaterial_3vyb7")
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+
+[node name="FadeRect" type="ColorRect" parent="CanvasLayer"]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+color = Color(0, 0, 0, 0)
+
+[node name="PauseMenu" parent="." instance=ExtResource("5_pause_menu")]
+color = Color(0, 0, 0, 0)

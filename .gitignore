@@ -1,0 +1,12 @@
+# macOS
+.DS_Store
+__MACOSX/
+._*
+
+# Godot 4+
+xmaschurch/.godot/
+xmaschurch/android/
+*.translation
+
+# Сторонний неразобранный пак звуков (рабочие звуки складываем в xmaschurch/assets/audio/)
+xmaschurch/Sound FX Starter Pack Vol. 1/

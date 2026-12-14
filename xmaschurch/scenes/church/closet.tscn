@@ -1,0 +1,63 @@
+[gd_scene format=3 uid="uid://c8sv341ab1h0a"]
+
+[ext_resource type="Script" uid="uid://6mqlnvn11pnt" path="res://scenes/church/closet.gd" id="1_closet"]
+[ext_resource type="Material" path="res://assets/materials/wood_furniture.tres" id="2_wood"]
+[ext_resource type="Script" uid="uid://csjccrhj5wnx7" path="res://addons/phantom_camera/scripts/phantom_camera/phantom_camera_3d.gd" id="3_pcam3d"]
+[ext_resource type="Script" uid="uid://8umksf8e80fw" path="res://addons/phantom_camera/scripts/resources/tween_resource.gd" id="4_jba0v"]
+[ext_resource type="Script" uid="uid://b8hhnqsugykly" path="res://addons/phantom_camera/scripts/resources/camera_3d_resource.gd" id="5_bx4mq"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_closet"]
+size = Vector3(1.2, 2.2, 0.9)
+
+[sub_resource type="Resource" id="Resource_xlxer"]
+script = ExtResource("4_jba0v")
+
+[sub_resource type="Resource" id="Resource_gs1us"]
+script = ExtResource("5_bx4mq")
+
+[node name="Closet" type="StaticBody3D" unique_id=707712005]
+script = ExtResource("1_closet")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=1500352979]
+shape = SubResource("BoxShape3D_closet")
+
+[node name="Back" type="CSGBox3D" parent="." unique_id=1293664176]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -0.42)
+size = Vector3(1.2, 2.2, 0.06)
+material = ExtResource("2_wood")
+
+[node name="SideLeft" type="CSGBox3D" parent="." unique_id=2097590856]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.57, 0, 0)
+size = Vector3(0.06, 2.2, 0.9)
+material = ExtResource("2_wood")
+
+[node name="SideRight" type="CSGBox3D" parent="." unique_id=649199099]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.57, 0, 0)
+size = Vector3(0.06, 2.2, 0.9)
+material = ExtResource("2_wood")
+
+[node name="Top" type="CSGBox3D" parent="." unique_id=72236283]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.07, 0)
+size = Vector3(1.2, 0.06, 0.9)
+material = ExtResource("2_wood")
+
+[node name="Bottom" type="CSGBox3D" parent="." unique_id=1058013206]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -1.07, 0)
+size = Vector3(1.2, 0.06, 0.9)
+material = ExtResource("2_wood")
+
+[node name="DoorLeft" type="CSGBox3D" parent="." unique_id=2091850325]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.32687744, 0, 0.43)
+size = Vector3(0.5262451, 2.1, 0.05)
+material = ExtResource("2_wood")
+
+[node name="DoorRight" type="CSGBox3D" parent="." unique_id=1548357543]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.31192383, 0, 0.43)
+size = Vector3(0.55615234, 2.1, 0.05)
+material = ExtResource("2_wood")
+
+[node name="PhantomCamera3D" type="Node3D" parent="." unique_id=831001546]
+transform = Transform3D(-1, 0, -8.74228e-08, 0, 1, 0, 8.74228e-08, 0, -1, 0, 0.45, 0.25)
+script = ExtResource("3_pcam3d")
+tween_resource = SubResource("Resource_xlxer")
+camera_3d_resource = SubResource("Resource_gs1us")
