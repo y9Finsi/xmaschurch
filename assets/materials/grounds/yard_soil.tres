@@ -1,0 +1,21 @@
+[gd_resource type="ShaderMaterial" format=3]
+
+[ext_resource type="Shader" path="res://assets/shaders/yard_surface_finish.gdshader" id="grain"]
+[ext_resource type="Texture2D" path="res://assets/textures/pbr_refboard/snow_compacted_color_roughness.png" id="color"]
+[ext_resource type="Texture2D" path="res://assets/textures/normal_pilot/snow_compacted_n.png" id="relief"]
+
+[resource]
+resource_name = "Pressed soil mixed with snow"
+shader = ExtResource("grain")
+shader_parameter/finish_map = ExtResource("color")
+shader_parameter/relief_map = ExtResource("relief")
+shader_parameter/tint = Color(0.91, 0.91, 0.93, 1)
+shader_parameter/repeats_per_metre = Vector2(0.90909091, 1.81818182)
+shader_parameter/reference_tone = 0.208
+shader_parameter/grain_strength = 0.66
+shader_parameter/relief_strength = 0.36
+shader_parameter/sky_bounce = 0.063
+shader_parameter/inherit_vertex_color = true
+shader_parameter/mapped_roughness = 0.74
+shader_parameter/roughness_minimum = 0.66
+shader_parameter/finish_specular = 0.39

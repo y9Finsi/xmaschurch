@@ -1,0 +1,56 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scenes/church/organ_station.gd" id="1_script"]
+[ext_resource type="Script" path="res://scenes/church/organ_furniture.gd" id="2_props"]
+[ext_resource type="AudioStream" path="res://assets/audio/foley_b/pew_creak.ogg" id="3_wood"]
+
+[sub_resource type="BoxShape3D" id="ConsoleShape"]
+size = Vector3(2.44, 1.48, 0.86)
+
+[sub_resource type="BoxShape3D" id="FacadeShape"]
+size = Vector3(8.26, 1.4, 0.58)
+
+[sub_resource type="BoxShape3D" id="BenchShape"]
+size = Vector3(1.48, 0.5, 0.4)
+
+[node name="OrganStation" type="StaticBody3D"]
+script = ExtResource("1_script")
+
+[node name="Пульт" type="CollisionShape3D" parent="."]
+position = Vector3(0, 0.74, 0)
+shape = SubResource("ConsoleShape")
+
+[node name="Корпус" type="StaticBody3D" parent="."]
+
+[node name="Трубы" type="CollisionShape3D" parent="Корпус"]
+position = Vector3(2.65, 0.7, -0.79)
+shape = SubResource("FacadeShape")
+
+[node name="Скамья" type="CollisionShape3D" parent="Корпус"]
+position = Vector3(0, 0.25, 1.06)
+shape = SubResource("BenchShape")
+
+[node name="PipeSound" type="AudioStreamPlayer3D" parent="."]
+position = Vector3(2.65, 3.03, -0.58)
+unit_size = 3.5
+
+[node name="PewCreak" type="AudioStreamPlayer3D" parent="."]
+position = Vector3(-0.25, 0.43, 5.44)
+stream = ExtResource("3_wood")
+unit_size = 5.0
+pitch_scale = 1.32
+volume_db = -7.0
+
+[node name="Модель" type="Node3D" parent="Пульт"]
+script = ExtResource("2_props")
+piece = 1
+
+
+[node name="Модель" type="Node3D" parent="Корпус/Скамья"]
+script = ExtResource("2_props")
+piece = 2
+
+
+[node name="Модель" type="Node3D" parent="Корпус/Трубы"]
+script = ExtResource("2_props")
+piece = 0

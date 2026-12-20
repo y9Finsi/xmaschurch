@@ -1,0 +1,16 @@
+[remap]
+
+importer="dialogue_manager"
+importer_version=18
+type="Resource"
+uid="uid://dlot7pj3xdr4c"
+path="res://.godot/imported/day1_01_oldwoman.dialogue-bbac0dc5fb66297d5a663e9c1daf130a.tres"
+
+[deps]
+
+source_file="res://data/dialogues/day1_01_oldwoman.dialogue"
+dest_files=["res://.godot/imported/day1_01_oldwoman.dialogue-bbac0dc5fb66297d5a663e9c1daf130a.tres"]
+
+[params]
+
+defaults=true

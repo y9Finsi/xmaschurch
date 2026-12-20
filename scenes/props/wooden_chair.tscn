@@ -1,0 +1,8 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" path="res://assets/models/dream_1_finale/wooden_chair.glb" id="original"]
+
+[node name="WoodenChair" type="Node3D"]
+
+[node name="Chair" parent="." instance=ExtResource("original")]
+transform = Transform3D(-0.838734, 0, 0, 0, 0.571462, 0, 0, 0, -0.608839, 0.268293, 0.318774, -1.037125)

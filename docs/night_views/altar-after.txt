@@ -1,0 +1,95 @@
+Godot Engine v4.8.stable.official.6b1d9928d - https://godotengine.org
+Metal 4.0 - Forward+ - Using Device #0: Apple - Apple M4 (Apple9)
+NIGHT_PROBE forward_plus/metal (720, 660)
+NIGHT_CHECK PASS side actual altar RayCast DemonFinalInteract:<StaticBody3D#261909124158>
+NIGHT_CHECK PASS side camera Runtime MCP node Camera3D
+NIGHT_CHECK PASS staged demon Runtime MCP node Node3D
+NIGHT_CHECK PASS Runtime MCP screenshot side-waiting 720.0x660.0
+NIGHT_ALPHA side pose=1 top_edge_alpha=0.00392156885937
+NIGHT_CHECK PASS side pose 1 same live texture, stable clip margin: [P: (9, 0), S: (297, 737)]
+NIGHT_FRAME side pose=1 eye=(0.5, 0.375522) horn=(0.5, 0.304804) behind=false
+NIGHT_CHECK PASS side eyes in shot
+NIGHT_CHECK PASS side horns in shot
+NIGHT_CHECK PASS Runtime MCP screenshot side-pose-1 720.0x660.0
+NIGHT_ALPHA side pose=2 top_edge_alpha=0.00392156885937
+NIGHT_CHECK PASS side pose 2 same live texture, stable clip margin: [P: (5, 0), S: (267, 737)]
+NIGHT_FRAME side pose=2 eye=(0.5, 0.33884) horn=(0.5, 0.246605) behind=false
+NIGHT_CHECK PASS side eyes in shot
+NIGHT_CHECK PASS side horns in shot
+NIGHT_CHECK PASS Runtime MCP screenshot side-pose-2 720.0x660.0
+NIGHT_ALPHA side pose=3 top_edge_alpha=0.00392156885937
+NIGHT_CHECK PASS side pose 3 same live texture, stable clip margin: [P: (9, 0), S: (265, 737)]
+NIGHT_FRAME side pose=3 eye=(0.5, 0.33884) horn=(0.5, 0.246605) behind=false
+NIGHT_CHECK PASS side eyes in shot
+NIGHT_CHECK PASS side horns in shot
+NIGHT_CHECK PASS Runtime MCP screenshot side-pose-3 720.0x660.0
+NIGHT_DIALOGUE side pose=1 full_visible_seconds=3.2 target=3.2 (fade excluded)
+NIGHT_CHECK PASS side line 1 fully opaque for target
+NIGHT_DIALOGUE side pose=2 full_visible_seconds=3.8 target=3.8 (fade excluded)
+NIGHT_CHECK PASS side line 2 fully opaque for target
+NIGHT_DIALOGUE side pose=3 full_visible_seconds=3.6 target=3.6 (fade excluded)
+NIGHT_CHECK PASS side line 3 fully opaque for target
+NIGHT_CHECK PASS side pose feet consistent to <=5 atlas pixels: [737, 737, 737]
+NIGHT_CHECK PASS side choice at frame 969
+NIGHT_CHECK PASS side duplicate choice suppressed
+NIGHT_CHECK PASS side visible mouse for choice
+NIGHT_CHECK PASS Runtime MCP screenshot side-choice 720.0x660.0
+NIGHT_CHECK PASS front actual altar RayCast DemonFinalInteract:<StaticBody3D#452582183640>
+NIGHT_CHECK PASS front camera Runtime MCP node Camera3D
+NIGHT_CHECK PASS Runtime MCP screenshot front-waiting 720.0x660.0
+NIGHT_ALPHA front pose=1 top_edge_alpha=0.00392156885937
+NIGHT_CHECK PASS front pose 1 same live texture, stable clip margin: [P: (16, 0), S: (317, 737)]
+NIGHT_FRAME front pose=1 eye=(0.5, 0.363527) horn=(0.5, 0.285823) behind=false
+NIGHT_CHECK PASS front eyes in shot
+NIGHT_CHECK PASS front horns in shot
+NIGHT_ALPHA front pose=2 top_edge_alpha=0.00392156885937
+NIGHT_CHECK PASS front pose 2 same live texture, stable clip margin: [P: (4, 0), S: (268, 737)]
+NIGHT_FRAME front pose=2 eye=(0.5, 0.33884) horn=(0.5, 0.246605) behind=false
+NIGHT_CHECK PASS front eyes in shot
+NIGHT_CHECK PASS front horns in shot
+NIGHT_CHECK PASS Runtime MCP screenshot front-pose-2 720.0x660.0
+NIGHT_ALPHA front pose=3 top_edge_alpha=0.00392156885937
+NIGHT_CHECK PASS front pose 3 same live texture, stable clip margin: [P: (8, 0), S: (267, 737)]
+NIGHT_FRAME front pose=3 eye=(0.5, 0.33884) horn=(0.5, 0.246605) behind=false
+NIGHT_CHECK PASS front eyes in shot
+NIGHT_CHECK PASS front horns in shot
+NIGHT_DIALOGUE front pose=1 full_visible_seconds=3.2 target=3.2 (fade excluded)
+NIGHT_CHECK PASS front line 1 fully opaque for target
+NIGHT_DIALOGUE front pose=2 full_visible_seconds=3.8 target=3.8 (fade excluded)
+NIGHT_CHECK PASS front line 2 fully opaque for target
+NIGHT_DIALOGUE front pose=3 full_visible_seconds=3.6 target=3.6 (fade excluded)
+NIGHT_CHECK PASS front line 3 fully opaque for target
+NIGHT_CHECK PASS front pose feet consistent to <=5 atlas pixels: [737, 737, 737]
+NIGHT_CHECK PASS front choice at frame 977
+NIGHT_CHECK PASS front duplicate choice suppressed
+NIGHT_CHECK PASS front visible mouse for choice
+NIGHT_CHECK PASS close actual altar RayCast DemonFinalInteract:<StaticBody3D#636309476774>
+NIGHT_CHECK PASS close camera Runtime MCP node Camera3D
+NIGHT_CHECK PASS Runtime MCP screenshot close-waiting 720.0x660.0
+NIGHT_ALPHA close pose=1 top_edge_alpha=0.00392156885937
+NIGHT_CHECK PASS close pose 1 same live texture, stable clip margin: [P: (10, 0), S: (323, 737)]
+NIGHT_FRAME close pose=1 eye=(0.5, 0.262919) horn=(0.5, 0.110145) behind=false
+NIGHT_CHECK PASS close eyes in shot
+NIGHT_CHECK PASS close horns in shot
+NIGHT_ALPHA close pose=2 top_edge_alpha=0.00392156885937
+NIGHT_CHECK PASS close pose 2 same live texture, stable clip margin: [P: (6, 0), S: (266, 737)]
+NIGHT_FRAME close pose=2 eye=(0.5, 0.262919) horn=(0.5, 0.110145) behind=false
+NIGHT_CHECK PASS close eyes in shot
+NIGHT_CHECK PASS close horns in shot
+NIGHT_ALPHA close pose=3 top_edge_alpha=0.00392156885937
+NIGHT_CHECK PASS close pose 3 same live texture, stable clip margin: [P: (20, 0), S: (278, 737)]
+NIGHT_FRAME close pose=3 eye=(0.5, 0.262919) horn=(0.5, 0.110145) behind=false
+NIGHT_CHECK PASS close eyes in shot
+NIGHT_CHECK PASS close horns in shot
+NIGHT_CHECK PASS Runtime MCP screenshot close-pose-3 720.0x660.0
+NIGHT_DIALOGUE close pose=1 full_visible_seconds=3.2 target=3.2 (fade excluded)
+NIGHT_CHECK PASS close line 1 fully opaque for target
+NIGHT_DIALOGUE close pose=2 full_visible_seconds=3.8 target=3.8 (fade excluded)
+NIGHT_CHECK PASS close line 2 fully opaque for target
+NIGHT_DIALOGUE close pose=3 full_visible_seconds=3.6 target=3.6 (fade excluded)
+NIGHT_CHECK PASS close line 3 fully opaque for target
+NIGHT_CHECK PASS close pose feet consistent to <=5 atlas pixels: [737, 737, 737]
+NIGHT_CHECK PASS close choice at frame 977
+NIGHT_CHECK PASS close duplicate choice suppressed
+NIGHT_CHECK PASS close visible mouse for choice
+NIGHT_PROBE_RESULT fails=0

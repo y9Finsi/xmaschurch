@@ -1,0 +1,329 @@
+extends Node
+
+const Cues := preload("res://scripts/game_cues.gd")
+
+signal state_changed
+signal daylight_progress_changed
+## Все задачи текущего дня выполнены (эмитится из complete_task).
+signal tasks_all_done
+## Очередь исповедей завершена (хелпер для ConfessionQueue / DayFlow).
+signal confessions_finished
+
+enum Phase { DAY, EVENING, NIGHT }
+enum Day2Stage { MORNING, RING, BREAKFAST, DUTIES, MOLEBEN, PILGRIMAGE, LITIA, SEARCH, ESCAPED, CHASE, COMPLETE }
+
+# Lives across main-world reloads, like Day 1. No microphone state is serialized.
+var day2_story_active := false
+var day2_stage: Day2Stage = Day2Stage.MORNING
+var day2_retry := 0
+
+
+## Этапы Дня 0 (см. scenes/events/day_00/day0_sequence.gd).
+enum Day0Stage { ARRIVED, NAVE, ALTAR, ENTERING, WALKING, PARISHIONER_WAITING, BEDROOM, OUTSIDE, BACK_GATE, WATCHMAN }
+
+const DAY1_CONFESSION_TASK := "Провести общую исповедь"
+const DAY1_CONFESSION_IDS := [
+	"day1_01_oldwoman", "day1_02_man", "day1_03_boy", "day1_06_silent",
+]
+
+const DAY_TASKS: Dictionary = {
+	0: {
+		"altar": Day0Data.ALTAR_GOAL,
+		"bedroom": Day0Data.BEDROOM_GOAL,
+	},
+	1: {
+		"clean_yard": "Убрать территорию храма",
+		"chop_wood": "Нарубить дрова для бани",
+		"deliver_water": "Набрать воды из колодца",
+	},
+	2: {
+		"clean_yard": "Убрать двор",
+		"cook": "Приготовить еду",
+		"fix_organ": "Починить орган",
+	},
+	3: {
+		"clean_yard": "Убрать двор",
+		"cook": "Приготовить еду",
+		"fix_cross": "Подняться по лестнице за храмом и починить крест",
+	},
+}
+
+var day: int = 0
+## День 0 начинается вечером (сразу после холодного старта), дневной фазы в нём нет.
+var phase: Phase = Phase.EVENING
+var current_tasks: Dictionary = {}
+var _partial_tasks := {}
+## Day 1 story state lives here, not on the currently instantiated world.
+var day1_routine: Dictionary = {}
+var completed_repairs: Dictionary = {}
+var temptation: int = 0
+var faith: int = 0
+var washed_night_two := false
+var confession_results: Dictionary = {}
+var last_ending: String = ""
+## Холодный старт: герой уже вошёл в храм.
+var has_entered_church: bool = false
+## День 0: этап знакомства в храме.
+var day0_stage: Day0Stage = Day0Stage.ARRIVED
+## Исповеди, которые игрок перебил (id -> true).
+var confession_interrupted: Dictionary = {}
+## Ночной бит у двери: день, в который он уже сыгран (-1 — ещё не был).
+var night_beat_day: int = -1
+## Отладка: не спавнить игрока в спальне при загрузке сцены (телепорт из DebugMenu).
+var skip_day_spawn: bool = false
+
+
+func reset_game() -> void:
+	day = 0
+	phase = Phase.EVENING
+	temptation = 0
+	faith = 0
+	washed_night_two = false
+	confession_results.clear()
+	confession_interrupted.clear()
+	completed_repairs.clear()
+	day1_routine.clear()
+	day2_story_active = false
+	day2_stage = Day2Stage.MORNING
+	day2_retry = 0
+	last_ending = ""
+	has_entered_church = false
+	day0_stage = Day0Stage.ARRIVED
+	night_beat_day = -1
+	skip_day_spawn = false
+	_load_tasks_for_day(day)
+	state_changed.emit()
+
+
+## Сторож запирает главные ворота перед первым сном.
+func front_gate_closed() -> bool:
+	return day > 0 or (has_entered_church and day0_stage == Day0Stage.BEDROOM)
+
+
+# Cold-start weather and camera. The watchman closes the physical gate later.
+func is_gate_open() -> bool:
+	return day == 0 and not has_entered_church
+
+
+## Вызывается в момент перехода в интерьер (титр «День 0»): начинается знакомство.
+func mark_entered_church() -> void:
+	if has_entered_church:
+		return
+	has_entered_church = true
+	state_changed.emit()
+
+
+func set_day0_stage(stage: Day0Stage) -> void:
+	if day0_stage == stage:
+		return
+	day0_stage = stage
+	state_changed.emit()
+
+
+func day0_objective() -> String:
+	if day == 0 and has_entered_church:
+		match day0_stage:
+			Day0Stage.NAVE:
+				return Day0Data.ALTAR_GOAL
+			Day0Stage.OUTSIDE:
+				return "Выйдите из храма"
+			Day0Stage.BACK_GATE:
+				return "Проверьте ворота за храмом"
+			Day0Stage.WATCHMAN:
+				return "Вернитесь к главным воротам"
+			Day0Stage.BEDROOM:
+				return Day0Data.BEDROOM_GOAL
+	return ""
+
+
+func trigger_ending(kind: String) -> void:
+	var remember := func(): last_ending = kind
+	await SceneHandoff.go("res://scenes/ui/ending_screen.tscn", SceneHandoff.NORMAL, remember)
+
+func _ready() -> void:
+	_load_tasks_for_day(day)
+
+func _load_tasks_for_day(d: int) -> void:
+	_partial_tasks.clear()
+	current_tasks.clear()
+	if DAY_TASKS.has(d):
+		for task_id in DAY_TASKS[d].keys():
+			current_tasks[task_id] = false
+
+# Each journal task owns an equal share of the daylight. Substeps never
+# award a task or advance the story phase.
+func report_task_progress(id: String, fraction: float) -> void:
+	if phase != Phase.DAY or not current_tasks.has(id) or current_tasks[id]:
+		return
+	var value := clampf(fraction, 0., 1.)
+	if value <= float(_partial_tasks.get(id, 0.)):
+		return
+	_partial_tasks[id] = value
+	daylight_progress_changed.emit()
+
+
+func daylight_progress() -> float:
+	if current_tasks.is_empty():
+		return 0.
+	var total := 0.
+	for id in current_tasks:
+		total += 1. if current_tasks[id] else float(_partial_tasks.get(id, 0.))
+	return total / current_tasks.size()
+
+
+func complete_task(task_id: String) -> void:
+	if day == 2 and day2_story_active:
+		if day2_stage < Day2Stage.BREAKFAST or (day2_stage == Day2Stage.BREAKFAST and task_id != "cook"):
+			return
+		if task_id == "cook" and day2_stage == Day2Stage.BREAKFAST:
+			day2_stage = Day2Stage.DUTIES
+	if day == 1 and (phase != Phase.DAY or not day1_routine.get("schedule_read", false)):
+		return
+	if current_tasks.has(task_id) and not current_tasks[task_id]:
+		current_tasks[task_id] = true
+		Cues.task(self)
+		if task_id in ["fix_fence", "fix_organ", "fix_cross"]:
+			completed_repairs[task_id] = true
+		state_changed.emit()
+		if all_tasks_done():
+			tasks_all_done.emit()
+
+func all_tasks_done() -> bool:
+	if day == 1 and (current_tasks.size() != DAY_TASKS[1].size() or not day1_routine.get("schedule_read", false)):
+		return false
+	for done in current_tasks.values():
+		if not done:
+			return false
+	return true
+
+func record_confession(confession_id: String, verdict: String, temptation_delta: int = 0, faith_delta: int = 0) -> void:
+	confession_results[confession_id] = verdict
+	temptation += temptation_delta
+	faith += faith_delta
+	state_changed.emit()
+
+## Mark the journal only after the actual queue-finished signal. This is not
+## a daytime task and never advances the timer on its own.
+func finish_day1_confession_queue() -> bool:
+	if day != 1 or phase != Phase.EVENING:
+		return false
+	if day1_routine.get("confession_queue", false):
+		return true
+	for id: String in DAY1_CONFESSION_IDS:
+		if not confession_results.has(id):
+			return false
+	if confession_results.get("day1_06_silent", "") != "vanished":
+		return false
+	day1_routine["confession_queue"] = true
+	Cues.task(self)
+	state_changed.emit()
+	return true
+
+
+## On Day 1 the church grounds already have a complete fence, not an
+## invented repair in the player's history.
+func yard_fence_is_intact() -> bool:
+	return day >= 1 or completed_repairs.has("fix_fence")
+
+
+func has_confession(confession_id: String) -> bool:
+	return confession_results.has(confession_id)
+
+
+func mark_confession_interrupted(confession_id: String) -> void:
+	confession_interrupted[confession_id] = true
+
+
+func roof_work_open() -> bool:
+	return day == 3 and phase == Phase.DAY and current_tasks.get("cook", false) and current_tasks.get("clean_yard", false)
+
+
+func start_day2_story() -> void:
+	if day == 2 and not day2_story_active:
+		day2_story_active = true
+		state_changed.emit()
+
+
+func set_day2_stage(stage: Day2Stage) -> void:
+	if day != 2 or not day2_story_active or day2_stage == stage:
+		return
+	day2_stage = stage
+	state_changed.emit()
+
+
+func day2_waiting_for_breakfast() -> bool:
+	return day == 2 and day2_story_active and day2_stage < Day2Stage.DUTIES
+
+
+func day2_cemetery_pending() -> bool:
+	return day == 2 and day2_story_active and day2_stage != Day2Stage.COMPLETE
+
+
+func needs_wash() -> bool:
+	return day == 2 and phase == Phase.NIGHT and not washed_night_two and not day2_cemetery_pending()
+
+
+func finish_wash(accepted: bool) -> bool:
+	if not needs_wash():
+		return false
+	washed_night_two = true
+	apply_deltas(int(accepted), int(not accepted))
+	return true
+
+
+func apply_deltas(temptation_delta: int, faith_delta: int) -> void:
+	if temptation_delta == 0 and faith_delta == 0:
+		return
+	temptation += temptation_delta
+	faith += faith_delta
+	state_changed.emit()
+
+
+## Сменить фазу без побочных эффектов (используется DayFlow и отладкой).
+func set_phase(new_phase: Phase) -> void:
+	if phase == new_phase:
+		return
+	phase = new_phase
+	state_changed.emit()
+
+
+func notify_confessions_finished() -> void:
+	confessions_finished.emit()
+
+func advance_phase() -> void:
+	match phase:
+		Phase.DAY:
+			phase = Phase.EVENING
+		Phase.EVENING:
+			phase = Phase.NIGHT
+		Phase.NIGHT:
+			phase = Phase.DAY
+			day += 1
+			_load_tasks_for_day(day)
+	state_changed.emit()
+
+func get_phase_name() -> String:
+	match phase:
+		Phase.DAY:
+			return "День"
+		Phase.EVENING:
+			return "Вечер"
+		Phase.NIGHT:
+			return "Ночь"
+	return ""
+
+func get_hud_text() -> String:
+	var lines: Array[String] = ["День %d — %s" % [day, get_phase_name()], ""]
+	if DAY_TASKS.has(day) and (day != 1 or day1_routine.get("schedule_read", false)):
+		for task_id in DAY_TASKS[day].keys():
+			var done: bool = current_tasks.get(task_id, false)
+			var mark := "[x]" if done else "[ ]"
+			lines.append("%s %s" % [mark, DAY_TASKS[day][task_id]])
+	if day == 1 and day1_routine.get("schedule_read", false):
+		lines.append("%s %s" % ["[x]" if day1_routine.get("confession_queue", false) else "[ ]", DAY1_CONFESSION_TASK])
+	if day == 2 and day2_story_active:
+		lines.append("%s Провести молебен" % ("[x]" if day2_stage >= Day2Stage.PILGRIMAGE else "[ ]"))
+		lines.append("%s Отслужить литию у Самуила Игнатовича Надеждина" % ("[x]" if day2_stage >= Day2Stage.SEARCH else "[ ]"))
+	if roof_work_open() and current_tasks.get("fix_cross", false):
+		lines.append("[ ] Спуститься и вернуться в храм")
+	return "\n".join(lines)

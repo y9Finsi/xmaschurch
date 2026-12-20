@@ -1,0 +1,21 @@
+[gd_resource type="ShaderMaterial" format=3]
+
+[ext_resource type="Shader" path="res://assets/shaders/yard_surface_finish.gdshader" id="grain"]
+[ext_resource type="Texture2D" path="res://assets/textures/finish_library/wood.png" id="color"]
+[ext_resource type="Texture2D" path="res://assets/textures/final_world/dark_wood_n.png" id="relief"]
+
+[resource]
+resource_name = "Cold weathered yard timber"
+shader = ExtResource("grain")
+shader_parameter/finish_map = ExtResource("color")
+shader_parameter/relief_map = ExtResource("relief")
+shader_parameter/tint = Color(0.77, 0.72, 0.67, 1)
+shader_parameter/repeats_per_metre = Vector2(0.91, 0.76)
+shader_parameter/reference_tone = 0.08
+shader_parameter/grain_strength = 1.32
+shader_parameter/relief_strength = 0.19
+shader_parameter/sky_bounce = 0.068
+shader_parameter/inherit_vertex_color = true
+shader_parameter/mapped_roughness = 0.44
+shader_parameter/roughness_minimum = 0.69
+shader_parameter/finish_specular = 0.33

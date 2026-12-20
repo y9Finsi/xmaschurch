@@ -1,0 +1,171 @@
+[gd_scene format=3 uid="uid://ci0iifsl46gpb"]
+
+[ext_resource type="Script" uid="uid://pshcbxc0sc1w" path="res://scenes/yard/yard_cleanup.gd" id="1_ctrl"]
+[ext_resource type="Script" uid="uid://nu766baqhum8" path="res://scenes/yard/yard_spot.gd" id="2_spot"]
+[ext_resource type="PackedScene" uid="uid://cuyl6xj3ie45s" path="res://assets/models/kitchen_props/beer_bottle.glb" id="3_bottle"]
+[ext_resource type="Script" uid="uid://b61jdssd671sn" path="res://scenes/interactions/thought_trigger.gd" id="4_thought"]
+[ext_resource type="Script" path="res://scenes/yard/yard_landmarks.gd" id="5_landmarks"]
+[ext_resource type="AudioStream" path="res://assets/audio/foley_b/shovel_snow.ogg" id="6_snow"]
+[ext_resource type="AudioStream" path="res://assets/audio/foley_b/branch_lift.ogg" id="7_wood"]
+[ext_resource type="PackedScene" path="res://scenes/props/spruce_b.tscn" id="8_tree"]
+[ext_resource type="PackedScene" path="res://scenes/props/pine_a.tscn" id="9_pine"]
+
+[ext_resource type="PackedScene" path="res://assets/world_rework_art/final_rooms/yard_branch.glb" id="art_branch"]
+[ext_resource type="PackedScene" path="res://assets/world_rework_art/final_rooms/yard_drift.glb" id="art_drift"]
+
+[sub_resource type="BoxShape3D" id="Shape_pile"]
+size = Vector3(1.2, 0.53, 1.1)
+
+[sub_resource type="BoxShape3D" id="Shape_branch"]
+size = Vector3(1.2, 0.28, 0.56)
+
+[sub_resource type="BoxShape3D" id="Shape_bottle"]
+size = Vector3(0.35, 0.5, 0.35)
+
+[sub_resource type="BoxShape3D" id="Shape_trigger"]
+size = Vector3(5, 2.5, 2.5)
+
+[node name="YardCleanup" type="Node3D" unique_id=1164159795]
+script = ExtResource("1_ctrl")
+
+[node name="Landmarks" type="Node3D" parent="."]
+script = ExtResource("5_landmarks")
+
+[node name="FootprintsDay2" type="Node3D" parent="Landmarks"]
+visible = false
+
+[node name="FootprintsDay3" type="Node3D" parent="Landmarks"]
+visible = false
+
+[node name="Forest" type="Node3D" parent="."]
+
+[node name="West" parent="Forest" instance=ExtResource("8_tree")]
+position = Vector3(-12, -0.25, 31)
+scale = Vector3(0.84, 0.84, 0.84)
+
+[node name="WestNear" parent="Forest" instance=ExtResource("9_pine")]
+position = Vector3(-6.1, -0.25, 30)
+scale = Vector3(0.62, 0.62, 0.62)
+
+[node name="WestFar" parent="Forest" instance=ExtResource("8_tree")]
+position = Vector3(-3.7, -0.32, 36)
+scale = Vector3(0.75, 0.75, 0.75)
+
+[node name="EastFar" parent="Forest" instance=ExtResource("9_pine")]
+position = Vector3(4.5, -0.27, 35)
+
+[node name="EastNear" parent="Forest" instance=ExtResource("8_tree")]
+position = Vector3(9, -0.25, 31)
+scale = Vector3(0.68, 0.68, 0.68)
+
+[node name="East" parent="Forest" instance=ExtResource("9_pine")]
+position = Vector3(15.1, -0.25, 30.2)
+scale = Vector3(0.82, 0.82, 0.82)
+
+[node name="SnowPile1" type="StaticBody3D" parent="." unique_id=617790866]
+position = Vector3(1.24, -0.2, 14.05)
+script = ExtResource("2_spot")
+prompt_text = "Расчистить сугроб у крыльца"
+clean_sound = ExtResource("6_snow")
+
+[node name="Mesh" parent="SnowPile1" instance=ExtResource("art_drift")]
+scale = Vector3(0.54, 0.81, 0.67)
+
+[node name="Col" type="CollisionShape3D" parent="SnowPile1"]
+position = Vector3(0, 0.26, 0)
+shape = SubResource("Shape_pile")
+
+[node name="SnowPile2" type="StaticBody3D" parent="." unique_id=1671752184]
+position = Vector3(14, -0.2, -18.4)
+max_day = 1
+script = ExtResource("2_spot")
+prompt_text = "Расчистить снег у бани"
+clean_sound = ExtResource("6_snow")
+
+[node name="Mesh" parent="SnowPile2" instance=ExtResource("art_drift")]
+scale = Vector3(0.46, 0.9, 0.68)
+
+[node name="Col" type="CollisionShape3D" parent="SnowPile2"]
+position = Vector3(0, 0.26, 0)
+shape = SubResource("Shape_pile")
+
+[node name="Branch1" type="StaticBody3D" parent="." unique_id=979663266]
+position = Vector3(0.59, -0.14, 22.45)
+rotation = Vector3(0, 0.38, 0)
+script = ExtResource("2_spot")
+prompt_text = "Убрать ветку с дороги к воротам"
+hold_duration = 1.4
+clean_sound = ExtResource("7_wood")
+
+[node name="BranchModel" parent="Branch1" instance=ExtResource("art_branch")]
+position = Vector3(0, -0.045, 0)
+rotation = Vector3(0, 0.04, 0)
+scale = Vector3(0.325, 0.41, 0.56)
+
+[node name="Col" type="CollisionShape3D" parent="Branch1"]
+shape = SubResource("Shape_branch")
+
+[node name="Branch2" type="StaticBody3D" parent="." unique_id=1742065162]
+position = Vector3(-4.7, -0.14, 13.57)
+rotation = Vector3(0, -1.14, 0)
+script = ExtResource("2_spot")
+prompt_text = "Убрать ветку с тропы к бане"
+hold_duration = 1.4
+clean_sound = ExtResource("7_wood")
+
+[node name="BranchModel" parent="Branch2" instance=ExtResource("art_branch")]
+position = Vector3(0, -0.045, 0)
+rotation = Vector3(0, -0.19, 0)
+scale = Vector3(0.325, 0.41, 0.56)
+
+[node name="Col" type="CollisionShape3D" parent="Branch2"]
+shape = SubResource("Shape_branch")
+
+[node name="BeerBottleDay2" type="StaticBody3D" parent="." unique_id=933750107]
+position = Vector3(-1.2, -0.19, 17.2)
+script = ExtResource("2_spot")
+prompt_text = "Выбросить пустую бутылку"
+hold_duration = 1.8
+min_day = 2
+max_day = 2
+required_for_cleanup = false
+whisper_on_clean = true
+thought_on_clean = "Я ведь здесь не пил... откуда она?"
+
+[node name="Model" parent="BeerBottleDay2" instance=ExtResource("3_bottle")]
+scale = Vector3(1.3, 1.3, 1.3)
+
+[node name="Col" type="CollisionShape3D" parent="BeerBottleDay2"]
+position = Vector3(0, 0.2, 0)
+shape = SubResource("Shape_bottle")
+
+[node name="YardEnterTrigger" type="Area3D" parent="."]
+position = Vector3(0, 1, 13.65)
+script = ExtResource("4_thought")
+thought_text = "Два сугроба и две ветки. Начну с крыльца."
+condition_task = "clean_yard"
+min_day = 1
+max_day = 1
+
+[node name="Col" type="CollisionShape3D" parent="YardEnterTrigger"]
+shape = SubResource("Shape_trigger")
+
+[node name="FootprintsTrigger" type="Area3D" parent="."]
+position = Vector3(-0.4, 1, 18.5)
+script = ExtResource("4_thought")
+thought_text = "Следы из леса... Здесь обрываются."
+min_day = 2
+max_day = 2
+
+[node name="Col" type="CollisionShape3D" parent="FootprintsTrigger"]
+shape = SubResource("Shape_trigger")
+
+[node name="PorchTrigger" type="Area3D" parent="."]
+position = Vector3(0, 1, 13.65)
+script = ExtResource("4_thought")
+thought_text = "Опять эти следы. Теперь до самого крыльца."
+min_day = 3
+max_day = 3
+
+[node name="Col" type="CollisionShape3D" parent="PorchTrigger"]
+shape = SubResource("Shape_trigger")

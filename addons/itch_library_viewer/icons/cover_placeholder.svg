@@ -1,0 +1,62 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<svg
+   width="128"
+   height="96"
+   viewBox="0 0 128 96"
+   version="1.1"
+   id="svg2"
+   sodipodi:docname="cover_placeholder.svg"
+   inkscape:version="1.4.3 (0d15f75042, 2025-12-25)"
+   xmlns:inkscape="http://www.inkscape.org/namespaces/inkscape"
+   xmlns:sodipodi="http://sodipodi.sourceforge.net/DTD/sodipodi-0.dtd"
+   xmlns="http://www.w3.org/2000/svg"
+   xmlns:svg="http://www.w3.org/2000/svg">
+  <defs
+     id="defs2" />
+  <sodipodi:namedview
+     id="namedview2"
+     pagecolor="#ffffff"
+     bordercolor="#000000"
+     borderopacity="0.25"
+     inkscape:showpageshadow="2"
+     inkscape:pageopacity="0.0"
+     inkscape:pagecheckerboard="0"
+     inkscape:deskcolor="#d1d1d1"
+     inkscape:zoom="6.8648283"
+     inkscape:cx="138.96924"
+     inkscape:cy="82.886268"
+     inkscape:window-width="3840"
+     inkscape:window-height="2082"
+     inkscape:window-x="0"
+     inkscape:window-y="0"
+     inkscape:window-maximized="1"
+     inkscape:current-layer="svg2" />
+  <g
+     transform="matrix(0.7106413,0,0,0.7106413,-9.6583259,-50.699815)"
+     paint-order="fill markers stroke"
+     id="g3">
+    <path
+       fill="#d0d0d0"
+       d="M 13.591,66.639 H 193.71 V 206.433 H 13.591 Z"
+       id="path1"
+       style="fill:#00112b" />
+    <path
+       d="M 118.507,133.514 84.258,167.763 68.29,151.795 26.352,193.732 h 152.374 z"
+       opacity="0.675"
+       fill="#ffffff"
+       id="path2"
+       style="fill:#5599ff" />
+    <circle
+       cx="58.216999"
+       cy="108.555"
+       r="11.773"
+       opacity="0.675"
+       fill="#ffffff"
+       id="circle2"
+       style="fill:#5599ff" />
+    <path
+       fill="none"
+       d="M 26.111,77.634 H 178.725 V 193.733 H 26.111 Z"
+       id="path3" />
+  </g>
+</svg>

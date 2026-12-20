@@ -1,0 +1,88 @@
+[gd_scene load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://addons/itch_library_viewer/ui/itch_extract_dialog.gd" id="1_extract"]
+
+[node name="ItchExtractDialog" type="ConfirmationDialog"]
+title = "Extract into project"
+size = Vector2i(560, 340)
+ok_button_text = "Extract"
+dialog_hide_on_ok = false
+script = ExtResource("1_extract")
+
+[node name="Margin" type="MarginContainer" parent="."]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/margin_left = 12
+theme_override_constants/margin_top = 12
+theme_override_constants/margin_right = 12
+theme_override_constants/margin_bottom = 12
+
+[node name="Column" type="VBoxContainer" parent="Margin"]
+layout_mode = 2
+theme_override_constants/separation = 10
+
+[node name="ArchiveLabel" type="Label" parent="Margin/Column"]
+unique_name_in_owner = true
+layout_mode = 2
+text = "archive.zip"
+autowrap_mode = 2
+
+[node name="TargetLabel" type="Label" parent="Margin/Column"]
+modulate = Color(1, 1, 1, 0.7)
+layout_mode = 2
+text = "Destination"
+
+[node name="TargetRow" type="HBoxContainer" parent="Margin/Column"]
+layout_mode = 2
+theme_override_constants/separation = 6
+
+[node name="TargetEdit" type="LineEdit" parent="Margin/Column/TargetRow"]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 3
+placeholder_text = "res://itch_assets/…"
+
+[node name="BrowseButton" type="Button" parent="Margin/Column/TargetRow"]
+unique_name_in_owner = true
+layout_mode = 2
+text = "Browse…"
+
+[node name="StripRootCheck" type="CheckBox" parent="Margin/Column"]
+unique_name_in_owner = true
+layout_mode = 2
+text = "Strip top-level folder"
+
+[node name="ConflictRow" type="HBoxContainer" parent="Margin/Column"]
+layout_mode = 2
+theme_override_constants/separation = 6
+
+[node name="ConflictLabel" type="Label" parent="Margin/Column/ConflictRow"]
+modulate = Color(1, 1, 1, 0.7)
+layout_mode = 2
+text = "If a file already exists:"
+
+[node name="ConflictOption" type="OptionButton" parent="Margin/Column/ConflictRow"]
+unique_name_in_owner = true
+layout_mode = 2
+
+[node name="PreviewLabel" type="Label" parent="Margin/Column"]
+unique_name_in_owner = true
+modulate = Color(1, 1, 1, 0.6)
+layout_mode = 2
+autowrap_mode = 2
+
+[node name="Progress" type="ProgressBar" parent="Margin/Column"]
+unique_name_in_owner = true
+visible = false
+layout_mode = 2
+show_percentage = false
+
+[node name="ProgressLabel" type="Label" parent="Margin/Column"]
+unique_name_in_owner = true
+visible = false
+modulate = Color(1, 1, 1, 0.6)
+layout_mode = 2
+autowrap_mode = 2

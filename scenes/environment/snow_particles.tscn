@@ -1,0 +1,42 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scenes/environment/snow_weather.gd" id="1_weather"]
+[ext_resource type="Shader" path="res://assets/shaders/church_snow_volume.gdshader" id="2_volume"]
+
+[sub_resource type="Gradient" id="SnowAge"]
+offsets = PackedFloat32Array(0, 0.15, 0.79, 1)
+colors = PackedColorArray(1, 1, 1, 0, 1, 1, 1, 1, 1, 1, 1, 0.90, 1, 1, 1, 0)
+
+[sub_resource type="GradientTexture1D" id="SnowAgeTexture"]
+gradient = SubResource("SnowAge")
+
+[sub_resource type="ParticleProcessMaterial" id="ParticleProcessMaterial_snow"]
+emission_shape = 3
+emission_box_extents = Vector3(25, 0.5, 35)
+direction = Vector3(0.25, -1, 0.15)
+spread = 15.0
+initial_velocity_min = 1.0
+initial_velocity_max = 1.72
+gravity = Vector3(0, -0.48, 0)
+scale_min = 0.38
+scale_max = 1.33
+color_ramp = SubResource("SnowAgeTexture")
+
+[sub_resource type="ShaderMaterial" id="SnowMaterial"]
+shader = ExtResource("2_volume")
+
+[sub_resource type="QuadMesh" id="FlakeGeometry"]
+material = SubResource("SnowMaterial")
+size = Vector2(0.052, 0.072)
+
+[node name="SnowParticles" type="GPUParticles3D"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 7, 14)
+amount = 2450
+cast_shadow = 0
+lifetime = 6.35
+preprocess = 4.4
+fixed_fps = 0
+visibility_aabb = AABB(-30, -16, -40, 60, 20, 80)
+process_material = SubResource("ParticleProcessMaterial_snow")
+draw_pass_1 = SubResource("FlakeGeometry")
+script = ExtResource("1_weather")

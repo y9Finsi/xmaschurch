@@ -1,0 +1,74 @@
+[
+  {
+    "name": "organ_reg_1_1_guide.wav",
+    "target_hz": 261.63,
+    "measured_hz": 262.44,
+    "cents": 5.38
+  },
+  {
+    "name": "organ_reg_1_2_guide.wav",
+    "target_hz": 293.66,
+    "measured_hz": 293.54,
+    "cents": -0.74
+  },
+  {
+    "name": "organ_reg_1_3_guide.wav",
+    "target_hz": 311.13,
+    "measured_hz": 310.98,
+    "cents": -0.81
+  },
+  {
+    "name": "organ_reg_1_4_guide.wav",
+    "target_hz": 392.0,
+    "measured_hz": 392.05,
+    "cents": 0.22
+  },
+  {
+    "name": "organ_reg_2_1_guide.wav",
+    "target_hz": 261.63,
+    "measured_hz": 260.61,
+    "cents": -6.76
+  },
+  {
+    "name": "organ_reg_2_2_guide.wav",
+    "target_hz": 293.66,
+    "measured_hz": 293.2,
+    "cents": -2.75
+  },
+  {
+    "name": "organ_reg_2_3_guide.wav",
+    "target_hz": 311.13,
+    "measured_hz": 310.9,
+    "cents": -1.26
+  },
+  {
+    "name": "organ_reg_2_4_guide.wav",
+    "target_hz": 392.0,
+    "measured_hz": 391.69,
+    "cents": -1.36
+  },
+  {
+    "name": "organ_reg_3_1_guide.wav",
+    "target_hz": 261.63,
+    "measured_hz": 260.44,
+    "cents": -7.87
+  },
+  {
+    "name": "organ_reg_3_2_guide.wav",
+    "target_hz": 293.66,
+    "measured_hz": 293.19,
+    "cents": -2.81
+  },
+  {
+    "name": "organ_reg_3_3_guide.wav",
+    "target_hz": 311.13,
+    "measured_hz": 310.81,
+    "cents": -1.76
+  },
+  {
+    "name": "organ_reg_3_4_guide.wav",
+    "target_hz": 392.0,
+    "measured_hz": 391.5,
+    "cents": -2.18
+  }
+]

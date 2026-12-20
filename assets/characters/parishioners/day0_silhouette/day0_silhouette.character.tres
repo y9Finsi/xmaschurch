@@ -1,0 +1,54 @@
+[gd_resource type="Resource" script_class="CharacterDef" format=3]
+
+[ext_resource type="Script" path="res://addons/sprite_rig/rig/character_def.gd" id="1_def"]
+[ext_resource type="Texture2D" path="res://assets/characters/parishioners/day0_silhouette/base.png" id="2_tex"]
+
+[resource]
+script = ExtResource("1_def")
+id = "day0_silhouette"
+display_name = "Силуэт (День 0)"
+category = "parishioner"
+notes = "Прихожанин. Эмоции: положи PNG в expressions/ и добавь их в expressions (ключ -> текстура)."
+base_texture = ExtResource("2_tex")
+expressions = {}
+height = 1.75
+animation = "breathing"
+animation_speed = 1.0
+animation_amount = 0.8
+face_camera = true
+lean_deg = 0.0
+pitch_deg = 0.0
+poses = {
+"Стоит": {
+"animation": "breathing",
+"animation_speed": 1.0,
+"animation_amount": 0.8,
+"lean_deg": 0.0,
+"pitch_deg": 0.0
+},
+"Ссутулился": {
+"animation": "breathing",
+"animation_speed": 0.7,
+"animation_amount": 0.6,
+"pitch_deg": 10.0
+},
+"Согнулся": {
+"animation": "breathing",
+"animation_speed": 0.6,
+"animation_amount": 0.5,
+"pitch_deg": 18.0,
+"lean_deg": -3.0
+},
+"Дрожит": {
+"animation": "tremble",
+"animation_speed": 1.2,
+"animation_amount": 0.7,
+"lean_deg": 2.0
+},
+"Замер": {
+"animation": "none",
+"lean_deg": 0.0,
+"pitch_deg": 0.0
+}
+}
+default_pose = "Стоит"

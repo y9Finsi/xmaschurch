@@ -1,0 +1,8 @@
+{"combined_palette":true,"day":2,"frame":"01-portal","image_bytes":717053,"phase":0,"render_calls":540,"render_gpu_ms":8.57999992370605}
+{"combined_palette":true,"day":2,"frame":"02-nave","image_bytes":610275,"phase":0,"render_calls":460,"render_gpu_ms":7.5149998664856}
+{"combined_palette":true,"day":1,"frame":"03-nave-night","image_bytes":467461,"phase":2,"render_calls":583,"render_gpu_ms":8.26900005340576}
+{"combined_palette":true,"day":1,"frame":"04-kitchen","image_bytes":677285,"phase":0,"render_calls":303,"render_gpu_ms":7.36499977111816}
+{"combined_palette":true,"day":1,"frame":"05-bedroom-night","image_bytes":536201,"phase":2,"render_calls":320,"render_gpu_ms":10.2480001449585}
+{"combined_palette":true,"day":1,"frame":"06-yard-dusk","image_bytes":655145,"phase":1,"render_calls":779,"render_gpu_ms":11.3129997253418}
+{"combined_palette":true,"day":2,"frame":"07-bath-night","image_bytes":528612,"phase":2,"render_calls":72,"render_gpu_ms":10.4169998168945}
+{"combined_palette":true,"day":3,"frame":"08-roof","image_bytes":627381,"phase":0,"render_calls":343,"render_gpu_ms":5.26300001144409}

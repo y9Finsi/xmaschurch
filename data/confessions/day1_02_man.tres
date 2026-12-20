@@ -1,0 +1,58 @@
+[gd_resource type="Resource" script_class="ConfessionData" format=3]
+
+[ext_resource type="Resource" path="res://data/dialogues/day1_02_man.dialogue" id="1_x3rlk"]
+[ext_resource type="Script" path="res://scripts/confession_data.gd" id="2_dflmq"]
+[ext_resource type="Texture2D" path="res://assets/characters/parishioners/day1_02_man/base.png" id="3_a6t6x"]
+
+[resource]
+script = ExtResource("2_dflmq")
+id = "day1_02_man"
+penitent_name = "Мужик в телогрейке"
+day = 1
+order = 2
+silhouette_texture = ExtResource("3_a6t6x")
+dialogue = ExtResource("1_x3rlk")
+voice_pitch = 0.85
+height = 1.82
+greet_lines = Array[String](["*Запыхавшись* Прости мою душу грешную, батюшка!"])
+listen_lines = Array[Dictionary]([{"text": "Прости за наглость, батюшка, ноги уже не те, бежал сюда что есть мочи.", "pause_after": 1.8}, {"text": "Есть ли какой-то стульчик, отсидеться?", "pause_after": 1.8}])
+question_after_line = 0
+question_options = Array[Dictionary]([{"player_line": "О чём ты хочешь рассказать? Я слушаю.", "faith_delta": 1}])
+continue_label = "Выслушать"
+continue_first = true
+verdicts = Array[Dictionary]([{
+"faith_delta": 1,
+"id": "forgive",
+"label": "Возьми дрова на заднем дворе. Часть себе, часть верни соседу, да прощения попроси.",
+"requires_blessing": true,
+"response_lines": Array[Dictionary]([]),
+"temptation_delta": 0,
+"verdict_key": "forgiven"
+}, {
+"faith_delta": 0,
+"id": "condemn",
+"label": "Воровство — страшный грех. Покайся за свои грехи и ступай домой.",
+"requires_blessing": true,
+"response_lines": Array[Dictionary]([]),
+"temptation_delta": 0,
+"verdict_key": "shelter"
+}])
+requests = Array[Dictionary]([{
+"faith_delta": 1,
+"id": "stool",
+"kind": "stool",
+"after_line": 1,
+"condition": "moved",
+"prompt": "Принесите табурет от первого ряда",
+"required": true,
+"accept_label": "Дать стул",
+"declined_lines": Array[Dictionary]([{"text": "Батюшка, вор я, вор. Во дворе дрова отсырели, я и пошёл искать, да чёрт меня повёл.", "pause_after": 1.8}, {"text": "Сам того не поняв, оказался у соседа, украл охапку дров.", "pause_after": 1.8}, {"text": "Жена довольна, впервые за долгое время дома так тепло было... Тепло и совестно от своего поступка.", "pause_after": 1.8}, {"text": "Не мог заснуть, стыдно мне.", "pause_after": 1.8}]),
+"response_lines": Array[Dictionary]([{"text": "Спасибо, вот спасибо, батюшка. Вор я, вор. Дома дрова отсырели, я пошёл искать, да чёрт меня повёл.", "pause_after": 1.8}, {"text": "Сам того не поняв, оказался у соседа, украл охапку дров.", "pause_after": 1.8}, {"text": "Жена довольна, впервые за долгое время так тепло было... Тепло и совестно от своего поступка.", "pause_after": 1.8}, {"text": "Не мог заснуть, стыдно мне.", "pause_after": 1.8}]),
+"temptation_delta": 0
+}])
+pause_events = Array[Dictionary]([{
+"after_line": 1,
+"delay": 0.45,
+"type": "floor_creak",
+"when": "listen"
+}])

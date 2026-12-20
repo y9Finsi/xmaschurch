@@ -1,0 +1,109 @@
+[remap]
+
+importer="scene"
+importer_version=1
+type="PackedScene"
+uid="uid://dcfoxmihqt2xc"
+path="res://.godot/imported/GothicLikeStructures.glb-fccd4ef0be68f5705e02e12a78b6ad0b.scn"
+
+[deps]
+
+source_file="res://assets/LoafbrrAssets/GothicLikeStructures/gltf/GothicLikeStructures.glb"
+dest_files=["res://.godot/imported/GothicLikeStructures.glb-fccd4ef0be68f5705e02e12a78b6ad0b.scn"]
+
+[params]
+
+nodes/root_type=""
+nodes/root_name=""
+nodes/root_script=null
+mesh_library/use_node_names_as_mesh_names=false
+mesh_library/create_categories_from_hierarchy=false
+array_mesh/deduplicate_surfaces=true
+nodes/apply_root_scale=true
+nodes/root_scale=1.0
+nodes/import_as_skeleton_bones=false
+nodes/use_name_suffixes=true
+nodes/use_node_type_suffixes=true
+meshes/ensure_tangents=true
+meshes/generate_lods=true
+meshes/create_shadow_meshes=true
+meshes/light_baking=1
+meshes/lightmap_texel_size=0.2
+meshes/force_disable_compression=false
+skins/use_named_skins=true
+animation/import=true
+animation/fps=30
+animation/trimming=false
+animation/remove_immutable_tracks=true
+animation/import_rest_as_RESET=false
+import_script/path=""
+materials/extract=0
+materials/extract_format=0
+materials/extract_path=""
+_subresources={
+"materials": {
+"Ceiling": {
+"use_external/enabled": true,
+"use_external/fallback_path": "res://assets/LoafbrrAssets/GothicLikeStructures/Materials/FloorBrick_A.material",
+"use_external/path": "uid://b1lkkskmp4url"
+},
+"ChurchCeiling": {
+"use_external/enabled": true,
+"use_external/fallback_path": "res://assets/LoafbrrAssets/GothicLikeStructures/Materials/WallBrick.material",
+"use_external/path": "uid://cx0e3athcn50p"
+},
+"Door_C": {
+"use_external/enabled": true,
+"use_external/fallback_path": "res://assets/LoafbrrAssets/GothicLikeStructures/Materials/Door_C.material",
+"use_external/path": "uid://bxl3flmnemiyc"
+},
+"Door_D": {
+"use_external/enabled": true,
+"use_external/fallback_path": "res://assets/LoafbrrAssets/GothicLikeStructures/Materials/Door_D.material",
+"use_external/path": "uid://crd3a44usb5l7"
+},
+"Doors_A": {
+"use_external/enabled": true,
+"use_external/fallback_path": "res://assets/LoafbrrAssets/GothicLikeStructures/Materials/Door_A.material",
+"use_external/path": "uid://dwfs81vdtr67b"
+},
+"Doors_B": {
+"use_external/enabled": true,
+"use_external/fallback_path": "res://assets/LoafbrrAssets/GothicLikeStructures/Materials/Door_B.material",
+"use_external/path": "uid://bh44ovgqtt20e"
+},
+"Floor": {
+"use_external/enabled": true,
+"use_external/fallback_path": "res://assets/LoafbrrAssets/GothicLikeStructures/Materials/FloorBrick_B.material",
+"use_external/path": "uid://bo1whbxl4xb6f"
+},
+"Roof": {
+"use_external/enabled": true,
+"use_external/fallback_path": "res://assets/LoafbrrAssets/GothicLikeStructures/Materials/Roof.material",
+"use_external/path": "uid://b2k28u8bxytuo"
+},
+"StainedGlass": {
+"use_external/enabled": true,
+"use_external/fallback_path": "res://assets/LoafbrrAssets/GothicLikeStructures/Materials/StainedGlass_C.material",
+"use_external/path": "uid://dwgvvgeo115e1"
+},
+"Wall": {
+"use_external/enabled": true,
+"use_external/fallback_path": "res://assets/LoafbrrAssets/GothicLikeStructures/Materials/WallBrick.material",
+"use_external/path": "uid://cx0e3athcn50p"
+},
+"WallTrim": {
+"use_external/enabled": true,
+"use_external/fallback_path": "res://assets/LoafbrrAssets/GothicLikeStructures/Materials/Wall_Trim_A.material",
+"use_external/path": "uid://cp2hmx7o1xifl"
+},
+"WoodPlanks": {
+"use_external/enabled": true,
+"use_external/fallback_path": "res://assets/LoafbrrAssets/GothicLikeStructures/Materials/WoodPlanks.material",
+"use_external/path": "uid://3cqwyiqlpu63"
+}
+}
+}
+gltf/naming_version=1
+gltf/embedded_image_handling=1
+gltf/texture_map_mode=0

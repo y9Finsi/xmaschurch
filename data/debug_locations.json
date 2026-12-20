@@ -1,0 +1,380 @@
+{
+  "_comment": "Точки для Debug-меню (scripts/debug_menu.gd). spawn_node — имя нода в сцене, offset — смещение от его global_position (без хардкода координат в коде). pos — запасной вариант, если нода нет. yaw — поворот игрока в радианах. day/phase — состояние GameState, выставляется перед переходом. flags — {ИмяНода: {свойство: значение}} после загрузки сцены. day0_stage — этап знакомства в храме.",
+  "locations": [
+    {"id": "cemetery_rear", "cemetery_tour": true, "group": "Кладбище  ·  F2 назад  /  F3 дальше", "title": "Задние ворота · открыты", "scene": "res://main.tscn", "day": 1, "phase": "day", "pos": [-14, 0, -24], "yaw": 0},
+    {"id": "cemetery_trail", "cemetery_tour": true, "group": "Кладбище  ·  F2 назад  /  F3 дальше", "title": "Спуск через лес", "scene": "res://main.tscn", "day": 1, "phase": "evening", "pos": [-5, -0.8, -54], "yaw": 0.1},
+    {"id": "cemetery_entrance", "cemetery_tour": true, "group": "Кладбище  ·  F2 назад  /  F3 дальше", "title": "Вход на кладбище", "scene": "res://main.tscn", "day": 1, "phase": "day", "pos": [-14, -6, -111], "yaw": 0},
+    {"id": "cemetery_angels", "cemetery_tour": true, "group": "Кладбище  ·  F2 назад  /  F3 дальше", "title": "Аллея ангелов · ночь", "scene": "res://main.tscn", "day": 1, "phase": "night", "pos": [-14, -6, -120], "yaw": 0},
+    {"id": "cemetery_crypt", "cemetery_tour": true, "group": "Кладбище  ·  F2 назад  /  F3 дальше", "title": "Склепы · сумерки", "scene": "res://main.tscn", "day": 1, "phase": "evening", "pos": [-14, -6, -138], "yaw": 0},
+    {"id": "cemetery_postern", "cemetery_tour": true, "group": "Кладбище  ·  F2 назад  /  F3 дальше", "title": "Пролом в ограде", "scene": "res://main.tscn", "day": 1, "phase": "evening", "pos": [1, -6, -125], "yaw": -1.5708},
+    {"id": "cemetery_outside", "group": "День 0  ·  Ночной обход", "title": "День 0 · после прихожанина", "scene": "res://main.tscn", "day": 0, "phase": "night", "pos": [0, 0.1, 9], "yaw": 3.1416, "day0_stage": "outside", "done_tasks": ["altar"]},
+    {"id": "cemetery_back_gate", "group": "День 0  ·  Ночной обход", "title": "День 0 · вой за храмом", "scene": "res://main.tscn", "day": 0, "phase": "night", "pos": [-16, 0, -8], "yaw": -0.1, "day0_stage": "back_gate", "done_tasks": ["altar"]},
+    {"id": "cemetery_watchman", "group": "День 0  ·  Ночной обход", "title": "День 0 · встреча со сторожем", "scene": "res://main.tscn", "day": 0, "phase": "night", "pos": [0, 0, 19], "yaw": 3.1416, "day0_stage": "watchman", "done_tasks": ["altar"]},
+    {
+      "id": "church_cold_start",
+      "group": "Храм и двор",
+      "title": "Холодный старт — вьюга и порог",
+      "scene": "res://main.tscn",
+      "day": 0,
+      "phase": "evening",
+      "pos": [
+        0.0,
+        0.1,
+        33.0
+      ],
+      "yaw": 0.0,
+      "cold_start": true
+    },
+    {
+      "id": "church_start",
+      "group": "Храм и двор",
+      "title": "Храм — вход (День 0, порог)",
+      "scene": "res://main.tscn",
+      "day": 0,
+      "phase": "evening",
+      "pos": [
+        0.0,
+        0.1,
+        10.7
+      ],
+      "yaw": 0.0,
+      "day0_stage": "arrived"
+    },
+    {
+      "id": "church_nave",
+      "group": "Храм и двор",
+      "title": "День 0 — подойти к алтарю",
+      "scene": "res://main.tscn",
+      "day": 0,
+      "phase": "evening",
+      "day0_stage": "nave",
+      "pos": [
+        0.0,
+        0.1,
+        5.2
+      ],
+      "yaw": 0.0
+    },
+    {
+      "id": "church_altar",
+      "group": "Храм и двор",
+      "title": "Алтарь — вход прихожанина",
+      "scene": "res://main.tscn",
+      "day": 0,
+      "phase": "evening",
+      "spawn_node": "Аналой",
+      "offset": [
+        -1.45,
+        -0.12,
+        2.0
+      ],
+      "yaw": 0.0,
+      "day0_stage": "altar"
+    },
+    {
+      "id": "church_bed",
+      "group": "Храм и двор",
+      "title": "Спальня — кровать (сон после разговора)",
+      "scene": "res://main.tscn",
+      "day": 0,
+      "phase": "night",
+      "yaw": 0.0,
+      "day0_stage": "bedroom",
+      "spawn_node": "Пробуждение"
+    },
+    {
+      "id": "church_day1_morning",
+      "group": "Храм и двор",
+      "title": "День 1 — утро в спальне (после Сна 1)",
+      "scene": "res://main.tscn",
+      "day": 1,
+      "phase": "day",
+      "yaw": 0.0,
+      "spawn_node": "Пробуждение"
+    },
+    {
+      "id": "church_closet",
+      "group": "Храм и двор",
+      "title": "Спальня — шкаф",
+      "scene": "res://main.tscn",
+      "day": 1,
+      "phase": "day",
+      "spawn_node": "Шкаф",
+      "offset": [
+        -1.4,
+        -1.03,
+        0
+      ],
+      "yaw": -1.5708
+    },
+    {
+      "id": "church_organ",
+      "group": "Храм и двор",
+      "title": "Орган — День 2",
+      "scene": "res://main.tscn",
+      "day": 2,
+      "phase": "day",
+      "spawn_node": "Орган",
+      "offset": [
+        1.5,
+        0.08,
+        0.0
+      ],
+      "yaw": 1.5708
+    },
+    {
+      "id": "church_fence",
+      "group": "Храм и двор",
+      "title": "Забор — День 1",
+      "scene": "res://main.tscn",
+      "day": 1,
+      "phase": "day",
+      "yaw": -1.5708,
+      "spawn_node": "FenceRepair",
+      "offset": [
+        -1.8,
+        -0.86,
+        0
+      ]
+    },
+    {
+      "id": "church_yard",
+      "group": "Храм и двор",
+      "title": "Двор — уборка — День 1",
+      "scene": "res://main.tscn",
+      "day": 1,
+      "phase": "day",
+      "pos": [
+        3.0,
+        0.1,
+        10.0
+      ],
+      "yaw": 3.14159
+    },
+    {
+      "id": "church_kitchen",
+      "group": "Храм и двор",
+      "title": "Кухня — тостер и банка",
+      "scene": "res://main.tscn",
+      "day": 1,
+      "phase": "day",
+      "spawn_node": "Стол с тостером",
+      "offset": [
+        -1.8,
+        0.07,
+        0.8
+      ],
+      "yaw": -0.8
+    },
+    {
+      "id": "church_turn",
+      "group": "Храм и двор",
+      "title": "Баня — за углом крыла",
+      "scene": "res://main.tscn",
+      "day": 2,
+      "phase": "night",
+      "spawn_node": "За углом",
+      "yaw": 0.45
+    },
+    {
+      "id": "church_window",
+      "group": "Храм и двор",
+      "title": "Спальня — у окна",
+      "scene": "res://main.tscn",
+      "day": 1,
+      "phase": "night",
+      "spawn_node": "У окна",
+      "yaw": 0.0
+    },
+    {
+      "id": "church_wash",
+      "group": "Храм и двор",
+      "title": "Баня — отмыть руки, ночь 2",
+      "scene": "res://main.tscn",
+      "day": 2,
+      "phase": "night",
+      "spawn_node": "WashInteract",
+      "offset": [
+        -0.2,
+        -1.03,
+        1.92
+      ],
+      "yaw": 0.0
+    },
+    {
+      "id": "church_sauna",
+      "group": "Храм и двор",
+      "title": "Баня — интерьер",
+      "scene": "res://main.tscn",
+      "day": 2,
+      "phase": "night",
+      "spawn_node": "Предбанник",
+      "yaw": -0.6
+    },
+    {
+      "id": "church_izba",
+      "group": "Храм и двор",
+      "title": "Баня — крыльцо за храмом",
+      "scene": "res://main.tscn",
+      "day": 1,
+      "phase": "day",
+      "yaw": 0.0,
+      "spawn_node": "Выход из бани"
+    },
+    {
+      "id": "church_scaffold",
+      "group": "Храм и двор",
+      "title": "Лестница — нижняя ступень",
+      "scene": "res://main.tscn",
+      "day": 3,
+      "phase": "day",
+      "spawn_node": "ScaffoldFoot",
+      "yaw": 3.14159,
+      "done_tasks": [
+        "cook",
+        "clean_yard"
+      ]
+    },
+    {
+      "id": "church_scaffold_overlook",
+      "group": "Храм и двор",
+      "title": "Лестница — верхняя балка, вид на баню",
+      "scene": "res://main.tscn",
+      "day": 3,
+      "phase": "day",
+      "spawn_node": "ScaffoldOverlook",
+      "yaw": -0.94,
+      "done_tasks": [
+        "cook",
+        "clean_yard"
+      ]
+    },
+    {
+      "id": "church_roof_cross",
+      "group": "Храм и двор",
+      "title": "Крыша — крест",
+      "scene": "res://main.tscn",
+      "day": 3,
+      "phase": "day",
+      "spawn_node": "CrossWorkPoint",
+      "yaw": 3.14159,
+      "done_tasks": [
+        "cook",
+        "clean_yard"
+      ]
+    },
+    {
+      "id": "church_home_after_roof",
+      "group": "Храм и двор",
+      "title": "Спуск — тропа домой",
+      "scene": "res://main.tscn",
+      "day": 3,
+      "phase": "day",
+      "spawn_node": "За углом",
+      "yaw": 3.14159,
+      "done_tasks": [
+        "cook",
+        "clean_yard"
+      ]
+    },
+    {
+      "id": "church_night3",
+      "group": "Храм и двор",
+      "title": "Ночь 3 — свечи и тени",
+      "scene": "res://main.tscn",
+      "day": 3,
+      "phase": "night",
+      "pos": [
+        0.0,
+        0.1,
+        2.0
+      ],
+      "yaw": 0.0
+    },
+    {
+      "id": "dream_1",
+      "group": "Сны",
+      "title": "Сон 1 — Ёлка в лесу",
+      "scene": "res://scenes/dreams/dream_1.tscn",
+      "day": 0,
+      "phase": "night"
+    },
+    {
+      "id": "dream_1_walk",
+      "group": "Сны",
+      "title": "Сон 1 — подъезд",
+      "scene": "res://scenes/dreams/dream_1.tscn",
+      "day": 0,
+      "phase": "night",
+      "flags": {"Dream1": {"debug_start": 1}}
+    },
+    {
+      "id": "dream_1_wake",
+      "group": "Сны",
+      "title": "Сон 1 — после гаража",
+      "scene": "res://scenes/dreams/dream_1.tscn",
+      "day": 0,
+      "phase": "night",
+      "flags": {"Dream1": {"debug_start": 2}}
+    },
+    {
+      "id": "dream_1_axe",
+      "group": "Сны",
+      "title": "Сон 1 — подход к ёлке",
+      "scene": "res://scenes/dreams/dream_1.tscn",
+      "day": 0,
+      "phase": "night",
+      "flags": {"Dream1": {"debug_start": 3}}
+    },
+    {
+      "id": "dream_1_cutscene",
+      "group": "Сны",
+      "title": "Сон 1 — сразу катсцена с Ангелом",
+      "scene": "res://scenes/dreams/dream_1.tscn",
+      "day": 0,
+      "phase": "night",
+      "flags": {
+        "TreeInteract": {
+          "auto_play_cutscene": true
+        }
+      }
+    },
+    {
+      "id": "dream_2",
+      "group": "Сны",
+      "title": "Сон 2 — Красная комната (Ангел)",
+      "scene": "res://scenes/dreams/dream_2.tscn",
+      "day": 1,
+      "phase": "night"
+    },
+    {
+      "id": "dream_3",
+      "group": "Сны",
+      "title": "Сон 3 — Красная комната (Демоница)",
+      "scene": "res://scenes/dreams/dream_3.tscn",
+      "day": 2,
+      "phase": "night"
+    },
+    {
+      "id": "ending_angel",
+      "group": "Концовки",
+      "title": "Концовка — «Дальше ты сам» (Ангел)",
+      "scene": "res://scenes/ui/ending_screen.tscn",
+      "ending": "angel"
+    },
+    {
+      "id": "ending_demon",
+      "group": "Концовки",
+      "title": "Концовка — «Новый пастырь» (Демон)",
+      "scene": "res://scenes/ui/ending_screen.tscn",
+      "ending": "demon"
+    },
+    {
+      "id": "ending_bad",
+      "group": "Концовки",
+      "title": "Концовка — «Под ёлкой» (плохая)",
+      "scene": "res://scenes/ui/ending_screen.tscn",
+      "ending": "bad"
+    }
+  ]
+}

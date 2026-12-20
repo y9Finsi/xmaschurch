@@ -1,0 +1,39 @@
+after.log
+SHADOW_INPUT sun 0.07000000029802 true ang 1.20000004768372 mask 4294967295 porch 2.59999990463257 false
+SHADOW_VARIANT baseline resolution (960, 540)
+SHADOW_VARIANT ladder resolution (960, 540)
+SHADOW_VARIANT bedroom resolution (960, 540)
+
+cost.log
+SHADOW_INPUT sun 0.07000000029802 true ang 1.20000004768372 mask 4294967295 porch 2.59999990463257 false
+LIGHT_GPU baseline med=3.82399988174438 p95=3.99699997901917
+SHADOW_VARIANT baseline resolution (960, 540)
+LIGHT_GPU cost_pcf_0 med=5.24900007247925 p95=7.30000019073486
+SHADOW_VARIANT cost_pcf_0 resolution (960, 540)
+LIGHT_GPU cost_pcss_0 med=4.94999980926514 p95=5.77400016784668
+SHADOW_VARIANT cost_pcss_0 resolution (960, 540)
+LIGHT_GPU cost_pcf_1 med=4.92600011825562 p95=5.82999992370605
+SHADOW_VARIANT cost_pcf_1 resolution (960, 540)
+LIGHT_GPU cost_pcss_1 med=5.27899980545044 p95=6.44099998474121
+SHADOW_VARIANT cost_pcss_1 resolution (960, 540)
+
+church_architecture_check-final.log
+ARCHITECTURE_RESULT checks=1731 fails=0
+
+final_world_geometry-final.log
+FINAL_WORLD_GEOMETRY_RESULT fails=0
+
+smoke_world-final.log
+WORLD_RESULT fails=0
+
+smoke_routes-final.log
+ROUTES_RESULT fails=0
+
+smoke_roof-final.log
+ROOF_RESULT fails=0
+
+final_rooms_check-final.log
+ROOMS_RESULT fails=0
+
+smoke_polish_lights-final.log
+POLISH_LIGHTS_RESULT fails=0

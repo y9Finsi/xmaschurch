@@ -1,0 +1,51 @@
+[gd_resource type="Resource" script_class="ConfessionData" format=3]
+
+[ext_resource type="Resource" path="res://data/dialogues/day1_03_boy.dialogue" id="1_8volg"]
+[ext_resource type="Script" path="res://scripts/confession_data.gd" id="2_qx1g1"]
+[ext_resource type="Texture2D" path="res://assets/characters/parishioners/day1_03_boy/base.png" id="3_k3do7"]
+
+[resource]
+script = ExtResource("2_qx1g1")
+id = "day1_03_boy"
+penitent_name = "Мальчик один"
+day = 1
+order = 3
+silhouette_texture = ExtResource("3_k3do7")
+dialogue = ExtResource("1_8volg")
+voice_pitch = 1.2
+height = 1.28
+walk_speed = 1.45
+greet_lines = Array[String](["Здравствуй, батюшка."])
+listen_lines = Array[Dictionary]([{"text": "В горле пересохло, можно стаканчик воды попросить?", "pause_after": 1.8}, {"text": "Я пришёл, потому что слышал, как ночью моя матушка плакала в подушку.", "pause_after": 1.8}, {"text": "Она думала, я спал, а я не спал... и слушал.", "pause_after": 1.8}, {"text": "Мне было стыдно. Она весь дом на себе держит. Я вижу, как она устаёт, и стыдно, что не могу помочь ей.", "pause_after": 1.8}])
+question_after_line = 2
+question_options = Array[Dictionary]([{"player_line": "Почему ты не подошёл к ней?", "faith_delta": 1}])
+verdicts = Array[Dictionary]([{
+"faith_delta": 1,
+"id": "forgive",
+"label": "Не стыдись, дитё. Как вернёшься, возьми её за руку и скажи, что ты рядом. Она почувствует твою любовь и заботу.",
+"requires_blessing": true,
+"response_lines": Array[Dictionary]([{"text": "Просто взять за руку? Это я смогу, конечно. Если это действительно сработает, то я тогда побежал, батюшка, спасибо!", "pause_after": 1.8}]),
+"temptation_delta": 0,
+"verdict_key": "forgiven"
+}, {
+"faith_delta": 0,
+"id": "condemn",
+"label": "Помогай ей. Возьми уборку по дому или скотину кормить. Она будет благодарна тебе.",
+"requires_blessing": true,
+"response_lines": Array[Dictionary]([{"text": "Уборка... Сложно она мне даётся. Мама ругается, когда я забываю тарелку со стола убрать... Побежал я, помогу ей, батюшка, спасибо.", "pause_after": 1.8}]),
+"temptation_delta": 0,
+"verdict_key": "comfort"
+}])
+requests = Array[Dictionary]([{
+"faith_delta": 1,
+"id": "water",
+"kind": "water",
+"after_line": 0,
+"condition": "delivered",
+"prompt": "Возьмите на кухне стакан воды и отнесите к аналою",
+"required": true,
+"accept_label": "Дать стакан воды",
+"declined_lines": Array[Dictionary]([{"text": "Не сердитесь, батюшка, простите...", "pause_after": 1.8}]),
+"response_lines": Array[Dictionary]([{"text": "Спасибо большое...", "pause_after": 1.8}]),
+"temptation_delta": 0
+}])

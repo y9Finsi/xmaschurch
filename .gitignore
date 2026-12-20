@@ -1,0 +1,18 @@
+# Godot 4+ specific ignores
+.godot/
+/android/
+
+# Machine-local settings, caches and exports
+.DS_Store
+.codex/
+.workbuddy-ai/
+.mcp.json
+.env
+.env.*
+*.keystore
+*.pem
+*.p12
+__pycache__/
+*.pyc
+*.apk
+*.pck

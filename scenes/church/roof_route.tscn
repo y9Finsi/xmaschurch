@@ -1,0 +1,147 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scenes/church/roof_route.gd" id="1_route"]
+[ext_resource type="Script" path="res://scenes/church/roof_ladder_interact.gd" id="4_interact"]
+[ext_resource type="Script" path="res://scenes/church/roof_timber_art.gd" id="roof_art"]
+
+[sub_resource type="BoxShape3D" id="GateStop"]
+size = Vector3(1.3, 1.7, 0.21)
+
+[sub_resource type="BoxShape3D" id="Use"]
+size = Vector3(1.14, 1.78, 0.27)
+
+[sub_resource type="BoxShape3D" id="DownUse"]
+size = Vector3(1.15, 1.62, 0.29)
+
+[sub_resource type="BoxShape3D" id="Shape_BeamA"]
+size = Vector3(1, 0.25, 8.58)
+
+[sub_resource type="BoxShape3D" id="Shape_BeamB"]
+size = Vector3(0.9, 0.25, 9.298785)
+
+[sub_resource type="BoxShape3D" id="CrossSupport"]
+size = Vector3(1.06, 0.25, 1.08)
+
+[node name="RoofRoute" type="Node3D"]
+script = ExtResource("1_route")
+
+[node name="ScaffoldFoot" type="Marker3D" parent="."]
+position = Vector3(2.05, -0.14, -14.72)
+
+[node name="LadderLine" type="Marker3D" parent="."]
+position = Vector3(2.05, -0.14, -13.86)
+
+[node name="ScaffoldOverlook" type="Marker3D" parent="."]
+position = Vector3(2.05, 18.37, -13.51)
+
+[node name="ScaffoldEave" type="Marker3D" parent="."]
+position = Vector3(2.05, 18.37, -13.51)
+
+[node name="ScaffoldGable" type="Marker3D" parent="."]
+position = Vector3(2.05, 18.37, -13.51)
+
+[node name="ScaffoldRidge" type="Marker3D" parent="."]
+position = Vector3(2.05, 18.37, -13.51)
+
+[node name="CrossWorkPoint" type="Marker3D" parent="."]
+position = Vector3(0, 18.37, 3.76)
+
+[node name="Ladder" type="Node3D" parent="."]
+
+[node name="Timber" type="MeshInstance3D" parent="Ladder"]
+
+[node name="Gate" type="StaticBody3D" parent="."]
+
+[node name="Stop" type="CollisionShape3D" parent="Gate"]
+position = Vector3(2.05, 0.67, -13.62)
+shape = SubResource("GateStop")
+
+[node name="BarLow" type="MeshInstance3D" parent="Gate"]
+position = Vector3(2.05, 0.52, -13.68)
+
+[node name="BarHigh" type="MeshInstance3D" parent="Gate"]
+position = Vector3(2.05, 1.13, -13.68)
+
+[node name="LadderUp" type="StaticBody3D" parent="."]
+position = Vector3(2.05, 1, -13.72)
+collision_layer = 2
+collision_mask = 0
+script = ExtResource("4_interact")
+
+[node name="Shape" type="CollisionShape3D" parent="LadderUp"]
+shape = SubResource("Use")
+
+[node name="LadderDown" type="StaticBody3D" parent="."]
+position = Vector3(2.05, 19.21, -14.02)
+collision_layer = 2
+collision_mask = 0
+script = ExtResource("4_interact")
+descent = true
+
+[node name="Shape" type="CollisionShape3D" parent="LadderDown"]
+shape = SubResource("DownUse")
+
+[node name="Walk" type="Node3D" parent="."]
+
+[node name="BeamA" type="StaticBody3D" parent="Walk"]
+position = Vector3(2.05, 18.225, -9.32)
+rotation = Vector3(0, 0, 0)
+
+[node name="Shape" type="CollisionShape3D" parent="Walk/BeamA"]
+shape = SubResource("Shape_BeamA")
+
+[node name="Mesh" type="MeshInstance3D" parent="Walk/BeamA"]
+
+[node name="BeamB" type="StaticBody3D" parent="Walk"]
+position = Vector3(1.025, 18.225, -0.675)
+rotation = Vector3(0, -0.222285, 0)
+
+[node name="Shape" type="CollisionShape3D" parent="Walk/BeamB"]
+shape = SubResource("Shape_BeamB")
+
+[node name="Mesh" type="MeshInstance3D" parent="Walk/BeamB"]
+
+[node name="CrossFooting" type="StaticBody3D" parent="Walk"]
+position = Vector3(0, 18.224, 3.92)
+
+[node name="Shape" type="CollisionShape3D" parent="Walk/CrossFooting"]
+shape = SubResource("CrossSupport")
+
+[node name="Mesh" type="MeshInstance3D" parent="Walk/CrossFooting"]
+
+[node name="Supports" type="MeshInstance3D" parent="Walk"]
+
+[node name="RoofTimberArt" type="Node3D" parent="."]
+script = ExtResource("roof_art")
+
+[node name="WorkLights" type="Node3D" parent="."]
+visible = false
+
+[node name="WorkLight0" type="OmniLight3D" parent="WorkLights"]
+position = Vector3(1.54, 0.95, -13.7)
+light_color = Color(0.93, 0.69, 0.42, 1)
+light_energy = 0.58
+omni_range = 4.8
+
+[node name="WorkLight1" type="OmniLight3D" parent="WorkLights"]
+position = Vector3(2.61, 18.82, -13.29)
+light_color = Color(0.94, 0.75, 0.55, 1)
+light_energy = 0.78
+light_specular = 0.22
+omni_range = 5.1
+omni_attenuation = 1.17
+
+[node name="BeamJointBounce" type="OmniLight3D" parent="WorkLights"]
+position = Vector3(1.54, 18.64, -5.18)
+light_color = Color(0.57, 0.66, 0.86, 1)
+light_energy = 0.25
+light_specular = 0.05
+light_volumetric_fog_energy = 0.0
+omni_range = 3.35
+omni_attenuation = 1.64
+
+[node name="WorkLight2" type="OmniLight3D" parent="WorkLights"]
+position = Vector3(0.7, 18.68, 4.43)
+light_color = Color(0.93, 0.69, 0.42, 1)
+light_energy = 0.58
+omni_range = 4.8

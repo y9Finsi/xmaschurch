@@ -1,0 +1,44 @@
+[gd_resource type="Resource" script_class="CharacterDef" format=3]
+
+[ext_resource type="Script" path="res://addons/sprite_rig/rig/character_def.gd" id="1_def"]
+[ext_resource type="Texture2D" path="res://assets/characters/demon/base.png" id="2_tex"]
+
+[resource]
+script = ExtResource("1_def")
+id = "demon"
+display_name = "Демон (силуэт)"
+category = "demon"
+notes = "Тёмный силуэт: финальный демон, тени Ночи 3, силуэты в храме и бане."
+base_texture = ExtResource("2_tex")
+expressions = {}
+height = 2.1
+animation = "float"
+animation_speed = 1.0
+animation_amount = 1.0
+face_camera = true
+lean_deg = 0.0
+pitch_deg = 0.0
+poses = {
+"Парит": {
+"animation": "float",
+"animation_speed": 1.0,
+"animation_amount": 1.1,
+"lean_deg": 0.0,
+"pitch_deg": 0.0
+},
+"Дрожит": {
+"animation": "tremble",
+"animation_speed": 1.3,
+"animation_amount": 0.6,
+"lean_deg": 2.0
+},
+"Стоит": {
+"animation": "breathing",
+"animation_speed": 0.8,
+"animation_amount": 0.7
+},
+"Замер": {
+"animation": "none"
+}
+}
+default_pose = "Парит"

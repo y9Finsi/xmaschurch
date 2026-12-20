@@ -1,0 +1,140 @@
+[gd_scene load_steps=2 format=3 uid="uid://dkh57vobg6d55"]
+
+[ext_resource type="Script" path="res://addons/itch_library_viewer/ui/itch_setup_panel.gd" id="1_setup"]
+
+[node name="ItchSetupPanel" type="VBoxContainer"]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/separation = 12
+script = ExtResource("1_setup")
+
+[node name="Header" type="HBoxContainer" parent="."]
+layout_mode = 2
+theme_override_constants/separation = 8
+
+[node name="BackSlot" type="HBoxContainer" parent="Header"]
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="BackButton" type="Button" parent="Header/BackSlot"]
+unique_name_in_owner = true
+visible = false
+layout_mode = 2
+size_flags_vertical = 4
+text = "Back to library"
+
+[node name="HeaderIcon" type="TextureRect" parent="Header"]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_vertical = 4
+
+[node name="HeaderTitle" type="Label" parent="Header"]
+layout_mode = 2
+theme_type_variation = &"HeaderMedium"
+text = "itch.io Library Viewer"
+vertical_alignment = 1
+
+[node name="HeaderRightSlot" type="Control" parent="Header"]
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="HeaderSeparator" type="HSeparator" parent="."]
+layout_mode = 2
+
+[node name="Spacer" type="Control" parent="."]
+layout_mode = 2
+size_flags_vertical = 3
+
+[node name="Body" type="CenterContainer" parent="."]
+layout_mode = 2
+
+[node name="Column" type="VBoxContainer" parent="Body"]
+custom_minimum_size = Vector2(360, 0)
+layout_mode = 2
+theme_override_constants/separation = 10
+
+[node name="Instructions" type="RichTextLabel" parent="Body/Column"]
+unique_name_in_owner = true
+layout_mode = 2
+bbcode_enabled = true
+text = "[b]Connect your itch.io account[/b]
+
+Create a personal API key at [url=https://itch.io/user/settings/api-keys]https://itch.io/user/settings/api-keys[/url], then paste it below.
+
+[color=#999]It is stored in your global Editor Settings under [code]itch_library_viewer/api_key[/code].[/color]"
+fit_content = true
+
+[node name="KeyEdit" type="LineEdit" parent="Body/Column"]
+unique_name_in_owner = true
+layout_mode = 2
+placeholder_text = "Paste your itch.io API key"
+secret = true
+
+[node name="Buttons" type="HBoxContainer" parent="Body/Column"]
+layout_mode = 2
+theme_override_constants/separation = 8
+
+[node name="ConnectButton" type="Button" parent="Body/Column/Buttons"]
+unique_name_in_owner = true
+layout_mode = 2
+text = "Connect"
+
+[node name="OpenKeysButton" type="Button" parent="Body/Column/Buttons"]
+unique_name_in_owner = true
+layout_mode = 2
+text = "Open API keys page"
+
+[node name="ButtonSpacer" type="Control" parent="Body/Column/Buttons"]
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="ClearButton" type="Button" parent="Body/Column/Buttons"]
+unique_name_in_owner = true
+layout_mode = 2
+text = "Clear key"
+
+[node name="StatusLabel" type="RichTextLabel" parent="Body/Column"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(0, 48)
+layout_mode = 2
+bbcode_enabled = true
+fit_content = true
+
+[node name="CacheRow" type="HBoxContainer" parent="Body/Column"]
+layout_mode = 2
+theme_override_constants/separation = 8
+
+[node name="CachePathLabel" type="Label" parent="Body/Column/CacheRow"]
+unique_name_in_owner = true
+modulate = Color(1, 1, 1, 0.5)
+layout_mode = 2
+size_flags_horizontal = 3
+text = "Cache:"
+autowrap_mode = 2
+
+[node name="ClearCacheButton" type="Button" parent="Body/Column/CacheRow"]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_vertical = 4
+text = "Clear cache"
+
+[node name="Spacer2" type="Control" parent="."]
+layout_mode = 2
+size_flags_vertical = 3
+
+[node name="FooterSeparator" type="HSeparator" parent="."]
+layout_mode = 2
+
+[node name="Footer" type="HBoxContainer" parent="."]
+layout_mode = 2
+alignment = 1
+
+[node name="KofiButton" type="LinkButton" parent="Footer"]
+unique_name_in_owner = true
+modulate = Color(1, 1, 1, 0.8)
+layout_mode = 2
+tooltip_text = "https://ko-fi.com/Q6L726G7AH"
+text = "Enjoying this addon? Support it on Ko-fi"

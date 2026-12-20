@@ -1,0 +1,589 @@
+[gd_scene format=3]
+
+[ext_resource type="Material" path="res://assets/materials/grounds/snow.tres" id="settled_entrance_snow"]
+
+[ext_resource type="Script" path="res://scenes/dreams/dream_1/entry_door_finish.gd" id="door_fit"]
+
+[ext_resource type="PackedScene" path="res://assets/dream1_apartment/stairwell.scn" id="pod"]
+[ext_resource type="PackedScene" path="res://scenes/dreams/dream_1/entry_locked_door.tscn" id="neighbor"]
+[ext_resource type="FontFile" path="res://assets/ui/fonts/Inter.ttf" id="inter"]
+
+[ext_resource type="Shader" path="res://scenes/dreams/dream_1/handcrafted_finish.gdshader" id="hand_finish"]
+[ext_resource type="Material" path="res://assets/materials/panelka_pack/porch_poured.tres" id="panelka_porch"]
+[ext_resource type="Material" path="res://assets/materials/panelka_pack/green_leaf.tres" id="panelka_green_leaf"]
+[ext_resource type="Texture2D" path="res://assets/textures/finish_library/iron.png" id="finish_iron"]
+[ext_resource type="Texture2D" path="res://assets/textures/final_world/rusty_iron_n.png" id="finish_n_rusty_iron"]
+[ext_resource type="Texture2D" path="res://assets/textures/finish_library/bronze.png" id="finish_bronze"]
+[ext_resource type="Texture2D" path="res://assets/textures/final_world/bronze_n.png" id="finish_n_bronze"]
+
+[sub_resource type="StandardMaterial3D" id="PorchLampLens"]
+albedo_color = Color(0.86, 0.70, 0.50, 1)
+emission_enabled = true
+emission = Color(1, 0.73, 0.48, 1)
+emission_energy_multiplier = 0.55
+
+
+[sub_resource type="ShaderMaterial" id="green"]
+shader = ExtResource("hand_finish")
+shader_parameter/finish_tex = ExtResource("finish_iron")
+shader_parameter/relief_tex = ExtResource("finish_n_rusty_iron")
+shader_parameter/base_tone = Color(0.19,0.31,0.29,1)
+shader_parameter/tiling = Vector2(3.7, 3.7)
+shader_parameter/grain = 0.89
+shader_parameter/relief = 0.095
+shader_parameter/matte = 0.83
+shader_parameter/metal = 0.07
+
+[sub_resource type="ShaderMaterial" id="steel"]
+shader = ExtResource("hand_finish")
+shader_parameter/finish_tex = ExtResource("finish_iron")
+shader_parameter/relief_tex = ExtResource("finish_n_rusty_iron")
+shader_parameter/base_tone = Color(0.15,0.19,0.22,1)
+shader_parameter/tiling = Vector2(4.2, 4.2)
+shader_parameter/grain = 0.89
+shader_parameter/relief = 0.14
+shader_parameter/matte = 0.76
+shader_parameter/metal = 0.23
+
+[sub_resource type="ShaderMaterial" id="brass"]
+shader = ExtResource("hand_finish")
+shader_parameter/finish_tex = ExtResource("finish_bronze")
+shader_parameter/relief_tex = ExtResource("finish_n_bronze")
+shader_parameter/base_tone = Color(0.68,0.60,0.44,1)
+shader_parameter/tiling = Vector2(4, 4)
+shader_parameter/grain = 0.89
+shader_parameter/relief = 0.13
+shader_parameter/matte = 0.71
+shader_parameter/metal = 0.28
+
+[sub_resource type="StandardMaterial3D" id="seal"]
+albedo_color = Color(0.067,0.08,0.09,1)
+roughness = 0.88
+
+[sub_resource type="StandardMaterial3D" id="glass"]
+albedo_color = Color(0.27,0.36,0.48,1)
+roughness = 0.88
+emission_enabled = true
+emission = Color(0.16,0.24,0.31,1)
+
+[sub_resource type="BoxShape3D" id="BoxShape3DLanding"]
+size = Vector3(1.86, 0.2, 2.095)
+
+[sub_resource type="BoxShape3D" id="BoxShape3DLobby"]
+size = Vector3(1.86, 0.2, 1.96)
+
+[sub_resource type="BoxShape3D" id="BoxShape3DFlight"]
+size = Vector3(1.87, 0.2, 2.79)
+
+[sub_resource type="BoxShape3D" id="BoxShape3DUpperTread"]
+size = Vector3(1.86, 0.14, 0.45148871)
+
+[sub_resource type="BoxShape3D" id="BoxShape3DRear"]
+size = Vector3(2.15, 5.6, 0.18)
+
+[sub_resource type="BoxMesh" id="BoxMeshRoof"]
+size = Vector3(2.38, 0.20, 6.27)
+material = ExtResource("panelka_porch")
+
+
+[sub_resource type="BoxShape3D" id="BoxShape3DSide0"]
+size = Vector3(0.3, 5.62, 6.2)
+
+[sub_resource type="BoxMesh" id="BoxMeshJamb0"]
+size = Vector3(0.17, 2.72, 0.29)
+material = SubResource("green")
+
+[sub_resource type="BoxShape3D" id="BoxShape3DJamb0"]
+size = Vector3(0.17, 2.72, 0.29)
+
+[sub_resource type="BoxMesh" id="BoxMeshFrame0"]
+size = Vector3(0.055, 2.14, 0.32)
+material = SubResource("steel")
+
+[sub_resource type="BoxMesh" id="BoxMeshEdge0"]
+size = Vector3(0.15, 0.5, 1.86)
+material = ExtResource("panelka_porch")
+
+[sub_resource type="BoxShape3D" id="BoxShape3DEdge0"]
+size = Vector3(0.15, 0.5, 1.86)
+
+[sub_resource type="BoxMesh" id="BoxMeshIce0"]
+size = Vector3(0.16, 0.055, 1.88)
+material = ExtResource("settled_entrance_snow")
+
+[sub_resource type="BoxShape3D" id="BoxShape3DSide1"]
+size = Vector3(0.3, 5.62, 6.2)
+
+[sub_resource type="BoxMesh" id="BoxMeshJamb1"]
+size = Vector3(0.17, 2.72, 0.29)
+material = SubResource("green")
+
+[sub_resource type="BoxShape3D" id="BoxShape3DJamb1"]
+size = Vector3(0.17, 2.72, 0.29)
+
+[sub_resource type="BoxMesh" id="BoxMeshFrame1"]
+size = Vector3(0.055, 2.14, 0.32)
+material = SubResource("steel")
+
+[sub_resource type="BoxMesh" id="BoxMeshEdge1"]
+size = Vector3(0.15, 0.5, 1.86)
+material = ExtResource("panelka_porch")
+
+[sub_resource type="BoxShape3D" id="BoxShape3DEdge1"]
+size = Vector3(0.15, 0.5, 1.86)
+
+[sub_resource type="BoxMesh" id="BoxMeshIce1"]
+size = Vector3(0.16, 0.055, 1.88)
+material = ExtResource("settled_entrance_snow")
+
+[sub_resource type="BoxMesh" id="BoxMeshHeader"]
+size = Vector3(1.15, 0.26, 0.28)
+material = SubResource("green")
+
+[sub_resource type="BoxShape3D" id="BoxShape3DHeader"]
+size = Vector3(1.15, 0.26, 0.28)
+
+[sub_resource type="BoxMesh" id="BoxMeshTransom"]
+size = Vector3(1.23, 1.35, 0.014)
+material = SubResource("glass")
+
+[sub_resource type="BoxMesh" id="BoxMeshTransomBar"]
+size = Vector3(0.055, 1.36, 0.04)
+material = SubResource("steel")
+
+[sub_resource type="BoxMesh" id="BoxMeshSill"]
+size = Vector3(1.51, 0.065, 0.26)
+material = ExtResource("settled_entrance_snow")
+
+[sub_resource type="BoxMesh" id="BoxMeshCanopy"]
+size = Vector3(2.59, 0.16, 1.61)
+material = ExtResource("panelka_porch")
+
+[sub_resource type="BoxMesh" id="BoxMeshIceCap"]
+size = Vector3(2.65, 0.07, 1.65)
+material = ExtResource("settled_entrance_snow")
+
+[sub_resource type="BoxMesh" id="BoxMeshPorch"]
+size = Vector3(1.92, 0.454, 1.56)
+material = ExtResource("panelka_porch")
+
+[sub_resource type="BoxShape3D" id="BoxShape3DPorch"]
+size = Vector3(1.92, 0.454, 1.56)
+
+[sub_resource type="BoxMesh" id="BoxMeshStep0"]
+size = Vector3(1.86, 0.31, 0.32)
+material = ExtResource("panelka_porch")
+
+[sub_resource type="BoxMesh" id="BoxMeshStep1"]
+size = Vector3(1.86, 0.16, 0.32)
+material = ExtResource("panelka_porch")
+
+[sub_resource type="BoxShape3D" id="BoxShape3DSlope"]
+size = Vector3(1.85, 0.15, 0.89)
+
+[sub_resource type="BoxMesh" id="BoxMeshSteelDoor"]
+size = Vector3(1.08, 2.08, 0.07)
+material = ExtResource("panelka_green_leaf")
+
+[sub_resource type="BoxMesh" id="BoxMeshKickplate"]
+size = Vector3(1.06, 0.28, 0.02)
+material = SubResource("steel")
+
+[sub_resource type="BoxMesh" id="BoxMeshGrip"]
+size = Vector3(0.04, 0.36, 0.055)
+material = SubResource("brass")
+
+[sub_resource type="BoxMesh" id="BoxMeshWindow"]
+size = Vector3(0.68, 0.45, 0.08)
+material = SubResource("glass")
+
+[sub_resource type="BoxMesh" id="BoxMeshGrille"]
+size = Vector3(0.035, 0.47, 0.024)
+material = SubResource("steel")
+
+[sub_resource type="BoxMesh" id="NumberPlate"]
+size = Vector3(0.66, 0.22, 0.035)
+material = SubResource("steel")
+
+[sub_resource type="BoxMesh" id="PorchLampHousing"]
+size = Vector3(0.34, 0.075, 0.16)
+material = SubResource("steel")
+
+[sub_resource type="BoxMesh" id="PorchLampGlass"]
+size = Vector3(0.27, 0.025, 0.12)
+material = SubResource("PorchLampLens")
+
+[sub_resource type="BoxMesh" id="FloorEnamelPlate"]
+size = Vector3(0.38, 0.128, 0.018)
+material = SubResource("green")
+
+[node name="Entrance" type="Node3D"]
+script = ExtResource("door_fit")
+
+[node name="Stairwell" parent="." instance=ExtResource("pod")]
+
+[node name="LandingSolid" type="StaticBody3D" parent="."]
+position = Vector3(0, 1.75, 5.1525)
+rotation = Vector3(0, 0, 0)
+
+[node name="Shape" type="CollisionShape3D" parent="LandingSolid"]
+shape = SubResource("BoxShape3DLanding")
+
+[node name="LobbySolid" type="StaticBody3D" parent="."]
+position = Vector3(0, 0.35, 0.98)
+rotation = Vector3(0, 0, 0)
+
+[node name="Shape" type="CollisionShape3D" parent="LobbySolid"]
+shape = SubResource("BoxShape3DLobby")
+
+[node name="FlightSolid" type="StaticBody3D" parent="."]
+position = Vector3(0, 1.065, 3.17)
+rotation = Vector3(-0.528074, 0, 0)
+
+[node name="Shape" type="CollisionShape3D" parent="FlightSolid"]
+shape = SubResource("BoxShape3DFlight")
+
+[node name="UpperTreadSolid" type="StaticBody3D" parent="."]
+position = Vector3(0, 1.64291314, 3.99108974)
+rotation = Vector3(-0.76722336, 0, 0)
+
+[node name="Shape" type="CollisionShape3D" parent="UpperTreadSolid"]
+shape = SubResource("BoxShape3DUpperTread")
+
+[node name="RearSolid" type="StaticBody3D" parent="."]
+position = Vector3(0, 2.8, 6.29)
+rotation = Vector3(0, 0, 0)
+
+[node name="Shape" type="CollisionShape3D" parent="RearSolid"]
+shape = SubResource("BoxShape3DRear")
+
+[node name="Roof" type="MeshInstance3D" parent="."]
+position = Vector3(0, 5.72, 3.17)
+mesh = SubResource("BoxMeshRoof")
+
+
+[node name="Side0Solid" type="StaticBody3D" parent="."]
+position = Vector3(-1.04, 2.8, 3.1)
+rotation = Vector3(0, 0, 0)
+
+[node name="Shape" type="CollisionShape3D" parent="Side0Solid"]
+shape = SubResource("BoxShape3DSide0")
+
+[node name="Jamb0" type="MeshInstance3D" parent="."]
+position = Vector3(-0.639, 1.36, 0)
+mesh = SubResource("BoxMeshJamb0")
+
+[node name="Jamb0Solid" type="StaticBody3D" parent="."]
+position = Vector3(-0.639, 1.36, 0)
+rotation = Vector3(0, 0, 0)
+
+[node name="Shape" type="CollisionShape3D" parent="Jamb0Solid"]
+shape = SubResource("BoxShape3DJamb0")
+
+[node name="Frame0" type="MeshInstance3D" parent="."]
+position = Vector3(-0.56, 1.51, 0)
+mesh = SubResource("BoxMeshFrame0")
+
+[node name="Edge0" type="MeshInstance3D" parent="."]
+position = Vector3(-0.99, 0.25, -1.06)
+mesh = SubResource("BoxMeshEdge0")
+
+[node name="Edge0Solid" type="StaticBody3D" parent="."]
+position = Vector3(-0.99, 0.25, -1.06)
+rotation = Vector3(0, 0, 0)
+
+[node name="Shape" type="CollisionShape3D" parent="Edge0Solid"]
+shape = SubResource("BoxShape3DEdge0")
+
+[node name="Ice0" type="MeshInstance3D" parent="."]
+position = Vector3(-0.99, 0.52, -1.06)
+mesh = SubResource("BoxMeshIce0")
+
+[node name="Side1Solid" type="StaticBody3D" parent="."]
+position = Vector3(1.04, 2.8, 3.1)
+rotation = Vector3(0, 0, 0)
+
+[node name="Shape" type="CollisionShape3D" parent="Side1Solid"]
+shape = SubResource("BoxShape3DSide1")
+
+[node name="Jamb1" type="MeshInstance3D" parent="."]
+position = Vector3(0.639, 1.36, 0)
+mesh = SubResource("BoxMeshJamb1")
+
+[node name="Jamb1Solid" type="StaticBody3D" parent="."]
+position = Vector3(0.639, 1.36, 0)
+rotation = Vector3(0, 0, 0)
+
+[node name="Shape" type="CollisionShape3D" parent="Jamb1Solid"]
+shape = SubResource("BoxShape3DJamb1")
+
+[node name="Frame1" type="MeshInstance3D" parent="."]
+position = Vector3(0.56, 1.51, 0)
+mesh = SubResource("BoxMeshFrame1")
+
+[node name="Edge1" type="MeshInstance3D" parent="."]
+position = Vector3(0.99, 0.25, -1.06)
+mesh = SubResource("BoxMeshEdge1")
+
+[node name="Edge1Solid" type="StaticBody3D" parent="."]
+position = Vector3(0.99, 0.25, -1.06)
+rotation = Vector3(0, 0, 0)
+
+[node name="Shape" type="CollisionShape3D" parent="Edge1Solid"]
+shape = SubResource("BoxShape3DEdge1")
+
+[node name="Ice1" type="MeshInstance3D" parent="."]
+position = Vector3(0.99, 0.52, -1.06)
+mesh = SubResource("BoxMeshIce1")
+
+[node name="Header" type="MeshInstance3D" parent="."]
+position = Vector3(0, 2.69, 0)
+mesh = SubResource("BoxMeshHeader")
+
+[node name="HeaderSolid" type="StaticBody3D" parent="."]
+position = Vector3(0, 2.69, 0)
+rotation = Vector3(0, 0, 0)
+
+[node name="Shape" type="CollisionShape3D" parent="HeaderSolid"]
+shape = SubResource("BoxShape3DHeader")
+
+[node name="Transom" type="MeshInstance3D" parent="."]
+position = Vector3(0, 4.49, -0.115)
+mesh = SubResource("BoxMeshTransom")
+
+[node name="TransomBar" type="MeshInstance3D" parent="."]
+position = Vector3(0, 4.49, -0.13)
+mesh = SubResource("BoxMeshTransomBar")
+
+[node name="Sill" type="MeshInstance3D" parent="."]
+position = Vector3(0, 3.74, -0.18)
+mesh = SubResource("BoxMeshSill")
+
+[node name="Canopy" type="MeshInstance3D" parent="."]
+position = Vector3(0, 2.86, -0.70)
+mesh = SubResource("BoxMeshCanopy")
+
+[node name="IceCap" type="MeshInstance3D" parent="."]
+position = Vector3(0, 2.97, -0.70)
+mesh = SubResource("BoxMeshIceCap")
+
+[node name="Porch" type="MeshInstance3D" parent="."]
+position = Vector3(0, 0.223, -0.78)
+mesh = SubResource("BoxMeshPorch")
+
+[node name="PorchSolid" type="StaticBody3D" parent="."]
+position = Vector3(0, 0.223, -0.78)
+rotation = Vector3(0, 0, 0)
+
+[node name="Shape" type="CollisionShape3D" parent="PorchSolid"]
+shape = SubResource("BoxShape3DPorch")
+
+[node name="Step0" type="MeshInstance3D" parent="."]
+position = Vector3(0, 0.145, -1.72)
+mesh = SubResource("BoxMeshStep0")
+
+[node name="Step1" type="MeshInstance3D" parent="."]
+position = Vector3(0, 0.07, -2.04)
+mesh = SubResource("BoxMeshStep1")
+
+[node name="SlopeSolid" type="StaticBody3D" parent="."]
+position = Vector3(0, 0.15, -1.89)
+rotation = Vector3(-0.528882, 0, 0)
+
+[node name="Shape" type="CollisionShape3D" parent="SlopeSolid"]
+shape = SubResource("BoxShape3DSlope")
+
+[node name="Hinge" type="Node3D" parent="."]
+position = Vector3(-0.54,0.45,-0.16)
+
+[node name="SteelDoor" type="MeshInstance3D" parent="Hinge"]
+position = Vector3(0.54, 1.04, 0)
+mesh = SubResource("BoxMeshSteelDoor")
+
+[node name="Kickplate" type="MeshInstance3D" parent="Hinge"]
+position = Vector3(0.54, 0.16, 0.04)
+mesh = SubResource("BoxMeshKickplate")
+
+[node name="Grip" type="MeshInstance3D" parent="Hinge"]
+position = Vector3(0.91, 1.04, 0.089)
+mesh = SubResource("BoxMeshGrip")
+
+[node name="Window" type="MeshInstance3D" parent="Hinge"]
+position = Vector3(0.54, 1.56, 0)
+mesh = SubResource("BoxMeshWindow")
+
+[node name="Grille" type="MeshInstance3D" parent="Hinge"]
+position = Vector3(0.54, 1.56, 0.05)
+mesh = SubResource("BoxMeshGrille")
+
+[node name="LandingLight" type="OmniLight3D" parent="."]
+position = Vector3(-0.73, 4.12, 5.51)
+light_color = Color(1, 0.75, 0.47, 1)
+light_energy = 1.10
+light_specular = 0.32
+light_size = 0.15
+omni_range = 3.82
+omni_attenuation = 1.43
+shadow_enabled = true
+shadow_bias = 0.048
+shadow_blur = 1.44
+
+[node name="LobbyLight" type="OmniLight3D" parent="."]
+position = Vector3(0.72, 2.70, 0.70)
+light_color = Color(1, 0.83, 0.62, 1)
+light_energy = 0.79
+light_specular = 0.25
+light_size = 0.13
+omni_range = 2.92
+omni_attenuation = 1.79
+shadow_enabled = true
+shadow_bias = 0.053
+shadow_blur = 1.6
+
+[node name="WindowLight" type="SpotLight3D" parent="."]
+position = Vector3(0, 4.29, 0.18)
+rotation = Vector3(-0.57, 3.141593, 0)
+light_color = Color(0.58, 0.73, 1, 1)
+light_energy = 0.81
+light_specular = 0.20
+light_size = 0.2
+spot_range = 5.08
+spot_angle = 38.0
+spot_angle_attenuation = 0.66
+spot_attenuation = 1.29
+shadow_enabled = true
+shadow_bias = 0.07
+shadow_blur = 1.65
+
+[node name="StreetSnowBounce" type="SpotLight3D" parent="."]
+position = Vector3(0, 0.61, -1.23)
+rotation = Vector3(0.09, 3.141593, 0)
+light_color = Color(0.69, 0.81, 1, 1)
+light_energy = 0.32
+light_specular = 0.08
+spot_range = 2.82
+spot_angle = 34.0
+spot_angle_attenuation = 0.76
+spot_attenuation = 1.32
+shadow_enabled = true
+shadow_bias = 0.065
+
+[node name="FacadeJoinery" type="Node3D" parent="."]
+
+[node name="NumberPlate" type="MeshInstance3D" parent="FacadeJoinery"]
+position = Vector3(-0.01, 2.72, -0.16)
+mesh = SubResource("NumberPlate")
+
+[node name="PorchLampHousing" type="MeshInstance3D" parent="FacadeJoinery"]
+position = Vector3(0, 2.755, -0.62)
+mesh = SubResource("PorchLampHousing")
+
+[node name="PorchLampGlass" type="MeshInstance3D" parent="FacadeJoinery"]
+position = Vector3(0, 2.712, -0.62)
+mesh = SubResource("PorchLampGlass")
+
+[node name="EntryNumber" type="Label3D" parent="FacadeJoinery"]
+position = Vector3(-0.01, 2.721, -0.181)
+rotation = Vector3(0, 3.141593, 0)
+text = "ПОДЪЕЗД 2"
+font = ExtResource("inter")
+font_size = 32
+pixel_size = 0.0028
+outline_size = 0
+modulate = Color(0.76, 0.79, 0.74, 1)
+shaded = true
+
+[node name="PorchPractical" type="SpotLight3D" parent="FacadeJoinery"]
+position = Vector3(0, 2.69, -0.62)
+rotation = Vector3(-1.18, 0, 0)
+light_color = Color(1, 0.76, 0.55, 1)
+light_energy = 0.58
+light_specular = 0.10
+spot_range = 3.35
+spot_angle = 33.0
+spot_attenuation = 1.58
+
+
+[node name="Apartments" type="Node3D" parent="."]
+
+[node name="Apartment45" parent="Apartments" instance=ExtResource("neighbor")]
+weather_tint = Color(0.935,0.9,0.83,1)
+position = Vector3(0.888,0.45,1.30)
+rotation = Vector3(0,-1.570796,0)
+
+[node name="Number" type="Label3D" parent="Apartments/Apartment45"]
+position = Vector3(0,1.57,0.094)
+text = "45"
+font = ExtResource("inter")
+font_size = 36
+pixel_size = 0.0018
+modulate = Color(0.82,0.75,0.6,1)
+outline_size = 0
+shaded = true
+
+[node name="Apartment46" parent="Apartments" instance=ExtResource("neighbor")]
+weather_tint = Color(0.80,0.97,1.08,1)
+position = Vector3(-0.888,1.85,5.23)
+rotation = Vector3(0,1.570796,0)
+
+[node name="Number" type="Label3D" parent="Apartments/Apartment46"]
+position = Vector3(0,1.57,0.094)
+text = "46"
+font = ExtResource("inter")
+font_size = 36
+pixel_size = 0.0018
+modulate = Color(0.82,0.75,0.6,1)
+outline_size = 0
+shaded = true
+
+[node name="Apartment48" parent="Apartments" instance=ExtResource("neighbor")]
+weather_tint = Color(1.045,0.96,0.87,1)
+position = Vector3(0.888,1.85,5.23)
+rotation = Vector3(0,-1.570796,0)
+
+[node name="Number" type="Label3D" parent="Apartments/Apartment48"]
+position = Vector3(0,1.57,0.094)
+text = "48"
+font = ExtResource("inter")
+font_size = 36
+pixel_size = 0.0018
+modulate = Color(0.82,0.75,0.6,1)
+outline_size = 0
+shaded = true
+
+
+[node name="FloorNumbers" type="Node3D" parent="."]
+
+[node name="FirstFloor" type="Node3D" parent="FloorNumbers"]
+position = Vector3(0.845, 1.91, 0.56)
+rotation = Vector3(0, -1.570796, 0)
+
+[node name="Plate" type="MeshInstance3D" parent="FloorNumbers/FirstFloor"]
+mesh = SubResource("FloorEnamelPlate")
+
+[node name="Number" type="Label3D" parent="FloorNumbers/FirstFloor"]
+position = Vector3(0, 0, 0.011)
+text = "1 ЭТАЖ"
+font = ExtResource("inter")
+font_size = 34
+pixel_size = 0.00215
+outline_size = 0
+modulate = Color(0.87, 0.85, 0.71, 1)
+shaded = true
+
+[node name="SecondFloor" type="Node3D" parent="FloorNumbers"]
+position = Vector3(-0.845, 3.43, 4.40)
+rotation = Vector3(0, 1.570796, 0)
+
+[node name="Plate" type="MeshInstance3D" parent="FloorNumbers/SecondFloor"]
+mesh = SubResource("FloorEnamelPlate")
+
+[node name="Number" type="Label3D" parent="FloorNumbers/SecondFloor"]
+position = Vector3(0, 0, 0.011)
+text = "2 ЭТАЖ"
+font = ExtResource("inter")
+font_size = 34
+pixel_size = 0.00215
+outline_size = 0
+modulate = Color(0.87, 0.85, 0.71, 1)
+shaded = true

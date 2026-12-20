@@ -1,0 +1,57 @@
+[gd_resource type="Resource" script_class="SpriteRigDef" format=3]
+
+[ext_resource type="Script" path="res://addons/sprite_rig/rig/sprite_rig_def.gd" id="1"]
+[ext_resource type="Script" path="res://addons/sprite_rig/rig/sprite_rig_layer.gd" id="2"]
+
+[sub_resource type="Resource" id="Pelvis"]
+script = ExtResource("2")
+key = "pelvis"
+node_name = "PlantedFeet"
+pivot = Vector2(454, 2054)
+
+[sub_resource type="Resource" id="Upper"]
+script = ExtResource("2")
+key = "upper"
+node_name = "BreathingTorso"
+parent = "pelvis"
+pivot = Vector2(443, 740)
+
+[sub_resource type="Resource" id="Head"]
+script = ExtResource("2")
+key = "head"
+node_name = "HeadAndGlasses"
+parent = "upper"
+pivot = Vector2(441, 381)
+
+[sub_resource type="Resource" id="Hands"]
+script = ExtResource("2")
+key = "hands"
+node_name = "HandsAndCuffs"
+parent = "upper"
+pivot = Vector2(441, 808)
+
+[sub_resource type="Resource" id="Skirt"]
+script = ExtResource("2")
+key = "hem"
+node_name = "Skirt"
+parent = "pelvis"
+pivot = Vector2(446, 1243)
+
+[sub_resource type="Resource" id="Painting"]
+script = ExtResource("2")
+key = "painting"
+node_name = "SeamlessPainting"
+parent = "pelvis"
+pivot = Vector2(454, 2054)
+texture_path = "res://assets/textures/characters/cook/cook_albedo.png"
+
+[resource]
+script = ExtResource("1")
+id = "cook"
+display_name = "Кухарка"
+canvas_size = Vector2i(880, 2096)
+feet_pivot = Vector2(454, 2054)
+ground_pivot = Vector2(454, 2054)
+layers = Array[ExtResource("2")]([SubResource("Pelvis"), SubResource("Upper"), SubResource("Head"), SubResource("Hands"), SubResource("Skirt"), SubResource("Painting")])
+reference_texture = "res://assets/textures/characters/cook/cook_albedo.png"
+composite_normal = "res://assets/textures/characters/cook/cook_normal.png"

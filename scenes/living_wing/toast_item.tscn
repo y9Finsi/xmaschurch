@@ -1,0 +1,19 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scenes/interactions/pickup_item.gd" id="1_pickup"]
+[ext_resource type="PackedScene" path="res://assets/models/kitchen_props/toast.glb" id="2_toast"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_toast"]
+size = Vector3(0.22, 0.08, 0.22)
+
+[node name="ToastItem" type="RigidBody3D"]
+mass = 0.2
+script = ExtResource("1_pickup")
+item_id = "toast"
+prompt_text = "Взять хлеб"
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="."]
+shape = SubResource("BoxShape3D_toast")
+
+[node name="Model" parent="." instance=ExtResource("2_toast")]
+transform = Transform3D(1.1, 0, 0, 0, 1.1, 0, 0, 0, 1.1, 0, -0.02, 0)

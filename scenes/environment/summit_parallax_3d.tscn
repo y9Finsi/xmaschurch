@@ -1,0 +1,30 @@
+[gd_scene load_steps=5 format=3]
+
+[ext_resource type="Script" path="res://scenes/environment/summit_parallax_3d.gd" id="1_script"]
+[ext_resource type="Texture2D" path="res://assets/parallax/layer2_peaks.png" id="2_peaks"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_ring"]
+transparency = 1
+cull_mode = 2
+shading_mode = 0
+disable_fog = true
+albedo_color = Color(0.68, 0.74, 0.86, 1)
+albedo_texture = ExtResource("2_peaks")
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_ring"]
+top_radius = 110.0
+bottom_radius = 110.0
+height = 90.0
+radial_segments = 64
+rings = 1
+cap_top = false
+cap_bottom = false
+
+[node name="SummitParallax3D" type="Node3D"]
+script = ExtResource("1_script")
+
+[node name="MountainRing360" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 22, 0)
+cast_shadow = 0
+material_override = SubResource("StandardMaterial3D_ring")
+mesh = SubResource("CylinderMesh_ring")

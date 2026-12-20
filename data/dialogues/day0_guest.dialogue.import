@@ -1,0 +1,16 @@
+[remap]
+
+importer="dialogue_manager"
+importer_version=18
+type="Resource"
+uid="uid://mn2qkx2kau7o"
+path="res://.godot/imported/day0_guest.dialogue-434103842e7583ea779b4f0d9f4f80b4.tres"
+
+[deps]
+
+source_file="res://data/dialogues/day0_guest.dialogue"
+dest_files=["res://.godot/imported/day0_guest.dialogue-434103842e7583ea779b4f0d9f4f80b4.tres"]
+
+[params]
+
+defaults=true

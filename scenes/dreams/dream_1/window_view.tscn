@@ -1,0 +1,62 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scenes/dreams/dream_1/window_view.gd" id="view"]
+[ext_resource type="Script" path="res://scenes/dreams/dream_1/panel_block.gd" id="panels"]
+[ext_resource type="Material" path="res://assets/materials/grounds/snow.tres" id="snow"]
+[ext_resource type="PackedScene" path="res://assets/models/winter_cemetery/Tree_Dead_01.glb" id="tree"]
+
+[sub_resource type="BoxMesh" id="Ground"]
+material = ExtResource("snow")
+size = Vector3(52, 0.22, 74)
+
+[sub_resource type="StandardMaterial3D" id="Night"]
+shading_mode = 0
+albedo_color = Color(0.19, 0.24, 0.35, 1)
+
+[sub_resource type="QuadMesh" id="Haze"]
+material = SubResource("Night")
+size = Vector2(156, 60)
+
+[node name="WindowView" type="Node3D"]
+script = ExtResource("view")
+
+[node name="FirstPanelBlock" type="Node3D" parent="."]
+position = Vector3(-20, -2.88, -15.3)
+rotation = Vector3(0, 1.48, 0)
+script = ExtResource("panels")
+bays = 7
+floors = 5
+variant = 1
+distant = true
+window_court = true
+
+[node name="SecondPanelBlock" type="Node3D" parent="."]
+position = Vector3(-33.5, -2.88, 0.9)
+rotation = Vector3(0, 1.78, 0)
+script = ExtResource("panels")
+bays = 8
+floors = 8
+variant = 2
+distant = true
+window_court = true
+
+[node name="SnowCourt" type="MeshInstance3D" parent="."]
+position = Vector3(-29, -3, -8.6)
+mesh = SubResource("Ground")
+
+[node name="CourtyardTree" parent="." instance=ExtResource("tree")]
+position = Vector3(-14.2, -2.9, -4.8)
+rotation = Vector3(0, 0.25, 0)
+scale = Vector3(1.45, 2.15, 1.45)
+
+[node name="NightHorizon" type="MeshInstance3D" parent="."]
+position = Vector3(-58.2, 9.5, -8)
+rotation = Vector3(0, 1.5707963, 0)
+mesh = SubResource("Haze")
+
+[node name="CourtyardMoon" type="OmniLight3D" parent="."]
+position = Vector3(-11, 10.5, -11.9)
+light_color = Color(0.58, 0.69, 0.89, 1)
+light_energy = 1.6
+omni_range = 40.0
+omni_attenuation = 1.0

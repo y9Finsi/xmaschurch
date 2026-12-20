@@ -1,0 +1,17 @@
+Godot Engine v4.8.stable.official.6b1d9928d - https://godotengine.org
+NIGHT_PROBE forward_plus/metal (64, 64)
+NIGHT_CHECK PASS Godot master stereo WAV wind
+NIGHT_AUDIO wind playing template onsets=[] door_creak_stream=0.43327084183693 knock_stream=2.2328798185941 db=-3.0
+NIGHT_CHECK PASS Godot master stereo WAV night-beat
+NIGHT_AUDIO night-beat playing template onsets=[] door_creak_stream=0.43327084183693 knock_stream=2.2328798185941 db=-3.0
+NIGHT_CHECK PASS creak plus exactly two distinct knocks without restarting their tail
+NIGHT_CHECK PASS wind duck measured -11.0 dB, then restored to -3.0 dB
+NIGHT_CHECK PASS Godot master stereo WAV duck-control
+NIGHT_AUDIO duck-control playing template onsets=[] door_creak_stream=0.43327084183693 knock_stream=2.2328798185941 db=-3.0
+NIGHT_CHECK PASS Godot master stereo WAV voices-only
+NIGHT_AUDIO voices-only playing template onsets=[] door_creak_stream=0.43327084183693 knock_stream=2.2328798185941 db=-3.0
+NIGHT_CHECK PASS organ can open
+NIGHT_CHECK PASS organ audio plays in minigame and stops on exit
+NIGHT_CHECK PASS ambient wind present before finale
+NIGHT_CHECK PASS after the arena the wind stops before any altar drone
+NIGHT_PROBE_RESULT fails=0

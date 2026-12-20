@@ -1,0 +1,18 @@
+[gd_resource type="ShaderMaterial" format=3]
+
+[ext_resource type="Shader" path="res://assets/materials/finish_library/metric_finish_relief.gdshader" id="1_projection"]
+[ext_resource type="Texture2D" path="res://assets/textures/refboard_world/shower_glaze_color_roughness.png" id="2_finish"]
+
+[resource]
+resource_name = "old_grout"
+shader = ExtResource("1_projection")
+shader_parameter/finish_map = ExtResource("2_finish")
+shader_parameter/tint = Color(0.60, 0.60, 0.56, 1)
+shader_parameter/repeats_per_metre = Vector2(2.2, 2.2)
+shader_parameter/finish_metallic = 0
+shader_parameter/relief_strength = 0.0
+shader_parameter/roughness_floor = 0.95
+shader_parameter/finish_specular = 0.18
+shader_parameter/wood_grain = false
+shader_parameter/grain_axis = 0
+shader_parameter/varied_instances = true

@@ -1,0 +1,128 @@
+[gd_resource type="Resource" script_class="SpriteRigDef" format=3 uid="uid://cnu444vww4ftt"]
+
+[ext_resource type="Script" uid="uid://ceqbwdose1fxr" path="res://addons/sprite_rig/rig/sprite_rig_def.gd" id="1_def"]
+[ext_resource type="Script" uid="uid://cpxd56barirma" path="res://addons/sprite_rig/rig/sprite_rig_layer.gd" id="2_layer"]
+
+[sub_resource type="Resource" id="layer_legs"]
+script = ExtResource("2_layer")
+key = "legs"
+node_name = "Legs"
+pivot = Vector2(638, 2930)
+texture_path = "res://assets/characters/demon_girl/legs.png"
+normal_path = "res://assets/characters/demon_girl/normals/legs_n.png"
+
+[sub_resource type="Resource" id="layer_torso"]
+script = ExtResource("2_layer")
+key = "torso"
+node_name = "Torso"
+parent = "legs"
+pivot = Vector2(630, 1280)
+z_index = 3
+parallax = Vector2(8, 4)
+depth = 8.0
+texture_path = "res://assets/characters/demon_girl/torso.png"
+normal_path = "res://assets/characters/demon_girl/normals/torso_n.png"
+
+[sub_resource type="Resource" id="layer_arm_left"]
+script = ExtResource("2_layer")
+key = "arm_left"
+node_name = "ArmLeft"
+parent = "torso"
+pivot = Vector2(625, 650)
+z_index = 1
+parallax = Vector2(-14, -6)
+depth = -16.0
+texture_path = "res://assets/characters/demon_girl/arm_left.png"
+normal_path = "res://assets/characters/demon_girl/normals/arm_left_n.png"
+
+[sub_resource type="Resource" id="layer_arm_right"]
+script = ExtResource("2_layer")
+key = "arm_right"
+node_name = "ArmRight"
+parent = "torso"
+pivot = Vector2(912, 624)
+z_index = 4
+parallax = Vector2(10, 5)
+depth = 18.0
+texture_path = "res://assets/characters/demon_girl/arm_right.png"
+normal_path = "res://assets/characters/demon_girl/normals/arm_right_n.png"
+
+[sub_resource type="Resource" id="layer_head"]
+script = ExtResource("2_layer")
+key = "head"
+node_name = "Head"
+parent = "torso"
+pivot = Vector2(735, 520)
+z_index = 2
+parallax = Vector2(6, 4)
+depth = 14.0
+texture_path = "res://assets/characters/demon_girl/head.png"
+normal_path = "res://assets/characters/demon_girl/normals/head_n.png"
+
+[sub_resource type="Resource" id="layer_eyes"]
+script = ExtResource("2_layer")
+key = "eyes"
+node_name = "Eyes"
+parent = "head"
+pivot = Vector2(660, 322)
+z_index = 5
+parallax = Vector2(14, 8)
+depth = 22.0
+texture_path = "res://assets/characters/demon_girl/eyes.png"
+normal_path = "res://assets/characters/demon_girl/normals/eyes_n.png"
+
+[sub_resource type="Resource" id="layer_brows"]
+script = ExtResource("2_layer")
+key = "brows"
+node_name = "Brows"
+parent = "head"
+pivot = Vector2(655, 215)
+z_index = 6
+parallax = Vector2(15, 9)
+depth = 24.0
+texture_path = "res://assets/characters/demon_girl/brows.png"
+normal_path = "res://assets/characters/demon_girl/normals/brows_n.png"
+
+[sub_resource type="Resource" id="layer_nose"]
+script = ExtResource("2_layer")
+key = "nose"
+node_name = "Nose"
+parent = "head"
+pivot = Vector2(657, 398)
+z_index = 6
+parallax = Vector2(19, 11)
+depth = 28.0
+texture_path = "res://assets/characters/demon_girl/nose.png"
+normal_path = "res://assets/characters/demon_girl/normals/nose_n.png"
+
+[sub_resource type="Resource" id="layer_mouth"]
+script = ExtResource("2_layer")
+key = "mouth"
+node_name = "Mouth"
+parent = "head"
+pivot = Vector2(663, 454)
+z_index = 6
+parallax = Vector2(16, 9)
+depth = 26.0
+texture_path = "res://assets/characters/demon_girl/mouth.png"
+normal_path = "res://assets/characters/demon_girl/normals/mouth_n.png"
+
+[sub_resource type="Resource" id="layer_hair"]
+script = ExtResource("2_layer")
+key = "hair"
+node_name = "Hair"
+parent = "head"
+pivot = Vector2(675, 220)
+z_index = 7
+parallax = Vector2(18, 10)
+depth = 32.0
+texture_path = "res://assets/characters/demon_girl/hair.png"
+normal_path = "res://assets/characters/demon_girl/normals/hair_n.png"
+
+[resource]
+script = ExtResource("1_def")
+id = "demon_girl"
+display_name = "Demon Girl"
+layers = Array[ExtResource("2_layer")]([SubResource("layer_legs"), SubResource("layer_torso"), SubResource("layer_arm_left"), SubResource("layer_arm_right"), SubResource("layer_head"), SubResource("layer_eyes"), SubResource("layer_brows"), SubResource("layer_nose"), SubResource("layer_mouth"), SubResource("layer_hair")])
+reference_texture = "res://assets/characters/demon_girl/reference.png"
+composite_normal = "res://assets/characters/demon_girl/normals/composite_n.png"

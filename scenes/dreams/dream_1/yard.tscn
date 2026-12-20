@@ -1,0 +1,1073 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" path="res://scenes/dreams/dream_1/play_court.tscn" id="play_court"]
+
+[ext_resource type="Script" path="res://scenes/dreams/dream_1/courtyard.gd" id="court"]
+
+[ext_resource type="Script" path="res://scenes/dreams/dream_1/panel_block.gd" id="block"]
+[ext_resource type="PackedScene" path="res://scenes/dreams/dream_1/entrance.tscn" id="entry"]
+
+[ext_resource type="Script" path="res://scenes/dreams/dream_1/yard_presentation.gd" id="script"]
+
+[ext_resource type="Shader" path="res://scenes/dreams/dream_1/yard_snow.gdshader" id="snowshader"]
+[ext_resource type="Material" path="res://assets/materials/grounds/snow.tres" id="roof_snow"]
+
+[ext_resource type="FontFile" path="res://assets/ui/fonts/Inter.ttf" id="inter"]
+
+[ext_resource type="PackedScene" path="res://assets/world_rework_art/final_rooms/yard_drift.glb" id="drift"]
+
+[ext_resource type="PackedScene" path="res://assets/world_rework_art/final_rooms/bench.glb" id="bench"]
+
+[ext_resource type="PackedScene" path="res://scenes/props/spruce_a.tscn" id="spruce_a"]
+
+[ext_resource type="PackedScene" path="res://scenes/props/spruce_b.tscn" id="spruce_b"]
+
+[ext_resource type="PackedScene" path="res://assets/retroworld/Utility Infrastructure/Electric Utilities/Poles/pole_concrete_a_lod_0.glb" id="concrete_pole"]
+
+[ext_resource type="PackedScene" path="res://assets/retroworld/Utility Infrastructure/Electric Utilities/Poles/prop_lamp.glb" id="lamp_head"]
+
+
+
+[ext_resource type="PackedScene" path="res://assets/world_rework_art/dream_1/randombug_closed_garage_row.glb" id="randombug_closed"]
+
+[ext_resource type="PackedScene" path="res://assets/world_rework_art/dream_1/olego_open_garage_bay.glb" id="olego_open"]
+
+[ext_resource type="AudioStream" path="res://assets/world_rework_art/dream_1/lamp_transformer_0467.ogg" id="lamp_hum"]
+
+[ext_resource type="PackedScene" path="res://assets/world_rework_art/dream_1/stay_retro_vodka.glb" id="stay_retro_vodka"]
+
+[ext_resource type="Shader" path="res://scenes/dreams/dream_1/garage_aperture.gdshader" id="garage_aperture"]
+
+[ext_resource type="PackedScene" path="res://scenes/dreams/dream_1/companions.tscn" id="companions"]
+
+[ext_resource type="PackedScene" path="res://assets/world_rework_art/dream_1/piaterochka_shop_new.glb" id="piaterochka"]
+
+[ext_resource type="Shader" path="res://scenes/dreams/dream_1/bottle_paper.gdshader" id="bottle_print"]
+[ext_resource type="Texture2D" path="res://assets/textures/finish_library/paper.png" id="bottle_paper"]
+
+[ext_resource type="Texture2D" path="res://assets/textures/pbr_refboard/snow_powder_color_roughness.png" id="frost_color"]
+[ext_resource type="Texture2D" path="res://assets/textures/normal_pilot/snow_powder_n.png" id="frost_relief"]
+[ext_resource type="Texture2D" path="res://assets/textures/pbr_refboard/dream_asphalt_color_roughness.png" id="dream_paving_color"]
+[ext_resource type="Texture2D" path="res://assets/textures/refboard_world/dream_frosted_asphalt_n.png" id="dream_paving_relief"]
+
+[ext_resource type="Script" path="res://scenes/dreams/dream_1/winter_woodline.gd" id="wake_wood_bands"]
+
+[ext_resource type="Material" path="res://assets/materials/panelka_pack/porch_poured.tres" id="slab9"]
+[ext_resource type="Material" path="res://assets/materials/panelka_pack/tunnel_bricks.tres" id="brick9"]
+[ext_resource type="Material" path="res://assets/materials/panelka_pack/balcony_steel.tres" id="steel9"]
+
+[sub_resource type="BoxMesh" id="BaySlab"]
+size = Vector3(2.92, 0.067, 2.38)
+material = ExtResource("slab9")
+
+[sub_resource type="BoxMesh" id="BayBrick"]
+size = Vector3(0.14, 1.08, 3.94)
+material = ExtResource("brick9")
+
+[sub_resource type="BoxMesh" id="BayTrim"]
+size = Vector3(0.17, 0.065, 3.95)
+material = ExtResource("steel9")
+
+[sub_resource type="ShaderMaterial" id="Snow"]
+shader = ExtResource("snowshader")
+shader_parameter/powder_map = ExtResource("frost_color")
+shader_parameter/powder_relief = ExtResource("frost_relief")
+shader_parameter/asphalt_map = ExtResource("dream_paving_color")
+shader_parameter/asphalt_relief = ExtResource("dream_paving_relief")
+
+[sub_resource type="ShaderMaterial" id="WhitePortal"]
+shader = ExtResource("garage_aperture")
+
+[sub_resource type="ShaderMaterial" id="BottleLabel"]
+shader = ExtResource("bottle_print")
+shader_parameter/paper = ExtResource("bottle_paper")
+
+[sub_resource type="BoxShape3D" id="C_17"]
+size = Vector3(48, 0.58, 91)
+
+[sub_resource type="BoxMesh" id="B_18"]
+size = Vector3(48, 0.58, 91)
+material = SubResource("Snow")
+
+[sub_resource type="BoxShape3D" id="C_19"]
+size = Vector3(0.8, 5.8, 86)
+
+[sub_resource type="BoxShape3D" id="C_20"]
+size = Vector3(46.4, 5.8, 0.8)
+
+[sub_resource type="BoxShape3D" id="EntryRearWestShape"]
+size = Vector3(24.63, 6, 0.85)
+
+[sub_resource type="BoxShape3D" id="EntryRearEastShape"]
+size = Vector3(18.63, 6, 0.85)
+
+[sub_resource type="BoxShape3D" id="MeetCrossSection"]
+size = Vector3(47, 6.6, 0.75)
+
+[sub_resource type="BoxShape3D" id="C_22"]
+size = Vector3(37.4, 6, 0.85)
+
+[sub_resource type="BoxShape3D" id="C_23"]
+size = Vector3(0.8, 6, 20)
+
+[sub_resource type="BoxShape3D" id="C_24"]
+size = Vector3(17.5, 6, 0.9)
+
+[sub_resource type="BoxShape3D" id="C_25"]
+size = Vector3(0.8, 6, 25)
+
+[sub_resource type="BoxShape3D" id="ShopStep1"]
+size = Vector3(5.47, 0.07, 0.25)
+
+[sub_resource type="BoxShape3D" id="ShopStep2"]
+size = Vector3(5.47, 0.18, 0.33)
+
+[sub_resource type="BoxShape3D" id="ShopStep3"]
+size = Vector3(5.49, 0.34, 0.38)
+
+[sub_resource type="BoxShape3D" id="ShopVestibuleGlass"]
+size = Vector3(3.84, 2.42, 0.09)
+
+[sub_resource type="BoxShape3D" id="ShopVestibulePillar"]
+size = Vector3(0.39, 2.42, 0.62)
+
+[sub_resource type="BoxShape3D" id="ShopLanding"]
+size = Vector3(6.65, 0.5, 1.31)
+
+[sub_resource type="BoxShape3D" id="C_28"]
+size = Vector3(13.33, 4.45, 9.17)
+
+[sub_resource type="StandardMaterial3D" id="LampLens"]
+albedo_color = Color(0.95, 0.77, 0.48, 1)
+roughness = 0.57
+emission_enabled = true
+emission = Color(0.95, 0.77, 0.48, 1)
+emission_energy_multiplier = 2.3
+
+[sub_resource type="BoxMesh" id="B_37"]
+size = Vector3(0.33, 0.07, 0.6)
+material = SubResource("LampLens")
+
+[sub_resource type="BoxShape3D" id="C_38"]
+size = Vector3(0.25, 5, 0.25)
+
+[sub_resource type="BoxShape3D" id="DigShape"]
+size = Vector3(1.58, 0.71, 1.18)
+
+[sub_resource type="QuadMesh" id="B_40"]
+size = Vector2(0.092, 0.105)
+material = SubResource("BottleLabel")
+
+[sub_resource type="BoxShape3D" id="C_45"]
+size = Vector3(12.82, 2.66, 4.56)
+
+[sub_resource type="BoxMesh" id="B_46"]
+size = Vector3(12.73, 0.055, 4.42)
+material = ExtResource("roof_snow")
+
+[sub_resource type="BoxShape3D" id="C_47"]
+size = Vector3(0.277, 2.5, 4.57)
+
+[sub_resource type="BoxShape3D" id="C_48"]
+size = Vector3(3.27, 2.52, 0.17)
+
+[sub_resource type="BoxShape3D" id="C_49"]
+size = Vector3(3.47, 0.34, 0.49)
+
+[sub_resource type="QuadMesh" id="PortalQuad"]
+size = Vector2(3.05, 2.2)
+material = SubResource("WhitePortal")
+
+[node name="Yard" type="Node3D"]
+script = ExtResource("script")
+
+[node name="SnowGround" type="StaticBody3D" parent="."]
+position = Vector3(13, -0.29, 56.5)
+rotation = Vector3(0, 0, 0)
+
+[node name="Shape" type="CollisionShape3D" parent="SnowGround"]
+shape = SubResource("C_17")
+
+[node name="Surface" type="MeshInstance3D" parent="SnowGround"]
+position = Vector3(0, 0, 0)
+mesh = SubResource("B_18")
+
+[node name="ExitSpawn" type="Marker3D" parent="."]
+position = Vector3(16, 1.89, 104.30)
+rotation = Vector3(0, -0.257324, 0)
+
+[node name="WakeSpawn" type="Marker3D" parent="."]
+position = Vector3(18, 0.07, 30)
+rotation = Vector3(0, -0.347767, 0)
+
+[node name="WakeLook" type="Marker3D" parent="."]
+position = Vector3(21.05, 2.6, 21.2)
+
+[node name="ForestLook" type="Marker3D" parent="."]
+position = Vector3(8.6, 1.20, 21.1)
+
+[node name="Residential" type="Node3D" parent="."]
+
+[node name="PlayCourt" parent="Residential" instance=ExtResource("play_court")]
+
+[node name="Boundaries" type="Node3D" parent="Residential"]
+
+[node name="West" type="StaticBody3D" parent="Residential/Boundaries"]
+position = Vector3(-9.2, 1.1, 58)
+rotation = Vector3(0, 0, 0)
+
+[node name="Shape" type="CollisionShape3D" parent="Residential/Boundaries/West"]
+shape = SubResource("C_19")
+
+[node name="East" type="StaticBody3D" parent="Residential/Boundaries"]
+position = Vector3(34.5, 1.1, 58)
+rotation = Vector3(0, 0, 0)
+
+[node name="Shape" type="CollisionShape3D" parent="Residential/Boundaries/East"]
+shape = SubResource("C_19")
+
+[node name="EntryBackWest" type="StaticBody3D" parent="Residential/Boundaries"]
+position = Vector3(2.115, 1.1, 99.65)
+
+[node name="Shape" type="CollisionShape3D" parent="Residential/Boundaries/EntryBackWest"]
+shape = SubResource("EntryRearWestShape")
+
+[node name="EntryBackEast" type="StaticBody3D" parent="Residential/Boundaries"]
+position = Vector3(26.885, 1.1, 99.65)
+
+[node name="Shape" type="CollisionShape3D" parent="Residential/Boundaries/EntryBackEast"]
+shape = SubResource("EntryRearEastShape")
+
+[node name="ShopBack" type="StaticBody3D" parent="Residential/Boundaries"]
+position = Vector3(13, 1.1, 16)
+rotation = Vector3(0, 0, 0)
+
+[node name="Shape" type="CollisionShape3D" parent="Residential/Boundaries/ShopBack"]
+shape = SubResource("C_20")
+
+[node name="MeetArea" type="Area3D" parent="Residential"]
+position = Vector3(17.2, 2.2, 36.75)
+collision_layer = 0
+collision_mask = 1
+monitorable = false
+
+[node name="Shape" type="CollisionShape3D" parent="Residential/MeetArea"]
+shape = SubResource("MeetCrossSection")
+
+[node name="Companions" parent="Residential" instance=ExtResource("companions")]
+position = Vector3(14.52, 0, 34.64)
+rotation = Vector3(0, 0, 0)
+scale = Vector3(1, 1, 1)
+
+[node name="MeetLook" type="Marker3D" parent="Residential"]
+position = Vector3(14.64, 1.24, 34.74)
+
+[node name="GarageLook" type="Marker3D" parent="Residential"]
+position = Vector3(13.03, 1.46, 31.0)
+
+[node name="GarageCameraStart" type="Marker3D" parent="Residential"]
+position = Vector3(18.32, 1.6, 33.15)
+rotation = Vector3(-0.0262627, 1.18476, 0)
+
+[node name="GarageCameraMid" type="Marker3D" parent="Residential"]
+position = Vector3(16.95, 1.58, 31.47)
+rotation = Vector3(-0.0329155, 1.45147, 0)
+
+[node name="GarageCameraEnd" type="Marker3D" parent="Residential"]
+position = Vector3(13.65, 1.52, 31.04)
+rotation = Vector3(-0.0374357, 1.52084, 0)
+
+[node name="AfterBounds" type="Node3D" parent="."]
+process_mode = 4
+
+[node name="Rear" type="StaticBody3D" parent="AfterBounds"]
+position = Vector3(17, 1.45, 35.2)
+rotation = Vector3(0, 0, 0)
+
+[node name="Shape" type="CollisionShape3D" parent="AfterBounds/Rear"]
+shape = SubResource("C_22")
+
+[node name="East" type="StaticBody3D" parent="AfterBounds"]
+position = Vector3(29.7, 1.45, 25)
+rotation = Vector3(0, 0, 0)
+
+[node name="Shape" type="CollisionShape3D" parent="AfterBounds/East"]
+shape = SubResource("C_23")
+
+[node name="FarSide" type="StaticBody3D" parent="AfterBounds"]
+position = Vector3(21, 1.45, 15.6)
+rotation = Vector3(0, 0, 0)
+
+[node name="Shape" type="CollisionShape3D" parent="AfterBounds/FarSide"]
+shape = SubResource("C_24")
+
+[node name="LeftEdge" type="StaticBody3D" parent="AfterBounds"]
+position = Vector3(-5.1, 1.45, 23)
+rotation = Vector3(0, 0, 0)
+
+[node name="Shape" type="CollisionShape3D" parent="AfterBounds/LeftEdge"]
+shape = SubResource("C_25")
+
+[node name="AfterLandscape" type="Node3D" parent="."]
+visible = false
+script = ExtResource("wake_wood_bands")
+composition = 1
+
+[node name="WakeEstate0" type="Node3D" parent="AfterLandscape"]
+position = Vector3(25, -0.25, 1)
+rotation = Vector3(0, -0.17, 0)
+script = ExtResource("block")
+bays = 9
+floors = 7
+variant = 0
+distant = true
+
+[node name="WakeEstate1" type="Node3D" parent="AfterLandscape"]
+position = Vector3(40, -0.25, 26)
+rotation = Vector3(0, -1.57, 0)
+script = ExtResource("block")
+bays = 9
+floors = 5
+variant = 1
+distant = true
+
+[node name="WakeEstate2" type="Node3D" parent="AfterLandscape"]
+position = Vector3(14, -0.25, 55)
+rotation = Vector3(0, 3.14, 0)
+script = ExtResource("block")
+bays = 13
+floors = 6
+variant = 2
+distant = true
+
+[node name="WakeEstate3" type="Node3D" parent="AfterLandscape"]
+position = Vector3(-10, -0.25, 32)
+rotation = Vector3(0, 1.57, 0)
+script = ExtResource("block")
+bays = 8
+floors = 5
+variant = 0
+distant = true
+
+[node name="WestStandA" parent="AfterLandscape" instance=ExtResource("spruce_b")]
+position = Vector3(-5.8, -0.065, 24.6)
+rotation = Vector3(0, -0.8, 0)
+scale = Vector3(0.43, 0.46, 0.43)
+cast_shadow = 0
+
+[node name="WestStandB" parent="AfterLandscape" instance=ExtResource("spruce_a")]
+position = Vector3(-7.6, -0.04, 26.7)
+rotation = Vector3(0, 0.9, 0)
+scale = Vector3(0.37, 0.55, 0.37)
+cast_shadow = 0
+
+[node name="WestStandYoung" parent="AfterLandscape" instance=ExtResource("spruce_a")]
+position = Vector3(-4.3, -0.035, 25.9)
+rotation = Vector3(0, 1.5, 0)
+scale = Vector3(0.24, 0.32, 0.24)
+cast_shadow = 0
+
+[node name="WestFarA" parent="AfterLandscape" instance=ExtResource("spruce_b")]
+position = Vector3(-9.7, -0.08, 29)
+rotation = Vector3(0, 2.1, 0)
+scale = Vector3(0.52, 0.66, 0.52)
+cast_shadow = 0
+
+[node name="WestFarB" parent="AfterLandscape" instance=ExtResource("spruce_a")]
+position = Vector3(-9.4, -0.035, 32.55)
+rotation = Vector3(0, -1.18, 0)
+scale = Vector3(0.3, 0.37, 0.3)
+cast_shadow = 0
+
+[node name="WestFarC" parent="AfterLandscape" instance=ExtResource("spruce_a")]
+position = Vector3(-5.85, -0.035, 34.4)
+rotation = Vector3(0, 1.9, 0)
+scale = Vector3(0.48, 0.57, 0.48)
+cast_shadow = 0
+
+[node name="RearStandOne" parent="AfterLandscape" instance=ExtResource("spruce_a")]
+position = Vector3(4.2, -0.06, 40.6)
+rotation = Vector3(0, 2.04, 0)
+scale = Vector3(0.35, 0.5, 0.35)
+cast_shadow = 0
+
+[node name="RearStandTwo" parent="AfterLandscape" instance=ExtResource("spruce_b")]
+position = Vector3(2.3, -0.04, 43.45)
+rotation = Vector3(0, 2.4, 0)
+scale = Vector3(0.46, 0.56, 0.46)
+cast_shadow = 0
+
+[node name="RearStandYoung" parent="AfterLandscape" instance=ExtResource("spruce_b")]
+position = Vector3(6.5, -0.05, 42.8)
+rotation = Vector3(0, 0.55, 0)
+scale = Vector3(0.26, 0.39, 0.26)
+cast_shadow = 0
+
+[node name="RearSparseOne" parent="AfterLandscape" instance=ExtResource("spruce_b")]
+position = Vector3(22.3, -0.05, 45.05)
+rotation = Vector3(0, 0.28, 0)
+scale = Vector3(0.41, 0.5, 0.41)
+cast_shadow = 0
+
+[node name="RearSparseTwo" parent="AfterLandscape" instance=ExtResource("spruce_a")]
+position = Vector3(25.05, -0.06, 43.2)
+rotation = Vector3(0, -0.48, 0)
+scale = Vector3(0.31, 0.43, 0.31)
+cast_shadow = 0
+
+[node name="EastFarOne" parent="AfterLandscape" instance=ExtResource("spruce_a")]
+position = Vector3(33.6, -0.06, 31.2)
+rotation = Vector3(0, 1.63, 0)
+scale = Vector3(0.43, 0.53, 0.43)
+cast_shadow = 0
+
+[node name="EastFarTwo" parent="AfterLandscape" instance=ExtResource("spruce_b")]
+position = Vector3(35.45, -0.07, 35.35)
+rotation = Vector3(0, -0.75, 0)
+scale = Vector3(0.48, 0.58, 0.48)
+cast_shadow = 0
+
+[node name="EastFarYoung" parent="AfterLandscape" instance=ExtResource("spruce_b")]
+position = Vector3(35.05, -0.04, 26.85)
+rotation = Vector3(0, 2.44, 0)
+scale = Vector3(0.32, 0.39, 0.32)
+cast_shadow = 0
+
+[node name="WesternShoulder" parent="AfterLandscape" instance=ExtResource("drift")]
+position = Vector3(-5.95, -0.085, 24.3)
+rotation = Vector3(0, 0.33, 0)
+scale = Vector3(2.65, 1.53, 1.18)
+
+[node name="WestFarShoulder" parent="AfterLandscape" instance=ExtResource("drift")]
+position = Vector3(-8.55, -0.085, 30.0)
+rotation = Vector3(0, -0.55, 0)
+scale = Vector3(2.7, 1.71, 1.78)
+
+[node name="RearDrift" parent="AfterLandscape" instance=ExtResource("drift")]
+position = Vector3(4.6, -0.095, 39.7)
+rotation = Vector3(0, 0.08, 0)
+scale = Vector3(3.05, 1.27, 2.88)
+
+[node name="RearSecondDrift" parent="AfterLandscape" instance=ExtResource("drift")]
+position = Vector3(19.3, -0.105, 42.5)
+rotation = Vector3(0, 0.08, 0)
+scale = Vector3(3.27, 1.6, 2.21)
+
+[node name="EastBerm" parent="AfterLandscape" instance=ExtResource("drift")]
+position = Vector3(34.1, -0.087, 32.9)
+rotation = Vector3(0, 1.27, 0)
+scale = Vector3(3.1, 1.92, 2.1)
+
+[node name="SharedSnowEdges" type="Node3D" parent="."]
+
+[node name="Bank00" parent="SharedSnowEdges" instance=ExtResource("drift")]
+position = Vector3(2.5, -0.075, 25.8)
+rotation = Vector3(0, 0.1, 0)
+scale = Vector3(1.8, 1.95, 1.1)
+
+[node name="Bank01" parent="SharedSnowEdges" instance=ExtResource("drift")]
+position = Vector3(5.5, -0.075, 23)
+rotation = Vector3(0, 0.62, 0)
+scale = Vector3(1.65, 1.8, 1.1)
+
+[node name="Bank02" parent="SharedSnowEdges" instance=ExtResource("drift")]
+position = Vector3(11.8, -0.075, 19.6)
+rotation = Vector3(0, -0.42, 0)
+scale = Vector3(1.28, 1.6, 0.97)
+
+[node name="Bank03" parent="SharedSnowEdges" instance=ExtResource("drift")]
+position = Vector3(14.6, -0.075, 32.55)
+rotation = Vector3(0, 0.31, 0)
+scale = Vector3(0.96, 0.9, 1.75)
+
+[node name="Bank04" parent="SharedSnowEdges" instance=ExtResource("drift")]
+position = Vector3(22.3, -0.075, 31.55)
+rotation = Vector3(0, -0.8, 0)
+scale = Vector3(1.45, 1.36, 0.89)
+
+[node name="Bank05" parent="SharedSnowEdges" instance=ExtResource("drift")]
+position = Vector3(25.6, -0.075, 24.55)
+rotation = Vector3(0, 1.16, 0)
+scale = Vector3(0.96, 0.8, 1.9)
+
+[node name="Bank06" parent="SharedSnowEdges" instance=ExtResource("drift")]
+position = Vector3(12.1, -0.075, 34.25)
+rotation = Vector3(0, 0.36, 0)
+scale = Vector3(1.29, 1.1, 1.24)
+
+[node name="Bank07" parent="SharedSnowEdges" instance=ExtResource("drift")]
+position = Vector3(7.1, -0.075, 31.6)
+rotation = Vector3(0, 0.3, 0)
+scale = Vector3(2.18, 1.62, 0.92)
+
+[node name="Shop" type="Node3D" parent="."]
+position = Vector3(21.1, 0, 20.5)
+
+[node name="PiaterochkaFacade" parent="Shop" instance=ExtResource("piaterochka")]
+position = Vector3(0.08, 0.12, -4.57)
+rotation = Vector3(0, 3.14159265, 0)
+scale = Vector3(0.8, 0.7, 0.35)
+
+[node name="ShopCollision" type="StaticBody3D" parent="Shop"]
+
+[node name="Building" type="CollisionShape3D" parent="Shop/ShopCollision"]
+position = Vector3(-0.06, 2.185, -4.415)
+shape = SubResource("C_28")
+
+[node name="VestibuleGlass" type="CollisionShape3D" parent="Shop/ShopCollision"]
+position = Vector3(3.575, 1.685, 0.798)
+shape = SubResource("ShopVestibuleGlass")
+
+[node name="VestibuleWestPier" type="CollisionShape3D" parent="Shop/ShopCollision"]
+position = Vector3(1.751, 1.685, 1.156)
+shape = SubResource("ShopVestibulePillar")
+
+[node name="VestibuleEastPier" type="CollisionShape3D" parent="Shop/ShopCollision"]
+position = Vector3(5.485, 1.685, 1.156)
+shape = SubResource("ShopVestibulePillar")
+
+[node name="ShopStep1" type="CollisionShape3D" parent="Shop/ShopCollision"]
+position = Vector3(3.535, 0.025, 2.335)
+shape = SubResource("ShopStep1")
+
+[node name="ShopStep2" type="CollisionShape3D" parent="Shop/ShopCollision"]
+position = Vector3(3.535, 0.08, 2.045)
+shape = SubResource("ShopStep2")
+
+[node name="ShopStep3" type="CollisionShape3D" parent="Shop/ShopCollision"]
+position = Vector3(3.539, 0.16, 1.69)
+shape = SubResource("ShopStep3")
+
+[node name="ShopLanding" type="CollisionShape3D" parent="Shop/ShopCollision"]
+position = Vector3(2.949, 0.24, 0.845)
+shape = SubResource("ShopLanding")
+
+[node name="ShopFrontWash" type="SpotLight3D" parent="Shop"]
+position = Vector3(-0.48,2.63,1.33)
+light_color = Color(0.90,0.94,1.0,1)
+light_energy = 1.03
+light_specular = 0.21
+rotation = Vector3(-0.93, 3.14, 0)
+spot_range = 5.8
+spot_angle = 67.0
+spot_angle_attenuation = 0.71
+spot_attenuation = 1.30
+
+[node name="Lamp" type="Node3D" parent="."]
+position = Vector3(22.7, 0, 26.6)
+
+[node name="ConcretePole" parent="Lamp" instance=ExtResource("concrete_pole")]
+position = Vector3(0, -0.05, 0)
+rotation = Vector3(0, 0, 0)
+scale = Vector3(1, 0.53, 1)
+
+[node name="Head" parent="Lamp" instance=ExtResource("lamp_head")]
+position = Vector3(0, 5.11, 0)
+rotation = Vector3(0, 3.14159, 0)
+scale = Vector3(0.72, 0.65, 0.92)
+
+[node name="Lens" type="MeshInstance3D" parent="Lamp"]
+position = Vector3(0, 4.91, 0.59)
+mesh = SubResource("B_37")
+
+[node name="LampLight" type="OmniLight3D" parent="Lamp"]
+position = Vector3(0, 4.82, 0.62)
+light_color = Color(1, 0.77, 0.49, 1)
+light_energy = 3.72
+light_volumetric_fog_energy = 3.25
+omni_range = 9.15
+omni_attenuation = 1.33
+shadow_enabled = true
+shadow_blur = 1.33
+light_specular = 0.36
+
+
+[node name="Pole" type="StaticBody3D" parent="Lamp"]
+position = Vector3(0, 2.5, 0)
+rotation = Vector3(0, 0, 0)
+
+[node name="Shape" type="CollisionShape3D" parent="Lamp/Pole"]
+shape = SubResource("C_38")
+
+[node name="Hum" type="AudioStreamPlayer3D" parent="Lamp"]
+position = Vector3(0, 4.7, 0.52)
+stream = ExtResource("lamp_hum")
+volume_db = -10.5
+unit_size = 4.8
+max_distance = 12
+attenuation_filter_cutoff_hz = 1950
+attenuation_filter_db = -7
+
+[node name="DigDrift" type="StaticBody3D" parent="."]
+position = Vector3(15.3, 0, 26.8)
+
+[node name="Shape" type="CollisionShape3D" parent="DigDrift"]
+position = Vector3(0, 0.32, 0)
+shape = SubResource("DigShape")
+
+[node name="RealSnow" parent="DigDrift" instance=ExtResource("drift")]
+position = Vector3(0, -0.013, 0)
+rotation = Vector3(0, 0.18, 0)
+scale = Vector3(0.57, 1.25, 0.77)
+
+[node name="Bottle" type="Node3D" parent="."]
+position = Vector3(15.3, 0.062, 26.8)
+visible = false
+
+[node name="LyingBottle" type="Node3D" parent="Bottle"]
+rotation = Vector3(-1.49, -0.36, 0)
+
+[node name="VodkaBottle" parent="Bottle/LyingBottle" instance=ExtResource("stay_retro_vodka")]
+position = Vector3(0, -0.148, 0)
+rotation = Vector3(0, 0, 0)
+scale = Vector3(1.57, 1.57, 1.57)
+
+[node name="Label" type="MeshInstance3D" parent="Bottle/LyingBottle"]
+position = Vector3(0, -0.030, 0.0348)
+mesh = SubResource("B_40")
+
+[node name="Vodka" type="Label3D" parent="Bottle/LyingBottle"]
+position = Vector3(0, -0.029, 0.0355)
+rotation = Vector3(0, 0, 0)
+text = "ВОДКА"
+font = ExtResource("inter")
+font_size = 57
+pixel_size = 0.00029
+outline_size = 0
+modulate = Color(0.26, 0.13, 0.11, 1)
+alpha_cut = 1
+texture_filter = 0
+shaded = true
+
+[node name="Entrance" parent="Residential" instance=ExtResource("entry")]
+position = Vector3(16, 0, 98.87)
+
+[node name="Garages" type="Node3D" parent="Residential"]
+position = Vector3(0,0,-7)
+
+[node name="RustyClosedRow" type="Node3D" parent="Residential/Garages"]
+position = Vector3(14, 0, 29.8)
+rotation = Vector3(0, 1.5708, 0)
+
+[node name="Core" type="StaticBody3D" parent="Residential/Garages/RustyClosedRow"]
+position = Vector3(0, 1.33, -2.28)
+rotation = Vector3(0, 0, 0)
+
+[node name="Shape" type="CollisionShape3D" parent="Residential/Garages/RustyClosedRow/Core"]
+shape = SubResource("C_45")
+
+[node name="Randombug" parent="Residential/Garages/RustyClosedRow" instance=ExtResource("randombug_closed")]
+position = Vector3(0, 0, 0)
+rotation = Vector3(0, 0, 0)
+scale = Vector3(1, 1, 1)
+
+[node name="RoofSnow" type="MeshInstance3D" parent="Residential/Garages/RustyClosedRow"]
+position = Vector3(0, 2.675, -2.28)
+mesh = SubResource("B_46")
+
+[node name="OpenTransitionBay" type="Node3D" parent="Residential/Garages"]
+position = Vector3(14, 0, 38)
+rotation = Vector3(0, 1.5708, 0)
+
+[node name="AbandonedSovietGarage" parent="Residential/Garages/OpenTransitionBay" instance=ExtResource("olego_open")]
+position = Vector3(0, 0, 0)
+rotation = Vector3(0, 0, 0)
+scale = Vector3(1, 1, 1)
+
+[node name="BaySlab" type="MeshInstance3D" parent="Residential/Garages/OpenTransitionBay"]
+position = Vector3(0,-0.009,-0.64)
+mesh = SubResource("BaySlab")
+
+[node name="BayBrickWest" type="MeshInstance3D" parent="Residential/Garages/OpenTransitionBay"]
+position = Vector3(-1.448,0.54,-2)
+mesh = SubResource("BayBrick")
+
+[node name="BayBrickEast" type="MeshInstance3D" parent="Residential/Garages/OpenTransitionBay"]
+position = Vector3(1.448,0.54,-2)
+mesh = SubResource("BayBrick")
+
+[node name="BayTrimWest" type="MeshInstance3D" parent="Residential/Garages/OpenTransitionBay"]
+position = Vector3(-1.448,1.1,-2)
+mesh = SubResource("BayTrim")
+
+[node name="BayTrimEast" type="MeshInstance3D" parent="Residential/Garages/OpenTransitionBay"]
+position = Vector3(1.448,1.1,-2)
+mesh = SubResource("BayTrim")
+
+[node name="LeftJamb" type="StaticBody3D" parent="Residential/Garages/OpenTransitionBay"]
+position = Vector3(-1.61, 1.25, -2.29)
+rotation = Vector3(0, 0, 0)
+
+[node name="Shape" type="CollisionShape3D" parent="Residential/Garages/OpenTransitionBay/LeftJamb"]
+shape = SubResource("C_47")
+
+[node name="RightJamb" type="StaticBody3D" parent="Residential/Garages/OpenTransitionBay"]
+position = Vector3(1.61, 1.25, -2.29)
+rotation = Vector3(0, 0, 0)
+
+[node name="Shape" type="CollisionShape3D" parent="Residential/Garages/OpenTransitionBay/RightJamb"]
+shape = SubResource("C_47")
+
+[node name="Back" type="StaticBody3D" parent="Residential/Garages/OpenTransitionBay"]
+position = Vector3(0, 1.26, -4.48)
+rotation = Vector3(0, 0, 0)
+
+[node name="Shape" type="CollisionShape3D" parent="Residential/Garages/OpenTransitionBay/Back"]
+shape = SubResource("C_48")
+
+[node name="Header" type="StaticBody3D" parent="Residential/Garages/OpenTransitionBay"]
+position = Vector3(0, 2.44, -0.09)
+rotation = Vector3(0, 0, 0)
+
+[node name="Shape" type="CollisionShape3D" parent="Residential/Garages/OpenTransitionBay/Header"]
+shape = SubResource("C_49")
+
+[node name="WhitePortal" type="MeshInstance3D" parent="Residential/Garages/OpenTransitionBay"]
+cast_shadow = 0
+position = Vector3(0, 1.09, -0.66)
+mesh = SubResource("PortalQuad")
+
+[node name="RevealSpill" type="SpotLight3D" parent="Residential/Garages/OpenTransitionBay"]
+position = Vector3(0, 1.55, -0.32)
+rotation = Vector3(-0.40, 3.14159265, 0)
+light_color = Color(0.78, 0.86, 1, 1)
+light_energy = 0.12
+light_specular = 0.20
+spot_range = 5.05
+spot_angle = 47.0
+spot_angle_attenuation = 0.77
+spot_attenuation = 1.32
+
+[node name="WestGreaseSnow" parent="Residential/Garages/OpenTransitionBay" instance=ExtResource("drift")]
+position = Vector3(-1.43, -0.03, 0.45)
+rotation = Vector3(0, 0.51, 0)
+scale = Vector3(0.31, 0.34, 0.31)
+
+[node name="Bench01" parent="Residential" instance=ExtResource("bench")]
+position = Vector3(6.25, 0.005, 54.85)
+rotation = Vector3(0, 0.6, 0)
+scale = Vector3(0.88, 1, 0.89)
+
+[node name="Bench02" parent="Residential" instance=ExtResource("bench")]
+position = Vector3(25.4, 0.005, 51.7)
+rotation = Vector3(0, -0.72, 0)
+scale = Vector3(1, 1, 1)
+
+[node name="Courtyard" type="Node3D" parent="Residential"]
+script = ExtResource("court")
+
+[node name="WindowAccent" type="OmniLight3D" parent="Residential"]
+position = Vector3(26.7,4.36,51.14)
+light_color = Color(1, 0.69, 0.47, 1)
+light_energy = 0.61
+omni_range = 7.4
+omni_attenuation = 1.66
+light_specular = 0.18
+
+
+[node name="EntryAccent" type="OmniLight3D" parent="Residential"]
+position = Vector3(16,2.56,98.12)
+light_color = Color(1, 0.72, 0.48, 1)
+light_energy = 0.93
+omni_range = 5.7
+omni_attenuation = 1.34
+light_specular = 0.22
+
+
+[node name="PlowedBank00" parent="Residential" instance=ExtResource("drift")]
+position = Vector3(6, -0.03, 46)
+rotation = Vector3(0, 0, 0)
+scale = Vector3(1.1, 1.3, 1.1)
+
+[node name="PlowedBank01" parent="Residential" instance=ExtResource("drift")]
+position = Vector3(26, -0.03, 45)
+rotation = Vector3(0, 0.25, 0)
+scale = Vector3(1.3, 1.3, 1.3)
+
+[node name="PlowedBank02" parent="Residential" instance=ExtResource("drift")]
+position = Vector3(6, -0.03, 56)
+rotation = Vector3(0, 0.5, 0)
+scale = Vector3(1.08, 1.05, 1.08)
+
+[node name="PlowedBank03" parent="Residential" instance=ExtResource("drift")]
+position = Vector3(25, -0.03, 56)
+rotation = Vector3(0, 0.75, 0)
+scale = Vector3(1.03, 1.04, 1.03)
+
+[node name="PlowedBank04" parent="Residential" instance=ExtResource("drift")]
+position = Vector3(8.4, -0.03, 55)
+rotation = Vector3(0, 1, 0)
+scale = Vector3(0.95, 0.85, 0.95)
+
+[node name="PlowedBank05" parent="Residential" instance=ExtResource("drift")]
+position = Vector3(20.6, -0.03, 51)
+rotation = Vector3(0, 1.25, 0)
+scale = Vector3(0.68, 0.58, 0.68)
+
+[node name="PlowedBank06" parent="Residential" instance=ExtResource("drift")]
+position = Vector3(25, -0.03, 39)
+rotation = Vector3(0, 1.5, 0)
+scale = Vector3(1.12, 1.05, 1.12)
+
+[node name="EntryBlock" type="Node3D" parent="Residential"]
+position = Vector3(16, 0, 98.87)
+rotation = Vector3(0, 3.141593, 0)
+script = ExtResource("block")
+bays = 11
+floors = 5
+variant = 0
+distant = false
+integrated_entry = true
+
+[node name="RightBlock" type="Node3D" parent="Residential"]
+position = Vector3(28, 0, 43)
+rotation = Vector3(0, -1.570796, 0)
+script = ExtResource("block")
+bays = 11
+floors = 5
+variant = 1
+distant = false
+
+[node name="WestBlock" type="Node3D" parent="Residential"]
+position = Vector3(-7, 0, 48)
+rotation = Vector3(0, 1.570796, 0)
+script = ExtResource("block")
+bays = 11
+floors = 5
+variant = 2
+distant = false
+
+[node name="BeyondShop" type="Node3D" parent="Residential"]
+position = Vector3(22, 0, 4)
+rotation = Vector3(0, 0.08, 0)
+script = ExtResource("block")
+bays = 17
+floors = 7
+variant = 2
+distant = true
+
+[node name="BeyondTrees" type="Node3D" parent="Residential"]
+position = Vector3(-16, 0, 12)
+rotation = Vector3(0, 0.21, 0)
+script = ExtResource("block")
+bays = 7
+floors = 5
+variant = 1
+distant = true
+
+[node name="ArchBlock" type="Node3D" parent="Residential"]
+position = Vector3(5,0,83)
+script = ExtResource("block")
+bays = 15
+floors = 4
+variant = 0
+passage = true
+
+[node name="EastExtension" type="Node3D" parent="Residential"]
+position = Vector3(28,0,79.3)
+rotation = Vector3(0,-1.570796,0)
+script = ExtResource("block")
+bays = 11
+floors = 5
+variant = 2
+
+[node name="WestExtension" type="Node3D" parent="Residential"]
+position = Vector3(-7,0,82.65)
+rotation = Vector3(0,1.570796,0)
+script = ExtResource("block")
+bays = 10
+floors = 5
+variant = 1
+
+[node name="SouthWing" type="Node3D" parent="Residential"]
+position = Vector3(42, 0, 68)
+rotation = Vector3(0, 3.1, 0)
+script = ExtResource("block")
+bays = 7
+floors = 5
+variant = 1
+distant = true
+
+[node name="NearRow" type="Node3D" parent="Residential/Garages"]
+position = Vector3(14, 0, 46.2)
+rotation = Vector3(0, 1.570796, 0)
+
+[node name="Randombug" parent="Residential/Garages/NearRow" instance=ExtResource("randombug_closed")]
+
+[node name="Snow" type="MeshInstance3D" parent="Residential/Garages/NearRow"]
+position = Vector3(0, 2.675, -2.28)
+mesh = SubResource("B_46")
+
+[node name="Core" type="StaticBody3D" parent="Residential/Garages/NearRow"]
+position = Vector3(0, 1.33, -2.28)
+
+[node name="Shape" type="CollisionShape3D" parent="Residential/Garages/NearRow/Core"]
+shape = SubResource("C_45")
+
+[node name="LaneLight" type="SpotLight3D" parent="Residential"]
+position = Vector3(15.55, 2.9, 36.41)
+light_color = Color(1, 0.73, 0.45, 1)
+light_energy = 1.22
+rotation = Vector3(-0.64692, -0.60116, 0)
+spot_range = 6.8
+spot_angle = 48
+spot_attenuation = 1.25
+light_specular = 0.23
+
+
+[node name="SnowBounce" type="SpotLight3D" parent="Residential"]
+position = Vector3(17.2, 6.2, 52.1)
+light_color = Color(0.66, 0.79, 1, 1)
+light_energy = 0.93
+rotation = Vector3(-0.97934, -0.32564, 0)
+spot_range = 14
+spot_angle = 52
+spot_attenuation = 1.25
+light_specular = 0.23
+
+
+[node name="DriftLight" type="SpotLight3D" parent="."]
+position = Vector3(16.11, 2.8, 28.67)
+light_color = Color(0.69, 0.80, 1, 1)
+light_energy = 0.83
+rotation = Vector3(-0.90866, 0.55754, 0)
+spot_range = 6.5
+spot_angle = 35
+spot_attenuation = 1.48
+light_specular = 0.23
+visible = false
+
+
+[node name="RoadBank0" parent="Residential" instance=ExtResource("drift")]
+position = Vector3(14.33, -0.055, 52.91)
+rotation = Vector3(0, 0.0, 0)
+scale = Vector3(0.72, 0.56, 0.72)
+
+[node name="RoadBank1" parent="Residential" instance=ExtResource("drift")]
+position = Vector3(12.48, -0.055, 52.77)
+rotation = Vector3(0, 0.53, 0)
+scale = Vector3(1.14, 0.89, 1.14)
+
+[node name="RoadBank2" parent="Residential" instance=ExtResource("drift")]
+position = Vector3(10, -0.055, 52.95)
+rotation = Vector3(0, 1.06, 0)
+scale = Vector3(0.95, 0.74, 0.95)
+
+[node name="RoadBank3" parent="Residential" instance=ExtResource("drift")]
+position = Vector3(8.31, -0.055, 53)
+rotation = Vector3(0, 1.59, 0)
+scale = Vector3(0.93, 0.73, 0.93)
+
+[node name="RoadBank4" parent="Residential" instance=ExtResource("drift")]
+position = Vector3(21.22, -0.055, 54.25)
+rotation = Vector3(0, 2.12, 0)
+scale = Vector3(0.93, 0.73, 0.93)
+
+[node name="RoadBank5" parent="Residential" instance=ExtResource("drift")]
+position = Vector3(20.35, -0.055, 51.33)
+rotation = Vector3(0, 2.65, 0)
+scale = Vector3(0.75, 0.58, 0.75)
+
+[node name="RoadBank6" parent="Residential" instance=ExtResource("drift")]
+position = Vector3(20.4, -0.055, 48.16)
+rotation = Vector3(0, 3.18, 0)
+scale = Vector3(0.73, 0.57, 0.73)
+
+[node name="RoadBank7" parent="Residential" instance=ExtResource("drift")]
+position = Vector3(22.2, -0.055, 45.69)
+rotation = Vector3(0, 3.71, 0)
+scale = Vector3(1.08, 0.84, 1.08)
+
+[node name="RoadBank8" parent="Residential" instance=ExtResource("drift")]
+position = Vector3(24.94, -0.055, 45.85)
+rotation = Vector3(0, 4.24, 0)
+scale = Vector3(1.1, 0.86, 1.1)
+
+[node name="RoadBank9" parent="Residential" instance=ExtResource("drift")]
+position = Vector3(26.1, -0.055, 57)
+rotation = Vector3(0, 4.77, 0)
+scale = Vector3(1.21, 0.94, 1.21)
+
+[node name="RoadBank10" parent="Residential" instance=ExtResource("drift")]
+position = Vector3(11.8, -0.055, 61.8)
+rotation = Vector3(0, 5.3, 0)
+scale = Vector3(1.6, 1.25, 1.6)
+
+[node name="RoadBank11" parent="Residential" instance=ExtResource("drift")]
+position = Vector3(20.3, -0.055, 61.2)
+rotation = Vector3(0, 5.83, 0)
+scale = Vector3(1.4, 1.09, 1.4)
+
+[node name="RoadBank12" parent="Residential" instance=ExtResource("drift")]
+position = Vector3(8.4, -0.055, 42.9)
+rotation = Vector3(0, 6.36, 0)
+scale = Vector3(1.1, 0.86, 1.1)
+
+[node name="RoadBank13" parent="Residential" instance=ExtResource("drift")]
+position = Vector3(6, -0.055, 43.26)
+rotation = Vector3(0, 6.89, 0)
+scale = Vector3(1.2, 0.94, 1.2)
+
+[node name="RoadBank14" parent="Residential" instance=ExtResource("drift")]
+position = Vector3(4, -0.055, 43.4)
+rotation = Vector3(0, 7.42, 0)
+scale = Vector3(1.3, 1.01, 1.3)
+
+[node name="RoadBank15" parent="Residential" instance=ExtResource("drift")]
+position = Vector3(1, -0.055, 43.2)
+rotation = Vector3(0, 7.95, 0)
+scale = Vector3(1.2, 0.94, 1.2)
+
+[node name="RoadBank16" parent="Residential" instance=ExtResource("drift")]
+position = Vector3(-2, -0.055, 43.6)
+rotation = Vector3(0, 8.48, 0)
+scale = Vector3(1.5, 1.17, 1.5)
+
+[node name="RoadBank17" parent="Residential" instance=ExtResource("drift")]
+position = Vector3(-5, -0.055, 43)
+rotation = Vector3(0, 9.01, 0)
+scale = Vector3(1.35, 1.05, 1.35)
+
+[node name="RoadBank18" parent="Residential" instance=ExtResource("drift")]
+position = Vector3(23, -0.055, 39.2)
+rotation = Vector3(0, 9.54, 0)
+scale = Vector3(1.17, 0.91, 1.17)
+
+[node name="RoadBank19" parent="Residential" instance=ExtResource("drift")]
+position = Vector3(27.1, -0.055, 36)
+rotation = Vector3(0, 10.07, 0)
+scale = Vector3(1.28, 1.0, 1.28)
+
+[node name="RoadBank20" parent="Residential" instance=ExtResource("drift")]
+position = Vector3(14.72, -0.055, 55.12)
+rotation = Vector3(0, 10.6, 0)
+scale = Vector3(0.51, 0.4, 0.51)
+
+[node name="RoadBank21" parent="Residential" instance=ExtResource("drift")]
+position = Vector3(18.5, -0.055, 56.31)
+rotation = Vector3(0, 11.13, 0)
+scale = Vector3(0.73, 0.57, 0.73)
+
+[node name="RoadBank22" parent="Residential" instance=ExtResource("drift")]
+position = Vector3(19.55, -0.055, 55.5)
+rotation = Vector3(0, 11.66, 0)
+scale = Vector3(0.62, 0.48, 0.62)
+
+[node name="MeetView" type="Marker3D" parent="Residential"]
+position = Vector3(17.72, 1.58, 35.08)
+
+[node name="VestibuleSpill" type="OmniLight3D" parent="Shop"]
+position = Vector3(3.3, 2.45, 1.38)
+light_color = Color(1, 0.72, 0.45, 1)
+light_energy = 0.77
+omni_range = 4.7
+omni_attenuation = 1.66
+light_specular = 0.17
+
+[node name="WindowSpill" type="OmniLight3D" parent="Shop"]
+position = Vector3(-3.0, 2.18, 1.10)
+light_color = Color(0.68, 0.80, 1, 1)
+light_energy = 0.73
+omni_range = 5.4
+omni_attenuation = 1.66
+light_specular = 0.17

@@ -1,0 +1,37 @@
+[gd_scene load_steps=8 format=3]
+
+[ext_resource type="PackedScene" path="res://assets/models/psx_chapel/glb/door_temple.glb" id="1"]
+[ext_resource type="Script" path="res://scripts/temple_door.gd" id="2_door"]
+[ext_resource type="Script" path="res://scripts/interact_proxy.gd" id="3_proxy"]
+
+[sub_resource type="BoxShape3D" id="box0"]
+size = Vector3(1.5000, 0.0200, 0.2400)
+
+[sub_resource type="BoxShape3D" id="box1"]
+size = Vector3(0.6700, 2.7700, 0.1380)
+
+[sub_resource type="BoxShape3D" id="box2"]
+size = Vector3(0.6700, 2.7700, 0.1380)
+
+[node name="door_temple" instance=ExtResource("1")]
+script = ExtResource("2_door")
+
+[node name="Collision" type="StaticBody3D" parent="door_temple"]
+
+[node name="Box" type="CollisionShape3D" parent="door_temple/Collision"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.0000, 0.0100, -0.0000)
+shape = SubResource("box0")
+
+[node name="Collision" type="StaticBody3D" parent="door_temple/door_temple_l"]
+script = ExtResource("3_proxy")
+
+[node name="Box" type="CollisionShape3D" parent="door_temple/door_temple_l/Collision"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.3350, 1.3950, -0.0000)
+shape = SubResource("box1")
+
+[node name="Collision" type="StaticBody3D" parent="door_temple/door_temple_r"]
+script = ExtResource("3_proxy")
+
+[node name="Box" type="CollisionShape3D" parent="door_temple/door_temple_r/Collision"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.3350, 1.3950, -0.0000)
+shape = SubResource("box2")

@@ -1,0 +1,620 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scenes/yard/sauna_interact.gd" id="1_sauna"]
+[ext_resource type="Texture2D" path="res://assets/characters/demon/base.png" id="6_scare_tex"]
+[ext_resource type="Texture2D" path="res://assets/textures/sauna/Weathered Brown Planks.png" id="7_planks_alb"]
+[ext_resource type="Texture2D" path="res://assets/textures/sauna/Weathered Brown Planks NM.png" id="8_planks_nm"]
+[ext_resource type="Texture2D" path="res://assets/textures/sauna/Worn Wood.png" id="9_worn_alb"]
+[ext_resource type="Texture2D" path="res://assets/textures/sauna/Worn Wood NM.png" id="10_worn_nm"]
+[ext_resource type="Texture2D" path="res://assets/textures/sauna/Log Wall.png" id="11_logs_alb"]
+[ext_resource type="Texture2D" path="res://assets/textures/sauna/Log Wall NM.png" id="12_logs_nm"]
+[ext_resource type="Texture2D" path="res://assets/textures/sauna/Thatched Roof.png" id="13_roof_alb"]
+[ext_resource type="Texture2D" path="res://assets/textures/sauna/Thatched Roof NM.png" id="14_roof_nm"]
+[ext_resource type="Script" path="res://addons/sprite_rig/rig/character_sprite.gd" id="chsp_script"]
+
+[ext_resource type="PackedScene" path="res://assets/world_rework_art/final_rooms/door.glb" id="a_door"]
+[ext_resource type="PackedScene" path="res://assets/world_rework_art/final_rooms/bench.glb" id="a_bench"]
+[ext_resource type="PackedScene" path="res://assets/models/psx_props/SM_Motel_TowelStack.glb" id="a_towels"]
+[ext_resource type="PackedScene" path="res://assets/models/psx_props/lantern_hand.glb" id="a_lantern"]
+[ext_resource type="PackedScene" path="res://assets/world_rework_art/final_rooms/pallet.glb" id="a_pallet"]
+[ext_resource type="PackedScene" path="res://assets/world_rework_art/final_rooms/vent.glb" id="a_vent"]
+[ext_resource type="PackedScene" path="res://assets/world_rework_art/final_rooms/clock.glb" id="a_clock"]
+[ext_resource type="PackedScene" path="res://assets/world_rework_art/final_rooms/wash_surface.glb" id="a_wash_surface"]
+[ext_resource type="PackedScene" path="res://assets/world_rework_art/final_rooms/shower.glb" id="a_shower"]
+[ext_resource type="PackedScene" path="res://assets/world_rework_art/final_rooms/wash_wall.glb" id="a_wash_wall"]
+[ext_resource type="PackedScene" path="res://assets/world_rework_art/final_rooms/drain.glb" id="a_drain"]
+[ext_resource type="PackedScene" path="res://assets/world_rework_art/final_rooms/tube_light.glb" id="a_tube_light"]
+[ext_resource type="PackedScene" path="res://assets/world_rework_art/final_rooms/soap.glb" id="a_soap"]
+[ext_resource type="PackedScene" path="res://assets/world_rework_art/final_rooms/stove.glb" id="a_stove"]
+[ext_resource type="PackedScene" path="res://scenes/props/wooden_chair.tscn" id="a_stool"]
+[ext_resource type="PackedScene" path="res://assets/world_rework_art/final_rooms/bucket.glb" id="a_bucket"]
+[ext_resource type="PackedScene" path="res://assets/world_rework_art/final_rooms/ladle.glb" id="a_ladle"]
+[ext_resource type="PackedScene" path="res://assets/models/nickben12_firewood/Firewood_Pile_01.glb" id="a_firewood"]
+[ext_resource type="PackedScene" path="res://assets/world_rework_art/final_rooms/pendant.glb" id="a_pendant"]
+
+[ext_resource type="Script" path="res://scenes/living_wing/placed_fixture_finish.gd" id="fixture_finish"]
+
+[ext_resource type="Material" path="res://assets/materials/finish_library/forged_iron.tres" id="heater_iron"]
+[ext_resource type="Script" path="res://scenes/yard/shower_finish.gd" id="shower_finish"]
+
+[ext_resource type="Script" path="res://scenes/yard/sauna_slatted_bench.gd" id="artisan_bench"]
+[ext_resource type="Script" path="res://scenes/yard/sauna_stove_finish.gd" id="stove_cast"]
+[ext_resource type="Script" path="res://scenes/yard/sauna_woodwork.gd" id="homemade_trim"]
+[ext_resource type="Shader" path="res://scenes/yard/sauna_timber_finish.gdshader" id="timber_finish"]
+[ext_resource type="Shader" path="res://scenes/yard/sauna_frosted_glass.gdshader" id="frosted_finish"]
+
+
+[ext_resource type="Shader" path="res://scenes/environment/atmosphere_reset/vapor_volume.gdshader" id="steam_volume"]
+
+[sub_resource type="ShaderMaterial" id="Mat_sauna_wood"]
+shader = ExtResource("timber_finish")
+shader_parameter/timber = ExtResource("7_planks_alb")
+shader_parameter/timber_relief = ExtResource("8_planks_nm")
+shader_parameter/tint = Color(0.91, 0.84, 0.72, 1)
+shader_parameter/scale_m = Vector2(0.65, 0.87)
+shader_parameter/depth = 0.22
+shader_parameter/rough = 0.92
+
+[sub_resource type="ShaderMaterial" id="Mat_sauna_bench"]
+shader = ExtResource("timber_finish")
+shader_parameter/timber = ExtResource("9_worn_alb")
+shader_parameter/timber_relief = ExtResource("10_worn_nm")
+shader_parameter/tint = Color(0.73, 0.68, 0.58, 1)
+shader_parameter/scale_m = Vector2(0.62, 0.86)
+shader_parameter/depth = 0.23
+shader_parameter/rough = 0.88
+
+[sub_resource type="ShaderMaterial" id="Mat_logs"]
+shader = ExtResource("timber_finish")
+shader_parameter/timber = ExtResource("11_logs_alb")
+shader_parameter/timber_relief = ExtResource("12_logs_nm")
+shader_parameter/tint = Color(0.82, 0.78, 0.71, 1)
+shader_parameter/scale_m = Vector2(0.41, 0.46)
+shader_parameter/depth = 0.29
+shader_parameter/rough = 0.92
+shader_parameter/near_floor = 0.59
+shader_parameter/grain_y = true
+
+[sub_resource type="ShaderMaterial" id="Mat_sauna_floor"]
+shader = ExtResource("timber_finish")
+shader_parameter/timber = ExtResource("7_planks_alb")
+shader_parameter/timber_relief = ExtResource("8_planks_nm")
+shader_parameter/bath_floor = true
+shader_parameter/tint = Color(0.73, 0.71, 0.65, 1)
+shader_parameter/scale_m = Vector2(0.54, 0.85)
+shader_parameter/depth = 0.24
+shader_parameter/rough = 0.87
+
+[sub_resource type="StandardMaterial3D" id="Mat_roof"]
+albedo_color = Color(0.95, 0.85, 0.74, 1)
+albedo_texture = ExtResource("13_roof_alb")
+roughness = 0.9
+normal_enabled = true
+normal_scale = 0.92
+normal_texture = ExtResource("14_roof_nm")
+uv1_scale = Vector3(0.6, 0.6, 0.6)
+uv1_triplanar = true
+
+[sub_resource type="ShaderMaterial" id="Mat_glass"]
+shader = ExtResource("frosted_finish")
+
+[sub_resource type="Gradient" id="SteamOverLife"]
+offsets = PackedFloat32Array(0, 0.09, 0.29, 0.59, 1)
+colors = PackedColorArray(1, 1, 1, 0, 1, 1, 1, 0.74, 1, 1, 1, 0.92, 1, 1, 1, 0.61, 1, 1, 1, 0)
+
+[sub_resource type="ShaderMaterial" id="Mat_steam"]
+shader = ExtResource("steam_volume")
+shader_parameter/vapor_color = Color(0.68, 0.668, 0.643, 1)
+shader_parameter/density = 0.123
+shader_parameter/ambient_air = 0.007
+
+[sub_resource type="SphereMesh" id="Mesh_steam"]
+radius = 0.5
+height = 1.0
+radial_segments = 8
+rings = 3
+material = SubResource("Mat_steam")
+
+[sub_resource type="BoxShape3D" id="Shape_steam"]
+size = Vector3(0.95, 0.95, 0.95)
+
+[sub_resource type="BoxShape3D" id="Shape_bench"]
+size = Vector3(2.12, 0.73, 0.68)
+
+[sub_resource type="BoxShape3D" id="Shape_wash"]
+size = Vector3(1.25, 2.2, 0.75)
+
+[sub_resource type="StandardMaterial3D" id="Mat_invisible"]
+transparency = 2
+alpha_scissor_threshold = 0.5
+albedo_color = Color(0, 0, 0, 0)
+
+[sub_resource type="BoxShape3D" id="Shape_SteamBenchBody"]
+size = Vector3(2.08, 0.6, 0.53)
+
+[sub_resource type="BoxShape3D" id="Shape_SideBenchBody"]
+size = Vector3(0.52, 0.56, 1.66)
+
+[sub_resource type="BoxShape3D" id="Shape_ChangingBenchBody"]
+size = Vector3(1, 0.52, 0.44)
+
+[sub_resource type="BoxShape3D" id="Shape_StoveBody"]
+size = Vector3(0.74, 0.88, 0.61)
+
+[sub_resource type="BoxShape3D" id="Shape_StoolBody"]
+size = Vector3(0.45, 0.91, 0.48)
+
+[node name="Sauna" type="Node3D"]
+
+[node name="Предбанник" type="Marker3D" parent="."]
+position = Vector3(0, 0.22, 1.4)
+rotation = Vector3(0, -0.6, 0)
+
+[node name="Floor" type="CSGBox3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.08, 0)
+use_collision = true
+size = Vector3(6.8, 0.16, 4.8)
+material = SubResource("Mat_sauna_floor")
+
+[node name="Ceiling" type="CSGBox3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.68, 0)
+use_collision = true
+size = Vector3(7.0, 0.18, 5.0)
+material = SubResource("Mat_sauna_wood")
+
+[node name="OuterRoof" type="CSGBox3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.9, 0)
+size = Vector3(7.3, 0.28, 5.3)
+material = SubResource("Mat_roof")
+
+[node name="WallBack" type="CSGBox3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.38, -2.35)
+use_collision = true
+size = Vector3(6.8, 2.7, 0.16)
+material = SubResource("Mat_logs")
+
+[node name="WallLeft" type="CSGBox3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3.35, 1.38, 0)
+use_collision = true
+size = Vector3(0.16, 2.7, 4.8)
+material = SubResource("Mat_logs")
+
+[node name="WallRight" type="CSGBox3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.35, 1.38, 0)
+use_collision = true
+size = Vector3(0.16, 2.7, 4.8)
+material = SubResource("Mat_logs")
+
+[node name="WallFrontL" type="CSGBox3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.1, 1.38, 2.35)
+use_collision = true
+size = Vector3(2.6, 2.7, 0.16)
+material = SubResource("Mat_logs")
+
+[node name="WallFrontR" type="CSGBox3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.1, 1.38, 2.35)
+use_collision = true
+size = Vector3(2.6, 2.7, 0.16)
+material = SubResource("Mat_logs")
+
+[node name="WallFrontTop" type="CSGBox3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.4, 2.35)
+use_collision = true
+size = Vector3(1.65, 0.6, 0.16)
+material = SubResource("Mat_logs")
+
+[node name="ExitDoor" type="CSGBox3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.15, 2.28)
+use_collision = true
+size = Vector3(1.52, 2.12, 0.08)
+material = SubResource("Mat_invisible")
+
+[node name="DoorFrameL" type="CSGBox3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.8, 1.15, 2.26)
+size = Vector3(0.1, 2.2, 0.18)
+material = SubResource("Mat_sauna_bench")
+
+[node name="DoorFrameR" type="CSGBox3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.8, 1.15, 2.26)
+size = Vector3(0.1, 2.2, 0.18)
+material = SubResource("Mat_sauna_bench")
+
+[node name="DoorFrameTop" type="CSGBox3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.22, 2.26)
+size = Vector3(1.72, 0.1, 0.18)
+material = SubResource("Mat_sauna_bench")
+
+[node name="Divider" type="CSGBox3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.3, 1.38, -1.28)
+use_collision = true
+size = Vector3(0.14, 2.7, 2.15)
+material = SubResource("Mat_logs")
+
+[node name="SteamParticles" type="CPUParticles3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.70, 1.10, -1.62)
+cast_shadow = 0
+amount = 21
+lifetime = 3.50
+preprocess = 3.55
+fixed_fps = 30
+mesh = SubResource("Mesh_steam")
+color_ramp = SubResource("SteamOverLife")
+emission_shape = 1
+emission_sphere_radius = 0.046
+direction = Vector3(-0.28, 1, 0.40)
+spread = 11.0
+gravity = Vector3(-0.036, 0.052, 0.082)
+initial_velocity_min = 0.23
+initial_velocity_max = 0.31
+scale_amount_min = 0.24
+scale_amount_max = 0.44
+
+[node name="SaunaScareSprite" type="Sprite3D" parent="."]
+script = ExtResource("chsp_script")
+face_camera = false
+animation = "tremble"
+animation_amount = 0.7
+visible = false
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.47, 1.45, -2.14)
+modulate = Color(0.05, 0.04, 0.07, 1)
+render_priority = -1
+texture_filter = 0
+texture = ExtResource("6_scare_tex")
+
+[node name="FrostedPane" type="CSGBox3D" parent="."]
+position = Vector3(2.35, 1.56, -2.06)
+size = Vector3(1.24, 1.31, 0.035)
+material = SubResource("Mat_glass")
+
+[node name="SteamInteract" type="StaticBody3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.78, 0.65, -1.12)
+collision_layer = 2
+collision_mask = 0
+script = ExtResource("1_sauna")
+action_kind = "steam"
+prompt_text = "Поддать пару"
+
+[node name="Col" type="CollisionShape3D" parent="SteamInteract"]
+shape = SubResource("Shape_steam")
+
+
+[node name="RelaxInteract" type="StaticBody3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.81, 0.92, -1.82)
+collision_layer = 2
+collision_mask = 0
+script = ExtResource("1_sauna")
+action_kind = "relax"
+prompt_text = "Попариться"
+hold_duration = 1.6
+
+[node name="Col" type="CollisionShape3D" parent="RelaxInteract"]
+shape = SubResource("Shape_bench")
+
+
+[node name="UndressInteract" type="StaticBody3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.08, 0.80, 1.89)
+collision_layer = 2
+collision_mask = 0
+script = ExtResource("1_sauna")
+action_kind = "undress"
+prompt_text = "Раздеться"
+
+[node name="Col" type="CollisionShape3D" parent="UndressInteract"]
+shape = SubResource("Shape_steam")
+
+
+[node name="WashInteract" type="StaticBody3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.52, 1.25, -1.73)
+collision_layer = 2
+collision_mask = 0
+script = ExtResource("1_sauna")
+action_kind = "wash"
+prompt_text = "Намылиться и смыть"
+hold_duration = 1.6
+
+
+[node name="Col" type="CollisionShape3D" parent="WashInteract"]
+shape = SubResource("Shape_wash")
+
+
+[node name="Interior" type="Node3D" parent="."]
+script = ExtResource("homemade_trim")
+
+[node name="EntrySill" type="CSGBox3D" parent="Interior"]
+position = Vector3(0, 0.155, 2.223)
+size = Vector3(1.53, 0.056, 0.27)
+material = SubResource("Mat_sauna_bench")
+
+[node name="InteriorDoor" parent="Interior" instance=ExtResource("a_door")]
+position = Vector3(0, 0.155, 2.283)
+rotation = Vector3(0, 3.14159, 0)
+scale = Vector3(1.45, 0.947, 0.72)
+script = ExtResource("fixture_finish")
+shade = Color(0.76, 0.66, 0.51, 1)
+psx_door_detail = 2
+
+[node name="RearHeader" type="CSGBox3D" parent="Interior"]
+position = Vector3(0, 2.55, -0.18)
+size = Vector3(0.12, 0.12, 4.26)
+material = SubResource("Mat_sauna_bench")
+
+[node name="SteamBench" type="Node3D" parent="Interior"]
+position = Vector3(-1.81, 0.16, -1.927)
+script = ExtResource("artisan_bench")
+
+[node name="SteamBenchBody" type="StaticBody3D" parent="Interior"]
+position = Vector3(-1.81, 0.46, -1.927)
+
+[node name="Col" type="CollisionShape3D" parent="Interior/SteamBenchBody"]
+shape = SubResource("Shape_SteamBenchBody")
+
+[node name="SideBench" type="Node3D" parent="Interior"]
+position = Vector3(-2.96, 0.16, -0.29)
+rotation = Vector3(0, 1.5708, 0)
+script = ExtResource("artisan_bench")
+wide = false
+
+[node name="SideBenchBody" type="StaticBody3D" parent="Interior"]
+position = Vector3(-2.96, 0.44, -0.29)
+
+[node name="Col" type="CollisionShape3D" parent="Interior/SideBenchBody"]
+shape = SubResource("Shape_SideBenchBody")
+
+[node name="ChangingBench" parent="Interior" instance=ExtResource("a_bench")]
+position = Vector3(-1.88, 0.16, 1.925)
+rotation = Vector3(0, 3.14159, 0)
+scale = Vector3(0.89, 0.94, 0.93)
+
+[node name="ChangingBenchBody" type="StaticBody3D" parent="Interior"]
+position = Vector3(-1.88, 0.42, 1.925)
+
+[node name="Col" type="CollisionShape3D" parent="Interior/ChangingBenchBody"]
+shape = SubResource("Shape_ChangingBenchBody")
+
+[node name="ChangingPegRail" type="CSGBox3D" parent="Interior"]
+position = Vector3(-1.92, 1.57, 2.243)
+size = Vector3(0.93, 0.09, 0.063)
+material = SubResource("Mat_sauna_bench")
+
+[node name="PegLeft" type="CSGCylinder3D" parent="Interior/ChangingPegRail"]
+position = Vector3(-0.29, 0, -0.059)
+rotation = Vector3(-1.4137, 0, 0)
+radius = 0.019
+height = 0.083
+sides = 8
+material = SubResource("Mat_sauna_wood")
+
+[node name="PegMiddle" type="CSGCylinder3D" parent="Interior/ChangingPegRail"]
+position = Vector3(0, 0, -0.059)
+rotation = Vector3(-1.4137, 0, 0)
+radius = 0.019
+height = 0.083
+sides = 8
+material = SubResource("Mat_sauna_wood")
+
+[node name="PegRight" type="CSGCylinder3D" parent="Interior/ChangingPegRail"]
+position = Vector3(0.29, 0, -0.059)
+rotation = Vector3(-1.4137, 0, 0)
+radius = 0.019
+height = 0.083
+sides = 8
+material = SubResource("Mat_sauna_wood")
+
+[node name="FoldedTowels" parent="Interior" instance=ExtResource("a_towels")]
+position = Vector3(-2.08, 0.672, 1.89)
+rotation = Vector3(0, 0.16, 0)
+scale = Vector3(0.84, 0.84, 0.84)
+
+[node name="EntryLantern" parent="Interior" instance=ExtResource("a_lantern")]
+position = Vector3(-1.61, 0.672, 1.94)
+rotation = Vector3(0, 0.24, 0)
+scale = Vector3(0.90, 0.90, 0.90)
+
+[node name="DryFloorGrate" parent="Interior" instance=ExtResource("a_pallet")]
+position = Vector3(-0.4, 0.16, 1.27)
+rotation = Vector3(0, 0.045, 0)
+scale = Vector3(0.234, 0.072, 0.22)
+
+[node name="Vent" parent="Interior" instance=ExtResource("a_vent")]
+position = Vector3(-2.48, 2.123, -2.23)
+rotation = Vector3(0, 0, 0)
+scale = Vector3(0.37, 0.21, 0.85)
+
+[node name="Clock" parent="Interior" instance=ExtResource("a_clock")]
+position = Vector3(-1.33, 1.81, -2.225)
+rotation = Vector3(0, 0, 0)
+scale = Vector3(0.88, 0.88, 0.88)
+
+[node name="WashDoorHeader" type="CSGBox3D" parent="Interior"]
+position = Vector3(1.3, 2.42, 0.715)
+size = Vector3(0.16, 0.3, 1.91)
+material = SubResource("Mat_sauna_bench")
+
+[node name="WashDoorJamb" type="CSGBox3D" parent="Interior"]
+position = Vector3(1.3, 1.28, 1.855)
+size = Vector3(0.16, 2.24, 0.14)
+material = SubResource("Mat_sauna_bench")
+use_collision = true
+
+[node name="WashReturn" type="CSGBox3D" parent="Interior"]
+position = Vector3(1.3, 1.38, 2.10)
+size = Vector3(0.16, 2.52, 0.43)
+material = SubResource("Mat_logs")
+use_collision = true
+
+[node name="WetTile0" parent="Interior" instance=ExtResource("a_wash_surface")]
+position = Vector3(2.307, 0.164, -1.11)
+rotation = Vector3(0, 0, 0)
+scale = Vector3(1, 1, 1.11)
+
+[node name="WetTile1" parent="Interior" instance=ExtResource("a_wash_surface")]
+position = Vector3(2.307, 0.164, 1.11)
+rotation = Vector3(0, 3.14159, 0)
+scale = Vector3(1, 1, 1.11)
+
+[node name="ShowerRiser" parent="Interior" instance=ExtResource("a_shower")]
+script = ExtResource("shower_finish")
+position = Vector3(3.035, 0.165, -1.22)
+rotation = Vector3(0, -1.5708, 0)
+scale = Vector3(1.015, 0.884, 0.8)
+
+[node name="WashWallRear" parent="Interior" instance=ExtResource("a_wash_wall")]
+position = Vector3(2.3, 0.17, -2.245)
+rotation = Vector3(0, 0, 0)
+scale = Vector3(0.99, 0.947, 1)
+
+[node name="WashWallFront" parent="Interior" instance=ExtResource("a_wash_wall")]
+position = Vector3(3.232, 0.17, 0.983)
+rotation = Vector3(0, -1.5708, 0)
+scale = Vector3(1.215, 0.947, 1)
+
+[node name="WashDividerTiles" parent="Interior" instance=ExtResource("a_wash_wall")]
+position = Vector3(1.376, 0.17, -1.25)
+rotation = Vector3(0, 1.5708, 0)
+scale = Vector3(0.99, 0.947, 1)
+
+[node name="WashDrain" parent="Interior" instance=ExtResource("a_drain")]
+position = Vector3(2.42, 0.166, -0.91)
+rotation = Vector3(0, 0, 0)
+scale = Vector3(0.67, 1, 0.67)
+
+[node name="SteamDrain" parent="Interior" instance=ExtResource("a_drain")]
+position = Vector3(-0.3, 0.162, -0.04)
+rotation = Vector3(0, 1.5708, 0)
+scale = Vector3(0.53, 1, 0.53)
+
+[node name="WetLamp" parent="Interior" instance=ExtResource("a_tube_light")]
+position = Vector3(2.51, 2.462, -0.65)
+rotation = Vector3(0, 0, 0)
+scale = Vector3(1, 1, 0.8)
+
+[node name="WindowSill" type="CSGBox3D" parent="Interior"]
+position = Vector3(2.35, 0.88, -2.09)
+size = Vector3(1.34, 0.07, 0.15)
+material = SubResource("Mat_sauna_bench")
+
+[node name="WindowJamb171" type="CSGBox3D" parent="Interior"]
+position = Vector3(1.718, 1.565, -2.08)
+size = Vector3(0.052, 1.35, 0.102)
+material = SubResource("Mat_sauna_bench")
+
+[node name="WindowJamb298" type="CSGBox3D" parent="Interior"]
+position = Vector3(2.982, 1.565, -2.08)
+size = Vector3(0.052, 1.35, 0.102)
+material = SubResource("Mat_sauna_bench")
+
+[node name="WindowHeader" type="CSGBox3D" parent="Interior"]
+position = Vector3(2.35, 2.238, -2.08)
+size = Vector3(1.34, 0.055, 0.102)
+material = SubResource("Mat_sauna_bench")
+
+[node name="Soap" parent="Interior" instance=ExtResource("a_soap")]
+position = Vector3(2.1, 0.916, -2.06)
+rotation = Vector3(0, 0.2, 0)
+scale = Vector3(0.36, 0.18, 0.285)
+
+[node name="Stove" parent="Interior" instance=ExtResource("a_stove")]
+position = Vector3(0.685, 0.16, -1.76)
+rotation = Vector3(0, 0, 0)
+scale = Vector3(1.16, 1.105, 1.0)
+script = ExtResource("stove_cast")
+
+[node name="StoveBody" type="StaticBody3D" parent="Interior"]
+position = Vector3(0.685, 0.6, -1.76)
+
+[node name="Col" type="CollisionShape3D" parent="Interior/StoveBody"]
+shape = SubResource("Shape_StoveBody")
+
+[node name="StoveBackplate" type="CSGBox3D" parent="Interior"]
+position = Vector3(0.69, 0.97, -2.24)
+size = Vector3(1.04, 1.61, 0.06)
+material = ExtResource("heater_iron")
+
+[node name="BucketStool" parent="Interior" instance=ExtResource("a_stool")]
+position = Vector3(0.76, 0.16, -0.62)
+rotation = Vector3(0, 0.22, 0)
+
+[node name="StoolBody" type="StaticBody3D" parent="Interior"]
+position = Vector3(0.76, 0.615, -0.62)
+
+[node name="Col" type="CollisionShape3D" parent="Interior/StoolBody"]
+shape = SubResource("Shape_StoolBody")
+
+[node name="WoodenBucket" parent="Interior" instance=ExtResource("a_bucket")]
+position = Vector3(0.76, 0.567, -0.65)
+rotation = Vector3(0, -0.22, 0)
+scale = Vector3(0.83, 0.83, 0.83)
+
+[node name="BirchLadle" parent="Interior" instance=ExtResource("a_ladle")]
+position = Vector3(0.748, 0.606, -0.27)
+rotation = Vector3(1.06, 0.12, 0)
+scale = Vector3(0.84, 0.84, 0.84)
+
+[node name="StoveFuel" parent="Interior" instance=ExtResource("a_firewood")]
+position = Vector3(-0.12, 0.156, -2.04)
+rotation = Vector3(0, -0.18, 0)
+scale = Vector3(0.66, 0.66, 0.73)
+
+[node name="SteamPendant" parent="Interior" instance=ExtResource("a_pendant")]
+position = Vector3(-1.14, 1.955, -0.95)
+rotation = Vector3(0, 0, 0)
+scale = Vector3(0.62, 0.88, 0.62)
+
+[node name="EntryAmber" type="OmniLight3D" parent="Interior"]
+position = Vector3(-1.45, 0.905, 1.84)
+light_color = Color(1, 0.73, 0.53, 1)
+light_energy = 0.93
+omni_range = 3.8
+shadow_enabled = true
+
+[node name="SteamAmber" type="SpotLight3D" parent="Interior"]
+position = Vector3(-1.14, 1.91, -0.95)
+light_color = Color(1, 0.83, 0.67, 1)
+light_energy = 2.56
+shadow_enabled = true
+rotation = Vector3(-0.567677, -1.213347, 0)
+spot_range = 4.35
+spot_angle = 55.0
+spot_angle_attenuation = 0.64
+spot_attenuation = 1.24
+light_specular = 0.63
+shadow_bias = 0.045
+shadow_blur = 1.45
+light_size = 0.14
+
+
+[node name="StoveEmber" type="SpotLight3D" parent="Interior"]
+position = Vector3(0.69,0.59,-1.37)
+light_color = Color(1, 0.58, 0.30, 1)
+light_energy = 1.24
+shadow_enabled = false
+rotation = Vector3(-0.45, 3.14, 0)
+spot_range = 2.65
+spot_angle = 51.0
+spot_angle_attenuation = 0.72
+spot_attenuation = 1.4
+light_specular = 0.63
+
+[node name="WashGrey" type="SpotLight3D" parent="Interior"]
+position = Vector3(2.57, 2.37, -0.76)
+light_color = Color(0.74, 0.82, 0.88, 1)
+light_energy = 1.34
+spot_range = 3.2
+spot_angle = 54.0
+rotation = Vector3(-1.444923, 0.811034, 0)
+shadow_enabled = true
+shadow_blur = 1.45
+light_specular = 0.66
+spot_attenuation = 1.40
+light_size = 0.16
+
+
+[node name="SteamWoodBounce" type="OmniLight3D" parent="Interior"]
+position = Vector3(0.12, 1.12, -0.56)
+light_color = Color(0.86, 0.75, 0.63, 1)
+light_energy = 0.27
+omni_range = 2.36
+omni_attenuation = 1.38
+light_volumetric_fog_energy = 0.0
+light_specular = 0.08
+

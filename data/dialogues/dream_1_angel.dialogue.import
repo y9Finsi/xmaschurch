@@ -1,0 +1,16 @@
+[remap]
+
+importer="dialogue_manager"
+importer_version=18
+type="Resource"
+uid="uid://cb478vducnbxu"
+path="res://.godot/imported/dream_1_angel.dialogue-f011154b7e0c3b9ad6135659ae8df931.tres"
+
+[deps]
+
+source_file="res://data/dialogues/dream_1_angel.dialogue"
+dest_files=["res://.godot/imported/dream_1_angel.dialogue-f011154b7e0c3b9ad6135659ae8df931.tres"]
+
+[params]
+
+defaults=true

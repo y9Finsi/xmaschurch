@@ -1,0 +1,9 @@
+node,kind,texture,states
+QAExtraScene/AngelInteract/AngelSprite,Sprite3D,res://assets/characters/angel/angel.png,dream_2
+QAExtraScene/AngelSprite,Sprite3D,res://assets/characters/angel/angel.png,dream_3
+QAExtraScene/SnowParticles,GPUParticles3D,,dream_1
+Мир/Двор/Баня/SteamParticles,CPUParticles3D,,Superhero_Male_FullBody | day0_1 | day1_0 | day1_1 | day1_2 | day2_0 | day2_1 | day2_2 | day3_0 | day3_1 | day3_2 | dream_1 | dream_2 | dream_3
+Мир/Двор/Сруб/Крыльцо/Вывеска/Надпись,Label3D,,Superhero_Male_FullBody | day0_1 | day1_0 | day1_1 | day1_2 | day2_0 | day2_1 | day2_2 | day3_0 | day3_1 | day3_2 | dream_1 | dream_2 | dream_3
+Мир/Двор/Сруб/Крыльцо/Дым,CPUParticles3D,,Superhero_Male_FullBody | day0_1 | day1_0 | day1_1 | day1_2 | day2_0 | day2_1 | day2_2 | day3_0 | day3_1 | day3_2 | dream_1 | dream_2 | dream_3
+Мир/Дни/День 0/Начальная сцена/ColdStartSnow,GPUParticles3D,,day0_1
+Мир/Окружение/Снег,GPUParticles3D,,Superhero_Male_FullBody | day0_1 | day1_0 | day1_1 | day1_2 | day2_0 | day2_1 | day2_2 | day3_0 | day3_1 | day3_2 | dream_1 | dream_2 | dream_3

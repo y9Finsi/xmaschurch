@@ -1,0 +1,135 @@
+[gd_scene format=3]
+
+[ext_resource type="Material" path="res://assets/materials/panelka_pack/wood_leaf.tres" id="panelka_wood_leaf"]
+
+[ext_resource type="Script" path="res://scenes/dreams/dream_1/entry_locked_door.gd" id="weather"]
+
+[ext_resource type="Shader" path="res://scenes/dreams/dream_1/handcrafted_finish.gdshader" id="hand_finish"]
+[ext_resource type="Texture2D" path="res://assets/textures/finish_library/wood.png" id="finish_wood"]
+[ext_resource type="Texture2D" path="res://assets/textures/final_world/rectory_wood_n.png" id="finish_n_rectory_wood"]
+[ext_resource type="Texture2D" path="res://assets/textures/finish_library/bronze.png" id="finish_bronze"]
+[ext_resource type="Texture2D" path="res://assets/textures/final_world/bronze_n.png" id="finish_n_bronze"]
+
+[sub_resource type="ShaderMaterial" id="Frame"]
+shader = ExtResource("hand_finish")
+shader_parameter/finish_tex = ExtResource("finish_wood")
+shader_parameter/relief_tex = ExtResource("finish_n_rectory_wood")
+shader_parameter/base_tone = Color(0.153,0.127,0.101,1)
+shader_parameter/tiling = Vector2(3, 3)
+shader_parameter/grain = 0.89
+shader_parameter/relief = 0.125
+shader_parameter/matte = 0.91
+shader_parameter/metal = 0
+
+[sub_resource type="ShaderMaterial" id="Rim"]
+shader = ExtResource("hand_finish")
+shader_parameter/finish_tex = ExtResource("finish_wood")
+shader_parameter/relief_tex = ExtResource("finish_n_rectory_wood")
+shader_parameter/base_tone = Color(0.246,0.197,0.151,1)
+shader_parameter/tiling = Vector2(2.9, 2.9)
+shader_parameter/grain = 0.89
+shader_parameter/relief = 0.1
+shader_parameter/matte = 0.88
+shader_parameter/metal = 0
+
+[sub_resource type="ShaderMaterial" id="Hardware"]
+shader = ExtResource("hand_finish")
+shader_parameter/finish_tex = ExtResource("finish_bronze")
+shader_parameter/relief_tex = ExtResource("finish_n_bronze")
+shader_parameter/base_tone = Color(0.44,0.37,0.26,1)
+shader_parameter/tiling = Vector2(4.1, 4.1)
+shader_parameter/grain = 0.89
+shader_parameter/relief = 0.09
+shader_parameter/matte = 0.72
+shader_parameter/metal = 0.28
+
+[sub_resource type="BoxMesh" id="Jamb"]
+size = Vector3(0.048,2.12,0.094)
+material = SubResource("Frame")
+
+[sub_resource type="BoxMesh" id="Lintel"]
+size = Vector3(0.976,0.052,0.094)
+material = SubResource("Frame")
+
+[sub_resource type="BoxMesh" id="Leaf"]
+size = Vector3(0.865,2.024,0.042)
+material = ExtResource("panelka_wood_leaf")
+
+[sub_resource type="BoxMesh" id="Rail"]
+size = Vector3(0.779,0.035,0.024)
+material = SubResource("Rim")
+
+[sub_resource type="BoxMesh" id="Plate"]
+size = Vector3(0.061,0.201,0.016)
+material = SubResource("Rim")
+
+[sub_resource type="BoxMesh" id="Pull"]
+size = Vector3(0.092,0.031,0.043)
+material = SubResource("Hardware")
+
+[sub_resource type="BoxMesh" id="Key"]
+size = Vector3(0.016,0.020,0.009)
+material = SubResource("Frame")
+
+[sub_resource type="BoxMesh" id="NumberBacking"]
+size = Vector3(0.134,0.087,0.010)
+material = SubResource("Rim")
+
+[sub_resource type="CylinderMesh" id="Peephole"]
+top_radius = 0.012
+bottom_radius = 0.012
+height = 0.013
+radial_segments = 8
+material = SubResource("Hardware")
+
+[sub_resource type="BoxShape3D" id="LockedDoorSolid"]
+size = Vector3(0.92,2.06,0.06)
+
+[node name="LockedDoor" type="StaticBody3D"]
+script = ExtResource("weather")
+
+[node name="Collision" type="CollisionShape3D" parent="."]
+position = Vector3(0,1.03,0.039)
+shape = SubResource("LockedDoorSolid")
+
+[node name="Left" type="MeshInstance3D" parent="."]
+position = Vector3(-0.462,1.062,0.035)
+mesh = SubResource("Jamb")
+
+[node name="Right" type="MeshInstance3D" parent="."]
+position = Vector3(0.462,1.062,0.035)
+mesh = SubResource("Jamb")
+
+[node name="Lintel" type="MeshInstance3D" parent="."]
+position = Vector3(0,2.101,0.035)
+mesh = SubResource("Lintel")
+
+[node name="Leaf" type="MeshInstance3D" parent="."]
+position = Vector3(0,1.04,0.031)
+mesh = SubResource("Leaf")
+
+[node name="KickRail" type="MeshInstance3D" parent="."]
+position = Vector3(0,0.16,0.054)
+mesh = SubResource("Rail")
+
+[node name="Plate" type="MeshInstance3D" parent="."]
+position = Vector3(0.333,0.998,0.064)
+mesh = SubResource("Plate")
+
+[node name="Pull" type="MeshInstance3D" parent="."]
+position = Vector3(0.301,1.017,0.082)
+mesh = SubResource("Pull")
+
+[node name="Keyhole" type="MeshInstance3D" parent="."]
+position = Vector3(0.334,0.954,0.076)
+mesh = SubResource("Key")
+
+[node name="Peephole" type="MeshInstance3D" parent="."]
+position = Vector3(0,1.44,0.067)
+rotation = Vector3(1.570796,0,0)
+mesh = SubResource("Peephole")
+
+[node name="NumberBacking" type="MeshInstance3D" parent="."]
+position = Vector3(0,1.57,0.075)
+mesh = SubResource("NumberBacking")
+

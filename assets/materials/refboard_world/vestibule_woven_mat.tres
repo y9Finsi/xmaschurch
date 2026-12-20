@@ -1,0 +1,18 @@
+[gd_resource type="StandardMaterial3D" format=3]
+
+[ext_resource type="Texture2D" path="res://assets/textures/refboard_world/vestibule_woven_mat_color.png" id="cloth"]
+[ext_resource type="Texture2D" path="res://assets/textures/refboard_world/vestibule_woven_mat_n.png" id="fiber"]
+
+[resource]
+resource_name = "Church vestibule — salt-worn woven doormat"
+albedo_texture = ExtResource("cloth")
+albedo_color = Color(0.62, 0.60, 0.57, 1)
+roughness = 0.96
+metallic_specular = 0.18
+normal_enabled = true
+normal_scale = 0.33
+normal_texture = ExtResource("fiber")
+uv1_scale = Vector3(2.35, 2.35, 2.35)
+uv1_triplanar = true
+uv1_world_triplanar = true
+texture_filter = 3

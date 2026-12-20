@@ -1,0 +1,102 @@
+[gd_resource type="Resource" script_class="ConfessionData" format=3]
+
+[ext_resource type="Resource" path="res://data/dialogues/day1_04_woman.dialogue" id="1_g1f1t"]
+[ext_resource type="Script" path="res://scripts/confession_data.gd" id="2_jxbxb"]
+[ext_resource type="Texture2D" path="res://assets/characters/parishioners/day1_04_woman/base.png" id="3_h0nl2"]
+
+[resource]
+script = ExtResource("2_jxbxb")
+id = "day1_04_woman"
+penitent_name = "Женщина с варежкой"
+day = 1
+order = 4
+silhouette_texture = ExtResource("3_h0nl2")
+dialogue = ExtResource("1_g1f1t")
+height = 1.68
+greet_lines = Array[String](["Благослови, отче."])
+listen_lines = Array[Dictionary]([{
+"pause_after": 1.9,
+"text": "Я мужа жду. Каждый вечер жду."
+}, {
+"pause_after": 1.9,
+"text": "Он на промысле. Обещал к празднику вернуться."
+}, {
+"pause_after": 2.0,
+"text": "Ёлку нарядила. Одну. Без него."
+}, {
+"pause_after": 2.2,
+"text": "Стою у окна с его варежкой. Одной. Вторую он где-то потерял."
+}, {
+"pause_after": 2.4,
+"text": "А сегодня утром смотрю — вторая варежка на столе лежит. Рядом с ёлкой."
+}, {
+"pause_after": 2.0,
+"text": "Я её не клала, отче. Я бы помнила."
+}])
+question_after_line = 4
+question_options = Array[Dictionary]([{
+"answer_lines": Array[Dictionary]([{
+"pause_after": 1.6,
+"text": "Он был в них, когда уходил. Одна на руке, вторая в кармане."
+}, {
+"pause_after": 1.6,
+"text": "Значит, вернулся? Почему же не зашёл?"
+}]),
+"faith_delta": 1,
+"player_line": "Ты уверена, что это его варежка?",
+"temptation_delta": 0
+}, {
+"answer_lines": Array[Dictionary]([{
+"pause_after": 1.6,
+"text": "Страх. И радость. Господи, прости — радость."
+}, {
+"pause_after": 1.6,
+"text": "Будто он рядом. Будто стоит за спиной."
+}]),
+"faith_delta": 1,
+"player_line": "Что ты чувствуешь, когда смотришь на неё?",
+"temptation_delta": 0
+}, {
+"player_line": "Постойте. На дальней скамье кто-то есть.",
+"interrupt": true,
+"answer_lines": [{"text": "Нет, отче. Я одна пришла.", "pause_after": 2.0}]
+}])
+verdicts = Array[Dictionary]([{
+"faith_delta": 1,
+"id": "forgive",
+"label": "Будем молиться о его возвращении.",
+"requires_blessing": true,
+"response_lines": Array[Dictionary]([{
+"pause_after": 1.5,
+"text": "Спасибо, отче. Я дождусь его."
+}, {
+"pause_after": 1.5,
+"text": "Ведь обещал к празднику."
+}]),
+"temptation_delta": 0,
+"verdict_key": "forgiven"
+}, {
+"faith_delta": 0,
+"id": "condemn",
+"label": "Попроси соседей побыть с тобой сегодня.",
+"requires_blessing": true,
+"response_lines": Array[Dictionary]([{
+"pause_after": 1.5,
+"text": "У них у всех свои семьи."
+}, {
+"pause_after": 1.5,
+"text": "Хотя… сестра через дорогу живёт."
+}]),
+"temptation_delta": 0,
+"verdict_key": "company"
+}])
+pause_events = Array[Dictionary]([{
+"after_line": 4,
+"delay": 0.0,
+"type": "figure_bench",
+"when": "listen"
+}, {
+"delay": 0.0,
+"type": "mitten",
+"when": "pause"
+}])

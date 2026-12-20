@@ -1,0 +1,17 @@
+[gd_scene load_steps=4 format=3]
+
+[ext_resource type="PackedScene" path="res://assets/models/psx_chapel/glb/pew.glb" id="1"]
+
+[ext_resource type="Script" path="res://assets/materials/close_finishes/wood_finish.gd" id="finish"]
+
+[sub_resource type="BoxShape3D" id="box0"]
+size = Vector3(1.5900, 1.1000, 0.7250)
+
+[node name="pew" instance=ExtResource("1")]
+script = ExtResource("finish")
+
+[node name="Collision" type="StaticBody3D" parent="pew"]
+
+[node name="Box" type="CollisionShape3D" parent="pew/Collision"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.0000, 0.5500, -0.1475)
+shape = SubResource("box0")

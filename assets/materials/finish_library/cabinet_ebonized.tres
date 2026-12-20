@@ -1,0 +1,20 @@
+[gd_resource type="ShaderMaterial" format=3]
+
+[ext_resource type="Shader" path="res://assets/materials/finish_library/metric_finish_relief.gdshader" id="1_projection"]
+[ext_resource type="Texture2D" path="res://assets/textures/finish_library/wood.png" id="2_finish"]
+
+[ext_resource type="Texture2D" path="res://assets/textures/final_world/dark_wood_n.png" id="3_relief"]
+
+[resource]
+resource_name = "cabinet_ebonized"
+shader = ExtResource("1_projection")
+shader_parameter/finish_map = ExtResource("2_finish")
+shader_parameter/relief_map = ExtResource("3_relief")
+shader_parameter/relief_strength = 0.12
+shader_parameter/tint = Color(0.52, 0.56, 0.6, 1)
+shader_parameter/repeats_per_metre = Vector2(1.04, 1.35)
+shader_parameter/finish_metallic = 0
+shader_parameter/finish_specular = 0.27
+shader_parameter/wood_grain = true
+shader_parameter/grain_axis = 0
+shader_parameter/varied_instances = true

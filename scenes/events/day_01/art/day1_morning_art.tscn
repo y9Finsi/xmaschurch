@@ -1,0 +1,118 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scenes/events/day_01/art/day1_morning_art.gd" id="1"]
+[ext_resource type="PackedScene" path="res://scenes/characters/cook/cook_3d.tscn" id="2"]
+[ext_resource type="PackedScene" path="res://assets/world_rework_art/final_rooms/pot.glb" id="4"]
+[ext_resource type="AudioStream" path="res://assets/audio/foley_b/stove_bed.ogg" id="5"]
+[ext_resource type="Texture2D" path="res://assets/textures/characters/cook/cook_rear_albedo.png" id="6"]
+[ext_resource type="Shader" path="res://scenes/events/day_01/art/cook_rear.gdshader" id="7"]
+
+[ext_resource type="PackedScene" path="res://scenes/props/wooden_chair.tscn" id="8"]
+
+[sub_resource type="ShaderMaterial" id="rear_material"]
+shader = ExtResource("7")
+shader_parameter/art = ExtResource("6")
+
+[node name="MorningArt" type="Node3D"]
+script = ExtResource("1")
+
+[node name="Threshold" type="Marker3D" parent="."]
+position = Vector3(9.48, 0.02, 0)
+
+[node name="SeatEye" type="Marker3D" parent="."]
+position = Vector3(12.14, 1.235, 2.475)
+
+[node name="Stand" type="Marker3D" parent="."]
+position = Vector3(11.37, 0.025, 2.45)
+
+[node name="Chair" type="Marker3D" parent="."]
+position = Vector3(12.14, 0.57, 2.49)
+
+[node name="Breakfast" type="Node3D" parent="."]
+position = Vector3(12.14, 0.832, 1.89)
+
+[node name="FoodLook" type="Marker3D" parent="Breakfast"]
+position = Vector3(0, 0.026, 0.04)
+
+[node name="Schedule" type="Marker3D" parent="."]
+position = Vector3(6.835, 0.790, -7.265)
+rotation = Vector3(0, 1.5708, 0)
+
+[node name="ScheduleGlow" type="OmniLight3D" parent="."]
+position = Vector3(6.52, 1.183, -7.151)
+light_color = Color(1, 0.78, 0.56, 1)
+light_energy = 0.29
+omni_range = 1.75
+omni_attenuation = 1.2
+light_volumetric_fog_energy = 0.0
+
+[node name="Pot" parent="." instance=ExtResource("4")]
+position = Vector3(13.749, 0.917, -2.295)
+scale = Vector3(0.88, 0.88, 0.88)
+rotation = Vector3(0, -0.19, 0)
+
+[node name="SidePot" parent="." instance=ExtResource("4")]
+position = Vector3(13.925, 0.917, -2.49)
+scale = Vector3(0.52, 0.51, 0.52)
+rotation = Vector3(0, -0.95, 0)
+
+[node name="CookKey" type="OmniLight3D" parent="."]
+position = Vector3(12.78, 2.02, -1.34)
+light_color = Color(1, 0.81, 0.60, 1)
+light_energy = 0.58
+omni_range = 2.75
+omni_attenuation = 1.48
+light_volumetric_fog_energy = 0.0
+
+[node name="PlateBounce" type="OmniLight3D" parent="."]
+position = Vector3(12.32, 1.49, 1.43)
+light_color = Color(1, 0.846, 0.67, 1)
+light_energy = 0.32
+omni_range = 1.42
+omni_attenuation = 1.65
+light_volumetric_fog_energy = 0.0
+
+[node name="Simmer" type="AudioStreamPlayer3D" parent="."]
+position = Vector3(13.75, 1.06, -2.295)
+stream = ExtResource("5")
+volume_db = -16.0
+unit_size = 2.1
+max_distance = 6.5
+
+[node name="Cook" type="Node3D" parent="."]
+scale = Vector3(1.13, 1.13, 1.13)
+position = Vector3(13.33, 0.02, -1.79)
+rotation = Vector3(0, 2.49, 0)
+
+[node name="Rear" type="Node3D" parent="Cook"]
+
+[node name="Sprite" type="Sprite3D" parent="Cook/Rear"]
+position = Vector3(0, 0.804, 0)
+rotation = Vector3(0, 3.14159265, 0)
+material_override = SubResource("rear_material")
+cast_shadow = 0
+texture = ExtResource("6")
+pixel_size = 0.001754
+
+[node name="Portrait" parent="Cook" instance=ExtResource("2")]
+visible = false
+greeting_interval = 0.0
+
+[node name="CookTableSeat" type="Marker3D" parent="."]
+position = Vector3(12.34, -0.40, 1.14)
+
+[node name="CookTableChair" parent="." instance=ExtResource("8")]
+position = Vector3(12.34, 0.02, 1.14)
+rotation = Vector3(0, 3.14159, 0)
+
+[node name="CookExit01" type="Marker3D" parent="."]
+position = Vector3(11.28, 0.02, -0.94)
+
+[node name="CookExit02" type="Marker3D" parent="."]
+position = Vector3(9.67, 0.02, 0.02)
+
+[node name="CookExit03" type="Marker3D" parent="."]
+position = Vector3(8.49, -0.01, 0.02)
+
+[node name="CookExit04" type="Marker3D" parent="."]
+position = Vector3(8.23, -0.01, -1.28)

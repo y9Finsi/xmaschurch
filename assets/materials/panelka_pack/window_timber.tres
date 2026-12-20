@@ -1,0 +1,18 @@
+[gd_resource type="ShaderMaterial" format=3]
+
+[ext_resource type="Shader" path="res://scenes/dreams/dream_1/panelka_surface.gdshader" id="surface"]
+[ext_resource type="Texture2D" path="res://assets/textures/panelka_pack/wood_color.png" id="color"]
+[ext_resource type="Texture2D" path="res://assets/textures/panelka_pack/wood_n.png" id="normal"]
+
+[resource]
+shader = ExtResource("surface")
+shader_parameter/photo = ExtResource("color")
+shader_parameter/photo_normal = ExtResource("normal")
+shader_parameter/use_photo_roughness = false
+shader_parameter/roughness_base = 0.88
+shader_parameter/roughness_span = 0.0
+shader_parameter/normal_depth = 0.38
+shader_parameter/source_saturation = 0.55
+shader_parameter/repeat_per_metre = Vector2(1.1, 0.55)
+shader_parameter/color_multiplier = Vector3(0.59, 0.53, 0.48)
+shader_parameter/tint_instance = false

@@ -1,0 +1,281 @@
+{
+  "dark_wood": {
+    "license": "CC0-1.0",
+    "asset": "https://polyhaven.com/a/dark_wood",
+    "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/dark_wood/dark_wood_nor_gl_1k.jpg",
+    "file": "dark_wood_nor_gl_1k.jpg",
+    "upstream_md5": "ca74ffa4c1b7ff5afe7316bbfa87f9a0",
+    "input_sha256": "c42541f1bda0a14b39f120c24407eeba699af8ac85b371c7cef98ffd7d7b13bf",
+    "px": 256,
+    "sha256": "e8dd57c25efd5ecb509b269bfa97b06948fd4de54822b73703220110e607ab47"
+  },
+  "rusty_iron": {
+    "license": "CC0-1.0",
+    "asset": "https://polyhaven.com/a/rusty_iron",
+    "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/rusty_iron/rusty_iron_nor_gl_1k.jpg",
+    "file": "rusty_iron_nor_gl_1k.jpg",
+    "upstream_md5": "a6608698b04be002a52bf0dc75b97aaa",
+    "input_sha256": "7e578fca0f1c281c9d19ee9d77ce85698e7443d04912645728f108aa0aff31c1",
+    "px": 128,
+    "sha256": "44f26dd9fe0c6f70681d2f500b03fd9f04cc0a4fa521d864760cc1028934dd11"
+  },
+  "rectory_plaster": {
+    "license": "CC0-1.0",
+    "asset": "https://polyhaven.com/a/painted_plaster_wall",
+    "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/painted_plaster_wall/painted_plaster_wall_nor_gl_1k.jpg",
+    "file": "painted_plaster_wall_nor_gl_1k.jpg",
+    "upstream_md5": "43fff290583dbdfc9bfa088a2750e840",
+    "input_sha256": "8eb01647d126eb5341e2c325821ad48c8ca11349dbef53447c95422c5d91cc9d",
+    "px": 256,
+    "sha256": "6e9c05a7cf0b8f0bc7ec45d735330a187f14ea84d434986f56fa2a117983a12d"
+  },
+  "rectory_wood": {
+    "license": "CC0-1.0",
+    "asset": "https://polyhaven.com/a/wood_table_worn",
+    "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/wood_table_worn/wood_table_worn_nor_gl_1k.jpg",
+    "file": "wood_table_worn_nor_gl_1k.jpg",
+    "upstream_md5": "d8e76d135e94e32bc81eedb3342c7614",
+    "input_sha256": "0d494f3fe08320a05f0f966a7a3ca3c4cd6e3f7cde5b176b9bc167b5593fd00d",
+    "px": 256,
+    "sha256": "74bd7856d9eef28d103ae204405752377e3c66c809788ed488a83d12cdb125cd"
+  },
+  "rectory_linen": {
+    "license": "CC0-1.0",
+    "asset": "https://polyhaven.com/a/rough_linen",
+    "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/rough_linen/rough_linen_nor_gl_1k.jpg",
+    "file": "rough_linen_nor_gl_1k.jpg",
+    "upstream_md5": "3350269a2e9c472aa406bd3cc1eaf2c8",
+    "input_sha256": "e2402166d1a489f7414814e69e1836ab672aa24e30bec2d41fea356f81687e53",
+    "px": 256,
+    "sha256": "d9a228fcec8642ea01865e88b62226608dc1b9526e329a0658e2cf6cfcd97fa2"
+  },
+  "rectory_tile": {
+    "license": "CC0-1.0",
+    "asset": "https://polyhaven.com/a/rounded_square_tiled_wall",
+    "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/rounded_square_tiled_wall/rounded_square_tiled_wall_nor_gl_1k.jpg",
+    "file": "rounded_square_tiled_wall_nor_gl_1k.jpg",
+    "upstream_md5": "4a859d09f5de779734e363e024495095",
+    "input_sha256": "7121d66175ffc7676c86b96280efd79ca88049da40f678c16dc2991be9d2e7ec",
+    "px": 256,
+    "sha256": "4a838e61210886e5b332a0177983e4c2d1ebf5ad29240a2a8bb9a5e532076e5e"
+  },
+  "painted_bench": {
+    "license": "CC0-1.0",
+    "asset": "https://polyhaven.com/a/painted_wooden_bench",
+    "url": "https://dl.polyhaven.org/file/ph-assets/Models/jpg/1k/painted_wooden_bench/painted_wooden_bench_nor_gl_1k.jpg",
+    "file": "painted_wooden_bench_nor_gl_1k.jpg",
+    "upstream_md5": "08b74bebcff262c14beae35a4f7b3405",
+    "input_sha256": "a0f53740d77fc61aac01de0b7e1ae6109445d1756839f739ae31fdf10c9911f2",
+    "px": 256,
+    "sha256": "1e5c30cb919ec3c4636b9a43dc04187c60b76ba49c62dfe08a7f7339c39d9223"
+  },
+  "wooden_bucket": {
+    "license": "CC0-1.0",
+    "asset": "https://polyhaven.com/a/wooden_bucket_01",
+    "url": "https://dl.polyhaven.org/file/ph-assets/Models/jpg/1k/wooden_bucket_01/wooden_bucket_01_nor_gl_1k.jpg",
+    "file": "wooden_bucket_01_nor_gl_1k.jpg",
+    "upstream_md5": "68ad3de3f685798a8d46c070da840e5a",
+    "input_sha256": "ae12106f8dd1e69813d42d714e9c99b70af3b5fcce6953cfbf8d8a741b4da40f",
+    "px": 256,
+    "sha256": "333ddb9cbe7b455cea02ebe19f33a5b913ffa9a20b9ead1d151909a4517a4da7"
+  },
+  "wooden_ladle": {
+    "license": "CC0-1.0",
+    "asset": "https://polyhaven.com/a/wooden_spoon",
+    "url": "https://dl.polyhaven.org/file/ph-assets/Models/jpg/1k/wooden_spoon/wooden_spoon_nor_gl_1k.jpg",
+    "file": "wooden_spoon_nor_gl_1k.jpg",
+    "upstream_md5": "58102c37108c8220bc1c6346e8eebeba",
+    "input_sha256": "89968d316e323070dcfe598fec9c86c7586764ff83e9a413f83e52b4d6c84f5a",
+    "px": 256,
+    "sha256": "6e2de5779ebc42d9d9571b23f9328108331311bd49f5d818c38c6ead5b96311a"
+  },
+  "bronze": {
+    "license": "CC0-1.0",
+    "asset": "https://ambientcg.com/view?id=Metal013",
+    "url": "https://ambientcg.com/get?file=Metal013_1K-JPG.zip",
+    "file": "Metal013_1K-JPG_NormalGL.jpg",
+    "archive_sha256": "798e87f6d5140ccb579968ebdd314c7098a14407b9b86e44fde3a961bd90a864",
+    "input_sha256": "932c94033f485ff3031e28394eaeaf91c946c66afb871b8945a341835e58d534",
+    "px": 128,
+    "sha256": "a90d0db7a1e8779114999f187a23301a572597d6548f05ee0db3c250e7da27ab"
+  },
+  "tin": {
+    "license": "CC0-1.0",
+    "asset": "https://ambientcg.com/view?id=Metal050C",
+    "url": "https://ambientcg.com/get?file=Metal050C_1K-JPG.zip",
+    "file": "Metal050C_1K-JPG_NormalGL.jpg",
+    "archive_sha256": "f7e0aa7b66dac574196b4daa3f08e1c6061c1d5c90f395dec2e59e8eff8bc1b7",
+    "input_sha256": "7b104c449eb733382792dbd69fdad066e6a80e20c66c1d78b1407478d7cd35ed",
+    "px": 128,
+    "sha256": "c884babc5fd2bc3c1f9475cabf51c9eea08f28ea7c681fe6d55f0c8db7ed8673"
+  },
+  "leather": {
+    "license": "CC0-1.0",
+    "asset": "https://ambientcg.com/view?id=Leather014",
+    "url": "https://ambientcg.com/get?file=Leather014_1K-JPG.zip",
+    "file": "Leather014_1K-JPG_NormalGL.jpg",
+    "archive_sha256": "e0d989e5ae4a336cca1b15ca22aca4112722f285d7bdb56061d199b400e60ca4",
+    "input_sha256": "586fa7140cddfdfe0f85f3e1226067244d8e9e6b13892ced35ccc8d1e8528c3f",
+    "px": 128,
+    "sha256": "3587d7c9f91772c1fe4dabb3f7dae615f732685e5bb3706bb08d187d286421be"
+  },
+  "slush": {
+    "license": "CC0-1.0",
+    "asset": "https://ambientcg.com/view?id=Snow004",
+    "url": "https://ambientcg.com/get?file=Snow004_1K-JPG.zip",
+    "file": "Snow004_1K-JPG_NormalGL.jpg",
+    "archive_sha256": "8d954173843674de72662459d79dbaa145e8562ede541f457c8460724a8d67e3",
+    "input_sha256": "e2c74adaf4449634eb9d02b2dc12769465711c6d0c1e1e64d1221779d3e3ee3e",
+    "px": 128,
+    "sha256": "a51574ac70c4be36f521fa75d6e672b950300230329e2c50d11f3dc7dc3b6843"
+  },
+  "temple_flags": {
+    "source": "New shallow bevel at the existing staggered flagstone joints; no color-derived relief.",
+    "px": 128,
+    "sha256": "3e4da98b420e19d84bd7449a2f95bfb2565599940807433523cfec6fda1bd88e"
+  },
+  "painted_bench_orm": {
+    "license": "CC0-1.0",
+    "asset": "https://polyhaven.com/a/painted_wooden_bench",
+    "url": "https://dl.polyhaven.org/file/ph-assets/Models/jpg/1k/painted_wooden_bench/painted_wooden_bench_arm_1k.jpg",
+    "upstream_md5": "754ecc7f47b1e5d032e45e22334954f1",
+    "px": 128,
+    "sha256": "dd680c246c5f69abc89d27482a7273ece3710ef6ba16976533ff97e647d9937f",
+    "input_sha256": "878785565eeff706b8f1e4db7e3d794a544e9cf0e56cee424d9a271ab4ead47e",
+    "channels": "R neutral (no extra AO); G roughness; B metalness"
+  },
+  "wooden_bucket_orm": {
+    "license": "CC0-1.0",
+    "asset": "https://polyhaven.com/a/wooden_bucket_01",
+    "url": "https://dl.polyhaven.org/file/ph-assets/Models/jpg/1k/wooden_bucket_01/wooden_bucket_01_arm_1k.jpg",
+    "upstream_md5": "9f42842024b3117b557348ec265cfeee",
+    "px": 128,
+    "sha256": "8e0638f389e7fb422f4f87ba790e92d7f123be1a4beec59d601b68d33901fcc3",
+    "input_sha256": "3f093ca45792584632bbcc94fcc6a6521e5338a19202545f143303de6f6e8f17",
+    "channels": "R neutral (no extra AO); G roughness; B metalness"
+  },
+  "wooden_ladle_orm": {
+    "license": "CC0-1.0",
+    "asset": "https://polyhaven.com/a/wooden_spoon",
+    "url": "https://dl.polyhaven.org/file/ph-assets/Models/jpg/1k/wooden_spoon/wooden_spoon_arm_1k.jpg",
+    "upstream_md5": "bb1e09d3e3b9bb49b4297acd1c095cdd",
+    "px": 128,
+    "sha256": "1b8cffa107b847cf0960dc4a939a7473d280f729d7c7fe304db06dc9b183995c",
+    "input_sha256": "6ed31d6e211975d3181bc512f1617e8898821cab70f8ed8fc6cf2f91a5dfc6a2",
+    "channels": "R neutral (no extra AO); G roughness; B metalness"
+  },
+  "cabin_door": {
+    "license": "Cor-sys Licensing Agreement (project use only)",
+    "asset": "https://cor-sys.itch.io/north-atlantic-winter",
+    "file": "SM_Cabin_Door_Realistic_Low.glb",
+    "input_model_sha256": "1c82163435053929f1dea59e6e341a119ff8df9927f8386a984cd9bedc26b8f7",
+    "input_sha256": "93b62ff845898b9fc83f2f645f0ba0c3d582a3df06ac4edd4d21e575ecd91bf3",
+    "px": 256,
+    "sha256": "3124b427c0664f4b41332ac1cdc824a8092dbea254419fdc81ebe20759a514e3"
+  },
+  "cabin_door_orm": {
+    "license": "Cor-sys Licensing Agreement (project use only)",
+    "asset": "https://cor-sys.itch.io/north-atlantic-winter",
+    "file": "SM_Cabin_Door_Realistic_Low.glb",
+    "input_model_sha256": "1c82163435053929f1dea59e6e341a119ff8df9927f8386a984cd9bedc26b8f7",
+    "px": 128,
+    "sha256": "83ec1b811ef5fad01c1e5cb8a39e8f9fec8b79f586b326f1bab9e85dd8baeac5",
+    "input_sha256": "724dc9d30317c7eec50e8e1f04920f08a9f9fa59c1f39fcf1e002e2bdc60c967",
+    "channels": "R neutral (no extra AO); G roughness; B metalness"
+  },
+  "firewood": {
+    "license": "Cor-sys Licensing Agreement (project use only)",
+    "asset": "https://cor-sys.itch.io/north-atlantic-winter",
+    "file": "SM_Firewood_Pile_Realistic_Low.glb",
+    "input_model_sha256": "71780f33cc6431bfd7e7e4f602dc8fcdee497329dbcde73b98043702067d08b1",
+    "input_sha256": "b566597d38967acba39a4c1b571ec77ef40ffafe120c956ebed06b7bc82df9c8",
+    "px": 256,
+    "sha256": "c642c06414536d47ed7ada324b165c2ce64730bf5cf00284cfab74e7a711812f"
+  },
+  "firewood_orm": {
+    "license": "Cor-sys Licensing Agreement (project use only)",
+    "asset": "https://cor-sys.itch.io/north-atlantic-winter",
+    "file": "SM_Firewood_Pile_Realistic_Low.glb",
+    "input_model_sha256": "71780f33cc6431bfd7e7e4f602dc8fcdee497329dbcde73b98043702067d08b1",
+    "px": 128,
+    "sha256": "d87d9dc2f0b728f05f3f6a9155b965071af4305479dfd01c969c2fbc9c2c313a",
+    "input_sha256": "3bca0c4493b3b4f5e42c064e254f1078879161c7e8cb3a0dbd4dfe5bc7a85c30",
+    "channels": "R neutral (no extra AO); G roughness; B metalness"
+  },
+  "woodshed": {
+    "license": "Cor-sys Licensing Agreement (project use only)",
+    "asset": "https://cor-sys.itch.io/north-atlantic-winter",
+    "file": "SM_LeanTo_Wood_Realistic_Low.glb",
+    "input_model_sha256": "7ab6831dff5332cd448e7ec92fa71b8570ecb23f856c29b2359c6af0dfead943",
+    "input_sha256": "c7e40342893f7bafb1491f115c5ee90b4b024dcb6f5e2092fd6dcbfcae5d8f53",
+    "px": 256,
+    "sha256": "71647ef6a2b52f4749bf4e3d462a3ded303a023533d95c5c7fb0355f8a123325"
+  },
+  "woodshed_orm": {
+    "license": "Cor-sys Licensing Agreement (project use only)",
+    "asset": "https://cor-sys.itch.io/north-atlantic-winter",
+    "file": "SM_LeanTo_Wood_Realistic_Low.glb",
+    "input_model_sha256": "7ab6831dff5332cd448e7ec92fa71b8570ecb23f856c29b2359c6af0dfead943",
+    "px": 128,
+    "sha256": "63320273a3fe883caa1c71017dfd07e6fa319801ed19afc79394c355c0b682a8",
+    "input_sha256": "81aa32411b4f935a265634386828d0d0cc1a50a43b7b2477cef73a59c058c9d4",
+    "channels": "R neutral (no extra AO); G roughness; B metalness"
+  },
+  "yard_branch": {
+    "license": "Cor-sys Licensing Agreement (project use only)",
+    "asset": "https://cor-sys.itch.io/north-atlantic-winter",
+    "file": "SM_Dead_Log_Realistic_Low.glb",
+    "input_model_sha256": "b17422d9f6d239ab730850e9b4012151f93328ff6625023c548ef19bd14d1250",
+    "input_sha256": "114515048e64e0a0658d9a0b5a6548bbdb149483c2c39a9f08e4be80e6343580",
+    "px": 256,
+    "sha256": "e4bd44751edaa7e87040f2917cf2624810c6b388316855a287ce9dbe287882c9"
+  },
+  "yard_branch_orm": {
+    "license": "Cor-sys Licensing Agreement (project use only)",
+    "asset": "https://cor-sys.itch.io/north-atlantic-winter",
+    "file": "SM_Dead_Log_Realistic_Low.glb",
+    "input_model_sha256": "b17422d9f6d239ab730850e9b4012151f93328ff6625023c548ef19bd14d1250",
+    "px": 128,
+    "sha256": "3c7bccdc35f3f5f346480d00067e06978942f4acca3d8ad408423c4f77489aa1",
+    "input_sha256": "553651808c36d1a4851ac5e06d39352aee80066eb8c996638a49b0794a88accd",
+    "channels": "R neutral (no extra AO); G roughness; B metalness"
+  },
+  "yard_drift": {
+    "license": "Cor-sys Licensing Agreement (project use only)",
+    "asset": "https://cor-sys.itch.io/north-atlantic-winter",
+    "file": "SM_SnowDrift_Realistic_Low.glb",
+    "input_model_sha256": "579139f094d6f6e98b0ecc9081ea34b5f9fd4b7c536cb309625fd9ab353031f4",
+    "input_sha256": "96703095dd265af3027733458b7aa22a4ba4d07c03d48c1d2630128696528a02",
+    "px": 256,
+    "sha256": "b555d3fc5b93a8bebfe9f6f9ebe81ffbf1d18c9bc69fdddeee31b2adb8347955"
+  },
+  "yard_drift_orm": {
+    "license": "Cor-sys Licensing Agreement (project use only)",
+    "asset": "https://cor-sys.itch.io/north-atlantic-winter",
+    "file": "SM_SnowDrift_Realistic_Low.glb",
+    "input_model_sha256": "579139f094d6f6e98b0ecc9081ea34b5f9fd4b7c536cb309625fd9ab353031f4",
+    "px": 128,
+    "sha256": "0a539d8d13ff0ca53b1bf23f9979f44138a934d05f24a2c9ea37b302ddaccfa3",
+    "input_sha256": "7fb1b701b24c6ad4f362750681f452dfea124c74c141af5040ab75892b909b24",
+    "channels": "R neutral (no extra AO); G roughness; B metalness"
+  },
+  "mitten": {
+    "license": "CC0-1.0",
+    "asset": "https://mint.gg/free-3d-models/knitted-winter-mitten",
+    "url": "https://cdn.mint.gg/owned-artifacts/e8c87aa88bac778f0d0ef656d057ec8d338a6981481d5bb9d8d583d2e6bd7a5f",
+    "input_model_sha256": "1b00b9476cf8f213322806fb539e08a75d64d2bdecb2ee0011ebfcfb4374a066",
+    "input_sha256": "013634b09fc89ea77d8faa36498ef88c64b5136dfaaa7e19ef022c9889a0f978",
+    "px": 256,
+    "sha256": "31733b470e97cf308e0f1956a8711aa3cb27006cffd8dde4527d41ee40271aa7"
+  },
+  "mitten_orm": {
+    "license": "CC0-1.0",
+    "asset": "https://mint.gg/free-3d-models/knitted-winter-mitten",
+    "url": "https://cdn.mint.gg/owned-artifacts/e8c87aa88bac778f0d0ef656d057ec8d338a6981481d5bb9d8d583d2e6bd7a5f",
+    "input_model_sha256": "1b00b9476cf8f213322806fb539e08a75d64d2bdecb2ee0011ebfcfb4374a066",
+    "px": 128,
+    "sha256": "7980bf2e66925d44639f7da3340d69cd8d2abf67e8b7956cf11d7dd9d9abfc07",
+    "input_sha256": "fd51284b092971e175103dc2fbc8773fa4f070612324374e0f92eb096c128458",
+    "channels": "R neutral (no extra AO); G roughness; B metalness"
+  }
+}

@@ -1,0 +1,16 @@
+[remap]
+
+importer="dialogue_manager"
+importer_version=18
+type="Resource"
+uid="uid://bpuylw4d6ddd6"
+path="res://.godot/imported/night0_test.dialogue-f218cee396c2639ccf3275a8be8a6800.tres"
+
+[deps]
+
+source_file="res://data/dialogues/night0_test.dialogue"
+dest_files=["res://.godot/imported/night0_test.dialogue-f218cee396c2639ccf3275a8be8a6800.tres"]
+
+[params]
+
+defaults=true

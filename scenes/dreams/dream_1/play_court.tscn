@@ -1,0 +1,6 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scenes/dreams/dream_1/play_court.gd" id="frame"]
+
+[node name="PlayCourt" type="Node3D"]
+script = ExtResource("frame")

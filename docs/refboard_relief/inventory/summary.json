@@ -1,0 +1,219 @@
+{
+  "snapshots": {
+    "dream1_real_angel": {
+      "visible_bindings": 147,
+      "visible_textures": 37,
+      "geometry_rows": 604,
+      "effect_rows": 4
+    },
+    "dream1_real_axe": {
+      "visible_bindings": 148,
+      "visible_textures": 35,
+      "geometry_rows": 603,
+      "effect_rows": 3
+    },
+    "dream1_real_cash": {
+      "visible_bindings": 309,
+      "visible_textures": 84,
+      "geometry_rows": 603,
+      "effect_rows": 3
+    },
+    "dream1_real_chop": {
+      "visible_bindings": 147,
+      "visible_textures": 34,
+      "geometry_rows": 603,
+      "effect_rows": 3
+    },
+    "dream1_real_dig": {
+      "visible_bindings": 146,
+      "visible_textures": 33,
+      "geometry_rows": 603,
+      "effect_rows": 3
+    },
+    "dream1_real_exit": {
+      "visible_bindings": 301,
+      "visible_textures": 82,
+      "geometry_rows": 603,
+      "effect_rows": 3
+    },
+    "dream1_real_fall": {
+      "visible_bindings": 148,
+      "visible_textures": 34,
+      "geometry_rows": 609,
+      "effect_rows": 3
+    },
+    "dream1_real_final_drop": {
+      "visible_bindings": 9,
+      "visible_textures": 16,
+      "geometry_rows": 613,
+      "effect_rows": 9
+    },
+    "dream1_real_garage": {
+      "visible_bindings": 198,
+      "visible_textures": 46,
+      "geometry_rows": 603,
+      "effect_rows": 3
+    },
+    "dream1_real_intro": {
+      "visible_bindings": 309,
+      "visible_textures": 82,
+      "geometry_rows": 603,
+      "effect_rows": 3
+    },
+    "dream1_real_meet": {
+      "visible_bindings": 198,
+      "visible_textures": 46,
+      "geometry_rows": 603,
+      "effect_rows": 3
+    },
+    "dream1_real_memory": {
+      "visible_bindings": 146,
+      "visible_textures": 35,
+      "geometry_rows": 603,
+      "effect_rows": 5
+    },
+    "dream1_real_reveal": {
+      "visible_bindings": 148,
+      "visible_textures": 35,
+      "geometry_rows": 603,
+      "effect_rows": 3
+    },
+    "dream1_real_seated": {
+      "visible_bindings": 6,
+      "visible_textures": 9,
+      "geometry_rows": 613,
+      "effect_rows": 6
+    },
+    "dream1_real_trail": {
+      "visible_bindings": 148,
+      "visible_textures": 35,
+      "geometry_rows": 603,
+      "effect_rows": 3
+    },
+    "dream1_real_void_walk": {
+      "visible_bindings": 6,
+      "visible_textures": 9,
+      "geometry_rows": 613,
+      "effect_rows": 6
+    },
+    "dream1_real_wake": {
+      "visible_bindings": 146,
+      "visible_textures": 33,
+      "geometry_rows": 603,
+      "effect_rows": 3
+    },
+    "dream1_real_walk": {
+      "visible_bindings": 301,
+      "visible_textures": 82,
+      "geometry_rows": 603,
+      "effect_rows": 3
+    },
+    "dream1_stage0": {
+      "visible_bindings": 309,
+      "visible_textures": 87,
+      "geometry_rows": 603,
+      "effect_rows": 3
+    },
+    "dream1_stage1": {
+      "visible_bindings": 198,
+      "visible_textures": 46,
+      "geometry_rows": 603,
+      "effect_rows": 3
+    },
+    "dream1_stage2": {
+      "visible_bindings": 146,
+      "visible_textures": 33,
+      "geometry_rows": 603,
+      "effect_rows": 4
+    },
+    "dream1_stage3": {
+      "visible_bindings": 85,
+      "visible_textures": 15,
+      "geometry_rows": 603,
+      "effect_rows": 3
+    },
+    "dream2": {
+      "visible_bindings": 9,
+      "visible_textures": 3,
+      "geometry_rows": 9,
+      "effect_rows": 2
+    },
+    "dream3": {
+      "visible_bindings": 9,
+      "visible_textures": 12,
+      "geometry_rows": 10,
+      "effect_rows": 12
+    },
+    "world_0_1": {
+      "visible_bindings": 1100,
+      "visible_textures": 218,
+      "geometry_rows": 1430,
+      "effect_rows": 15
+    },
+    "world_0_2": {
+      "visible_bindings": 1100,
+      "visible_textures": 218,
+      "geometry_rows": 1430,
+      "effect_rows": 15
+    },
+    "world_1_0": {
+      "visible_bindings": 1171,
+      "visible_textures": 229,
+      "geometry_rows": 1423,
+      "effect_rows": 14
+    },
+    "world_1_1": {
+      "visible_bindings": 1165,
+      "visible_textures": 227,
+      "geometry_rows": 1423,
+      "effect_rows": 14
+    },
+    "world_1_2": {
+      "visible_bindings": 1165,
+      "visible_textures": 227,
+      "geometry_rows": 1423,
+      "effect_rows": 14
+    },
+    "world_2_0": {
+      "visible_bindings": 1101,
+      "visible_textures": 222,
+      "geometry_rows": 1423,
+      "effect_rows": 14
+    },
+    "world_2_1": {
+      "visible_bindings": 1100,
+      "visible_textures": 219,
+      "geometry_rows": 1423,
+      "effect_rows": 14
+    },
+    "world_2_2": {
+      "visible_bindings": 1100,
+      "visible_textures": 219,
+      "geometry_rows": 1423,
+      "effect_rows": 14
+    },
+    "world_3_0": {
+      "visible_bindings": 1101,
+      "visible_textures": 221,
+      "geometry_rows": 1423,
+      "effect_rows": 14
+    },
+    "world_3_1": {
+      "visible_bindings": 1101,
+      "visible_textures": 221,
+      "geometry_rows": 1423,
+      "effect_rows": 14
+    },
+    "world_3_2": {
+      "visible_bindings": 1105,
+      "visible_textures": 221,
+      "geometry_rows": 1423,
+      "effect_rows": 14
+    }
+  },
+  "texture_rows": 402,
+  "shader_rows": 63,
+  "visible_textures": 351,
+  "visible_shaders": 60,
+  "flag_counts": {}
+}

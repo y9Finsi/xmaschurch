@@ -1,0 +1,8 @@
+[gd_scene format=3 uid="uid://cc5os4eohc4bt"]
+
+[ext_resource type="Script" uid="uid://ga4273wxmphi" path="res://addons/sprite_rig/rig/sprite_rig.gd" id="1_rig"]
+[ext_resource type="Resource" uid="uid://cnu444vww4ftt" path="res://assets/characters/demon_girl/demon_girl.rig.tres" id="2_def"]
+
+[node name="DemonGirl" type="Node2D" unique_id=232943804]
+script = ExtResource("1_rig")
+rig_def = ExtResource("2_def")

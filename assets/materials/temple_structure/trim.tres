@@ -1,0 +1,22 @@
+[gd_resource type="StandardMaterial3D" format=3]
+
+[ext_resource type="Texture2D" path="res://assets/textures/refboard_world/church_dressed_stone_color.png" id="1"]
+[ext_resource type="Texture2D" path="res://assets/LoafbrrAssets/GothicLikeStructures/textures/Wall_Trim_A/Wall_Trim_A_Normal_1K.png" id="2"]
+
+[ext_resource type="Texture2D" path="res://assets/LoafbrrAssets/GothicLikeStructures/textures/Wall_Trim_A/Wall_Trim_A_ORM_1k.png" id="stone_orm"]
+
+[resource]
+resource_name = "Matt dressed stone"
+albedo_color = Color(0.96, 0.96, 0.96, 1)
+albedo_texture = ExtResource("1")
+roughness = 0.92
+roughness_texture = ExtResource("stone_orm")
+roughness_texture_channel = 1
+ao_enabled = true
+ao_light_affect = 0.29
+ao_texture = ExtResource("stone_orm")
+metallic_specular = 0.37
+normal_enabled = true
+normal_scale = 0.23
+normal_texture = ExtResource("2")
+texture_filter = 2

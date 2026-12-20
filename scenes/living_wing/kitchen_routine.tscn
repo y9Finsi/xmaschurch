@@ -1,0 +1,77 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" path="res://assets/models/kitchen_props/toaster.glb" id="2_toaster_model"]
+[ext_resource type="Script" path="res://scenes/living_wing/toaster_station.gd" id="3_toaster_script"]
+[ext_resource type="PackedScene" path="res://scenes/living_wing/toast_item.tscn" id="4_toast_item"]
+[ext_resource type="PackedScene" path="res://scenes/living_wing/toasted_toast_item.tscn" id="5_toasted_item"]
+[ext_resource type="PackedScene" path="res://assets/models/kitchen_props/can_cola_cola.glb" id="6_can_model"]
+[ext_resource type="Script" path="res://scenes/interactions/drink_can.gd" id="7_can_script"]
+[ext_resource type="PackedScene" path="res://assets/models/kitchen_props/toast.glb" id="9_slice"]
+
+[sub_resource type="BoxShape3D" id="Shape_table_top"]
+size = Vector3(1.9, 0.78, 0.9)
+
+[sub_resource type="BoxShape3D" id="Shape_toaster"]
+size = Vector3(0.45, 0.35, 0.35)
+
+[sub_resource type="BoxShape3D" id="Shape_can"]
+size = Vector3(0.2, 0.28, 0.2)
+
+[node name="KitchenRoutine" type="Node3D"]
+
+[node name="Table" type="StaticBody3D" parent="."]
+
+[node name="Col" type="CollisionShape3D" parent="Table"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.39, 0)
+shape = SubResource("Shape_table_top")
+
+[node name="Toaster" type="StaticBody3D" parent="."]
+position = Vector3(0.1, 0.78, -0.11)
+script = ExtResource("3_toaster_script")
+toast_scene = ExtResource("4_toast_item")
+toasted_scene = ExtResource("5_toasted_item")
+
+[node name="Appliance" type="Node3D" parent="Toaster"]
+
+[node name="Model" parent="Toaster/Appliance" instance=ExtResource("2_toaster_model")]
+transform = Transform3D(2.0216806, 0, 0, 0, 0.96729714, 0, 0, 0, 0.69495994, 0, 0.12, 0)
+
+[node name="Col" type="CollisionShape3D" parent="Toaster"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.14, 0)
+shape = SubResource("Shape_toaster")
+
+[node name="ToastSlot" type="Marker3D" parent="Toaster"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.2, 0)
+
+[node name="BreadPoint" type="Marker3D" parent="."]
+position = Vector3(0.52, 0.835, -0.22)
+
+[node name="ToastItem" parent="BreadPoint" instance=ExtResource("4_toast_item")]
+
+[node name="BreadReserve" type="Node3D" parent="."]
+position = Vector3(0.52, 0.79, 0.08)
+
+[node name="Lower" type="Node3D" parent="BreadReserve"]
+
+[node name="Model" parent="BreadReserve/Lower" instance=ExtResource("9_slice")]
+transform = Transform3D(1.2239145, 0, 0, 0, 1.8382796, 0, 0, 0, 1.0786271, 0, 0.0175, 0)
+
+[node name="Upper" type="Node3D" parent="BreadReserve"]
+position = Vector3(0, 0.035, 0)
+rotation = Vector3(0, 0.09, 0)
+
+[node name="Model" parent="BreadReserve/Upper" instance=ExtResource("9_slice")]
+transform = Transform3D(1.2239145, 0, 0, 0, 1.8382796, 0, 0, 0, 1.0786271, 0, 0.0175, 0)
+
+[node name="DrinkCan" type="StaticBody3D" parent="."]
+position = Vector3(0.8, 0.78, 0.13)
+script = ExtResource("7_can_script")
+
+[node name="Can" type="Node3D" parent="DrinkCan"]
+
+[node name="Model" parent="DrinkCan/Can" instance=ExtResource("6_can_model")]
+transform = Transform3D(1.2581345, 0, 0, 0, 1.1348917, 0, 0, 0, 1.2581345, 0, 0.085, 0)
+
+[node name="Col" type="CollisionShape3D" parent="DrinkCan"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.12, 0)
+shape = SubResource("Shape_can")

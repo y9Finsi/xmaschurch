@@ -1,0 +1,14 @@
+[gd_resource type="ShaderMaterial" format=3]
+
+[ext_resource type="Shader" path="res://assets/materials/temple_structure/masonry.gdshader" id="1"]
+[ext_resource type="Texture2D" path="res://assets/LoafbrrAssets/GothicLikeStructures/textures/roof/Roof_1_Diffuse_1K.png" id="2"]
+[ext_resource type="Texture2D" path="res://assets/LoafbrrAssets/GothicLikeStructures/textures/roof/Roof_1_Normal_1K.png" id="3"]
+[ext_resource type="Texture2D" path="res://assets/LoafbrrAssets/GothicLikeStructures/textures/roof/Roof_1_ORM_1k.png" id="4"]
+
+[resource]
+shader = ExtResource("1")
+shader_parameter/diffuse_map = ExtResource("2")
+shader_parameter/relief = ExtResource("3")
+shader_parameter/orm = ExtResource("4")
+shader_parameter/slate = true
+shader_parameter/relief_strength = 0.27

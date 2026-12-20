@@ -1,0 +1,58 @@
+[gd_scene load_steps=9 format=3]
+
+[ext_resource type="Script" path="res://addons/itch_library_viewer/core/itch_services.gd" id="1_services"]
+[ext_resource type="Script" path="res://addons/itch_library_viewer/core/itch_settings.gd" id="2_settings"]
+[ext_resource type="Script" path="res://addons/itch_library_viewer/core/itch_http_queue.gd" id="3_queue"]
+[ext_resource type="Script" path="res://addons/itch_library_viewer/core/itch_api_client.gd" id="4_client"]
+[ext_resource type="Script" path="res://addons/itch_library_viewer/core/itch_library_store.gd" id="5_store"]
+[ext_resource type="Script" path="res://addons/itch_library_viewer/core/itch_cover_cache.gd" id="6_covers"]
+[ext_resource type="Script" path="res://addons/itch_library_viewer/core/itch_download_manager.gd" id="7_downloads"]
+[ext_resource type="Script" path="res://addons/itch_library_viewer/core/itch_zip_extractor.gd" id="8_extractor"]
+
+[node name="ItchServices" type="Node"]
+script = ExtResource("1_services")
+
+[node name="Settings" type="Node" parent="."]
+script = ExtResource("2_settings")
+
+[node name="ApiQueue" type="Node" parent="."]
+script = ExtResource("3_queue")
+slot_count = 1
+timeout_seconds = 30.0
+accept_gzip = true
+min_interval_msec = 120
+max_attempts = 3
+stall_timeout_seconds = 0.0
+
+[node name="ImageQueue" type="Node" parent="."]
+script = ExtResource("3_queue")
+slot_count = 4
+timeout_seconds = 20.0
+accept_gzip = true
+min_interval_msec = 0
+max_attempts = 2
+stall_timeout_seconds = 0.0
+
+[node name="DownloadQueue" type="Node" parent="."]
+script = ExtResource("3_queue")
+slot_count = 2
+timeout_seconds = 0.0
+accept_gzip = false
+min_interval_msec = 0
+max_attempts = 2
+stall_timeout_seconds = 60.0
+
+[node name="ApiClient" type="Node" parent="."]
+script = ExtResource("4_client")
+
+[node name="LibraryStore" type="Node" parent="."]
+script = ExtResource("5_store")
+
+[node name="CoverCache" type="Node" parent="."]
+script = ExtResource("6_covers")
+
+[node name="DownloadManager" type="Node" parent="."]
+script = ExtResource("7_downloads")
+
+[node name="ZipExtractor" type="Node" parent="."]
+script = ExtResource("8_extractor")

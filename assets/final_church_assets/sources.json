@@ -1,0 +1,138 @@
+{
+  "project": "Xmaschurch",
+  "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+  "assets": [
+    {
+      "file": "stone_garden_angel.glb",
+      "title": "Stone Garden Angel Statue",
+      "publisher": "Mint",
+      "license": "CC0-1.0",
+      "author_page": "https://mint.gg/free-3d-models/stone-garden-angel-statue",
+      "download_url": "https://cdn.mint.gg/owned-artifacts/33693ebde49a6b6c4fadbdff9e12de3fb1454525cfbbb358e85d8a066b248d27",
+      "download_sha256": "36fa7d74db1a7e42938d40437378e07c95478e0faab086d998dab4e35bf1d1fe",
+      "placed_sha256": "9487a4bedf7158ca323ee4de395999f91c883453f2b1acef1eefa9bc38ec4fc0",
+      "adaptation": "19,686-triangle published mesh; downsampled to 512px and matted at runtime. Kneeling figure; the cross is a distinct licensed companion."
+    },
+    {
+      "file": "wooden_wall_cross.glb",
+      "title": "Wooden Wall Cross",
+      "publisher": "Mint",
+      "license": "CC0-1.0",
+      "author_page": "https://mint.gg/free-3d-models/wooden-wall-cross",
+      "download_url": "https://cdn.mint.gg/owned-artifacts/fd877def820d954fce7a508b82804f77a099255b8c33e5291aa3e2b5d48a5165",
+      "download_sha256": "e01df8e9b6ce44283e46ca3f5fd88a981ba5e21695b06876e4c1f27a805711df",
+      "placed_sha256": "8e2d910a18a44db9fbb318cc0a57c91bec2a03efd75bfb1013bba46d6c83df2b",
+      "adaptation": "18,734-triangle published mesh; smaller texture maps. Used next to the angel and for the three roof/spire cross visuals. Original gameplay collider dimensions retained."
+    },
+    {
+      "file": "cathedral_stone_altar_source.glb",
+      "title": "Cathedral Stone Altar",
+      "publisher": "3DAssets.dev",
+      "license": "CC0-1.0",
+      "author_page": "https://3dassets.dev/assets/fantasy-mmo-city-and-townsfolk-cathedral-altar-32fce994",
+      "download_url": "https://cdn.3dassets.dev/assets/32757/v1/model.glb",
+      "download_sha256": "4574dc56623018db95d49e159bb3400b24bf0c0f44514f8ee4dbad6a7c96fe15",
+      "placed_sha256": "70c5b53d76d29055341d5e069c1d849e6250afc507151f01d0a72ea78e929058",
+      "adaptation": "The independent centre ornament and flame geometry were removed, retaining the source altar, textiles and two antique candle stands."
+    },
+    {
+      "file": "iron_chandelier.glb",
+      "title": "Iron Chandelier",
+      "publisher": "3DAssets.dev",
+      "license": "CC0-1.0",
+      "author_page": "https://3dassets.dev/assets/vampire-crypt-and-gothic-cathedral-iron-chandelier-8db8810f",
+      "download_url": "https://cdn.3dassets.dev/assets/23013/v1/model.glb",
+      "download_sha256": "9212dc93620e585fb258098eae9d87ead384a3e94ba0671973a253b10d55dfa3",
+      "placed_sha256": "7b21f841523965cc9be1a5a4227def457601faa6cae3887dab15be0e817abf47",
+      "adaptation": "Lightable upper candle geometry split into a separate named mesh to reuse Day 0 staging."
+    },
+    {
+      "file": "wall_artwork_panel.glb",
+      "title": "Wall Artwork Panel",
+      "publisher": "3DAssets.dev",
+      "license": "CC0-1.0",
+      "author_page": "https://3dassets.dev/assets/office-lobby-and-facilities-wall-artwork-panel-15e516e9",
+      "download_url": "https://cdn.3dassets.dev/assets/26314/v1/model.glb",
+      "download_sha256": "4b49a4be2d9d02323207854121dce42ec42e3ce6d06dac68a716b9d08f790b91",
+      "placed_sha256": "6d1d40d2339bd86a4af146d3568dffa581733a0edb419dcdce56b8a663908fa1",
+      "adaptation": "Adapted as the hardwood frames for the two previously sourced Met images."
+    },
+    {
+      "file": "refectory_bench.glb",
+      "title": "Refectory Bench",
+      "publisher": "3DAssets.dev",
+      "license": "CC0-1.0",
+      "author_page": "https://3dassets.dev/packs/medieval-monastery-and-scriptorium",
+      "download_url": "https://3dassets.dev/download/medieval-monastery-and-scriptorium-refectory-bench-4935cab3",
+      "download_sha256": "b6a25e3f3bd96d8abbaef8bf73ff382bcda50f37e812601920d49d2f17b12436",
+      "placed_sha256": "0d7551b821361633a672e081a00b854f1de6544cec0188b648228ce35f3d0523",
+      "adaptation": "Scaled down to the existing bench footprint at the chapel window."
+    },
+    {
+      "file": "monastery_votive_table.glb",
+      "title": "Altar Table",
+      "publisher": "3DAssets.dev",
+      "license": "CC0-1.0",
+      "author_page": "https://3dassets.dev/packs/medieval-monastery-and-scriptorium",
+      "download_url": "https://3dassets.dev/download/medieval-monastery-and-scriptorium-altar-table-87471733",
+      "download_sha256": "0c975b3984946b8be41bcb9056dcba95269c6b15ce557597af7f28c3ab2b0c65",
+      "placed_sha256": "0c2e5c32b83835ac5420b5638cc0feba68ef3e05453c03c83a4d3ce8520a943c",
+      "adaptation": "Scaled to support the two existing interactive votive candles without moving their points."
+    },
+    {
+      "file": "monastery_candle_stand.glb",
+      "title": "Candle Stand",
+      "publisher": "3DAssets.dev",
+      "license": "CC0-1.0",
+      "author_page": "https://3dassets.dev/packs/medieval-monastery-and-scriptorium",
+      "download_url": "https://3dassets.dev/download/medieval-monastery-and-scriptorium-candle-stand-2c502e88",
+      "download_sha256": "8757f09caaef55ba1225da789266890347b1b869e40afee96c815898bae8a602",
+      "placed_sha256": "05c8f9075dac51dc384201fcc14f88f36070da664e09bce818406db54cf0c26b",
+      "adaptation": "Two copies in the ground-floor vestibule."
+    },
+    {
+      "file": "snow_bracket_lantern.glb",
+      "title": "Bracket Wall Lantern",
+      "publisher": "3DAssets.dev",
+      "license": "CC0-1.0",
+      "author_page": "https://3dassets.dev/assets/alpine-snow-village-bracket-wall-lantern-7fec256d",
+      "download_url": "https://cdn.3dassets.dev/assets/19807/v1/model.glb",
+      "download_sha256": "bfd3ce909b2abecb7db61ddc8a482ad07d3e25cb683aa852799e7103ab9d5553",
+      "placed_sha256": "f99b101dc4cd492e87ffd828cd8bb5c697b43bb9525f11c14a4b7e300d02692b",
+      "adaptation": "Two copies fastened to the front portal piers; lamps retain their existing independent Godot light sources if present."
+    },
+    {
+      "file": "forged_wall_lantern.glb",
+      "title": "Lantern Watch Hanging Wall Lantern",
+      "publisher": "3DAssets.dev",
+      "license": "CC0-1.0",
+      "author_page": "https://3dassets.dev/assets/lantern-watch-hanging-wall-lantern",
+      "download_url": "https://cdn.3dassets.dev/assets/88/v1/model.glb",
+      "download_sha256": "bb462c91f0229bb74f9ca6c8f8a31a3e0bbef5862d78e31018cf7998ee21489f",
+      "placed_sha256": "afe5b41cb4036c86aa5e545de3dddda04486bff835d5246fb57227510b86fc6c",
+      "adaptation": "Attached to the east entrance; thinner glass/bracket in place of the former box build."
+    },
+    {
+      "file": "bronze_handbell.glb",
+      "title": "Hand Bell",
+      "publisher": "3DAssets.dev",
+      "license": "CC0-1.0",
+      "author_page": "https://3dassets.dev/assets/enchanted-harp-garden-and-music-sanctuary-hand-bell-5362d6cd",
+      "download_url": "https://cdn.3dassets.dev/assets/30419/v1/model.glb",
+      "download_sha256": "1a4dee4ee94d620c2ba4ae8c6a2a874d679955837a3650ede513d21faaa41e90",
+      "placed_sha256": "a739263ffdb493d7436afdfd3261ad3a10b7d1bc2e7c893c9763b88e55b118b0",
+      "adaptation": "Old bronze service bell, fitted into the original swinging node and interaction collider."
+    },
+    {
+      "file": "confession_oak_stool.glb",
+      "title": "Stool",
+      "publisher": "3DAssets.dev",
+      "license": "CC0-1.0",
+      "author_page": "https://3dassets.dev/assets/dungeon-room-builder-stool-ec97d5c9",
+      "download_url": "https://cdn.3dassets.dev/assets/25859/v1/model.glb",
+      "download_sha256": "6c5cabbfbfdda1873ec8b7cbf0a16637b87420e1684dcba02a0c0e0af727e7e9",
+      "placed_sha256": "5fd2d6c0f529d32c73d079fa5095964089670cd3c207eceb45f708c81101b4f6",
+      "adaptation": "Fitted to the existing movable confession stool, preserving collider, target and motion."
+    }
+  ]
+}

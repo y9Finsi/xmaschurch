@@ -1,0 +1,18 @@
+[gd_resource type="ShaderMaterial" format=3]
+
+[ext_resource type="Shader" path="res://assets/shaders/yard_atlas_finish.gdshader" id="finish"]
+[ext_resource type="Texture2D" path="res://assets/LoafbrrAssets/GothicLikeStructures/textures/Wall_Brick_A/Wall_Brick_A_Diffuse_1K.png" id="color"]
+[ext_resource type="Texture2D" path="res://assets/LoafbrrAssets/GothicLikeStructures/textures/Wall_Brick_A/Wall_Brick_A_Normal_1K.png" id="relief"]
+
+[resource]
+resource_name = "Weathered limestone of the well"
+shader = ExtResource("finish")
+shader_parameter/source_atlas = ExtResource("color")
+shader_parameter/relief_map = ExtResource("relief")
+shader_parameter/tint = Color(0.90, 0.902, 0.88, 1)
+shader_parameter/relief_strength = 0.32
+shader_parameter/finish_roughness = 0.93
+shader_parameter/frost_amount = 0.14
+shader_parameter/sky_bounce = 0.0
+shader_parameter/stone_contact = 0.24
+shader_parameter/canopy_shadow = 0.12

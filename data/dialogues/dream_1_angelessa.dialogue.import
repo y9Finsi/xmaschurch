@@ -1,0 +1,16 @@
+[remap]
+
+importer="dialogue_manager"
+importer_version=18
+type="Resource"
+uid="uid://cytmh02iqgeh1"
+path="res://.godot/imported/dream_1_angelessa.dialogue-000b4a9f3c536cbd92fbc9493b385c47.tres"
+
+[deps]
+
+source_file="res://data/dialogues/dream_1_angelessa.dialogue"
+dest_files=["res://.godot/imported/dream_1_angelessa.dialogue-000b4a9f3c536cbd92fbc9493b385c47.tres"]
+
+[params]
+
+defaults=true

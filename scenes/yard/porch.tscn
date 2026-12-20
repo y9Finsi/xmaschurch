@@ -1,0 +1,193 @@
+[gd_scene format=3]
+
+[ext_resource type="Material" path="res://assets/materials/gls_wood_planks_tri.tres" id="1_dwkc3"]
+
+[ext_resource type="Material" path="res://assets/materials/gls_wall_brick_tri.tres" id="brick"]
+[ext_resource type="PackedScene" path="res://assets/models/psx_props/lantern_hand.glb" id="lantern"]
+
+[ext_resource type="PackedScene" path="res://assets/world_rework_art/final_rooms/bench.glb" id="room_bench"]
+[ext_resource type="PackedScene" path="res://assets/world_rework_art/final_rooms/bucket.glb" id="room_bucket"]
+
+[ext_resource type="Material" path="res://assets/materials/finish_library/porch_timber.tres" id="porch_trim"]
+
+[ext_resource type="Script" path="res://scenes/yard/porch_treads.gd" id="treads"]
+
+[ext_resource type="Shader" path="res://scenes/environment/atmosphere_reset/vapor_volume.gdshader" id="smoke_volume"]
+
+[sub_resource type="StandardMaterial3D" id="PorchBenchHidden"]
+transparency = 2
+alpha_scissor_threshold = 0.5
+albedo_color = Color(0, 0, 0, 0)
+
+[sub_resource type="ShaderMaterial" id="Mist"]
+shader = ExtResource("smoke_volume")
+shader_parameter/vapor_color = Color(0.45, 0.468, 0.50, 1)
+shader_parameter/density = 0.25
+shader_parameter/ambient_air = 0.020
+
+[sub_resource type="SphereMesh" id="Smoke"]
+material = SubResource("Mist")
+radial_segments = 12
+rings = 5
+
+[sub_resource type="Gradient" id="Fade"]
+offsets = PackedFloat32Array(0, 0.13, 0.58, 1)
+colors = PackedColorArray(1,1,1,0, 1,1,1,0.7, 1,1,1,0.45, 1,1,1,0)
+
+[sub_resource type="BoxMesh" id="BoxMesh_7yjop"]
+material = ExtResource("1_dwkc3")
+size = Vector3(0.87, 0.26, 0.044)
+
+[sub_resource type="BoxMesh" id="BoxMesh_5wvc1"]
+material = ExtResource("1_dwkc3")
+size = Vector3(1.42, 0.125, 0.265)
+
+[sub_resource type="BoxMesh" id="BoxMesh_cnkbu"]
+material = ExtResource("1_dwkc3")
+size = Vector3(1.42, 0.125, 0.265)
+
+[sub_resource type="BoxMesh" id="BoxMesh_nv6e8"]
+material = ExtResource("1_dwkc3")
+size = Vector3(1.42, 0.125, 0.265)
+
+[sub_resource type="BoxMesh" id="FacadeJoint"]
+size = Vector3(0.283, 2.23, 0.050)
+material = ExtResource("porch_trim")
+
+[sub_resource type="BoxMesh" id="PorchStoneSleeper"]
+size = Vector3(1.50, 0.108, 0.30)
+material = ExtResource("brick")
+
+[sub_resource type="BoxMesh" id="PorchRiser"]
+size = Vector3(1.37, 0.267, 0.237)
+material = ExtResource("porch_trim")
+
+[sub_resource type="BoxMesh" id="PorchMiddleRiser"]
+size = Vector3(1.35, 0.145, 0.248)
+material = ExtResource("porch_trim")
+
+[sub_resource type="BoxMesh" id="PorchDoorSill"]
+size = Vector3(1.02, 0.085, 0.196)
+material = ExtResource("porch_trim")
+
+[sub_resource type="ConvexPolygonShape3D" id="PorchApproach"]
+points = PackedVector3Array(-0.49, -0.05, 0.99, 0.93, -0.05, 0.99, -0.49, 0.001, 0.99, 0.93, 0.001, 0.99, -0.49, -0.05, 0.645, 0.93, -0.05, 0.645, -0.49, 0.1345, 0.645, 0.93, 0.1345, 0.645)
+
+[sub_resource type="ConvexPolygonShape3D" id="PorchTreadSlope"]
+points = PackedVector3Array(-0.49, 0.07, 0.649, 0.93, 0.07, 0.649, -0.49, 0.133, 0.649, 0.93, 0.133, 0.649, -0.49, 0.07, 0.145, 0.93, 0.07, 0.145, -0.49, 0.3725, 0.145, 0.93, 0.3725, 0.145)
+
+[sub_resource type="BoxShape3D" id="PorchLanding"]
+size = Vector3(1.42, 0.25, 0.257)
+
+[sub_resource type="BoxShape3D" id="PorchFacadeStop"]
+size = Vector3(1.41, 2.25, 0.145)
+
+[node name="Крыльцо" type="Node3D" unique_id=807942387]
+script = ExtResource("treads")
+
+[node name="Притвор фасада" type="MeshInstance3D" parent="."]
+position = Vector3(1.333, 1.488, -0.226)
+rotation = Vector3(0, -0.875, 0)
+mesh = SubResource("FacadeJoint")
+
+[node name="Вывеска" type="MeshInstance3D" parent="." unique_id=1246290050]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.96, 1.98, -0.023)
+mesh = SubResource("BoxMesh_7yjop")
+
+[node name="Надпись" type="Label3D" parent="Вывеска" unique_id=1427191369]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0.026)
+pixel_size = 0.0033
+modulate = Color(0.98, 0.85, 0.59, 1)
+text = "Б А Н Я"
+font_size = 54
+
+[node name="Ступень 1" type="MeshInstance3D" parent="." unique_id=2052768883]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.22, 0.31, 0.02)
+mesh = SubResource("BoxMesh_5wvc1")
+
+[node name="Ступень 2" type="MeshInstance3D" parent="." unique_id=1645465611]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.22, 0.191, 0.27)
+mesh = SubResource("BoxMesh_cnkbu")
+
+[node name="Ступень 3" type="MeshInstance3D" parent="." unique_id=1750117684]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.22, 0.072, 0.52)
+mesh = SubResource("BoxMesh_nv6e8")
+
+[node name="Подступенок на камне" type="MeshInstance3D" parent="."]
+position = Vector3(0.22, 0.006, 0.586)
+mesh = SubResource("PorchStoneSleeper")
+
+[node name="Подшивка крыльца" type="MeshInstance3D" parent="."]
+position = Vector3(0.22, 0.131, 0.02)
+mesh = SubResource("PorchRiser")
+
+[node name="Опора средней ступени" type="MeshInstance3D" parent="."]
+position = Vector3(0.22, 0.069, 0.262)
+mesh = SubResource("PorchMiddleRiser")
+
+[node name="Нижняя притолока" type="MeshInstance3D" parent="."]
+position = Vector3(0.226, 0.391, -0.092)
+mesh = SubResource("PorchDoorSill")
+
+[node name="WalkableTreads" type="StaticBody3D" parent="."]
+editor_description = "A smooth cap through the three nosings for the stock capsule. The bath entrance remains an interaction portal."
+
+[node name="SnowApproach" type="CollisionShape3D" parent="WalkableTreads"]
+shape = SubResource("PorchApproach")
+
+[node name="TreadSlope" type="CollisionShape3D" parent="WalkableTreads"]
+shape = SubResource("PorchTreadSlope")
+
+[node name="Landing" type="CollisionShape3D" parent="WalkableTreads"]
+position = Vector3(0.22, 0.2475, 0.0235)
+shape = SubResource("PorchLanding")
+
+[node name="SolidThresholdBacking" type="CollisionShape3D" parent="WalkableTreads"]
+position = Vector3(0.22, 1.38, -0.223)
+shape = SubResource("PorchFacadeStop")
+
+[node name="Лавка" type="CSGBox3D" parent="."]
+position = Vector3(-2, 0.5, 0.45)
+size = Vector3(1.95, 0.1, 0.43)
+material = SubResource("PorchBenchHidden")
+cast_shadow = 0
+use_collision = true
+
+[node name="PorchBench" parent="." instance=ExtResource("room_bench")]
+position = Vector3(-2, 0.008, 0.45)
+rotation = Vector3(0, 0, 0)
+scale = Vector3(1.674, 1, 0.89)
+
+[node name="Ведро" parent="." instance=ExtResource("room_bucket")]
+position = Vector3(-2.61, 0.491, 0.45)
+rotation = Vector3(0, -0.5, 0)
+scale = Vector3(0.7, 0.75, 0.7)
+
+[node name="Труба" type="CSGBox3D" parent="."]
+position = Vector3(-3.8, 5.15, -2.4)
+size = Vector3(0.46, 2.1, 0.46)
+material = ExtResource("brick")
+
+[node name="Оголовок" type="CSGBox3D" parent="Труба"]
+position = Vector3(0, 1.02, 0)
+size = Vector3(0.62, 0.17, 0.62)
+material = ExtResource("brick")
+
+[node name="Дым" type="CPUParticles3D" parent="."]
+position = Vector3(-3.8, 6.25, -2.4)
+amount = 12
+cast_shadow = 0
+lifetime = 3.6
+preprocess = 3.6
+mesh = SubResource("Smoke")
+direction = Vector3(-0.4, 1, 0)
+spread = 12.0
+gravity = Vector3(-0.42, 0.1, 0)
+initial_velocity_min = 0.65
+initial_velocity_max = 1.05
+scale_amount_min = 0.4
+scale_amount_max = 0.85
+color_ramp = SubResource("Fade")
+
+[node name="Корпус фонаря" parent="." instance=ExtResource("lantern")]
+position = Vector3(1.45, 2.18, 0.36)

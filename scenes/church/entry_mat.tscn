@@ -1,0 +1,34 @@
+[gd_scene format=3]
+
+[ext_resource type="Material" path="res://assets/materials/finish_library/porch_timber.tres" id="1_ier05"]
+[ext_resource type="Material" path="res://assets/materials/refboard_world/vestibule_woven_mat.tres" id="woven"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_cp5t7"]
+albedo_color = Color(0.15294118, 0.14901961, 0.16078432, 1)
+roughness = 0.19
+
+[sub_resource type="BoxMesh" id="BoxMesh_ga1g0"]
+material = ExtResource("woven")
+size = Vector3(1.46, 0.03, 0.97)
+
+[sub_resource type="BoxMesh" id="BoxMesh_u3kfh"]
+material = ExtResource("1_ier05")
+size = Vector3(0.45, 0.05, 0.71)
+
+[sub_resource type="BoxMesh" id="BoxMesh_njimt"]
+material = SubResource("StandardMaterial3D_cp5t7")
+size = Vector3(0.4, 0.005, 0.66)
+
+[node name="Коврик" type="Node3D" unique_id=1999404589]
+
+[node name="Коврик" type="MeshInstance3D" parent="." unique_id=112034626]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.018, 0)
+mesh = SubResource("BoxMesh_ga1g0")
+
+[node name="Поддон" type="MeshInstance3D" parent="." unique_id=2027769886]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.44000006, 0.057, -0.01999998)
+mesh = SubResource("BoxMesh_u3kfh")
+
+[node name="Вода" type="MeshInstance3D" parent="." unique_id=1496229066]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.44000006, 0.083, -0.01999998)
+mesh = SubResource("BoxMesh_njimt")

@@ -1,0 +1,112 @@
+[
+  {
+    "cue": "dream_1",
+    "seconds": 6.502,
+    "sample_rate": 44100,
+    "channels": 2,
+    "peak_dbfs": -8.44,
+    "rms_dbfs": -34.24,
+    "clip_samples": 0,
+    "sha256": "26e93e625142de6c8fce23a3c63c2787d70d32ca999cdfd15975a1e14267a93d"
+  },
+  {
+    "cue": "dream_2",
+    "seconds": 1.858,
+    "sample_rate": 44100,
+    "channels": 2,
+    "peak_dbfs": -24.1,
+    "rms_dbfs": -38.23,
+    "clip_samples": 0,
+    "sha256": "4d70ab48ba2fb4c5babc512b2d29b1e3cdc28f365b3856c0e5740bf9e3c58b5e"
+  },
+  {
+    "cue": "dream_3",
+    "seconds": 5.201,
+    "sample_rate": 44100,
+    "channels": 2,
+    "peak_dbfs": -17.52,
+    "rms_dbfs": -35.91,
+    "clip_samples": 0,
+    "sha256": "5e0d7eb3186d6714e45cad1e8f1639e8bf3663ca273906058c61d5cc27694edc"
+  },
+  {
+    "cue": "end_angel",
+    "seconds": 4.272,
+    "sample_rate": 44100,
+    "channels": 2,
+    "peak_dbfs": -16.01,
+    "rms_dbfs": -38.98,
+    "clip_samples": 0,
+    "sha256": "886a73356c96d3f5efc65a2476788662f603e56e40978b521f042a2dd6f97600"
+  },
+  {
+    "cue": "end_bad",
+    "seconds": 4.272,
+    "sample_rate": 44100,
+    "channels": 2,
+    "peak_dbfs": -23.96,
+    "rms_dbfs": -45.06,
+    "clip_samples": 0,
+    "sha256": "ae4628815b6bd807cfb0379bc7918de9cd4f68e3456a0b8a6525b34f8c3be2f0"
+  },
+  {
+    "cue": "end_demon",
+    "seconds": 4.272,
+    "sample_rate": 44100,
+    "channels": 2,
+    "peak_dbfs": -17.06,
+    "rms_dbfs": -34.5,
+    "clip_samples": 0,
+    "sha256": "8ce041e6319965f314cdb99189e7519653dd111a75f3a1c312c522a5d9be093b"
+  },
+  {
+    "cue": "intro_body_title",
+    "seconds": 3.994,
+    "sample_rate": 44100,
+    "channels": 2,
+    "peak_dbfs": -18.89,
+    "rms_dbfs": -38.73,
+    "clip_samples": 0,
+    "sha256": "1bc01ecccdb9757570cc1a30020a2a6176c7d2209e826b31d8aa1093e35033ca"
+  },
+  {
+    "cue": "night_three_entrance_altar",
+    "seconds": 4.83,
+    "sample_rate": 44100,
+    "channels": 2,
+    "peak_dbfs": -4.41,
+    "rms_dbfs": -28.78,
+    "clip_samples": 0,
+    "sha256": "943a8914ca56da0c2b7858da3ad585c61f4020b0a6144048d2e8bd8dd4a5e8b0"
+  },
+  {
+    "cue": "organ_in_nave",
+    "seconds": 1.022,
+    "sample_rate": 44100,
+    "channels": 2,
+    "peak_dbfs": -23.49,
+    "rms_dbfs": -42.99,
+    "clip_samples": 0,
+    "sha256": "c8892a5d204b3c35bde2754ad94a3f4940803b4485d6ee49ad32fe3d0db81065"
+  },
+  {
+    "cue": "organ_three_registers",
+    "seconds": 7.523,
+    "sample_rate": 44100,
+    "channels": 2,
+    "peak_dbfs": -10.08,
+    "rms_dbfs": -26.31,
+    "clip_samples": 0,
+    "sha256": "2e1c2e10857d506a103d1ed0b1d3632849b30b60b6fe65a825e46866b079f6c1"
+  },
+  {
+    "cue": "threshold",
+    "seconds": 2.786,
+    "sample_rate": 44100,
+    "channels": 2,
+    "peak_dbfs": -26.16,
+    "rms_dbfs": -41.68,
+    "clip_samples": 0,
+    "sha256": "c656bf0c8391f3d4f78d22ea0cf78dd15841763bce138d4179c9cb281eb66dd7"
+  }
+]
