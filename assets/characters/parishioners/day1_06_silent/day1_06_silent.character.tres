@@ -2,53 +2,32 @@
 
 [ext_resource type="Script" path="res://addons/sprite_rig/rig/character_def.gd" id="1_def"]
 [ext_resource type="Texture2D" path="res://assets/characters/parishioners/day1_06_silent/base.png" id="2_tex"]
+[ext_resource type="Texture2D" path="res://assets/characters/parishioners/day1_06_silent/expressions/head_down.png" id="head_down"]
+[ext_resource type="Texture2D" path="res://assets/characters/parishioners/day1_06_silent/expressions/tilt_1.png" id="tilt_1"]
+[ext_resource type="Texture2D" path="res://assets/characters/parishioners/day1_06_silent/expressions/tilt_2.png" id="tilt_2"]
+[ext_resource type="Texture2D" path="res://assets/characters/parishioners/day1_06_silent/expressions/tilt_3.png" id="tilt_3"]
 
 [resource]
 script = ExtResource("1_def")
 id = "day1_06_silent"
-display_name = "Молчун"
+display_name = "Молчащий"
 category = "parishioner"
-notes = "Прихожанин. Эмоции: положи PNG в expressions/ и добавь их в expressions (ключ -> текстура)."
+notes = "Сценические позы поверх существующей палитры. Опора — стопы базового кадра."
 base_texture = ExtResource("2_tex")
-expressions = {}
-height = 1.85
-animation = "breathing"
-animation_speed = 1.0
-animation_amount = 0.8
+expressions = {
+"head_down": ExtResource("head_down"),
+"tilt_1": ExtResource("tilt_1"),
+"tilt_2": ExtResource("tilt_2"),
+"tilt_3": ExtResource("tilt_3")
+}
+height = 1.92
+animation = "none"
+animation_amount = 0
 face_camera = true
-lean_deg = 0.0
-pitch_deg = 0.0
 poses = {
-"Стоит": {
-"animation": "breathing",
-"animation_speed": 1.0,
-"animation_amount": 0.8,
-"lean_deg": 0.0,
-"pitch_deg": 0.0
-},
-"Ссутулился": {
-"animation": "breathing",
-"animation_speed": 0.7,
-"animation_amount": 0.6,
-"pitch_deg": 10.0
-},
-"Согнулся": {
-"animation": "breathing",
-"animation_speed": 0.6,
-"animation_amount": 0.5,
-"pitch_deg": 18.0,
-"lean_deg": -3.0
-},
-"Дрожит": {
-"animation": "tremble",
-"animation_speed": 1.2,
-"animation_amount": 0.7,
-"lean_deg": 2.0
-},
-"Замер": {
-"animation": "none",
-"lean_deg": 0.0,
-"pitch_deg": 0.0
+"head_down": {"emotion": "head_down", "animation": "none", "animation_speed": 1, "animation_amount": 0, "pitch_deg": 0.0, "lean_deg": 0.0},
+"tilt_1": {"emotion": "tilt_1", "animation": "none", "animation_speed": 0.8, "animation_amount": 0.0, "pitch_deg": 0.0, "lean_deg": 0.0},
+"tilt_2": {"emotion": "tilt_2", "animation": "none", "animation_speed": 0.8, "animation_amount": 0.0, "pitch_deg": 0.0, "lean_deg": 0.0},
+"tilt_3": {"emotion": "tilt_3", "animation": "none", "animation_speed": 0.8, "animation_amount": 0.0, "pitch_deg": 0.0, "lean_deg": 0.0}
 }
-}
-default_pose = "Стоит"
+default_pose = "head_down"

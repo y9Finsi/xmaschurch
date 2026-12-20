@@ -4,32 +4,19 @@
 [ext_resource type="Texture2D" path="res://assets/textures/dream_opaque/Fabric036.png" id="dreampack_cloth"]
 [ext_resource type="Texture2D" path="res://assets/textures/dream_opaque/Fabric036_paired_gl.png" id="dreampack_n"]
 
-[ext_resource type="Shader" path="res://assets/characters/angel/effects/angel_glow.gdshader" id="90_angel_shader"]
-[ext_resource type="Texture2D" path="res://assets/characters/angel/angel.png" id="91_angel_tex"]
-[ext_resource type="Script" path="res://scenes/dreams/dream_base.gd" id="1_base"]
-[ext_resource type="Script" path="res://scenes/dreams/dream_2_angel.gd" id="2_angel"]
+[ext_resource type="Script" path="res://scenes/dreams/dream_2_flow.gd" id="1_base"]
+[ext_resource type="Script" path="res://scenes/dreams/dream_2_fixture.gd" id="2_fixture"]
+[ext_resource type="Script" path="res://scenes/dreams/dream_2_phone.gd" id="5_phone"]
+[ext_resource type="PackedScene" path="res://assets/models/psx_furniture_clean/PSX_Furniture_1_Clean_GLB/GLB_Clean/armchair_wingback.glb" id="8_wingback"]
+[ext_resource type="PackedScene" path="res://assets/models/psx_furniture_clean/PSX_Furniture_1_Clean_GLB/GLB_Clean/side_table_round.glb" id="9_table"]
+[ext_resource type="PackedScene" path="res://assets/world_rework_art/final_rooms/desk_lamp.glb" id="10_lamp"]
+[ext_resource type="PackedScene" path="res://scenes/characters/angelessa/angelessa_3d.tscn" id="11_angel"]
+[ext_resource type="PackedScene" path="res://scenes/ui/pause_menu.tscn" id="12_pause"]
 [ext_resource type="PackedScene" path="res://scenes/characters/player.tscn" id="3_player"]
 [ext_resource type="Shader" path="res://assets/shaders/twin_peaks_floor.gdshader" id="4_floor_shader"]
-[ext_resource type="Script" path="res://addons/sprite_rig/rig/character_sprite.gd" id="chsp_script"]
 
 [ext_resource type="Script" path="res://scenes/dreams/red_room_curtain.gd" id="6_curtain_mesh"]
 [ext_resource type="Material" path="res://assets/materials/finish_library/red_room_cloth.tres" id="7_curtain_surface"]
-
-[sub_resource type="ShaderMaterial" id="Mat_angel_glow"]
-shader = ExtResource("90_angel_shader")
-shader_parameter/sprite_tex = ExtResource("91_angel_tex")
-shader_parameter/appear = 1.0
-shader_parameter/glow_strength = 0.71
-shader_parameter/glow_pulse_speed = 1.4
-shader_parameter/flutter_strength = 0.052
-shader_parameter/flutter_speed = 1.9
-shader_parameter/sway_strength = 0.03
-shader_parameter/sway_speed = 0.85
-shader_parameter/tint = Color(1, 0.97, 0.92, 1)
-shader_parameter/glow_color = Color(1, 0.86, 0.55, 1)
-shader_parameter/edge_color = Color(1, 0.95, 0.78, 1)
-shader_parameter/edge_width = 0.16
-shader_parameter/rim_strength = 0.30
 
 [sub_resource type="Environment" id="Env_red_room"]
 background_mode = 1
@@ -56,12 +43,18 @@ shader_parameter/influence = 0.33
 shader_parameter/rough = 0.96
 shader_parameter/sheen = 0.13
 
-[sub_resource type="BoxShape3D" id="Shape_angel"]
-size = Vector3(1.5, 2.4, 1.5)
+[sub_resource type="BoxShape3D" id="Shape_chair"]
+size = Vector3(0.81, 0.84, 0.73)
 
-[node name="Dream2" type="Node3D" node_paths=PackedStringArray("angel_sprite")]
+[sub_resource type="BoxShape3D" id="Shape_phone"]
+size = Vector3(0.47, 0.25, 0.35)
+
+[sub_resource type="CylinderShape3D" id="Shape_table"]
+height = 0.74
+radius = 0.39
+
+[node name="Dream2" type="Node3D"]
 script = ExtResource("1_base")
-angel_sprite = NodePath("AngelInteract/AngelSprite")
 
 [node name="WorldEnvironment" type="WorldEnvironment" parent="."]
 environment = SubResource("Env_red_room")
@@ -160,38 +153,88 @@ light_specular = 0.20
 omni_range = 11.4
 omni_attenuation = 1.22
 
-[node name="AngelInteract" type="StaticBody3D" parent="."]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -4.5)
-script = ExtResource("2_angel")
-strobe_light_path = NodePath("../StrobeLight")
+[node name="TableSet" type="Node3D" parent="."]
+position = Vector3(0, 0, 0.10)
 
-[node name="WingBounce" type="SpotLight3D" parent="AngelInteract"]
-position = Vector3(0, 1.66, 0.16)
-rotation = Vector3(-1.44, 3.14, 0)
-light_color = Color(1, 0.85, 0.63, 1)
-light_energy = 0.0
-light_specular = 0.14
-light_volumetric_fog_energy = 0.0
-spot_range = 2.66
-spot_angle = 42.0
-spot_angle_attenuation = 0.66
-spot_attenuation = 1.26
+[node name="Table" parent="TableSet" instance=ExtResource("9_table")]
+scale = Vector3(1.63, 1.12, 1.63)
 
-[node name="Col" type="CollisionShape3D" parent="AngelInteract"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.2, 0)
-shape = SubResource("Shape_angel")
+[node name="TableSolid" type="StaticBody3D" parent="TableSet"]
 
-[node name="AngelSprite" type="Sprite3D" parent="AngelInteract"]
-script = ExtResource("chsp_script")
-animation = "float"
-animation_amount = 0.8
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.45, 0)
-modulate = Color(1, 0.96, 0.85, 0.92)
-pixel_size = 0.0022
-billboard = 2
-texture_filter = 4
-material_override = SubResource("Mat_angel_glow")
-texture = ExtResource("91_angel_tex")
+[node name="Shape" type="CollisionShape3D" parent="TableSet/TableSolid"]
+position = Vector3(0, 0.37, 0)
+shape = SubResource("Shape_table")
+
+[node name="DeskLamp" parent="TableSet" instance=ExtResource("10_lamp")]
+position = Vector3(0.083, 0.739, -0.212)
+scale = Vector3(0.33, 0.33, 0.33)
+
+[node name="PhonePractical" type="SpotLight3D" parent="TableSet"]
+position = Vector3(0.08, 1.14, -0.16)
+rotation = Vector3(-0.639, 3.23, 0)
+light_color = Color(1, 0.81, 0.60, 1)
+light_energy = 5.1
+light_specular = 0.72
+light_size = 0.068
+shadow_enabled = true
+shadow_bias = 0.021
+spot_range = 3.1
+spot_angle = 49.0
+spot_attenuation = 1.21
+
+[node name="Phone" type="Node3D" parent="TableSet"]
+position = Vector3(-0.045, 0.739, 0.159)
+script = ExtResource("5_phone")
+
+[node name="PhoneInteract" type="StaticBody3D" parent="TableSet"]
+position = Vector3(-0.045, 0.856, 0.159)
+script = ExtResource("2_fixture")
+room = NodePath("../..")
+
+[node name="Shape" type="CollisionShape3D" parent="TableSet/PhoneInteract"]
+shape = SubResource("Shape_phone")
+
+[node name="AngelChair" type="StaticBody3D" parent="."]
+position = Vector3(-1.74, 0, -0.39)
+rotation = Vector3(0, 1.25, 0)
+
+[node name="AngelSeat" parent="AngelChair" instance=ExtResource("8_wingback")]
+
+[node name="Shape" type="CollisionShape3D" parent="AngelChair"]
+position = Vector3(0, 0.42, 0)
+shape = SubResource("Shape_chair")
+
+[node name="Angelessa" parent="AngelChair" instance=ExtResource("11_angel")]
+visible = false
+position = Vector3(0.039, 0.012, 0.559)
+rotation = Vector3(-0.2, 0, 0)
+start_with_hands_on_lap = true
+
+[node name="VoiceAnchor" type="Marker3D" parent="AngelChair"]
+position = Vector3(0.032, 1.13, 0.294)
+
+[node name="AngelFill" type="OmniLight3D" parent="AngelChair"]
+visible = false
+position = Vector3(0, 1.37, 1.00)
+light_color = Color(1, 0.79, 0.64, 1)
+light_energy = 1.65
+omni_range = 2.55
+omni_attenuation = 1.75
+
+[node name="HeroChair" type="StaticBody3D" parent="."]
+position = Vector3(1.74, 0, -0.39)
+rotation = Vector3(0, -1.25, 0)
+script = ExtResource("2_fixture")
+fixture = "chair"
+room = NodePath("..")
+
+[node name="HeroSeat" parent="HeroChair" instance=ExtResource("8_wingback")]
+
+[node name="Shape" type="CollisionShape3D" parent="HeroChair"]
+position = Vector3(0, 0.42, 0)
+shape = SubResource("Shape_chair")
 
 [node name="Player" parent="." instance=ExtResource("3_player")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.1, 4.0)
+
+[node name="PauseMenu" parent="." instance=ExtResource("12_pause")]

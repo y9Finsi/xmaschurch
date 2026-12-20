@@ -294,7 +294,7 @@
     {
       "id": "dream_1",
       "group": "Сны",
-      "title": "Сон 1 — Ёлка в лесу",
+      "title": "Сон 0 — Ёлка в лесу",
       "scene": "res://scenes/dreams/dream_1.tscn",
       "day": 0,
       "phase": "night"
@@ -302,7 +302,7 @@
     {
       "id": "dream_1_walk",
       "group": "Сны",
-      "title": "Сон 1 — подъезд",
+      "title": "Сон 0 — подъезд",
       "scene": "res://scenes/dreams/dream_1.tscn",
       "day": 0,
       "phase": "night",
@@ -311,7 +311,7 @@
     {
       "id": "dream_1_wake",
       "group": "Сны",
-      "title": "Сон 1 — после гаража",
+      "title": "Сон 0 — после гаража",
       "scene": "res://scenes/dreams/dream_1.tscn",
       "day": 0,
       "phase": "night",
@@ -320,7 +320,7 @@
     {
       "id": "dream_1_axe",
       "group": "Сны",
-      "title": "Сон 1 — подход к ёлке",
+      "title": "Сон 0 — подход к ёлке",
       "scene": "res://scenes/dreams/dream_1.tscn",
       "day": 0,
       "phase": "night",
@@ -329,7 +329,7 @@
     {
       "id": "dream_1_cutscene",
       "group": "Сны",
-      "title": "Сон 1 — сразу катсцена с Ангелом",
+      "title": "Сон 0 — сразу катсцена с Ангелом",
       "scene": "res://scenes/dreams/dream_1.tscn",
       "day": 0,
       "phase": "night",
@@ -342,7 +342,7 @@
     {
       "id": "dream_2",
       "group": "Сны",
-      "title": "Сон 2 — Красная комната (Ангел)",
+      "title": "Сон 1 — Красная комната (телефон)",
       "scene": "res://scenes/dreams/dream_2.tscn",
       "day": 1,
       "phase": "night"
@@ -350,7 +350,7 @@
     {
       "id": "dream_3",
       "group": "Сны",
-      "title": "Сон 3 — Красная комната (Демоница)",
+      "title": "Сон 2 — Красная комната (Демоница)",
       "scene": "res://scenes/dreams/dream_3.tscn",
       "day": 2,
       "phase": "night"

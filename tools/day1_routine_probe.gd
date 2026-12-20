@@ -42,6 +42,10 @@ func _run() -> void:
 			break
 		_signals = 0
 		_scares = 0
+		if i % 2 == 1:
+			GameState.day1_routine["woman_yard_seen"] = true
+		if i == 4:
+			GameState.day1_routine["woman_kitchen_seen"] = true
 		var cues := {"snow_bell": 0, "task_bells": 0, "iron_sting": 0}
 		var count_cue := func(node: Node):
 			if node is AudioStreamPlayer and node.stream:
@@ -53,6 +57,11 @@ func _run() -> void:
 		var scare := func(): _scares += 1
 		GameState.tasks_all_done.connect(all)
 		_routine.water_face_visible.connect(scare)
+		if i == 3:
+			_tap(&"Shovel")
+			_hold(&"Snow1")
+			_check(GameState.daylight_progress() > 0.0 and GameState.daylight_progress() < .2, "partial snow nudges light but not a full chore")
+			_check(_routine._snow_total() == 1 and not GameState.current_tasks["clean_yard"], "mixed route starts with only one snow fixture")
 		if i == 0:
 			await _early_gate()
 			_check(_routine.journal_progress("clean_yard") == ["Сугробы: 0/4","Мелкие ветки: 0/2","Большие ветки: 0/2"], "independent journal counters")
@@ -63,6 +72,10 @@ func _run() -> void:
 				"deliver_water": await _water(i == 0)
 			_check(GameState.current_tasks.get(PERMUTATIONS[i][index], false), "order %d task %d awarded" % [i + 1, index + 1])
 			_check(_signals == int(index == 2), "order %d no early evening signals at %d" % [i + 1, index + 1])
+			if i != 3:
+				_check(is_equal_approx(GameState.daylight_progress(), [.20,.50,1.0][index]), "weighted dusk milestone %d / %d" % [i+1,index+1])
+			if i == 3 and index == 0:
+				_check(_routine._snow_total() == 1 and GameState.daylight_progress() > .2 and GameState.daylight_progress() < .5, "partial snow survives another completed task")
 		GameState.complete_task("clean_yard")
 		GameState.complete_task("chop_wood")
 		GameState.complete_task("deliver_water")
@@ -177,6 +190,7 @@ func _yard(edges: bool) -> void:
 
 func _wood(edges: bool) -> void:
 	_tap(&"Axe")
+	_check(await _until(func(): return not _routine._axe_memory_running, 2.0), "first axe lifts cinematics and releases input")
 	for id in [&"Log1", &"Log2", &"Log3", &"Log4"]:
 		_tap(id)
 		_tap(&"ChopBlock")
@@ -190,8 +204,8 @@ func _wood(edges: bool) -> void:
 			_check(_routine._block_log() == id and is_instance_valid(_player.held_item), "occupied block rejects another carried log")
 			_player.drop_held_item()
 			_check(_routine._block_log() == id and _routine.fixture_prompt(&"Log2").begins_with("[E]"), "returning unstaged log doesn't disturb block")
-		_hold(&"ChopBlock")
-		_hold(&"ChopBlock")
+		_tap(&"ChopBlock")
+		_tap(&"ChopBlock")
 		await _until(func(): return not _routine._split_pending(), 2.25)
 	if edges:
 		_check(_routine._count("split") == 4 and _routine._block_log().is_empty(), "four distinct chopped logs, no staged remainder")
@@ -239,7 +253,7 @@ func _water(edges: bool) -> void:
 		await _frames(4)
 		if ray_hits_well:
 			_key("interact", true)
-			await _until(func(): return _routine.flag("bucket_full"), 3.0)
+			await _until(func(): return _routine.flag("bucket_full"), 4.1)
 			_key("interact", false)
 		else:
 			_hold(&"Well")
@@ -267,11 +281,9 @@ func _water(edges: bool) -> void:
 		return balloon != null and balloon.is_waiting_for_input, 2.1), "water reaction dialogue presented")
 	var talk := _routine.get_node_or_null("WaterDialogue") as ConfessionBalloon
 	if talk and talk.dialogue_line:
-		_check(talk.dialogue_line.text == "Ой отче, это вы. Я вас не напугала?", "verbatim water reaction")
-	_key("interact", true)
-	await _frames(4)
-	_key("interact", false)
-	_check(await _until(func(): return _routine._cook_state == 3, 3.1), "cook steps back before separate delivery")
+		_check(talk.dialogue_line.text == "Ой, отче, это вы! Я вас не напугала?", "verbatim water reaction")
+	await _advance_water_lines(["Ой, отче, это вы! Я вас не напугала?", "Да есть немного…", "Господи, ну и пугливые же нынче батюшки пошли."])
+	_check(await _until(func(): return _routine._cook_state == 3, 4.3), "cook steps back before separate delivery")
 	if edges:
 		_place(Vector3(7.87, .04, -.55), _kitchen.global_position + Vector3.UP * 1.15)
 		await _seconds(.32)
@@ -284,7 +296,26 @@ func _water(edges: bool) -> void:
 		_key("interact", false)
 	else:
 		_tap(&"Cook")
+	var had_seen: bool = GameState.day1_routine.get("woman_kitchen_seen", false) or GameState.day1_routine.get("woman_yard_seen", false)
+	if had_seen:
+		var clue := "Женщина какая-то. Я её во дворе видел." if GameState.day1_routine.get("woman_yard_seen", false) else "Женщина какая-то. Я её из окна видел."
+		_check(await _until(func(): return _routine.get_node_or_null("WaterDialogue") != null, 2.5), "seen woman adds the authored dialogue")
+		await _advance_water_lines(["А у нас ещё кто-нибудь живёт?", "В смысле?", clue, "Нет, отче. Из женщин здесь только я.", "Может, из деревни кто приходил."])
 	_check(await _until(func(): return GameState.current_tasks.get("deliver_water", false), 3.25), "second action awards completed water job")
+	if not had_seen:
+		_check(_routine.get_node_or_null("WaterDialogue") == null, "never seeing the woman skips kitchen question")
+
+
+func _advance_water_lines(lines: Array[String]) -> void:
+	for expected in lines:
+		var waiting := await _until(func() -> bool:
+			var balloon := _routine.get_node_or_null("WaterDialogue") as ConfessionBalloon
+			return is_instance_valid(balloon) and is_instance_valid(balloon.dialogue_line) and balloon.dialogue_line.text == expected and balloon.is_waiting_for_input, 6.0)
+		_check(waiting, "water line: " + expected)
+		_key("interact", true)
+		await _frames(4)
+		_key("interact", false)
+		await _frames(4)
 
 
 func _tap(id: StringName) -> void:

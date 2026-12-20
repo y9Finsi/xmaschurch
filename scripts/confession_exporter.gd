@@ -10,6 +10,8 @@ extends RefCounted
 
 
 static func build_dialogue_text(data: ConfessionData) -> String:
+	if data.manual_dialogue_source:
+		return FileAccess.get_file_as_string("res://data/dialogues/%s.dialogue" % data.id)
 	var who := data.penitent_name if not data.penitent_name.is_empty() else "Прихожанин"
 	var lines: Array[String] = []
 	var priest := _clean(data.priest_name) if not data.priest_name.is_empty() else "Батюшка"
@@ -212,6 +214,8 @@ static func _clean(text: String) -> String:
 static func export_dialogue(data: ConfessionData, path: String) -> Error:
 	if data == null or path.is_empty():
 		return ERR_INVALID_PARAMETER
+	if data.manual_dialogue_source:
+		return OK # Preserve the hand-authored cue/gesture script in Confession Studio.
 	var dir := path.get_base_dir()
 	if not DirAccess.dir_exists_absolute(dir):
 		DirAccess.make_dir_recursive_absolute(dir)

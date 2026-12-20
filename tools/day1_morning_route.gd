@@ -54,8 +54,8 @@ func run(host: Node, world: Node, capture := Callable(), walk_from_bed := false)
 	if not _check(await _wait_until(func(): return _routine.morning_step() == "conversation", 3.0), "crossing the door starts one kitchen conversation"):
 		return false
 	var expected: Array[String] = [
-		"Запах невероятный...", "Мила Господня, батюшка это вы?", "Вроде как батюшка..",
-		"Да вы проголодались, отче?", "Есть немного...", "А вот есть-то как раз сейчас и будем! Садитесь, отче",
+		"Запах невероятный…", "Мила Господня, батюшка, это вы?", "Вроде как батюшка…",
+		"Да вы проголодались, отче?", "Есть немного.", "А вот есть-то как раз сейчас и будем!",
 	]
 	await _read_dialogue(expected)
 	if not _check(await _wait_until(func(): return _routine.morning_step() == "sit", 1.0), "dialogue returns control and seat goal"):
@@ -84,58 +84,80 @@ func run(host: Node, world: Node, capture := Callable(), walk_from_bed := false)
 	await _seconds(.37, true)
 	_check(frozen_camera.distance_to(_player.get_node("Camera3D").global_position) < .025, "seating camera stands still while paused")
 	await _tap("pause")
-	if not _check(await _wait_until(func(): return _routine.morning_step() == "eat", 1.6), "seat transition resumes"):
+	if not _check(await _wait_until(func(): return _routine.morning_step() == "at_table", 3.5), "seat transition resumes"):
 		return false
-	_check(not _player.can_move and not _player._look_enabled, "movement disabled but hold action available")
+	_check(not _player.can_move and not _player._look_enabled, "movement disabled during table dialogue")
 	_check(_player.get_node("Camera3D").global_position.distance_to(_art.get_node("SeatEye").global_position) < .13, "camera arrives at real table-eye marker")
-	await _seconds(.22)
-	_check(_player._hold_time < .01, "E held from chair does not eat after the pause")
 	_input("interact", false)
 	await _frames(3)
 	await _shot("03-breakfast-seated")
-	await _press_for("interact", .52)
-	await _frames(4)
-	_check(_routine.morning_step() == "eat" and not _player.hold_bar.visible and _player._hold_time < .01, "early E release cancels without eating")
-	await _press_for("interact", 1.80)
-	if not _check(_routine.morning_step() == "farewell", "full E hold begins breakfast once"):
-		return false
+	await _read_dialogue(["Батюшка, ну как спалось вам? Волки сильно мешали?"])
 	var story := "breakfast-dream" in OS.get_cmdline_user_args()
 	if not await _choose_reply(
-			"Батюшка, ну как спалось вам? Волки сильно мешали? Сегодня ночью уж близко подошли, обычно остерегаются...",
-			["Спал как убитый.", "Ворочался всю ночь, сон снился длинный и правдоподобный больно."],
+			"Сегодня ночью уж больно близко подошли. Обычно остерегаются…",
+			["Спал как убитый.", "Ворочался всю ночь. Сон снился длинный и правдоподобный больно."],
 			1 if story else 0):
 		return false
 	_check(cook.global_position.distance_to(_art.get_node("CookTableSeat").global_position) < .02 and
 		not _player.can_move and not _player._look_enabled, "cook is seated across from the locked player")
 	_check(_art._oats.is_visible_in_tree(), "the meal is not cleared during conversation")
 	var replies: Array = [
-		"Днём, видно, сердце не успокоилось, вот ночью и додумало своё. Не ищи в нём тайного знака.",
-		"Помолитесь коротко, поешьте, да к полудню и след простынет!",
-	] if story else ["Это вы просто накануне хорошо потрудились — уставший человек и на камне уснёт."]
+		"Бывает. Днём сердце не успокоилось, вот ночью и додумало своё.",
+		"Вы уж не ищите в нём тайного знака.",
+	] if story else ["Это вы просто накануне хорошо потрудились. Уставший человек и на камне уснёт."]
+	replies.append_array([
+		"Скажите, а вы давно здесь?", "Ой, батюшка… Да уж и не вспомню.",
+		"А до меня кто здесь служил?", "Отец Павел.", "А где он сейчас?",
+		"Уехал.", "Давно?", "Чай-то остынет, батюшка. Пейте.",
+	])
 	await _read_dialogue(replies)
 	await _shot("04-breakfast-at-table")
-	if not await _choose_reply(
-			"Ну и заболтала я вас. Вернусь я к своим обязанностям, а список с делами я на столе оставила. Приятного аппетита, батюшка!",
-			["Спасибо.", "..."], 1 if story else 0):
+	if not _check(await _wait_until(func(): return _routine.morning_step() == "tea", 2.3), "tea action gates the farewell"):
 		return false
-	_check(await _wait_until(func(): return not _art._oats.visible, 2.0), "meal clears only after final reply")
-	if not _check(await _wait_until(func(): return _routine.morning_step() == "find_schedule", 14.0), "cook leaves and schedule goal follows player thought"):
+	_check(GameState.day1_routine.get("sleep_answer") == ("dream" if story else "sound"), "chosen reply persists")
+	await _tap("interact")
+	await _read_dialogue([
+		"Ну и заболтала я вас. Вернусь я к своим обязанностям, а список с делами я вам на столе оставила.",
+		"Приятного аппетита, батюшка!",
+	])
+	if not _check(await _wait_until(func(): return _routine.morning_step() == "eat", 13.0), "cook leaves via side exit before the meal"):
+		return false
+	await _seconds(.50)
+	await _press_for("interact", .52)
+	_check(_routine.morning_step() == "eat" and not _player.hold_bar.visible and _player._hold_time < .01, "early E release cancels without eating")
+	await _press_for("interact", 1.80)
+	if not _check(await _wait_until(func(): return _routine.morning_step() == "dishes", 2.1), "full hold changes objective to dishes"):
 		return false
 	_check(_player.can_move and _player._look_enabled and not _player._interaction_hidden, "standing restores controls")
 	_check(not cook.is_visible_in_tree(), "cook is gone from breakfast")
-	if walk_from_bed:
-		var back := await _walk_to(Vector3(10.78, .04, 2.28))
-		back = (await _walk_to(Vector3(10.76, .04, 0))) and back
-		back = (await _walk_to(Vector3(9.97, .04, 0))) and back
-		back = (await _walk_to(Vector3(7.94, .04, 0))) and back
-		back = (await _walk_to(Vector3(7.61, .04, -6.65))) and back
-		_check(back, "walk from breakfast through open door back to the sheet")
-	else:
-		_place(sheet.global_position + Vector3(.78, -.75, .61), 0)
+	_check(_routine.action_prompt(&"schedule").is_empty(), "note locked before dishes")
+	for id: StringName in [&"plate", &"cup", &"saucer"]:
+		var pickup := _routine.get_node("Dish_" + String(id)) as Node3D
+		_place(Vector3(12.11,.04,.79), 0)
+		_aim(pickup.global_position)
+		await _frames(5)
+		_check(_player.raycast.get_collider() == pickup, "ray reaches dish " + String(id))
+		await _tap("interact")
+		_check(is_instance_valid(_player.held_item) and _player.held_item.source == id, "dish carried: " + String(id))
+		if id == &"plate":
+			_player.drop_held_item()
+			await _frames(4)
+			_check(not is_instance_valid(_player.held_item) and not _routine.action_prompt(id).is_empty(), "dropped dish returns to source")
+			await _tap("interact")
+		var sink := _routine.get_node("SinkAction") as Node3D
+		_place(Vector3(10.70,.04,-1.39), 0)
+		_aim(sink.global_position)
+		await _frames(5)
+		_check(_player.raycast.get_collider() == sink, "sink reachable with dish " + String(id))
+		await _tap("interact")
+		_check(id in _routine._stored_dishes() and not is_instance_valid(_player.held_item), "dish stored and hands released")
+	_check(_routine.morning_step() == "find_schedule", "three dishes unlock the table note")
+	_place(Vector3(11.34,.04,.96), 0)
+
 	_aim(sheet.global_position)
 	await _frames(5)
 	_check(_player.raycast.get_collider() == _routine.get_node("ScheduleAction"), "real ray reaches schedule")
-	await _shot("04b-writing-desk")
+	await _shot("04b-note-on-kitchen-table")
 	await _tap("interact")
 	_check(_routine.get_node("ScheduleSheet").is_open, "E opens the standalone sheet")
 	await _seconds(.32)
@@ -167,6 +189,8 @@ func run(host: Node, world: Node, capture := Callable(), walk_from_bed := false)
 	_check(await _wait_until(func(): return reader._open_time >= .30 and reader._all_shown and not reader._closing, 1.15), "schedule ready for a distinct second E")
 	await _tap("interact")
 	_check(await _wait_until(func(): return _routine.schedule_read() and not reader.is_open, 1.6), "second reading keeps progress and closes safely")
+	_check(await _wait_until(func(): return GameState.day1_routine.get("kitchen_lamp_fallen", false), 6.5),
+		"lamp falls once even if not watched")
 	# Let first-read feedback finish before freeing this fixture or moving to a
 	# different gameplay stage; a second read should never replace the thought.
 	_check(await _wait_until(func(): return not GameState.day1_routine.get("reading_feedback", false), 18.0),
@@ -262,7 +286,7 @@ func _read_dialogue(expected: Array) -> void:
 			_check(false, "dialogue readiness: " + line)
 			return
 		_check(_balloon().dialogue_line.text == line, "verbatim: " + line)
-		if line == "Мила Господня, батюшка это вы?":
+		if line == "Мила Господня, батюшка, это вы?":
 			await _seconds(.21)
 			await _shot("02b-cook-turn")
 		await _tap("interact")

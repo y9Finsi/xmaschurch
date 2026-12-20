@@ -4,6 +4,8 @@ extends Node3D
 @onready var cook: Node3D = $Cook
 @onready var sprite: Node3D = $Cook/Portrait
 var _move: Tween
+var _return: Tween
+var _returned := false
 
 func _ready() -> void:
 	cook.hide()
@@ -15,7 +17,29 @@ func set_water_visible(active: bool) -> void:
 	visible = active
 
 
+func return_through_side_door() -> void:
+	if _returned:
+		return
+	_returned = true
+	cook.global_position = Vector3(7.55, .02, 3.92)
+	cook.show()
+	var east := get_node_or_null("%Здание/Structure/Doors/EastExitDoor")
+	if east and not east.is_open:
+		east.set_ajar(80.0, .55)
+	_return = create_tween().set_trans(Tween.TRANS_SINE)
+	_return.tween_property(cook, "global_position", Vector3(7.55,.022,2.14), .83)
+	if east:
+		_return.tween_callback(func() -> void:
+			if east.is_open:
+				east.set_ajar(0.0,.42))
+	_return.tween_property(cook, "global_position", Vector3(8.4,.022,.02), 1.06)
+	_return.tween_property(cook, "global_position", $CookReveal.global_position, .74)
+	_return.tween_callback(cook.hide)
+
+
 func prepare_encounter() -> void:
+	if _return and _return.is_running():
+		_return.kill()
 	_cancel_move()
 	cook.global_position = $CookReveal.global_position
 	cook.show()
@@ -23,6 +47,8 @@ func prepare_encounter() -> void:
 
 
 func reset_encounter() -> void:
+	if _return and _return.is_running():
+		_return.kill()
 	_cancel_move()
 	cook.hide()
 
@@ -52,6 +78,19 @@ func finish_water() -> void:
 	# disappearing actor on the frame the player's hands are released.
 	_move_to($StayClear.global_position, 0.84)
 	await _move.finished
+
+
+func shrug() -> void:
+	var base := sprite.position
+	var move := create_tween().set_trans(Tween.TRANS_SINE)
+	move.tween_property(sprite, "position", base+Vector3(.018,.042,0), .20)
+	move.tween_property(sprite, "position", base, .28)
+
+
+func resume_cooking() -> void:
+	if cook.visible:
+		_cancel_move()
+		_move_to(Vector3(13.29, .022, -1.52), 1.45)
 
 
 func _move_to(destination: Vector3, duration: float) -> void:

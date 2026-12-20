@@ -33,7 +33,14 @@ extends Node
 @export var night_beat_radius: float = 10.8
 
 const ChapterTitle := preload("res://scenes/ui/chapter_title.gd")
-const DREAM_1 := "res://scenes/dreams/dream_1.tscn"
+const DREAM_1 := "res://scenes/dreams/dream_1.tscn" # displayed as Сон 0
+const DREAM_2 := "res://scenes/dreams/dream_2.tscn" # displayed as Сон 1
+const BREATH := preload("res://assets/audio/story_a/intro_breath.ogg")
+const TREE_MEMORY := preload("res://assets/audio/story_a/tree_falling.wav")
+const CLOCK := preload("res://assets/audio/foley_b/clock_tick.ogg")
+const KNOCK := preload("res://assets/audio/foley_b/knock_intro.ogg")
+const TEMPLE_DOOR := preload("res://assets/audio/foley_b/door_temple_open.ogg")
+const TAPE_UI := preload("res://scenes/ui/tape_ui.gd")
 const CHURCH := "res://main.tscn"
 const PhaseLight := preload("res://scripts/phase_light.gd")
 const LIGHT_NAMES: Array[String] = [
@@ -147,8 +154,10 @@ func _begin_morning() -> void:
 	# A fresh Day 1 arrival from the dream, not a load/resume or debug spawn.
 	# Source is independent of the optional wake shader.
 	var show_day1_title := GameState.day == 1 and through_cover and SceneHandoff.coming_from(DREAM_1)
+	var show_day2_title := GameState.day == 2 and through_cover and SceneHandoff.coming_from(DREAM_2)
+	var authored_arrival := show_day1_title or show_day2_title
 	if player.has_method("set_hud_suppressed"):
-		player.set_hud_suppressed(waking_from_dream1 or show_day1_title)
+		player.set_hud_suppressed(authored_arrival)
 	if player.has_method("set_interaction_hidden"):
 		player.set_interaction_hidden(true)
 	if "can_move" in player:
@@ -157,33 +166,38 @@ func _begin_morning() -> void:
 		player.set_look_enabled(false)
 	if morning_spawn:
 		_teleport_player(player, morning_spawn.global_position, PI * .5 if show_day1_title else morning_spawn.global_rotation.y)
-	if show_day1_title:
-		await _rise_from_pillow(player, waking_from_dream1)
-		if not is_instance_valid(player):
-			_morning_running = false
-			return
 	var fade: ColorRect = player.get("fade_rect")
-	if fade and through_cover:
-		# The live root cover owns this fade; don't reveal through two screens.
-		fade.color.a = 0.0
-	elif fade:
+	if authored_arrival:
+		if fade:
+			fade.color = Color.BLACK
+		if show_day1_title:
+			_wake_foley(player, true)
+			if fade:
+				_fade_player_cover(fade, .85, .8)
+			await _rise_from_pillow(player, waking_from_dream1)
+		else:
+			_wake_foley(player, false)
+			if fade:
+				_fade_player_cover(fade, 1.06, .85)
+			await _rise_from_pillow(player, false)
+	elif fade and not through_cover:
 		fade.color.a = 1.0
-		var tw := create_tween()
-		tw.tween_property(fade, "color:a", 0.0, fade_in_time).set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_IN_OUT)
-	var elapsed := 0.0
-	while not show_day1_title and elapsed < control_return_delay:
-		await get_tree().process_frame
-		elapsed += get_process_delta_time()
+		_fade_player_cover(fade, 0.0, fade_in_time)
+	elif fade:
+		fade.color.a = 0.0
+	if not authored_arrival:
+		await get_tree().create_timer(control_return_delay, false).timeout
 	if not is_instance_valid(player):
 		_morning_running = false
 		return
-	if show_day1_title and SceneHandoff.covering(CHURCH):
+	if authored_arrival and SceneHandoff.covering(CHURCH):
 		await SceneHandoff.destination_revealed
 		if not is_instance_valid(player):
 			_morning_running = false
 			return
-	if show_day1_title:
-		await _show_day1_title()
+	if authored_arrival:
+		await _show_chapter_title("ДЕНЬ 1" if show_day1_title else "ДЕНЬ 2",
+			"Новый пастырь" if show_day1_title else "Обещание")
 		if not is_instance_valid(player):
 			_morning_running = false
 			return
@@ -193,7 +207,7 @@ func _begin_morning() -> void:
 		player.set_look_enabled(true)
 	if Input.mouse_mode != Input.MOUSE_MODE_VISIBLE:
 		Input.mouse_mode = Input.MOUSE_MODE_CAPTURED
-	if (waking_from_dream1 or show_day1_title) and player.has_method("set_hud_suppressed"):
+	if authored_arrival and player.has_method("set_hud_suppressed"):
 		player.set_hud_suppressed(false)
 	if player.has_method("set_interaction_hidden"):
 		player.set_interaction_hidden(false)
@@ -202,6 +216,39 @@ func _begin_morning() -> void:
 		var routine := get_tree().get_first_node_in_group("day1_morning")
 		if routine and routine.has_method("begin_after_dawn"):
 			routine.begin_after_dawn()
+
+
+func _fade_player_cover(fade: ColorRect, hold: float, duration: float) -> void:
+	var fade_tween := create_tween().set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_IN_OUT)
+	fade_tween.tween_interval(hold)
+	fade_tween.tween_property(fade, "color:a", 0.0, duration)
+
+
+func _wake_foley(player: Node3D, first: bool) -> void:
+	var near := (day1_pillow.global_position if day1_pillow else player.global_position + Vector3.UP)
+	if first:
+		_story_voice("DawnBreath", BREATH, near, -9.0, 3.5)
+		await get_tree().create_timer(.18, false).timeout
+		var memory := _story_voice("TreeMemory", TREE_MEMORY, near + Vector3(.7, .4, -.42), -18.0, 4.0)
+		var tail := create_tween()
+		tail.tween_interval(.72)
+		tail.tween_property(memory, "volume_db", -62.0, .56)
+		tail.tween_callback(memory.stop)
+		tail.tween_callback(memory.queue_free)
+		var birds_path := "res://assets/audio/day1_v2/dawn_birds.ogg"
+		if ResourceLoader.exists(birds_path):
+			await get_tree().create_timer(1.13, false).timeout
+			_story_voice("BirdsOutsideBedroom", load(birds_path) as AudioStream, Vector3(12.0, 1.8, -9.5), -15.0, 14.0)
+		_story_voice("BedroomsWood", preload("res://assets/audio/foley_b/step_wood_03.ogg"), near - Vector3.UP * .72, -21.0, 7.0)
+	else:
+		var clock := _story_voice("MorningClock", CLOCK, near + Vector3(-.65, .36, 0), -14.0, 4.2)
+		await get_tree().create_timer(.82, false).timeout
+		var entrance := get_node_or_null("%Здание/Structure/Doors/MainDoor") as Node3D
+		if entrance:
+			_story_voice("DawnKnockAtEntrance", KNOCK, entrance.global_position + Vector3.UP * 1.42, -7.0, 28.0)
+		await get_tree().create_timer(1.45, false).timeout
+		if is_instance_valid(clock):
+			clock.queue_free()
 
 
 func _rise_from_pillow(player: Node, stylized: bool) -> void:
@@ -255,15 +302,15 @@ func _rise_from_pillow(player: Node, stylized: bool) -> void:
 		camera.reset_physics_interpolation()
 
 
-func _show_day1_title() -> void:
+func _show_chapter_title(title_text: String, subtitle: String) -> void:
 	var layer := CanvasLayer.new()
-	layer.name = "Day1ChapterUI"
+	layer.name = "MorningChapterUI"
 	layer.layer = 20
 	add_child(layer)
 	var title := ChapterTitle.new()
 	title.name = "TitleCard"
 	layer.add_child(title)
-	await title.play("ДЕНЬ 1", "Знакомство")
+	await title.play(title_text, subtitle)
 	layer.queue_free()
 
 
@@ -320,8 +367,9 @@ func _sync_day1_evening_goal() -> void:
 		return
 	var objective := ""
 	if GameState.phase == GameState.Phase.EVENING and not _day1_queue_started 			and not GameState.day1_routine.get("confession_queue", false):
-		objective = "Начать общую исповедь" if _inside_church() else "Вернуться в храм к аналою"
-	player.set_routine_objective(objective)
+		objective = "Принять прихожан у алтаря" if _inside_church() else "Вернуться в храм и принять прихожан у алтаря"
+	if GameState.phase == GameState.Phase.EVENING:
+		player.set_routine_objective(objective)
 
 
 func _can_end_day() -> bool:
@@ -349,6 +397,23 @@ func _transition_to_evening() -> void:
 	if GameState.day == 2 and GameState.day2_story_active:
 		GameState.set_day2_stage(GameState.Day2Stage.MOLEBEN)
 	_play_tower_bell()
+	if GameState.day == 1:
+		_evening_arrivals()
+
+
+func _evening_arrivals() -> void:
+	if GameState.day1_routine.get("evening_announced", false):
+		return
+	GameState.day1_routine["evening_announced"] = true
+	await get_tree().create_timer(.52, false).timeout
+	if GameState.day != 1 or GameState.phase != GameState.Phase.EVENING or _day1_queue_started:
+		return
+	var entrance := get_node_or_null("%Здание/Structure/Doors/MainDoor") as Node3D
+	if entrance:
+		_story_voice("ParishionersArrive", TEMPLE_DOOR, entrance.global_position + Vector3.UP, -8.0, 38.0)
+	var actor := _get_player()
+	if is_instance_valid(actor):
+		actor.show_temp_hint("Кажется, уже пришли.", 2.3, false, TAPE_UI.HERO_THOUGHT)
 
 
 func _on_queue_started() -> void:
@@ -524,3 +589,18 @@ func _play_tower_bell() -> void:
 	bell.global_position = Vector3(0.0, 11.0, 11.6)
 	bell.finished.connect(bell.queue_free)
 	bell.play()
+
+
+
+func _story_voice(voice_name: String, stream: AudioStream, where: Vector3, db: float, distance: float) -> AudioStreamPlayer3D:
+	var voice := AudioStreamPlayer3D.new()
+	voice.name = voice_name
+	voice.stream = stream
+	voice.volume_db = db
+	voice.unit_size = minf(5.0, distance * .36)
+	voice.max_distance = distance
+	add_child(voice, true)
+	voice.global_position = where
+	voice.finished.connect(voice.queue_free)
+	voice.play()
+	return voice

@@ -25,8 +25,11 @@ var _mug_was_visible: bool
 @onready var _simmer: AudioStreamPlayer3D = $Simmer
 @onready var _food: Node3D = $Breakfast
 var _working: bool = false
+var _washing: bool = false
 var _schedule_lamp_on: bool = false
 var _front: bool = false
+var _kitchen_foley_timer := 0.15
+var _last_stride := -1
 var _oats: Node3D
 var _rinds: Node3D
 var _bread: Node3D
@@ -36,6 +39,10 @@ var _rear_material: ShaderMaterial
 var _bubbles: Array[MeshInstance3D] = []
 var _hours: float = 0.0
 var _cook_tween: Tween
+var _dishes: Dictionary = {}
+var _dish_transforms: Dictionary = {}
+var _tea_contents: Node3D
+
 
 func _ready() -> void:
 	_cook_home = _cook.position
@@ -51,9 +58,15 @@ func _ready() -> void:
 
 
 func _process(delta: float) -> void:
-	if not _working or not is_visible_in_tree():
+	if not (_working or _washing) or not is_visible_in_tree():
 		return
 	_hours += delta
+	_kitchen_foley_timer -= delta
+	if _kitchen_foley_timer <= 0.0:
+		_kitchen_foley_timer = 5.8 if _working else 3.6
+		_foley("spoon.ogg", _cook.global_position + Vector3.UP * .97, -19.0)
+		if _working:
+			_foley("cook_hum.wav", _cook.global_position + Vector3.UP * 1.47, -17.0)
 	_rear_material.set_shader_parameter("clock", _hours)
 	for i in range(_bubbles.size()):
 		var t := fposmod(_hours * (0.82 + float(i) * 0.075) + float(i) * 0.38, 1.0)
@@ -85,6 +98,7 @@ func prepare_kitchen() -> void:
 	_cook.rotation.y = _cook_home_yaw
 	_cook.show()
 	_front = false
+	_washing = false
 	_rear.show()
 	_rear.rotation.z = 0.0
 	_rear.position.y = 0.0
@@ -96,6 +110,7 @@ func prepare_kitchen() -> void:
 	_rinds.hide()
 	_bread.show()
 	_food_steam.show()
+	_tea_contents.show()
 	_sync_visibility()
 
 
@@ -147,6 +162,95 @@ func join_breakfast(seat_eye: Vector3) -> void:
 	_cook_tween = create_tween().set_trans(Tween.TRANS_SINE)
 	_cook_tween.tween_property(_cook, "position:y", seat.position.y, .30)
 	await _cook_tween.finished
+	await _serve_breakfast()
+
+
+func _serve_breakfast() -> void:
+	var stage := create_tween().set_parallel(true).set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_IN_OUT)
+	for id: StringName in [&"plate", &"cup"]:
+		var piece := dish(id)
+		var rest := piece.position
+		piece.position = rest + Vector3(.02, .055, -.23)
+		stage.tween_property(piece, "position", rest, .46).set_delay(.10 if id == &"cup" else 0.0)
+	await stage.finished
+	_foley("spoon.ogg", _food.global_position, -19.0)
+
+
+func start_washing() -> void:
+	if not _cook.visible or _washing:
+		return
+	_portrait.hide()
+	_rear.show()
+	var sink := Vector3(10.65, _cook_home.y, -1.87)
+	var direction := sink - _cook.global_position
+	var facing := atan2(direction.x, direction.z)
+	var walk := create_tween().set_parallel(true).set_trans(Tween.TRANS_SINE)
+	walk.tween_property(_cook, "position", sink, 1.15)
+	walk.tween_property(_cook, "rotation:y", _cook.rotation.y + angle_difference(_cook.rotation.y, facing), .2)
+	walk.tween_method(_walk_beat, 0.0, 11.0, 1.15)
+	await walk.finished
+	_cook.rotation.y = PI
+	_rear.position.y = 0.0
+	_rear.rotation.z = 0.0
+	_washing = true
+	_rear_material.set_shader_parameter("activity", .79)
+	_kitchen_foley_timer = .12
+
+
+func pause_at_pavel() -> void:
+	if not _cook.visible:
+		return
+	var posture := _rear.rotation.z
+	var hesitation := create_tween().set_trans(Tween.TRANS_SINE)
+	_rear_material.set_shader_parameter("activity", 0.0)
+	_kitchen_foley_timer = 2.8
+	hesitation.tween_property(_rear, "rotation:z", posture - .042, .22)
+	hesitation.tween_interval(.5)
+	hesitation.tween_property(_rear, "rotation:z", posture, .22)
+	await hesitation.finished
+	if _washing:
+		_rear_material.set_shader_parameter("activity", .79)
+
+
+func sip_tea(eye: Vector3) -> void:
+	var tea := dish(&"cup")
+	if tea == null:
+		return
+	var rest := tea.global_transform
+	var raised := rest
+	raised.origin = rest.origin.lerp(eye - Vector3(0, .19, .0), .80)
+	raised.basis *= Basis(Vector3.RIGHT, -.23)
+	var lift := create_tween().set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_IN_OUT)
+	lift.tween_property(tea, "global_transform", raised, .36)
+	lift.tween_callback(_tea_contents.hide)
+	lift.tween_interval(.18)
+	lift.tween_property(tea, "global_transform", rest, .37)
+	await lift.finished
+
+
+func dish(id: StringName) -> Node3D:
+	return _dishes.get(id) as Node3D
+
+
+func reset_dish(id: StringName) -> void:
+	var item := dish(id)
+	if item == null:
+		return
+	item.reparent(_food, false)
+	item.transform = _dish_transforms[id]
+	item.show()
+
+
+func stack_dish(id: StringName) -> void:
+	var item := dish(id)
+	var sink := $SinkDrop as Marker3D
+	if item == null:
+		return
+	item.reparent(sink, false)
+	var offsets := {&"plate": Vector3(-.12, -.045, -.025), &"cup": Vector3(.12, -.052, .025), &"saucer": Vector3(-.12, .024, -.025)}
+	item.position = offsets[id]
+	item.rotation = Vector3.ZERO
+	item.show()
 
 
 func finish_breakfast() -> void:
@@ -154,11 +258,13 @@ func finish_breakfast() -> void:
 	_rinds.show()
 	_bread.hide()
 	_food_steam.hide()
+	_tea_contents.hide()
 
 
-func leave_kitchen() -> void:
+func leave_kitchen(cross_side_exit := Callable()) -> void:
 	if not _cook.visible:
 		return
+	_washing = false
 	# Preserve continuity if started after a direct entry checkpoint, and leave
 	# on foot, not by dissolving the face in the cleared breakfast shot.
 	if _cook.position.y < _cook_home.y:
@@ -168,8 +274,10 @@ func leave_kitchen() -> void:
 	_portrait.hide()
 	_rear_material.set_shader_parameter("activity", 0.0)
 	_rear.show()
-	var corners: Array[Node3D] = [$CookExit01, $CookExit02, $CookExit03, $CookExit04]
+	var corners: Array[Node3D] = [$CookExit01, $CookExit02, $CookExit03, $CookExit04, $CookExit05]
 	for corner in corners:
+		if corner == $CookExit04 and not cross_side_exit.is_null():
+			cross_side_exit.call()
 		var motion := corner.global_position - _cook.global_position
 		var walk_yaw := atan2(motion.x, motion.z)
 		_cook_tween = create_tween()
@@ -184,23 +292,44 @@ func leave_kitchen() -> void:
 	_cook.hide()
 
 
+func _foley(sample: String, point: Vector3, db: float) -> void:
+	var path := sample if sample.begins_with("res://") else "res://assets/audio/day1_v2/" + sample
+	if not ResourceLoader.exists(path):
+		return
+	var audio := AudioStreamPlayer3D.new()
+	audio.stream = load(path) as AudioStream
+	audio.volume_db = db
+	audio.unit_size = 2.5
+	audio.max_distance = 14.0
+	add_child(audio)
+	audio.global_position = point
+	audio.finished.connect(audio.queue_free)
+	audio.play()
+
+
 func _walk_beat(beat: float) -> void:
+	var step := floori(beat / PI)
+	if step != _last_stride:
+		_last_stride = step
+		_foley("res://assets/audio/foley_b/step_wood_0%d.ogg" % (step % 3 + 1), _cook.global_position + Vector3.UP * .06, -24.0)
 	_rear.position.y = absf(sin(beat)) * 0.018
 	_rear.rotation.z = sin(beat) * 0.027
 
 
 func apply_morning_finished() -> void:
 	_working = false
+	_washing = false
 	_cook.hide()
 	_pot_steam.hide()
 	finish_breakfast()
 	_sync_visibility()
 
 
-func set_schedule_available(active: bool) -> void:
+func set_schedule_available(active: bool, present := false) -> void:
 	_schedule_lamp_on = active
 	$ScheduleGlow.position = $Schedule.position + Vector3(-.315,.393,.114)
 	$ScheduleGlow.visible = is_visible_in_tree() and active and use_schedule_glow
+	$Schedule.visible = present or active
 
 
 func _paint(tint: Color, tex: Texture2D = null, normal: Texture2D = null, metallic: float = 0.0) -> StandardMaterial3D:
@@ -334,6 +463,10 @@ func _build_breakfast() -> void:
 
 	var tea := _build_tea(_food)
 	tea.position = Vector3(.195,0,-.104)
+	_dishes = {&"plate": bowl, &"cup": tea, &"saucer": plate}
+	for id: StringName in _dishes:
+		_dish_transforms[id] = (_dishes[id] as Node3D).transform
+	$Schedule.hide()
 
 
 
@@ -356,9 +489,11 @@ func _build_tea(at: Node3D) -> Node3D:
 	for shell in imported_glass.find_children("*", "MeshInstance3D", true, false):
 		shell.material_override = glass
 		shell.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
-	_ring(cup,"BlackTea",[Vector4(.003,.012,.003,0),Vector4(.036,.014,.036,0),Vector4(.039,.094,.039,0),Vector4(.038,.097,.038,0),Vector4(.001,.097,.001,0)],tea,16)
+	_tea_contents = Node3D.new()
+	cup.add_child(_tea_contents)
+	_ring(_tea_contents,"BlackTea",[Vector4(.003,.012,.003,0),Vector4(.036,.014,.036,0),Vector4(.039,.094,.039,0),Vector4(.038,.097,.038,0),Vector4(.001,.097,.001,0)],tea,16)
 	var lemon := Node3D.new()
-	cup.add_child(lemon)
+	_tea_contents.add_child(lemon)
 	lemon.position = Vector3(.021,.100,-.020)
 	lemon.rotation = Vector3(-.40,.14,-.21)
 	_wedge(lemon,"LemonRind",.041,.012,_paint(Color(.86,.657,.104)), false)

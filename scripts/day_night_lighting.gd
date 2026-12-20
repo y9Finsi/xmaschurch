@@ -33,6 +33,7 @@ const PROFILES := [
 var _world_lut := WorldLut.new()
 @onready var yard_light: DirectionalLight3D = $"%Солнце"
 var _last := Vector4i(-1, -1, -1, -1)
+var _last_overcast := false
 var _fade: Tween
 var _day_energy := {}
 const Air := preload("res://scripts/winter_air.gd")
@@ -76,14 +77,27 @@ func _apply_phase() -> void:
 	var phase := int(GameState.phase)
 	var progress := GameState.daylight_progress() if phase == GameState.Phase.DAY and GameState.day > 0 else 1.
 	var key := Vector4i(GameState.day, phase, GameState.temptation, roundi(progress * 10000.))
-	if key == _last:
+	var overcast: bool = GameState.day == 2 and phase == GameState.Phase.DAY and GameState.day2_stage < GameState.Day2Stage.DUTIES
+	if key == _last and overcast == _last_overcast:
 		return
 	var instant := _last.x < 0 or GameState.day == 0
 	_last = key
+	_last_overcast = overcast
 	if _fade:
 		_fade.kill()
 	_fade = null if instant else create_tween().set_parallel().set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_IN_OUT)
 	var p := _profile(3 if GameState.is_gate_open() else phase, progress)
+	if overcast:
+		# Same calibrated sky and doorway pools, with a softened cold key
+		# for the grey morning. Completing breakfast releases this small look.
+		p.cloud = .87
+		p.top = Color(.27,.34,.43)
+		p.horizon = Color(.64,.67,.71)
+		p.sun_color = Color(.78,.84,.92)
+		p.sun *= .57
+		p.sun_disc = 3.15
+		p.sun_blur = 2.12
+		p.glass = Color(.68,.76,.86)
 	var finale := GameState.day == 3 and phase == GameState.Phase.NIGHT
 	# Only calibrated, normal world phases. The held gate look, Day 0,
 	# authored finale and the separate Dream scenes keep their own grade.
@@ -159,7 +173,7 @@ func _apply_rectory_keys(phase: int, progress: float, finale: bool) -> void:
 	for key: SpotLight3D in _rectory_keys:
 		var profile: Array = _rectory_keys[key]
 		var amount: float = lerpf(1.,profile[1],progress) if phase == GameState.Phase.DAY else (profile[1] if phase == GameState.Phase.EVENING else profile[2])
-		_window(key, float(profile[0]) * amount)
+		_window(key, float(profile[0]) * amount * (.78 if _last_overcast else 1.0))
 
 
 func _aperture_factor(day: int, phase: int, progress: float) -> float:

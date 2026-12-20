@@ -1,48 +1,26 @@
 [gd_resource type="Resource" script_class="ConfessionData" format=3]
 
-[ext_resource type="Resource" path="res://data/dialogues/day1_01_oldwoman.dialogue" id="1_acour"]
-[ext_resource type="Script" path="res://scripts/confession_data.gd" id="2_c8e0y"]
-[ext_resource type="Texture2D" path="res://assets/characters/parishioners/day1_01_oldwoman/base.png" id="3_krjqp"]
+[ext_resource type="Resource" path="res://data/dialogues/day1_01_oldwoman.dialogue" id="1_dialogue"]
+[ext_resource type="Script" path="res://scripts/confession_data.gd" id="2_script"]
+[ext_resource type="Texture2D" path="res://assets/characters/parishioners/day1_01_oldwoman/base.png" id="3_base"]
+[ext_resource type="Resource" path="res://assets/characters/parishioners/day1_01_oldwoman/day1_01_oldwoman.character.tres" id="4_art"]
 
 [resource]
-script = ExtResource("2_c8e0y")
+script = ExtResource("2_script")
 id = "day1_01_oldwoman"
-penitent_name = "Старуха в платке"
+penitent_name = "Старушка"
 day = 1
 order = 1
-silhouette_texture = ExtResource("3_krjqp")
-dialogue = ExtResource("1_acour")
+silhouette_texture = ExtResource("3_base")
+dialogue = ExtResource("1_dialogue")
+manual_dialogue_source = true
+performance = ExtResource("4_art")
 voice_pitch = 0.92
-entry_point = "Entry"
 walk_speed = 1.25
 height = 1.56
-greet_lines = Array[String](["Здравствуй, батюшка. Горе у меня, горе! Муж пропал!"])
-listen_lines = Array[Dictionary]([{"text": "Милиция не хочет искать, говорит, три дня не прошло, а я места себе не нахожу.", "pause_after": 1.8}, {"text": "Поставьте свечку, чтобы до дома добрался... живым.", "pause_after": 1.8}])
-verdicts = Array[Dictionary]([{
-"faith_delta": 1,
-"id": "forgive",
-"label": "Домой придёшь, зажги свечу и помолись.",
-"requires_blessing": true,
-"response_lines": Array[Dictionary]([]),
-"temptation_delta": 0,
-"verdict_key": "forgiven"
-}, {
-"faith_delta": 0,
-"id": "condemn",
-"label": "Всё будет хорошо, не падайте духом.",
-"requires_blessing": true,
-"response_lines": Array[Dictionary]([]),
-"temptation_delta": 0,
-"verdict_key": "speak"
-}])
-requests = Array[Dictionary]([{
-"faith_delta": 1,
-"id": "candle",
-"kind": "candle",
-"after_line": 1,
-"condition": "lit",
-"prompt": "Зажгите свечу у аналоя",
-"required": true,
-"response_lines": Array[Dictionary]([{"text": "Спасибо, батюшка. Душе неспокойно моей, горе, такое горе...", "pause_after": 1.8}]),
-"temptation_delta": 0
-}])
+animation = "breathing"
+verdicts = Array[Dictionary]([
+{"id": "forgiven", "label": "Домой придёшь, зажги свечу и помолись.", "verdict_key": "forgiven", "faith_delta": 1, "requires_blessing": false},
+{"id": "speak", "label": "Всё будет хорошо. Найдётся ваш муж.", "verdict_key": "speak", "faith_delta": 0, "requires_blessing": false}
+])
+requests = Array[Dictionary]([{"id": "candle", "kind": "candle", "condition": "lit", "prompt": "Зажгите свечу за здравие на столе у боковой скамьи", "required": true, "faith_delta": 1}])

@@ -129,6 +129,11 @@ func _refresh_preview() -> void:
 	sprite.name = "SeatPreview"
 	add_child(sprite, false)
 	sprite.configure_from_data(data)
+	if data.performance:
+		sprite.pin_pose_canvas = true
+		sprite.expressions = data.performance.expressions
+		sprite.poses = data.performance.poses
+		sprite.pose = data.performance.default_pose
 	sprite.visible_part = visible_part
 	sprite.texture_filter = BaseMaterial3D.TEXTURE_FILTER_NEAREST
 	sprite.position = Vector3(0.0, raise_y, 0.0)

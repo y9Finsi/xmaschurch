@@ -22,6 +22,9 @@ extends Resource
 ## Ссылка на .dialogue (Dialogue Manager). Если не задана — берётся
 ## data/dialogues/<id>.dialogue (см. get_dialogue()).
 @export var dialogue: Resource
+## A cinematic can designate its .dialogue as the primary source.
+@export var manual_dialogue_source := false
+@export var performance: CharacterDef
 @export var start_node: String = "start"
 @export_range(0.5, 1.5, 0.05) var voice_pitch: float = 1.0
 @export var priest_name: String = "Батюшка"
@@ -88,7 +91,7 @@ extends Resource
 @export var verdicts: Array[Dictionary] = []
 
 @export_group("Просьбы и интеракции")
-## [{id, kind: "water"|"stool"|"candle"|"door", prompt, response_lines, declined_lines,
+## [{id, kind: "water"|"stool"|"candle"|"door"|"log", prompt, response_lines, declined_lines,
 ##   temptation_delta, faith_delta, required, after_line (с нуля), condition,
 ##   move_to (точка ожидания), action (событие при выполнении)}]
 @export var requests: Array[Dictionary] = []

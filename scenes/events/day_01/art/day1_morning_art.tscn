@@ -34,12 +34,15 @@ position = Vector3(12.14, 0.832, 1.89)
 [node name="FoodLook" type="Marker3D" parent="Breakfast"]
 position = Vector3(0, 0.026, 0.04)
 
+[node name="SinkDrop" type="Marker3D" parent="."]
+position = Vector3(10.67, 1.015, -2.32)
+
 [node name="Schedule" type="Marker3D" parent="."]
-position = Vector3(6.835, 0.790, -7.265)
-rotation = Vector3(0, 1.5708, 0)
+position = Vector3(11.79, 0.842, 1.77)
+rotation = Vector3(0, 0.32, 0)
 
 [node name="ScheduleGlow" type="OmniLight3D" parent="."]
-position = Vector3(6.52, 1.183, -7.151)
+position = Vector3(11.475, 1.235, 1.884)
 light_color = Color(1, 0.78, 0.56, 1)
 light_energy = 0.29
 omni_range = 1.75
@@ -115,4 +118,7 @@ position = Vector3(9.67, 0.02, 0.02)
 position = Vector3(8.49, -0.01, 0.02)
 
 [node name="CookExit04" type="Marker3D" parent="."]
-position = Vector3(8.23, -0.01, -1.28)
+position = Vector3(7.54, -0.01, 2.24)
+
+[node name="CookExit05" type="Marker3D" parent="."]
+position = Vector3(7.54, -0.02, 3.86)

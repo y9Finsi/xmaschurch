@@ -2,53 +2,49 @@
 
 [ext_resource type="Script" path="res://addons/sprite_rig/rig/character_def.gd" id="1_def"]
 [ext_resource type="Texture2D" path="res://assets/characters/parishioners/day1_01_oldwoman/base.png" id="2_tex"]
+[ext_resource type="Texture2D" path="res://assets/characters/parishioners/day1_01_oldwoman/expressions/bow_1.png" id="bow_1"]
+[ext_resource type="Texture2D" path="res://assets/characters/parishioners/day1_01_oldwoman/expressions/bow_2.png" id="bow_2"]
+[ext_resource type="Texture2D" path="res://assets/characters/parishioners/day1_01_oldwoman/expressions/door.png" id="door"]
+[ext_resource type="Texture2D" path="res://assets/characters/parishioners/day1_01_oldwoman/expressions/prayer.png" id="prayer"]
+[ext_resource type="Texture2D" path="res://assets/characters/parishioners/day1_01_oldwoman/expressions/sorrow.png" id="sorrow"]
+[ext_resource type="Texture2D" path="res://assets/characters/parishioners/day1_01_oldwoman/expressions/startled.png" id="startled"]
+[ext_resource type="Texture2D" path="res://assets/characters/parishioners/day1_01_oldwoman/expressions/veil.png" id="veil"]
+[ext_resource type="Texture2D" path="res://assets/characters/parishioners/day1_01_oldwoman/expressions/waiting.png" id="waiting"]
 
 [resource]
 script = ExtResource("1_def")
 id = "day1_01_oldwoman"
 display_name = "Старушка"
 category = "parishioner"
-notes = "Прихожанин. Эмоции: положи PNG в expressions/ и добавь их в expressions (ключ -> текстура)."
+notes = "Сценические позы поверх существующей палитры. Опора — стопы базового кадра."
 base_texture = ExtResource("2_tex")
-expressions = {}
-height = 1.6
+expressions = {
+"bow_1": ExtResource("bow_1"),
+"bow_2": ExtResource("bow_2"),
+"door": ExtResource("door"),
+"prayer": ExtResource("prayer"),
+"sorrow": ExtResource("sorrow"),
+"startled": ExtResource("startled"),
+"veil": ExtResource("veil"),
+"waiting": ExtResource("waiting")
+}
+height = 1.56
 animation = "breathing"
-animation_speed = 1.0
 animation_amount = 0.8
 face_camera = true
-lean_deg = 0.0
-pitch_deg = 0.0
 poses = {
-"Стоит": {
-"animation": "breathing",
-"animation_speed": 1.0,
-"animation_amount": 0.8,
-"lean_deg": 0.0,
-"pitch_deg": 0.0
-},
-"Ссутулился": {
-"animation": "breathing",
-"animation_speed": 0.7,
-"animation_amount": 0.6,
-"pitch_deg": 10.0
-},
-"Согнулся": {
-"animation": "breathing",
-"animation_speed": 0.6,
-"animation_amount": 0.5,
-"pitch_deg": 18.0,
-"lean_deg": -3.0
-},
-"Дрожит": {
-"animation": "tremble",
-"animation_speed": 1.2,
-"animation_amount": 0.7,
-"lean_deg": 2.0
-},
-"Замер": {
-"animation": "none",
-"lean_deg": 0.0,
-"pitch_deg": 0.0
+"bow_1": {"emotion": "bow_1", "animation": "breathing", "animation_speed": 0.8, "animation_amount": 0.55, "pitch_deg": 0.0, "lean_deg": 0.0},
+"bow_2": {"emotion": "bow_2", "animation": "breathing", "animation_speed": 0.8, "animation_amount": 0.55, "pitch_deg": 0.0, "lean_deg": 0.0},
+"door": {"emotion": "door", "animation": "breathing", "animation_speed": 0.8, "animation_amount": 0.55, "pitch_deg": 0.0, "lean_deg": 0.0},
+"prayer": {"emotion": "prayer", "animation": "breathing", "animation_speed": 0.8, "animation_amount": 0.55, "pitch_deg": 0.0, "lean_deg": 0.0},
+"sorrow": {"emotion": "sorrow", "animation": "breathing", "animation_speed": 0.8, "animation_amount": 0.55, "pitch_deg": 0.0, "lean_deg": 0.0},
+"startled": {"emotion": "startled", "animation": "breathing", "animation_speed": 0.8, "animation_amount": 0.55, "pitch_deg": 0.0, "lean_deg": 0.0},
+"veil": {"emotion": "veil", "animation": "breathing", "animation_speed": 0.8, "animation_amount": 0.55, "pitch_deg": 0.0, "lean_deg": 0.0},
+"waiting": {"emotion": "waiting", "animation": "tremble", "animation_speed": 1.1, "animation_amount": 0.32, "pitch_deg": 0.0, "lean_deg": 0.0},
+"Стоит": {"emotion": "none", "animation": "breathing", "animation_speed": 1.0, "animation_amount": 0.8, "pitch_deg": 0, "lean_deg": 0},
+"Ссутулился": {"emotion": "none", "animation": "breathing", "animation_speed": 0.7, "animation_amount": 0.6, "pitch_deg": 10, "lean_deg": 0},
+"Согнулся": {"emotion": "none", "animation": "breathing", "animation_speed": 0.6, "animation_amount": 0.5, "pitch_deg": 18, "lean_deg": -3},
+"Дрожит": {"emotion": "none", "animation": "tremble", "animation_speed": 1.2, "animation_amount": 0.7, "pitch_deg": 0, "lean_deg": 2},
+"Замер": {"emotion": "none", "animation": "none", "animation_speed": 1.0, "animation_amount": 0.0, "pitch_deg": 0, "lean_deg": 0}
 }
-}
-default_pose = "Стоит"
+default_pose = "waiting"

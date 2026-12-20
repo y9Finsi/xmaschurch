@@ -2,6 +2,7 @@ extends Node3D
 
 const S = GameState.Day2Stage
 const Target := preload("day2_target.gd")
+const MorningConsequences := preload("day2_morning_consequences.gd")
 const Microphone := preload("day2_mic.gd")
 const Cues := preload("res://scripts/game_cues.gd")
 const WOMAN := preload("res://assets/characters/parishioners/day1_01_oldwoman/base.png")
@@ -63,6 +64,7 @@ var _night_wash_goal := false
 var _spawned := false
 var _built := false
 var _previous_stage := -1
+var _morning_art: Node3D
 
 
 func _ready() -> void:
@@ -83,6 +85,8 @@ func _resume_story() -> void:
 
 func _sync() -> void:
 	if not _active():
+		if is_instance_valid(_morning_art):
+			_morning_art.sync()
 		if _built:
 			_mic.stop()
 			_clear_angels()
@@ -97,6 +101,7 @@ func _sync() -> void:
 	if not is_instance_valid(_player) or not _built:
 		return
 	var stage := GameState.day2_stage
+	_morning_art.sync()
 	_woman.visible = stage == S.MORNING or stage == S.RING
 	_woman.collision_layer = 2 if _woman.visible else 0
 	_ring.visible = stage == S.RING
@@ -170,6 +175,10 @@ func _build() -> void:
 	if not is_instance_valid(_get_player()):
 		return
 	_built = true
+	_morning_art = MorningConsequences.new()
+	_morning_art.name = "MorningConsequences"
+	_morning_art.story = self
+	add_child(_morning_art)
 	_actor_root = Node3D.new()
 	_actor_root.name = "ForestEncounter"
 	add_child(_actor_root)

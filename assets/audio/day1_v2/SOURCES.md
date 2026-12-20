@@ -8,3 +8,10 @@
 Посадка использует существующий `assets/audio/foley_b/stool_move.ogg`; см. `docs/audio_foley_integration/sources.md`.
 
 Ворот колодца `crank.ogg`: aUREa, [Wooden Crank, Handle with rope, winding.wav](https://freesound.org/people/aUREa/sounds/491705/), CC0 1.0. Начало записи 0,28–2,53 с, фильтр/фейды, Vorbis mono 24 кГц. Вода и удар используются из разрешённых существующих фоли проекта.
+
+Дополнительные звуки из уже включённого в проект *Sound FX Starter Pack Vol. 1* (Ovani Sound; ссылка на royalty-free лицензию находится в поставке набора):
+
+- `glass_break.wav`: «Metal Glass Destruction», пространственный акцент при падении светильника.
+- `dawn_birds.ogg`: короткий фильтрованный фрагмент «Grassy Field Loop», фон за окном.
+- `cook_hum.wav`: тихий, обрезанный и фильтрованный вокальный фрагмент «Ghost Cantata», без музыкальной дорожки.
+

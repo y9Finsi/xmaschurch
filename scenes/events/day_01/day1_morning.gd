@@ -7,6 +7,10 @@ const Note := preload("res://scenes/ui/note_ui.gd")
 const UI := preload("res://scenes/ui/tape_ui.gd")
 const Balloon := preload("res://scenes/ui/confession_balloon.tscn")
 const Dialogue := preload("res://data/dialogues/day1_breakfast_v2.dialogue")
+const Cargo := preload("res://scenes/events/day_01/day1_cargo.gd")
+const KitchenBeat := preload("res://scenes/events/day_01/day1_kitchen_beat.gd")
+const DISHES := [&"plate", &"cup", &"saucer"]
+const DISH_CLINK := preload("res://assets/audio/day1_v2/spoon.ogg")
 const CHAIR_SOUND := preload("res://assets/audio/foley_b/stool_move.ogg")
 const DREAM_1 := "res://scenes/dreams/dream_1.tscn"
 const SEAT_TIME := 1.04
@@ -19,7 +23,9 @@ const GOALS := {
 	"find_kitchen": "Найти кухню",
 	"sit": "Сесть за стол",
 	"eat": "Съесть завтрак",
-	"find_schedule": "Прочитайте расписание на письменном столе",
+	"tea": "Выпить чай",
+	"dishes": "Убрать посуду",
+	"find_schedule": "Прочитать записку на столе",
 }
 
 var _player
@@ -31,6 +37,12 @@ var _food: Node3D
 var _cook: Node3D
 var _chair_action: StaticBody3D
 var _meal_action: StaticBody3D
+var _tea_action: StaticBody3D
+var _sink_action: StaticBody3D
+var _dish_actions: Dictionary = {}
+var _dishes_positioned := false
+var _cargo: Node3D
+var _kitchen_beat: Node3D
 var _schedule_action: StaticBody3D
 var _note: CanvasLayer
 var _seat_camera: PhantomCamera3D
@@ -62,14 +74,20 @@ func _ready() -> void:
 	_food = _marker(^"Breakfast/FoodLook")
 	_cook = _marker(^"Cook")
 	_chair_action = _new_action(&"SeatAction", &"sit", _marker(^"Chair"), Vector3(.54, .84, .46))
+	_tea_action = _new_action(&"TeaAction", &"tea", null, Vector3.ZERO)
 	_meal_action = _new_action(&"MealAction", &"eat", null, Vector3.ZERO)
 	_schedule_action = _new_action(&"ScheduleAction", &"schedule", _marker(^"Schedule"), Vector3(.45, .21, .35))
+	_sink_action = _new_action(&"SinkAction", &"sink", _marker(^"SinkDrop"), Vector3(.67, .24, .40))
+	for id: StringName in DISHES:
+		_dish_actions[id] = _new_action(StringName("Dish_" + String(id)), id, null, Vector3(.107, .15, .11) if id == &"cup" else Vector3(.21, .13, .21))
+	_kitchen_beat = KitchenBeat.new()
+	add_child(_kitchen_beat)
 	_audio = AudioStreamPlayer.new()
 	_audio.name = "MorningFoley"
 	add_child(_audio)
 	_note = Note.new()
 	_note.name = "ScheduleSheet"
-	_note.document_type = "РАСПИСАНИЕ ДНЯ"
+	_note.document_type = "ЗАПИСКА КУХАРКИ"
 	_note.dramatic_reveal = false
 	add_child(_note)
 	_note.closed.connect(_closed_schedule)
@@ -126,9 +144,19 @@ func _active() -> bool:
 	return GameState.day == 1 and GameState.phase == GameState.Phase.DAY
 
 
+func _stored_dishes() -> Array:
+	return GameState.day1_routine.get("dishes_at_sink", [])
+
+
 func _on_state_changed() -> void:
 	if not _registered or (is_instance_valid(_art) and not _art.is_node_ready()):
 		return
+	if not _dishes_positioned:
+		for id: StringName in DISHES:
+			var dish := _art_call(&"dish", [id]) as Node3D
+			if dish:
+				(_dish_actions[id] as Node3D).global_position = dish.global_position + Vector3.UP * .065
+		_dishes_positioned = true
 	_art_call(&"set_morning_visible", [GameState.day == 1])
 	if not _active():
 		if GameState.day == 1:
@@ -152,16 +180,21 @@ func _on_state_changed() -> void:
 		if schedule_read():
 			_set_step("ready")
 			_art_call(&"apply_morning_finished")
-		elif stored in ["farewell", "find_schedule"]:
-			_set_step("find_schedule")
+		elif stored in ["dishes", "find_schedule"]:
+			_set_step(stored)
 			_art_call(&"apply_morning_finished")
-		elif stored in ["sit", "sitting", "eat"]:
+			for id: StringName in _stored_dishes():
+				_art_call(&"stack_dish", [id])
+		elif stored in ["sit", "sitting", "at_table", "tea", "farewell", "eat", "eating"]:
 			_set_step("sit")
 			_art_call(&"prepare_kitchen")
 			_art_call(&"turn_cook")
 		else:
 			_art_call(&"prepare_kitchen")
 			_set_step("awaiting_dawn" if SceneHandoff.coming_from(DREAM_1) else "find_kitchen")
+		if schedule_read():
+			for id: StringName in _stored_dishes():
+				_art_call(&"stack_dish", [id])
 	_refresh_actions()
 
 
@@ -172,7 +205,11 @@ func _refresh_actions() -> void:
 	var active := _active()
 	_chair_action.set_deferred("collision_layer", 2 if active and step == "sit" else 0)
 	_schedule_action.set_deferred("collision_layer", 2 if active and step in ["find_schedule", "ready"] else 0)
-	_art_call(&"set_schedule_available", [active and step in ["find_schedule", "ready"]])
+	_art_call(&"set_schedule_available", [active and step in ["find_schedule", "ready"], active and step in ["farewell", "eat", "eating", "dishes", "find_schedule", "ready"]])
+	for id: StringName in _dish_actions:
+		var target := _dish_actions[id] as StaticBody3D
+		target.set_deferred("collision_layer", 2 if not action_prompt(id).is_empty() else 0)
+	_sink_action.set_deferred("collision_layer", 2 if not action_prompt(&"sink").is_empty() else 0)
 	if active and is_instance_valid(_player) and step != "ready":
 		_player.set_routine_objective(current_objective())
 
@@ -187,14 +224,17 @@ func begin_after_dawn() -> void:
 		return
 	_set_step("intro")
 	var generation := _generation
-	await _thought("Так вот что это за место...", 1.75)
+	await _thought("Так вот что это за место…", 1.75)
+	if not _live(generation):
+		return
+	await _thought("Четыре дня…", 1.65)
 	if not _live(generation):
 		return
 	var rumble := _play("hunger.ogg", -15.0)
 	await _wait(clampf(rumble, .6, 1.75))
 	if not _live(generation):
 		return
-	await _thought("Надо бы чем-то перекусить", 1.75)
+	await _thought("Надо бы чем-нибудь перекусить.", 1.75)
 	if _live(generation):
 		_set_step("find_kitchen")
 
@@ -234,16 +274,39 @@ func turn_cook() -> void:
 	_art_call(&"turn_cook")
 
 
+func remember_sleep(choice: String) -> void:
+	GameState.day1_routine["sleep_answer"] = choice
+
+
+func start_washing() -> void:
+	if is_instance_valid(_art):
+		await _art.start_washing()
+		await _reframe_cook()
+
+
+func pause_at_pavel() -> void:
+	if is_instance_valid(_art):
+		await _art.pause_at_pavel()
+
+
 func action_prompt(action: StringName) -> String:
 	if not _active():
 		return ""
 	match action:
 		&"sit":
 			return "[E] Сесть за стол" if morning_step() == "sit" else ""
+		&"tea":
+			return "[E] Выпить чай" if morning_step() == "tea" else ""
+		&"plate", &"cup", &"saucer":
+			if morning_step() != "dishes" or not is_instance_valid(_player) or is_instance_valid(_player.held_item) or action in _stored_dishes():
+				return ""
+			return {&"plate": "[E] Взять тарелку", &"cup": "[E] Взять кружку", &"saucer": "[E] Взять блюдце"}[action]
+		&"sink":
+			return "[E] Положить в раковину" if morning_step() == "dishes" and is_instance_valid(_cargo) else ""
 		&"eat":
 			return "[Удерживать E] Съесть завтрак" if morning_step() == "eat" else ""
 		&"schedule":
-			return "[E] Прочитать расписание" if morning_step() in ["find_schedule", "ready"] else ""
+			return "[E] Прочитать записку" if morning_step() in ["find_schedule", "ready"] else ""
 	return ""
 
 
@@ -253,6 +316,12 @@ func take_action(action: StringName, player: Node) -> void:
 	match action:
 		&"sit":
 			_sit()
+		&"tea":
+			_drink_tea()
+		&"plate", &"cup", &"saucer":
+			_take_dish(action)
+		&"sink":
+			_put_dish()
 		&"schedule":
 			_open_schedule()
 
@@ -273,56 +342,158 @@ func _sit() -> void:
 	await _wait(SEAT_TIME + 0.06)
 	if not _live(generation):
 		return
-	_set_step("eat")
+	_set_step("at_table")
+	if is_instance_valid(_art):
+		await _art.join_breakfast(_seat_camera.global_position)
+	if not _live(generation):
+		return
+	await _reframe_cook()
+	if not _live(generation):
+		return
+	await _speak("at_table")
+	if not _live(generation):
+		return
+	_set_step("tea")
+	_offer_seated(_tea_action)
+
+
+func _offer_seated(action: StaticBody3D) -> void:
 	_player.lock_interact_until_released()
 	_player.set_interaction_hidden(false)
-	_player.set_scripted_interaction(_meal_action)
+	_player.set_scripted_interaction(action)
 
 
-func finish_meal() -> void:
-	if not _active() or morning_step() != "eat" or not _owned:
+func _drink_tea() -> void:
+	if not _owned or morning_step() != "tea":
 		return
 	_set_step("farewell")
 	_player.set_scripted_interaction(null)
 	_player.set_interaction_hidden(true)
 	var generation := _generation
-	_play("spoon.ogg", -15.0)
-	await _wait(.7)
+	var drink := _seat_camera.global_transform.looking_at(_food.global_position, Vector3.UP)
+	var look := create_tween().set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_IN_OUT)
+	look.tween_property(_seat_camera, "global_transform", drink, .38)
+	await look.finished
 	if not _live(generation):
 		return
-	if is_instance_valid(_art) and _art.has_method("join_breakfast"):
-		await _art.join_breakfast(_seat_camera.global_position)
-	if not _live(generation):
-		return
-	# Reframe from the plate to the speaker, keeping the player seated.
-	if is_instance_valid(_cook):
-		var target := _cook.global_position + Vector3.UP * 1.52
-		var desired := _seat_camera.global_transform.looking_at(target, Vector3.UP)
-		var look := create_tween().set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_IN_OUT)
-		look.tween_property(_seat_camera, "global_transform", desired, .76)
-		await look.finished
+	if is_instance_valid(_art):
+		await _art.sip_tea(_seat_camera.global_position)
+	_play("spoon.ogg", -24.0)
+	await _reframe_cook()
 	if not _live(generation):
 		return
 	await _speak("farewell")
 	if not _live(generation):
 		return
-	_art_call(&"finish_breakfast")
 	var door := get_node_or_null(door_path)
 	if door and not door.is_open and not door.is_locked:
 		door.interact()
 	_follow_farewell = true
 	if is_instance_valid(_art) and _art.has_method("leave_kitchen"):
-		await _art.leave_kitchen()
+		await _art.leave_kitchen(_open_side_exit)
+	var side := get_node_or_null("%Здание/Structure/Doors/EastExitDoor")
+	if side and side.is_open:
+		side.set_ajar(0.0, .62)
 	_follow_farewell = false
+	if not _live(generation):
+		return
+	_set_step("eat")
+	var food := create_tween().set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_IN_OUT)
+	food.tween_property(_seat_camera, "global_transform", drink, .46)
+	await food.finished
+	if _live(generation):
+		_offer_seated(_meal_action)
+
+
+func _open_side_exit() -> void:
+	var side := get_node_or_null("%Здание/Structure/Doors/EastExitDoor")
+	if side:
+		side.set_ajar(86.0, .65)
+
+
+func _reframe_cook() -> void:
+	if is_instance_valid(_cook):
+		var target := _cook.global_position + Vector3.UP * 1.52
+		var desired := _seat_camera.global_transform.looking_at(target, Vector3.UP)
+		var look := create_tween().set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_IN_OUT)
+		look.tween_property(_seat_camera, "global_transform", desired, .65)
+		await look.finished
+
+
+func finish_meal() -> void:
+	if not _active() or morning_step() != "eat" or not _owned:
+		return
+	_set_step("eating")
+	_player.set_scripted_interaction(null)
+	_player.set_interaction_hidden(true)
+	var generation := _generation
+	_play("spoon.ogg", -15.0)
+	_art_call(&"finish_breakfast")
+	await _wait(.4)
 	if not _live(generation):
 		return
 	await _stand_up()
 	if not _live(generation):
 		return
 	_restore_controls()
-	await _thought("Хоть я пока ничего не понимаю, но завтрак был вкусный..", 2.15)
-	if _live(generation):
+	_set_step("dishes")
+
+
+func _take_dish(id: StringName) -> void:
+	var item := _art.dish(id) as Node3D
+	if item == null or is_instance_valid(_cargo):
+		return
+	var carrier := Cargo.new()
+	carrier.routine = self
+	carrier.source = id
+	carrier.item_id = "day1_dish"
+	_player.hold_item(carrier)
+	_cargo = carrier
+	item.reparent(carrier, false)
+	item.position = Vector3.ZERO
+	item.rotation = Vector3(0.08, 0.0, -.08)
+	_foley(DISH_CLINK, _dish_actions[id].global_position, -23.0)
+	_refresh_actions()
+
+
+func restore_cargo(id: StringName, carrier: Node3D) -> void:
+	if _cargo != carrier:
+		return
+	_art_call(&"reset_dish", [id])
+	_cargo = null
+	_refresh_actions()
+
+
+func _put_dish() -> void:
+	if not is_instance_valid(_cargo) or _player.held_item != _cargo:
+		return
+	var id: StringName = _cargo.source
+	# Move the actual prop first; consuming the hand item frees its children.
+	_art_call(&"stack_dish", [id])
+	_player.consume_held_item()
+	_cargo = null
+	var placed: Array = _stored_dishes()
+	if id not in placed:
+		placed.append(id)
+	GameState.day1_routine["dishes_at_sink"] = placed
+	_foley(DISH_CLINK, _sink_action.global_position, -17.0)
+	if placed.size() == DISHES.size():
 		_set_step("find_schedule")
+		_kitchen_beat.arm()
+	else:
+		_refresh_actions()
+
+
+func _foley(stream: AudioStream, point: Vector3, db: float) -> void:
+	var voice := AudioStreamPlayer3D.new()
+	voice.stream = stream
+	voice.unit_size = 1.4
+	voice.max_distance = 11.0
+	voice.volume_db = db
+	add_child(voice)
+	voice.global_position = point
+	voice.finished.connect(voice.queue_free)
+	voice.play()
 
 
 func _process(delta: float) -> void:
@@ -382,12 +553,15 @@ func _open_schedule() -> void:
 	if _note.is_open or _owned:
 		return
 	_lock_controls(false)
-	var lines: Array[String] = ["Список дел"]
-	var index := 1
-	for id: String in GameState.DAY_TASKS[1]:
-		lines.append("%d. %s" % [index, GameState.DAY_TASKS[1][id]])
-		index += 1
-	lines.append("%d. %s" % [index, GameState.DAY1_CONFESSION_TASK])
+	var lines: Array[String] = [
+		"Батюшка, на сегодня",
+		"— Расчистить двор от снега и веток.",
+		"— Нарубить дров для бани.",
+		"— Принести воды из колодца.",
+		"— Вечером принять прихожан.",
+		"Лопата и топор у сарая. Ведро оставила возле колодца.",
+		"Храни вас Господь.",
+	]
 	_note.open(lines)
 
 
@@ -405,10 +579,8 @@ func _closed_schedule() -> void:
 	await _notify_schedule()
 	if not _live(generation):
 		return
-	await _thought("Пахать придётся как чёрту...", 2.15)
-	if _live(generation):
-		await _thought("С чего бы начать?", 1.85)
-		GameState.day1_routine.erase("reading_feedback")
+	await _thought("Придётся пахать как чёрт…", 2.15)
+	GameState.day1_routine.erase("reading_feedback")
 
 
 func _notify_schedule() -> void:
@@ -509,6 +681,7 @@ func _play(file_name: String, volume: float) -> float:
 	return _audio.stream.get_length()
 
 
-func _art_call(method: StringName, args: Array = []) -> void:
+func _art_call(method: StringName, args: Array = []) -> Variant:
 	if is_instance_valid(_art) and _art.has_method(method):
-		_art.callv(method, args)
+		return _art.callv(method, args)
+	return null

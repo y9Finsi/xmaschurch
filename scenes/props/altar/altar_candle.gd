@@ -39,7 +39,7 @@ func _ready() -> void:
 func get_prompt() -> String:
 	if lit:
 		return ""
-	if _queue and _queue.has_method("can_use_candle") and _queue.can_use_candle():
+	if _queue and _queue.has_method("can_light_candle_slot") and _queue.can_light_candle_slot(self):
 		return "[E] Зажечь свечу"
 	return ""
 

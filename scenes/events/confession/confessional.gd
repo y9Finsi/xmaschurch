@@ -25,8 +25,25 @@ const DOOR_SFX := "res://assets/audio/foley_b/door_warning.ogg"
 const STEP_SFX := "res://assets/audio/foley_b/step_wood_02.ogg"
 const BLESS_FABRIC_SFX := "res://assets/audio/foley_b/blessing_fabric.ogg"
 const WIND_SFX := "res://assets/audio/foley_b/wind_draft.ogg"
+const DAY1_WIDOW := "day1_01_oldwoman"
+const DAY1_FEDOR := "day1_02_man"
+const DAY1_BOY := "day1_03_boy"
 const DAY1_SILENT := "day1_06_silent"
-const CONDITIONS := {"candle": "lit", "stool": "moved", "water": "delivered", "door": "closed"}
+const DAY1_PLACEMENT := preload("res://scenes/events/confession/offered_log.gd")
+const WIDOW_CANDLE_KEY := "day1_widow_candle"
+const DAY1_GESTURES := {
+	"startle": [0.125, ["startled", "startled", "waiting"]],
+	"widow_bow": [0.125, ["bow_1", "bow_2", "bow_2", "bow_1"]],
+	"offer": [0.125, ["offer_1", "offer_2"]],
+	"man_bow": [0.125, ["bow_1", "bow_2", "bow_2", "bow_2", "bow_1"]],
+	"fidget": [0.125, ["waiting", "fidget", "waiting"]],
+}
+const GLASS_FOLEY := "res://assets/audio/foley_b/wash_glass.ogg"
+const FALLEN_PROP_FOLEY := "res://assets/audio/foley_b/pendant_impact.ogg"
+const SLOW_CREAK := "res://assets/audio/foley_b/pew_creak.ogg"
+const BREATH_FOLEY := "res://assets/audio/story_a/intro_breath.ogg"
+const CANDLE_FOLEY := preload("res://assets/audio/foley_b/stove_bed.ogg")
+const CONDITIONS := {"candle": "lit", "stool": "moved", "water": "delivered", "door": "closed", "log": "placed"}
 
 @export_group("Данные")
 @export var confessions: Array[ConfessionData] = []
@@ -88,6 +105,20 @@ var _candle_failed := false
 var _seated: Dictionary = {}
 var _scare: ScareHelper
 var work_light_pending := false
+var _pose_sequence := 0
+var _settled_pose := ""
+var _seating_clock := 0.0
+var _day1_log: Node3D
+var _log_marker: MeshInstance3D
+var _boy_glass: RigidBody3D
+var _kitchen_glass: Node
+var _wind: AudioStreamPlayer3D
+var _votive_crackle: AudioStreamPlayer3D
+var _day1_waiting_for_player := false
+var _scare_via_look := false
+var _scare_accent_count := 0
+var _cam_swing: Tween
+var _day1_mitten: Node3D
 
 
 func _ready() -> void:
@@ -107,6 +138,8 @@ func _ready() -> void:
 			sprite.modulate.a = 0.0
 	_scare = ScareHelper.new()
 	add_child(_scare)
+	_wind = get_node_or_null("%Ветер") as AudioStreamPlayer3D
+	_kitchen_glass = get_node_or_null("%Стакан воды")
 	_prompt_ui = BlessPromptUI.new()
 	add_child(_prompt_ui)
 	_cam = Camera3D.new()
@@ -173,6 +206,18 @@ func _is_gate_open() -> bool:
 
 func _refresh_availability() -> void:
 	collision_layer = 2 if _is_gate_open() else 0
+	if GameState.day != 1 and is_instance_valid(_votive_crackle):
+		_votive_crackle.queue_free()
+		_votive_crackle = null
+	if GameState.day == 1 and is_instance_valid(_kitchen_glass) and not _kitchen_glass.is_held:
+		# Keep the set dressing but do not let unrelated interactions dispose
+		# of the one glass before the boy's choice.
+		_kitchen_glass.set_deferred(&"collision_layer", 1 if is_request_active("water") else 0)
+	if GameState.day != 1 and is_instance_valid(_day1_mitten):
+		_day1_mitten.queue_free()
+		_day1_mitten = null
+	if GameState.day == 1 and _is_phase_allowed() and not _is_running:
+		_prepare_day1_seating.call_deferred()
 
 
 func _is_phase_allowed() -> bool:
@@ -217,13 +262,15 @@ func get_prompt() -> String:
 	if not _is_gate_open() or not _is_phase_allowed():
 		return ""
 	if _state == State.REQUEST:
+		if is_request_active("log"):
+			return ""
 		if _needs_water() and _holds_water():
 			return "[E] Подать воду"
 		if _condition_met():
 			return "[E] Продолжить исповедь"
 		return "" if _request.required else "[E] Продолжить без помощи"
 	if _is_running or not has_pending_confessions():
-		return ""
+		return "[E] Принять следующего прихожанина" if _day1_waiting_for_player else ""
 	return "[E] Начать общую исповедь" if GameState.day == 1 else "[E] Начать исповедь"
 
 
@@ -250,8 +297,13 @@ func interact() -> void:
 		return
 	if _state == State.REQUEST:
 		_return_to_dialogue()
+	elif _day1_waiting_for_player:
+		_resume_day1_queue()
 	elif not _is_running:
-		_queue = _get_pending_confessions()
+		if GameState.day == 1:
+			_prepare_day1_seating()
+		else:
+			_queue = _get_pending_confessions()
 		if _queue.is_empty():
 			return
 		_is_running = true
@@ -259,17 +311,43 @@ func interact() -> void:
 		_set_state(State.WAIT_CALL)
 		confession_started.emit()
 		queue_started.emit()
-		_seat_queue()
 		_open_for_passage()
-		_say_thought("Позвонить в колокольчик, когда буду готов.")
+		if GameState.day == 1:
+			_call_visitor()
+		else:
+			_seat_queue()
+			_say_thought("Позвонить в колокольчик, когда буду готов.")
 
 
 func can_ring() -> bool:
+	return GameState.day != 1 and _can_call_visitor()
+
+
+func _can_call_visitor() -> bool:
 	return _state in [State.WAIT_CALL, State.PAUSE] and _is_phase_allowed() and _visit_index < _queue.size()
 
 
+func _prepare_day1_seating() -> void:
+	if GameState.day != 1 or not _is_phase_allowed() or _is_running:
+		return
+	var pending := _get_pending_confessions()
+	if pending == _queue and not _seated.is_empty():
+		return
+	_queue = pending
+	for old: Node in _seated.values():
+		if is_instance_valid(old):
+			old.queue_free()
+	_seated.clear()
+	_seat_queue()
+
+
 func ring_bell() -> void:
-	if not can_ring():
+	if can_ring():
+		_call_visitor()
+
+
+func _call_visitor() -> void:
+	if not _can_call_visitor():
 		return
 	_current = _queue[_visit_index]
 	_asked_question = false
@@ -282,7 +360,11 @@ func ring_bell() -> void:
 	_set_state(State.APPROACH)
 	_enter_confession_cam()
 	visitor_changed.emit(_current)
-	if not _current.bell_fails:
+	if GameState.day == 1:
+		_settle_camera_towards(_point(_current.stop_point) + Vector3.UP * (_current.height * 0.79), 0.66)
+		if _current.id == DAY1_SILENT:
+			_begin_silent_nave()
+	if GameState.day != 1 and not _current.bell_fails:
 		_sound(get_node_or_null("Колокольчик") as Node3D, BELL_SFX, 1.0, -9.0)
 	var end := _point(_current.stop_point)
 	var start: Vector3
@@ -291,8 +373,12 @@ func ring_bell() -> void:
 		_seated.erase(_visit_index)
 	else:
 		start = _point(_current.entry_point)
-	_pose(silhouette_sprite, _current, start)
+		_pose(silhouette_sprite, _current, start)
+		if _current.id == DAY1_FEDOR:
+			_attach_visitor_log(silhouette_sprite)
 	var duration := start.distance_to(end) / _current.walk_speed
+	if _current.id == DAY1_SILENT:
+		duration *= 1.16
 	if duration > 0.01:
 		_walk(silhouette_sprite, end, duration)
 		var lead := minf(duration, 1.3) if not _current.get_greet_lines().is_empty() else 0.0
@@ -304,6 +390,10 @@ func ring_bell() -> void:
 	elif not _current.get_greet_lines().is_empty():
 		_set_state(State.GREET)
 		_start_dialogue("greet")
+	if GameState.day == 1:
+		# Wait for the walking tween's final update before dialogue poses.
+		silhouette_sprite.global_position = end
+		set_pose("head_down" if _current.id == DAY1_SILENT else ("winded" if _current.id == DAY1_FEDOR else "waiting"))
 	if shadow_sprite and _current.has_anomaly("wrong_shadow"):
 		_pose(shadow_sprite, _current, end + Vector3(-0.62, 0, 0.35))
 		shadow_sprite.modulate = Color(0.05, 0.05, 0.08, 0.55)
@@ -340,6 +430,14 @@ func _seat_queue() -> void:
 				used[s] = true
 				_seat_visitor(i, seats[s], data)
 				break
+	for i in _queue.size():
+		if _seated.has(i) or _queue[i].id != DAY1_SILENT:
+			continue
+		for s in range(seats.size() - 1, -1, -1):
+			if not used.has(s):
+				used[s] = true
+				_seat_visitor(i, seats[s], _queue[i])
+				break
 	# 2) Остальные — по порядку очереди на свободные места. На скамье сидят только
 	#    те, кто приходит через Waiting: Entry идёт от двери, Close уже у решётки.
 	for i in _queue.size():
@@ -360,6 +458,9 @@ func _seat_visitor(index: int, seat: ConfessionSeat, data: ConfessionData) -> vo
 	var person := CharacterSprite.new()
 	add_child(person)
 	seat.configure_sprite(person, data)
+	_apply_performance(person, data)
+	if data.id == DAY1_FEDOR:
+		_attach_visitor_log(person)
 	person.set_meta("seat_feet", seat.stand_position())
 	_seated[index] = person
 
@@ -371,8 +472,10 @@ func _rise_and_enter_aisle(person: Sprite3D) -> Vector3:
 	stand.tween_property(person, "global_position", feet + Vector3.UP * (_current.height * 0.45), 0.52)
 	await stand.finished
 	person.hide()
-	person.queue_free()
 	_pose(silhouette_sprite, _current, feet)
+	if _current.id == DAY1_FEDOR:
+		_attach_visitor_log(silhouette_sprite)
+	person.queue_free()
 	var seconds := feet.distance_to(aisle) / _current.walk_speed
 	_walk(silhouette_sprite, aisle, seconds)
 	await get_tree().create_timer(seconds, false).timeout
@@ -387,6 +490,7 @@ func _pose(sprite: Sprite3D, data: ConfessionData, feet: Vector3) -> void:
 		var person := sprite as CharacterSprite
 		person.base_texture = data.silhouette_texture
 		person.configure_from_data(data, feet)
+		_apply_performance(person, data)
 		person.texture_filter = BaseMaterial3D.TEXTURE_FILTER_NEAREST
 		person.global_position = feet
 		person.modulate = Color.WHITE
@@ -427,8 +531,9 @@ func _walk(sprite: Sprite3D, destination: Vector3, duration: float, outward := f
 	for i in count:
 		var delay := i * beat
 		tw.tween_callback(_sound.bind(sprite, (STEP_SFX if i % 2 == 0 else "res://assets/audio/foley_b/step_wood_04.ogg"), randf_range(0.96, 1.03), -19.0)).set_delay(delay)
-		tw.tween_property(sprite, "scale:y", 1.012, beat * 0.5).from(1.0).set_delay(delay)
-		tw.tween_property(sprite, "scale:y", 1.0, beat * 0.5).from(1.012).set_delay(delay + beat * 0.5)
+		if not (_current and _current.id == DAY1_SILENT):
+			tw.tween_property(sprite, "scale:y", 1.012, beat * 0.5).from(1.0).set_delay(delay)
+			tw.tween_property(sprite, "scale:y", 1.0, beat * 0.5).from(1.012).set_delay(delay + beat * 0.5)
 
 
 func _open_for_passage() -> bool:
@@ -473,12 +578,20 @@ func can_use_candle() -> bool:
 	return GameState.day > 0 and _is_phase_allowed() and (is_request_active("candle") or _state == State.PAUSE)
 
 
+func can_light_candle_slot(slot: Node) -> bool:
+	if not can_use_candle():
+		return false
+	return not _is_day1_visitor(DAY1_WIDOW) or int(slot.slot_index) in [1, 2]
+
+
 func can_use_altar_props() -> bool:
 	return is_request_active("stool") and not _condition_met()
 
 
 func try_light_candle(slot: Node) -> bool:
 	if not can_use_candle() or not slot or slot.lit:
+		return false
+	if not can_light_candle_slot(slot):
 		return false
 	if _current and _current.candle_fails and not _candle_failed:
 		_candle_failed = true
@@ -487,6 +600,10 @@ func try_light_candle(slot: Node) -> bool:
 		return false
 	slot.set_lit(true)
 	_sound(slot, IGNITE_SFX, 1.15, -13.0)
+	if _is_day1_visitor(DAY1_WIDOW):
+		GameState.day1_routine[WIDOW_CANDLE_KEY] = int(slot.slot_index)
+		_start_votive_crackle(slot)
+		set_pose("prayer")
 	notify_interaction("candle")
 	return true
 
@@ -514,6 +631,8 @@ func _condition_met() -> bool:
 		condition = CONDITIONS.get(_request.kind, "")
 	match condition:
 		"lit":
+			if _is_day1_visitor(DAY1_WIDOW):
+				return _observed.has("candle")
 			for candle in get_tree().get_nodes_in_group("altar_candles"):
 				if candle.lit:
 					return true
@@ -525,6 +644,8 @@ func _condition_met() -> bool:
 			return _observed.has("stool") or (stool != null and bool(stool.get("moved")))
 		"delivered":
 			return _observed.has("water")
+		"placed":
+			return _observed.has("log")
 	return _observed.has(_request.kind)
 
 
@@ -535,14 +656,15 @@ func await_request(index: int) -> void:
 		return
 	_request = requests[index]
 	_observed.clear()
+	if _request.kind == "log" and _is_day1_visitor(DAY1_FEDOR):
+		_take_fedor_log()
 	if _request.kind == "water" and _holds_water():
-		_get_player().consume_held_item()
-		_observed.water = true
-		_sound(self, CLICK_SFX, 1.45, -18.0)
+		_deliver_request_water()
 	if _condition_met():
 		_fulfilled = true
 	else:
 		_set_state(State.REQUEST)
+		_refresh_availability()
 		_balloon.hide()
 		_balloon.will_block_other_input = false
 		_leave_confession_cam()
@@ -550,6 +672,8 @@ func await_request(index: int) -> void:
 		await request_returned
 		_set_state(State.LISTEN)
 		_enter_confession_cam()
+		if GameState.day == 1:
+			_settle_camera_towards(_point(_current.stop_point) + Vector3.UP * (_current.height * 0.81), 0.38)
 		_balloon.will_block_other_input = true
 		_balloon.show()
 		_prompt_ui.hide_all()
@@ -559,6 +683,7 @@ func await_request(index: int) -> void:
 		if not _request.action.is_empty():
 			_fire_event({"type": _request.action})
 	_request = {}
+	_refresh_availability()
 
 
 func request_fulfilled() -> bool:
@@ -583,10 +708,10 @@ func _update_request() -> void:
 
 
 func _return_to_dialogue() -> void:
+	if is_request_active("log"):
+		return
 	if _needs_water() and _holds_water():
-		_get_player().consume_held_item()
-		_sound(self, CLICK_SFX, 1.45, -18.0)
-		_observed.water = true
+		_deliver_request_water()
 	_fulfilled = _condition_met()
 	if _fulfilled or not _request.required:
 		request_returned.emit()
@@ -602,10 +727,6 @@ func _start_dialogue(cue: String) -> bool:
 	_balloon.prepare_keyboard_choices()
 	add_child(_balloon)
 	_balloon.typing_pace = _current.voice_pitch
-	# The final disquiet is the full authored 3.6s of silence, not a line
-	# to skip through and charge a blessing with a stale button press.
-	if GameState.day == 1 and _current.id == DAY1_SILENT and cue == "start":
-		_balloon.minimum_silence = 3.6
 	_balloon.start(res, cue, [self])
 	return true
 
@@ -621,6 +742,8 @@ func _on_dialogue_ended(resource: DialogueResource) -> void:
 		"start": _enter_verdict()
 		"verdict": _after_answer()
 		"hold": _leave()
+		"threshold": _finish_widow_at_door()
+		"aftermath": _leave()
 
 
 func _enter_listen() -> void:
@@ -645,7 +768,12 @@ func confession_condition(key: String) -> bool:
 
 
 func choose_answer(index: int) -> void:
-	_chosen_verdict = _current.get_verdicts()[index]
+	var options := _current.get_verdicts()
+	if index < 0 or index >= options.size():
+		return
+	_chosen_verdict = options[index]
+	if _is_day1_visitor(DAY1_FEDOR):
+		GameState.day1_routine["fedor_gave_wood"] = index == 0
 
 
 func _enter_verdict() -> void:
@@ -653,8 +781,8 @@ func _enter_verdict() -> void:
 	if _interrupted:
 		_finish_visit()
 		return
-	if GameState.day == 1 and _current.id == DAY1_SILENT:
-		_after_answer()
+	if _is_day1_visitor(DAY1_SILENT):
+		_finish_silent_beat()
 		return
 	_set_state(State.VERDICT)
 	if not _start_dialogue("verdict"):
@@ -695,6 +823,9 @@ func _update_bless(delta: float) -> void:
 
 func _finish_visit() -> void:
 	_set_state(State.LEAVE)
+	if _is_day1_visitor(DAY1_WIDOW):
+		_stage_widow_threshold()
+		return
 	if _current.hold_on_leave and not _asked_question and _start_dialogue("hold"):
 		return
 	_leave()
@@ -702,6 +833,9 @@ func _finish_visit() -> void:
 
 func _leave() -> void:
 	_set_state(State.LEAVE)
+	if GameState.day == 1:
+		await _leave_day1()
+		return
 	if is_instance_valid(_balloon):
 		_balloon.queue_free()
 	_dialogue_cue = ""
@@ -734,7 +868,7 @@ func _leave() -> void:
 	if _visit_index < _queue.size():
 		_set_state(State.PAUSE)
 		return
-	work_light_pending = GameState.day == 1
+	work_light_pending = false
 	_is_running = false
 	_queue.clear()
 	_set_state(State.IDLE)
@@ -837,11 +971,17 @@ func _input(event: InputEvent) -> void:
 	if not _cam or not _cam.current or not _current:
 		return
 	if event is InputEventMouseMotion and Input.mouse_mode == Input.MOUSE_MODE_CAPTURED:
+		if _cam_swing and _cam_swing.is_running():
+			_cam_swing.kill()
 		_cam_look.x = wrapf(_cam_look.x - event.relative.x * cam_look_sensitivity * TapePreferences.look, -PI, PI)
 		_cam_look.y = clampf(_cam_look.y - event.relative.y * cam_look_sensitivity * TapePreferences.look, -1.38, 1.38)
 
 
 func _process(delta: float) -> void:
+	if GameState.day == 1 and not _seated.is_empty():
+		_update_seated_performances(delta)
+	if _day1_waiting_for_player and _player_near_queue():
+		_resume_day1_queue()
 	if not _current:
 		return
 	match _state:
@@ -876,6 +1016,8 @@ func _enter_confession_cam() -> void:
 
 
 func _leave_confession_cam(_keep_view := false) -> void:
+	if _cam_swing and _cam_swing.is_running():
+		_cam_swing.kill()
 	var was_active := _cam.current
 	_cam.current = false
 	var player := _get_player()
@@ -963,3 +1105,411 @@ func set_expression(key: String) -> void:
 	var tex: Texture2D = _current.expressions.get(key, null)
 	if tex:
 		silhouette_sprite.texture = tex
+
+
+# ------------------------------------------------------ Day 1 only
+func _is_day1_visitor(id: String) -> bool:
+	return GameState.day == 1 and _current != null and _current.id == id
+
+
+func _apply_performance(sprite: CharacterSprite, data: ConfessionData) -> void:
+	var art := data.performance
+	sprite.pin_pose_canvas = art != null
+	sprite.poses = art.poses if art else {}
+	if art:
+		sprite.expressions = art.expressions
+		sprite.pose = art.default_pose
+
+
+func _update_seated_performances(delta: float) -> void:
+	_seating_clock += delta
+	# At most one glance and one fidget in these short, offset spans.
+	var span := fposmod(_seating_clock, 7.5)
+	for index: int in _seated:
+		if _current and index == _visit_index:
+			continue
+		var person := _seated[index] as CharacterSprite
+		if not is_instance_valid(person):
+			continue
+		var id := _queue[index].id
+		var next_pose := person.pose
+		if id == DAY1_WIDOW:
+			next_pose = "door" if span > 5.8 and span < 6.75 else "waiting"
+		elif id == DAY1_BOY:
+			next_pose = "fidget" if span > 2.0 and span < 2.8 else "waiting"
+		if next_pose != person.pose:
+			person.pose = next_pose
+
+
+## Persistent pose and transient frame sequence share a generation counter.
+## New lines and departures invalidate the older sequence without touching items.
+func set_pose(key: String) -> void:
+	if not _current or not silhouette_sprite is CharacterSprite:
+		return
+	_pose_sequence += 1
+	_settled_pose = key
+	_apply_pose_frame(key)
+
+
+func _apply_pose_frame(key: String) -> void:
+	var person := silhouette_sprite as CharacterSprite
+	if not person or not person.poses.has(key):
+		return
+	person.pose = key
+	if _is_day1_visitor(DAY1_FEDOR) and is_instance_valid(_day1_log) and _day1_log.get_parent() == person:
+		_sync_visitor_log(person, key in ["offer_2"])
+
+
+func play_gesture(key: String) -> void:
+	if not _current or not DAY1_GESTURES.has(key):
+		return
+	var beat: Array = DAY1_GESTURES[key]
+	_pose_sequence += 1
+	var sequence := _pose_sequence
+	for frame: String in beat[1]:
+		_apply_pose_frame(frame)
+		await get_tree().create_timer(float(beat[0]), false).timeout
+		if sequence != _pose_sequence:
+			return
+	_apply_pose_frame(_settled_pose)
+
+
+func widow_sob() -> void:
+	if _is_day1_visitor(DAY1_WIDOW):
+		set_pose("veil")
+		_sound(silhouette_sprite, BREATH_FOLEY, 1.26, -25.0)
+
+
+func _settle_camera_towards(target: Vector3, seconds: float) -> void:
+	if not _cam.current:
+		return
+	if _cam_swing and _cam_swing.is_running():
+		_cam_swing.kill()
+	var origin := _visit_view.origin
+	var direction := (target - origin).normalized()
+	if direction.is_zero_approx() or absf(direction.y) > 0.95:
+		return
+	var aimed := Basis.looking_at(direction).get_euler()
+	var base := _visit_view.basis.get_euler()
+	var final_yaw := _cam_look.x + angle_difference(base.y + _cam_look.x, aimed.y)
+	var angle := Vector2(final_yaw, aimed.x - base.x)
+	_cam_swing = create_tween().set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_IN_OUT)
+	_cam_swing.tween_property(self, "_cam_look", angle, seconds)
+
+
+func _attach_visitor_log(person: Sprite3D) -> void:
+	if not is_instance_valid(_day1_log):
+		var yard := get_tree().get_first_node_in_group("day1_yard_art")
+		if not yard:
+			var root := get_tree().get_first_node_in_group("player")
+			var world := root.get_parent() if root else null
+			yard = world.get_node_or_null("Дни/День 1/YardArt") if world else null
+		if not yard or not yard.has_method("make_held_item"):
+			push_error("Day 1 confession needs the existing Day 1 yard log model.")
+			return
+		_day1_log = yard.make_held_item(&"LogConfession")
+		_day1_log.name = "FedorLog"
+		_day1_log.set_script(DAY1_PLACEMENT)
+		_day1_log.queue = self
+		person.add_child(_day1_log)
+	else:
+		if _day1_log.get_parent() != person:
+			_day1_log.reparent(person, false)
+	_sync_visitor_log(person, false)
+
+
+func _sync_visitor_log(person: CharacterSprite, presenting: bool) -> void:
+	var waist := person.height * (person.visible_part - (0.5 if presenting else 0.43))
+	_day1_log.position = Vector3(0.0 if presenting else -0.22, maxf(waist, 0.075), 0.105)
+	_day1_log.rotation = Vector3(0.0, 0.16, 1.05 if presenting else -0.18)
+	_day1_log.scale = Vector3.ONE * 0.89
+
+
+func _log_destination() -> Vector3:
+	# The marked spot is just beside the lectern, clear of its collision.
+	return _point("StoolPlace") + Vector3(-0.15, 0.105, -0.55)
+
+
+func _take_fedor_log() -> void:
+	var player := _get_player()
+	if not player:
+		return
+	if not is_instance_valid(_day1_log):
+		_attach_visitor_log(silhouette_sprite)
+	if not is_instance_valid(_day1_log):
+		return
+	# Same node / same frame: no log is left in the silhouette.
+	silhouette_sprite.remove_child(_day1_log)
+	player.give_new_item(_day1_log)
+	_day1_log.rotation = Vector3(0.0, -0.15, 0.48)
+	_day1_log.position = Vector3(0.04, -0.07, -0.11)
+	set_pose("waiting")
+	_sound(silhouette_sprite, BLESS_FABRIC_SFX, 1.15, -19.0)
+	_log_marker = MeshInstance3D.new()
+	_log_marker.name = "LogPlacement"
+	var ring := TorusMesh.new()
+	ring.inner_radius = 0.23
+	ring.outer_radius = 0.245
+	ring.rings = 20
+	ring.ring_segments = 10
+	var matte := StandardMaterial3D.new()
+	matte.shading_mode = BaseMaterial3D.SHADING_MODE_UNSHADED
+	matte.albedo_color = Color("#b58954")
+	ring.material = matte
+	_log_marker.mesh = ring
+	add_child(_log_marker)
+	_log_marker.global_position = _log_destination() - Vector3.UP * 0.105
+
+
+func can_place_fedor_log(player: Node3D) -> bool:
+	return _is_day1_visitor(DAY1_FEDOR) and is_request_active("log") and player.global_position.distance_to(_log_destination()) < 1.50
+
+
+func place_fedor_log(log_item: Node3D) -> void:
+	if not is_request_active("log") or _observed.has("log") or log_item != _day1_log:
+		return
+	log_item.reparent(self, false)
+	log_item.global_position = _log_destination()
+	log_item.rotation = Vector3(0.14, 0.72, -0.16)
+	log_item.scale = Vector3.ONE * 0.91
+	if is_instance_valid(_log_marker):
+		_log_marker.queue_free()
+		_log_marker = null
+	_sound(log_item, "res://assets/audio/foley_b/branch_lift.ogg", 0.88, -11.0)
+	_observed.log = true
+	_fulfilled = true
+	request_returned.emit.call_deferred()
+
+
+func _deliver_request_water() -> void:
+	var player := _get_player()
+	if _is_day1_visitor(DAY1_BOY):
+		_boy_glass = player.held_item as RigidBody3D
+		player.held_item = null
+		_boy_glass.reparent(silhouette_sprite, false)
+		_boy_glass.position = Vector3(0.0, 0.60, 0.115)
+		_boy_glass.rotation = Vector3.ZERO
+		set_pose("reach_2")
+		_sound(silhouette_sprite, BLESS_FABRIC_SFX, 1.28, -21.0)
+	else:
+		player.consume_held_item()
+		_sound(self, CLICK_SFX, 1.45, -18.0)
+	_observed.water = true
+
+
+func boy_set_down_glass() -> void:
+	if not _is_day1_visitor(DAY1_BOY) or not is_instance_valid(_boy_glass):
+		return
+	# Hands already hold the glass throughout this brief beat. The same
+	# physical glass moves to the desk after the handoff, no duplicated prop.
+	await get_tree().create_timer(0.72, false).timeout
+	if not _is_day1_visitor(DAY1_BOY) or not is_instance_valid(_boy_glass):
+		return
+	set_pose("reach_1")
+	await get_tree().create_timer(0.125, false).timeout
+	_boy_glass.reparent(self, true)
+	var desk_candle := get_node_or_null("Свеча на аналое") as Node3D
+	var target := desk_candle.global_position + Vector3(-0.31, 0.071, 0.015) if desk_candle else global_position + Vector3.UP * 1.18
+	var put := create_tween().set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_IN_OUT)
+	put.tween_property(_boy_glass, "global_position", target, 0.50)
+	await put.finished
+	_sound(_boy_glass, GLASS_FOLEY, 1.2, -16.0)
+	set_pose("down")
+
+
+func _stage_widow_threshold() -> void:
+	set_pose("waiting")
+	var target := _point("Vestibule")
+	var duration := silhouette_sprite.global_position.distance_to(target) / _current.walk_speed
+	_walk(silhouette_sprite, target, duration, true)
+	_settle_camera_towards(target + Vector3.UP * 1.15, 0.92)
+	await get_tree().create_timer(duration, false).timeout
+	_open_for_passage()
+	if not _start_dialogue("threshold"):
+		_finish_widow_at_door()
+
+
+func _finish_widow_at_door() -> void:
+	_leave()
+
+
+func _start_votive_crackle(slot: Node3D) -> void:
+	if _votive_crackle:
+		_votive_crackle.queue_free()
+	var fire := CANDLE_FOLEY.duplicate() as AudioStreamOggVorbis
+	fire.loop = true
+	_votive_crackle = AudioStreamPlayer3D.new()
+	_votive_crackle.name = "VotiveFoley"
+	_votive_crackle.stream = fire
+	_votive_crackle.volume_db = -38.0
+	_votive_crackle.unit_size = 1.6
+	_votive_crackle.max_distance = 14.0
+	slot.add_child(_votive_crackle)
+	_votive_crackle.position.y = 0.28
+	_votive_crackle.play()
+
+
+func _begin_silent_nave() -> void:
+	_scare_via_look = false
+	if is_instance_valid(_votive_crackle):
+		var candle_hush := create_tween()
+		candle_hush.tween_property(_votive_crackle, "volume_db", -66.0, 0.44)
+	if _wind:
+		var original_db := _wind.volume_db
+		var hush := create_tween().set_trans(Tween.TRANS_SINE)
+		hush.tween_property(_wind, "volume_db", original_db - 30.0, 0.35)
+		hush.tween_callback(func():
+			_wind.stream_paused = true
+			_wind.volume_db = original_db
+		)
+	var seated := _seated.get(_visit_index) as Node3D
+	if seated:
+		_settle_camera_towards(seated.global_position + Vector3.UP * 0.45, 0.72)
+		await get_tree().create_timer(0.69, false).timeout
+		if _is_day1_visitor(DAY1_SILENT):
+			_settle_camera_towards(_point(_current.stop_point) + Vector3.UP * 1.39, 2.3)
+
+
+func _finish_silent_beat() -> void:
+	_set_state(State.LEAVE)
+	# Deliberately stationary torso/feet. Only these drawn head pixels move.
+	for key in ["tilt_1", "tilt_2", "tilt_3"]:
+		set_pose(key)
+		await get_tree().create_timer(0.21 if key != "tilt_3" else 0.36, false).timeout
+	_sound(silhouette_sprite, SLOW_CREAK, 1.28, -18.0)
+	await get_tree().create_timer(0.19, false).timeout
+	var forward := -_cam.global_basis.z.normalized()
+	var rear := Node3D.new()
+	rear.name = "SilentDroppedObject"
+	add_child(rear)
+	rear.global_position = _cam.global_position - forward * 2.35 - Vector3.UP * 1.1
+	_sound(rear, FALLEN_PROP_FOLEY, 1.12, -10.0)
+	get_tree().create_timer(3.5, false).timeout.connect(rear.queue_free)
+	# Let the player look on their own. Not looking resolves to the same
+	# blackout and aftermath; there is no required camera sweep or blessing.
+	var bearing := _cam.global_position.direction_to(silhouette_sprite.global_position + Vector3.UP * 1.48)
+	var clock := get_tree().create_timer(3.0, false)
+	var looked_away := false
+	while clock.time_left > 0.0:
+		var gaze := -_cam.global_basis.z.normalized()
+		var planar := Vector2(gaze.x, gaze.z).normalized().dot(Vector2(bearing.x, bearing.z).normalized())
+		if planar < 0.15 and not looked_away:
+			looked_away = true
+			var flat := Vector3(bearing.x, 0.0, bearing.z).normalized()
+			var near := _cam.global_position + flat * 0.62
+			near.y = silhouette_sprite.global_position.y
+			silhouette_sprite.global_position = near
+			silhouette_sprite.reset_physics_interpolation()
+		if looked_away and planar > 0.85 and absf(gaze.y) < 0.72:
+			_scare_via_look = true
+			await get_tree().create_timer(0.11, false).timeout
+			break
+		await get_tree().process_frame
+	_scare_accent_count += 1
+	_scare.shake_left = _scare.shake_time
+	_sound(silhouette_sprite, "res://assets/audio/story_a/altar_demon.wav", 0.91, -6.0)
+	blessing_scare.emit(_current.id)
+	# An actual brief blackout; the sustained votive is not extinguished.
+	var player := _get_player()
+	var cover := player.get("fade_rect") as ColorRect if player else null
+	var old_alpha := cover.color.a if cover else 0.0
+	var old_visible := cover.visible if cover else false
+	if cover:
+		cover.show()
+		cover.color.a = 1.0
+	var light := get_node_or_null("%Свет свечей") as Light3D
+	if light:
+		light.light_energy = 0.0
+	var desk_candle := get_node_or_null("Свеча на аналое")
+	if desk_candle:
+		desk_candle.set_lit(false)
+	silhouette_sprite.hide()
+	_open_for_passage()
+	await get_tree().create_timer(0.18, false).timeout
+	if cover:
+		var uncover := create_tween()
+		uncover.tween_property(cover, "color:a", old_alpha, 0.25)
+		await uncover.finished
+		cover.visible = old_visible
+	if _wind:
+		_wind.stream_paused = false
+	if is_instance_valid(_votive_crackle):
+		var recovered := create_tween()
+		recovered.tween_property(_votive_crackle, "volume_db", -38.0, 1.1)
+	if not _start_dialogue("aftermath"):
+		_leave()
+
+
+func _leave_day1() -> void:
+	_pose_sequence += 1
+	var departed := _current
+	if departed.id != DAY1_SILENT:
+		if departed.id == DAY1_FEDOR and _chosen_verdict.get("verdict_key", "") == "shelter":
+			set_pose("shame")
+		elif departed.id != DAY1_FEDOR:
+			set_pose("waiting" if departed.id == DAY1_WIDOW else "relief")
+		# Keep the stage playable while they walk, but don't summon the next
+		# until the previous visitor is actually beyond the door.
+		_leave_confession_cam(true)
+		if departed.id == DAY1_BOY:
+			var bench := _point("Bench")
+			var beside := Vector3(_point("Stop").x + walk_lane_offset, 0.02, bench.z)
+			var until_bench := silhouette_sprite.global_position.distance_to(beside) / departed.walk_speed
+			_walk(silhouette_sprite, beside, until_bench, true)
+			await get_tree().create_timer(until_bench, false).timeout
+			_day1_mitten = preload("res://scenes/props/mitten.tscn").instantiate() as Node3D
+			_day1_mitten.name = "BoyMitten"
+			add_child(_day1_mitten)
+			_day1_mitten.global_position = bench
+			_sound(_day1_mitten, BLESS_FABRIC_SFX, 1.32, -22.0)
+		var out := _point("Exit")
+		var walking := silhouette_sprite.global_position.distance_to(out) / departed.walk_speed
+		_open_for_passage()
+		_walk(silhouette_sprite, out, walking, true)
+		await get_tree().create_timer(walking + 0.04, false).timeout
+		if departed.id == DAY1_FEDOR and is_instance_valid(_day1_log) and _day1_log.get_parent() == silhouette_sprite:
+			_day1_log.hide()
+			_day1_log.queue_free()
+			_day1_log = null
+	silhouette_sprite.hide()
+	if shadow_sprite:
+		shadow_sprite.hide()
+	if _cam.current:
+		_leave_confession_cam(true)
+	var result := "vanished" if departed.id == DAY1_SILENT else str(_chosen_verdict.get("verdict_key", "heard"))
+	GameState.record_confession(departed.id, result, int(_chosen_verdict.get("temptation_delta", 0)), int(_chosen_verdict.get("faith_delta", 0)))
+	var index := _visit_index
+	_visit_index += 1
+	_current = null
+	visitor_left.emit(index)
+	if _visit_index < _queue.size():
+		_set_state(State.PAUSE)
+		await get_tree().create_timer(2.4 if departed.id == DAY1_BOY else 0.68, false).timeout
+		if _is_running:
+			if _player_near_queue():
+				_call_visitor()
+			else:
+				_day1_waiting_for_player = true
+				_prompt_ui.show_prompt("Вернитесь к аналою: следующий прихожанин ждёт")
+		return
+	_open_for_passage()
+	work_light_pending = false
+	_is_running = false
+	_queue.clear()
+	_set_state(State.IDLE)
+	confession_finished.emit()
+	queue_finished.emit()
+
+
+
+func _player_near_queue() -> bool:
+	var player := _get_player() as Node3D
+	return player != null and player.global_position.distance_to(cam_base_position) <= 4.0
+
+
+func _resume_day1_queue() -> void:
+	if not _day1_waiting_for_player or not _player_near_queue():
+		return
+	_day1_waiting_for_player = false
+	_prompt_ui.hide_all()
+	_call_visitor()

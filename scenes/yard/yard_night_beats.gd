@@ -7,6 +7,15 @@ const WOOD_CREAK := preload("res://assets/audio/foley_b/snow_weight.ogg")
 const MITTEN := preload("res://scenes/props/mitten.tscn")
 const CROSS_CUE := preload("res://assets/audio/foley_b/cross_metal.ogg")
 const FAR_WOLF := preload("res://assets/audio/foley_b/forest_wolf.ogg")
+const WINDOW_KNOCK := preload("res://assets/audio/foley_b/knock_bath_01.ogg")
+const LAUGH := preload("res://assets/audio/sfx/it_laughs_at_you.wav")
+const CURTAIN_SOUND := preload("res://assets/audio/foley_b/cloth_layers.ogg")
+const STEAM := preload("res://scenes/events/day_01/art/day1_steam.gdshader")
+const WINDOW_PANE := Vector3(12.0, 1.75, -8.91)
+const YARD_WOMAN := Vector3(27.0, .79, -18.9)
+const TRACKS_AT_FENCE := Vector3(23.15, -.2, -18.92)
+const CURTAIN_POS := Vector3(12.0, 1.71, -8.54)
+const ThoughtUI := preload("res://scenes/ui/tape_ui.gd")
 
 class MittenInspect extends StaticBody3D:
 	var inspect: Callable
@@ -18,6 +27,14 @@ class MittenInspect extends StaticBody3D:
 		if inspect.is_valid():
 			inspect.call(actor)
 
+class CurtainInteract extends StaticBody3D:
+	var director: Node
+	func get_prompt() -> String:
+		return director.curtain_prompt()
+	func interact() -> void:
+		if not get_prompt().is_empty():
+			director.close_day1_curtains()
+
 @onready var player := $"%Игрок" as CharacterBody3D
 @onready var head := player.get_node("Head") as Node3D
 @onready var window: Marker3D = $"../Точки/У окна"
@@ -26,9 +43,22 @@ class MittenInspect extends StaticBody3D:
 @onready var portal: Node3D = bath.get_node("Крыльцо/Вход в баню")
 @onready var mitten: Node3D = MITTEN.instantiate()
 
-var _window_started := false
-var _window_time := 0.0
-var _window_seen := false
+var _knock_delay := 0.0
+var _window_running := false
+var _night_overlay: CanvasLayer
+var _close_face: Node3D
+var _curtain_action: CurtainInteract
+var _curtains: Node3D
+var _panels: Array[MeshInstance3D] = []
+var _beam: Light3D
+var _beam_energy := 0.0
+var _closing := false
+var _entrance: Node3D
+var _last_day1_night := false
+var _day_tracks: Node3D
+var _yard_figure_view := 0.0
+var _yard_exiting := false
+var _track_day := -1
 var _trail_built := false
 var _approach_played := false
 var _mitten_seen := false
@@ -45,6 +75,7 @@ var _door_tween: Tween
 
 
 func _ready() -> void:
+	add_to_group("day1_night_beats")
 	var crop := figure.texture.get_image().get_used_rect()
 	figure.region_enabled = true
 	figure.region_rect = Rect2(crop)
@@ -68,6 +99,15 @@ func _ready() -> void:
 	hit.shape = size
 	hit.position.y = .045
 	_mitten_inspect.add_child(hit)
+	_entrance = get_node_or_null("%Здание/Structure/Doors/MainDoor") as Node3D
+	if _entrance:
+		_entrance.open_changed.connect(_entrance_changed)
+	_beam = get_node_or_null("../Жилое крыло/Спальня/Рассеяние от окна") as Light3D
+	_beam_energy = _beam.light_energy if _beam else 0.0
+	_make_curtains()
+	_day_tracks = Node3D.new()
+	_day_tracks.name = "SnowTracksByFence"
+	add_child(_day_tracks)
 	GameState.state_changed.connect(_sync)
 	_sync()
 
@@ -78,11 +118,17 @@ func _sync() -> void:
 	mitten.visible = day == 2 and phase == GameState.Phase.DAY
 	_mitten_inspect.collision_layer = 2 if mitten.visible else 0
 	$BareTracks.visible = day == 2 and phase == GameState.Phase.NIGHT and GameState.washed_night_two
-	if day != 1 or phase != GameState.Phase.NIGHT:
-		_window_started = false
-		_window_time = 0.0
-		_window_seen = false
-		$PassingLight.hide()
+	if _day1_night():
+		if not _last_day1_night:
+			_knock_delay = 0.0
+			_sync_night_objective()
+			if GameState.day1_routine.get("night_curtains_closed", false):
+				_set_curtain_progress(1.0)
+		_arm_closed_door()
+	elif _last_day1_night:
+		_cleanup_night()
+	_last_day1_night = _day1_night()
+	_refresh_curtains()
 	if not GameState.needs_wash():
 		_approach_played = false
 	if day != 3 or phase != GameState.Phase.DAY:
@@ -97,15 +143,17 @@ func _sync() -> void:
 			_sound(portal.global_position, preload("res://assets/audio/foley_b/door_bath_out.ogg"), 0.94, -13.0, 32.0)
 	if phase != GameState.Phase.DAY and $DoorDark.visible:
 		_set_door_open(false)
-	if day != 1 or phase != GameState.Phase.NIGHT:
+	if not _day1_night() and not (day == 1 and phase == GameState.Phase.DAY):
 		figure.visible = _ladder_reveal
+		$PassingLight.hide()
 
 
 func _physics_process(delta: float) -> void:
 	var feet := player.global_position
 	_maybe_forest_wolf(feet)
-	if GameState.day == 1 and GameState.phase == GameState.Phase.NIGHT:
+	if _day1_night():
 		_observe_window(feet, delta)
+	_update_day_stranger(feet, delta)
 	if GameState.needs_wash() and not _approach_played and feet.y >= -0.4:
 		if feet.z < -12.7 and feet.z > -21.0 and feet.x > -0.4 and feet.x < 14.3:
 			_approach_played = true
@@ -122,30 +170,352 @@ func _maybe_forest_wolf(feet: Vector3) -> void:
 		_sound(Vector3(-15.5, 2.0, 38.0), FAR_WOLF, 1.0, -27.0, 33.0, 10.0)
 
 
+func _day1_night() -> bool:
+	return GameState.day == 1 and GameState.phase == GameState.Phase.NIGHT
+
+
+func get_day1_sleep_blocker() -> String:
+	if not _day1_night():
+		return ""
+	if not GameState.day1_routine.get("night_door_checked", false):
+		return "Сначала проверить входную дверь"
+	if not GameState.day1_routine.get("night_window_seen", false):
+		return "Сначала проверить окно"
+	if not GameState.day1_routine.get("night_curtains_closed", false) or _closing:
+		return "Сначала задёрнуть шторы"
+	return ""
+
+
+func _sync_night_objective() -> void:
+	if not _day1_night():
+		return
+	var goal := "Закрыть входную дверь"
+	if GameState.day1_routine.get("night_door_checked", false):
+		goal = "Проверить окно"
+		if GameState.day1_routine.get("night_window_seen", false):
+			goal = "Лечь спать" if GameState.day1_routine.get("night_curtains_closed", false) else "Задёрнуть шторы и лечь спать"
+	elif _entrance and not _entrance.is_open:
+		goal = "Проверить входную дверь"
+	player.set_routine_objective(goal)
+
+
+func _arm_closed_door() -> void:
+	# The ordinary door remains interactable. Only if a direct night entry or
+	# a reload starts with it already shut, E checks it without opening it.
+	if not _entrance or _entrance.is_open or GameState.day1_routine.get("night_door_checked", false):
+		return
+	if not _entrance.story_open_requested.is_valid():
+		_entrance.story_open_requested = day1_door_checked
+		_entrance.story_interact_prompt = "[E] Проверить дверь"
+
+
+func _entrance_changed(open: bool) -> void:
+	if _day1_night() and not open and player.global_position.distance_to(_entrance.global_position) <= 4.0:
+		day1_door_checked()
+
+
+func day1_door_checked() -> void:
+	if not _day1_night() or GameState.day1_routine.get("night_door_checked", false):
+		return
+	if _entrance and _entrance.story_open_requested == day1_door_checked:
+		_entrance.story_open_requested = Callable()
+		_entrance.story_interact_prompt = ""
+	GameState.day1_routine["night_door_checked"] = true
+	_knock_delay = 0.0
+	_sync_night_objective()
+
+
+func _bedroom(feet: Vector3) -> bool:
+	return feet.y > -.22 and feet.y < .60 and feet.x > 9.3 and feet.x < 14.9 and feet.z > -8.85 and feet.z < -3.1
+
+
 func _observe_window(feet: Vector3, delta: float) -> void:
-	var in_room := feet.y > -0.2 and feet.y < 0.5 and feet.x > 9.3 and feet.x < 14.8 and feet.z > -8.8 and feet.z < -3.2
-	var can_look: bool = in_room and not player.is_fading
-	if not _window_started and can_look:
-		_window_started = true
-		_sound(portal.global_position, DOOR_CREAK, .85, -19.0, 20.0)
-	if not _window_seen and can_look:
-		var aim := head.global_position.direction_to(figure.global_position)
-		if feet.distance_to(window.global_position) < 3.8 and -head.global_basis.z.dot(aim) > .965 and _window_ray_clear():
-			_window_seen = true
-			Cues.scare(self,.91)
-			_window_time = 2.0
-	elif _window_seen:
-		_window_time = maxf(_window_time - delta, 0.0) if can_look else 0.0
-	# A missed glance does not consume the story beat; a confirmed sighting does.
-	figure.visible = can_look and (not _window_seen or _window_time > 0.0)
-	$PassingLight.visible = figure.visible
-	$PassingLight.light_energy = 1.4 * (clampf(_window_time * 1.8, 0.0, 1.0) if _window_seen else 1.0)
+	if not GameState.day1_routine.get("night_door_checked", false) or GameState.day1_routine.get("night_window_seen", false) or _window_running:
+		return
+	var in_room: bool = _bedroom(feet) and not player.is_fading and player.can_move
+	figure.global_position = _porch_position
+	figure.visible = in_room
+	$PassingLight.visible = in_room
+	$PassingLight.light_energy = 1.4
+	if not in_room:
+		_knock_delay = 0.0
+		return
+	_knock_delay -= delta
+	if _knock_delay <= 0.0:
+		_knock_delay = 6.4
+		_sound(WINDOW_PANE, WINDOW_KNOCK, 1.09, -7.0, 14.0, 3.3)
+		_sync_night_objective()
+	var at_window := Vector2(feet.x - window.global_position.x, feet.z - window.global_position.z).length() <= 1.30
+	var camera := get_viewport().get_camera_3d()
+	if camera and camera.is_position_in_frustum(_porch_position) and _window_ray_clear():
+		GameState.day1_routine["woman_bedroom_distant_seen"] = true
+	if at_window:
+		_play_window()
+
+
+func _play_window() -> void:
+	_window_running = true
+	figure.hide()
+	$PassingLight.hide()
+	var old_move: bool = player.can_move
+	var old_look: bool = player._look_enabled
+	var old_hidden: bool = player._interaction_hidden
+	player.can_move = false
+	player.set_look_enabled(false)
+	player.set_interaction_hidden(true)
+	player.velocity = Vector3.ZERO
+	_night_overlay = CanvasLayer.new()
+	_night_overlay.layer = 19
+	add_child(_night_overlay)
+	var blackout := ColorRect.new()
+	blackout.color = Color.BLACK
+	blackout.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	_night_overlay.add_child(blackout)
+	blackout.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+	var point := WINDOW_PANE - head.global_position
+	var yaw := atan2(-point.x, -point.z)
+	var pitch := atan2(point.y, Vector2(point.x, point.z).length())
+	var nudge := create_tween().set_parallel(true).set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_IN_OUT)
+	var initial := player.rotation.y
+	nudge.tween_method(func(t: float) -> void: player.rotation.y = lerp_angle(initial, yaw, t), 0.0, 1.0, .30)
+	nudge.tween_property(head, "rotation:x", pitch, .30)
+	await nudge.finished
+	if _day1_night() and is_instance_valid(blackout):
+		_build_close_face()
+		blackout.hide()
+		GameState.day1_routine["woman_bedroom_seen"] = true
+		var tilt := create_tween().set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_IN_OUT)
+		tilt.tween_property(_close_face, "rotation:z", -.23, .58)
+		await tilt.finished
+		if _day1_night():
+			_sound(WINDOW_PANE, LAUGH, 1.04, -9.0, 13.0, 3.2)
+		await get_tree().create_timer(.82, false).timeout
+	if is_instance_valid(_close_face):
+		_close_face.queue_free()
+	if is_instance_valid(_night_overlay):
+		_night_overlay.queue_free()
+	_close_face = null
+	_night_overlay = null
+	_window_running = false
+	player.can_move = old_move
+	player.set_look_enabled(old_look)
+	player.set_interaction_hidden(old_hidden)
+	player.lock_interact_until_released()
+	if _day1_night():
+		GameState.day1_routine["night_window_seen"] = true
+		_refresh_curtains()
+		_sync_night_objective()
+
+
+func _build_close_face() -> void:
+	_close_face = Node3D.new()
+	_close_face.name = "FaceAtBedroomGlass"
+	add_child(_close_face)
+	# Slightly in front of the transparent pane to avoid sorting the sprite out.
+	_close_face.global_position = WINDOW_PANE + Vector3(0.0, .035, .022)
+	var face := Sprite3D.new()
+	face.texture = figure.texture
+	face.region_enabled = true
+	face.region_rect = Rect2(10, 9, 44, 33)
+	face.pixel_size = .013
+	face.texture_filter = BaseMaterial3D.TEXTURE_FILTER_NEAREST
+	face.alpha_cut = SpriteBase3D.ALPHA_CUT_DISCARD
+	face.modulate = Color(.58, .65, .75)
+	_close_face.add_child(face)
+	var mouth := ImmediateMesh.new()
+	var tooth := StandardMaterial3D.new()
+	tooth.shading_mode = BaseMaterial3D.SHADING_MODE_UNSHADED
+	tooth.albedo_color = Color(.45,.45,.43)
+	mouth.surface_begin(Mesh.PRIMITIVE_TRIANGLE_STRIP, tooth)
+	for i in 9:
+		var t := float(i) / 8.0
+		var x := lerpf(-.105, .085, t)
+		var sag := sin(PI * t)
+		mouth.surface_add_vertex(Vector3(x, -.048 - .038 * sag, .014))
+		mouth.surface_add_vertex(Vector3(x, -.048 - .014 * sag, .014))
+	mouth.surface_end()
+	var teeth := MeshInstance3D.new()
+	teeth.mesh = mouth
+	_close_face.add_child(teeth)
+	var plume := QuadMesh.new()
+	plume.size = Vector2(.32, .38)
+	var vapor := ShaderMaterial.new()
+	vapor.shader = STEAM
+	vapor.set_shader_parameter("wisp_strength", .37)
+	vapor.set_shader_parameter("steam_tint", Color(.83,.89,.95))
+	var breath := MeshInstance3D.new()
+	breath.mesh = plume
+	breath.material_override = vapor
+	breath.position = Vector3(.012,-.12,.045)
+	_close_face.add_child(breath)
 
 
 func _window_ray_clear() -> bool:
-	# Layer 1 occludes the view; the dedicated layer 3 guard is only for bodies.
-	var query := PhysicsRayQueryParameters3D.create(head.global_position, figure.global_position, 1, [player.get_rid()])
-	return get_world_3d().direct_space_state.intersect_ray(query).is_empty()
+	var origin := head.global_position
+	var target := figure.global_position
+	var query := PhysicsRayQueryParameters3D.create(origin, target, 1, [player.get_rid()])
+	var hit := get_world_3d().direct_space_state.intersect_ray(query)
+	# Glazing is not an opaque wall here; its existing visual is kept.
+	return hit.is_empty() or str(hit.collider.name) in ["Glazing", "NorthWindowGuard"]
+
+
+func _make_curtains() -> void:
+	_curtains = Node3D.new()
+	_curtains.name = "BedroomDrawnCurtains"
+	add_child(_curtains)
+	_curtains.global_position = Vector3(12.0, 1.785, -8.685)
+	var fabric := StandardMaterial3D.new()
+	fabric.albedo_texture = preload("res://assets/textures/psx_chapel_finish/linen.png")
+	fabric.albedo_color = Color(.49, .38, .335)
+	fabric.normal_enabled = true
+	fabric.normal_texture = preload("res://assets/textures/psx_chapel_finish/linen_n.png")
+	fabric.normal_scale = .23
+	fabric.roughness = .92
+	fabric.cull_mode = BaseMaterial3D.CULL_DISABLED
+	fabric.texture_filter = BaseMaterial3D.TEXTURE_FILTER_NEAREST_WITH_MIPMAPS
+	for i in 2:
+		var ribbon := SurfaceTool.new()
+		ribbon.begin(Mesh.PRIMITIVE_TRIANGLES)
+		for band in 30:
+			for index in [Vector2i(band,0),Vector2i(band,1),Vector2i(band+1,0),Vector2i(band+1,0),Vector2i(band,1),Vector2i(band+1,1)]:
+				var u: float = index.x / 30.0
+				var v: float = float(index.y)
+				ribbon.set_uv(Vector2(u, v))
+				ribbon.add_vertex(Vector3(u - .5, (.5 - v) * 1.88 + v * .026 * sin(u * TAU * 6.0), .056 * sin(u * TAU * 6.0)))
+		ribbon.generate_normals()
+		ribbon.generate_tangents()
+		var leaf := MeshInstance3D.new()
+		leaf.mesh = ribbon.commit()
+		leaf.material_override = fabric
+		_curtains.add_child(leaf)
+		_panels.append(leaf)
+	_set_curtain_progress(0.0)
+	_curtain_action = CurtainInteract.new()
+	_curtain_action.name = "DrawBedroomCurtains"
+	_curtain_action.director = self
+	_curtain_action.collision_layer = 0
+	_curtain_action.collision_mask = 0
+	add_child(_curtain_action)
+	_curtain_action.global_position = CURTAIN_POS
+	var shape := CollisionShape3D.new()
+	var box := BoxShape3D.new()
+	box.size = Vector3(2.02, 1.35, .18)
+	shape.shape = box
+	_curtain_action.add_child(shape)
+
+
+func curtain_prompt() -> String:
+	if _day1_night() and GameState.day1_routine.get("night_window_seen", false) and not GameState.day1_routine.get("night_curtains_closed", false) and not _closing:
+		return "[E] Задёрнуть шторы"
+	return ""
+
+
+func close_day1_curtains() -> void:
+	if curtain_prompt().is_empty():
+		return
+	_closing = true
+	_refresh_curtains()
+	_sound(CURTAIN_POS, CURTAIN_SOUND, 1.05, -9.0, 8.0, 2.3)
+	var tween := create_tween().set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_IN_OUT)
+	tween.tween_method(_set_curtain_progress, 0.0, 1.0, .92)
+	await tween.finished
+	_closing = false
+	if _day1_night():
+		GameState.day1_routine["night_curtains_closed"] = true
+		_sync_night_objective()
+	_refresh_curtains()
+
+
+func _set_curtain_progress(t: float) -> void:
+	for i in _panels.size():
+		var side := -1.0 if i == 0 else 1.0
+		_panels[i].position.x = side * lerpf(1.07, .565, t)
+		_panels[i].scale.x = lerpf(.28, 1.15, t)
+	if _beam and t > 0.0:
+		_beam.light_energy = _beam_energy * lerpf(1.0, .12, t)
+
+
+func _refresh_curtains() -> void:
+	_curtains.visible = _day1_night() and (_closing or GameState.day1_routine.get("night_curtains_closed", false))
+	_curtain_action.set_deferred("collision_layer", 0 if curtain_prompt().is_empty() else 2)
+
+
+func _cleanup_night() -> void:
+	if _entrance and _entrance.story_open_requested == day1_door_checked:
+		_entrance.story_open_requested = Callable()
+		_entrance.story_interact_prompt = ""
+	$PassingLight.hide()
+	figure.hide()
+	if _beam and GameState.day != 2:
+		_beam.light_energy = _beam_energy
+
+
+func _update_day_stranger(feet: Vector3, delta: float) -> void:
+	var day := GameState.day
+	var relevant := day in [1, 2, 3] and GameState.phase == GameState.Phase.DAY
+	_day_tracks.visible = relevant
+	if not relevant:
+		return
+	if _track_day != day:
+		_track_day = day
+		for mark in _day_tracks.get_children():
+			mark.queue_free()
+		_build_story_tracks(day)
+	if day != 1 or not GameState.day1_routine.get("schedule_read", false):
+		return
+	var range_to_prints := feet.distance_to(TRACKS_AT_FENCE)
+	if range_to_prints < 5.5 and not GameState.day1_routine.get("yard_tracks_seen", false) and player.can_move and not player.has_active_hint():
+		GameState.day1_routine["yard_tracks_seen"] = true
+		player.show_temp_hint("Кто-то приходил ночью?", 2.35, false, ThoughtUI.HERO_THOUGHT)
+	if _yard_exiting:
+		return
+	figure.global_position = YARD_WOMAN
+	figure.visible = range_to_prints < 15.0 and not GameState.day1_routine.get("yard_woman_departed", false)
+	if not figure.visible:
+		return
+	var camera := get_viewport().get_camera_3d()
+	if camera and camera.is_position_in_frustum(YARD_WOMAN) and not player.is_fading:
+		var exclude: Array[RID] = [player.get_rid()]
+		var fence := get_node_or_null("../Двор/Ограда/Colliders") as StaticBody3D
+		if fence:
+			exclude.append(fence.get_rid())
+		var view := PhysicsRayQueryParameters3D.create(camera.global_position, YARD_WOMAN, 1, exclude)
+		if get_world_3d().direct_space_state.intersect_ray(view).is_empty():
+			_yard_figure_view += delta
+			if _yard_figure_view >= .24:
+				GameState.day1_routine["woman_yard_seen"] = true
+	# Once approached, she slips off the lane rather than disappearing in
+	# response to the player passing the yard without looking.
+	if range_to_prints < 2.65 and GameState.day1_routine.get("woman_yard_seen", false):
+		GameState.day1_routine["yard_woman_departed"] = true
+		_yard_exiting = true
+		var exit := create_tween().set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_IN)
+		exit.tween_property(figure, "global_position", YARD_WOMAN + Vector3(1.8,0,-1.8), .7)
+		exit.tween_callback(func() -> void:
+			_yard_exiting = false
+			if GameState.day == 1 and GameState.phase == GameState.Phase.DAY:
+				figure.hide())
+
+
+func _build_story_tracks(day: int) -> void:
+	var snow := preload("res://assets/materials/grounds/pressed_trace.tres")
+	var mesh := CylinderMesh.new()
+	mesh.top_radius = .5
+	mesh.bottom_radius = .5
+	mesh.radial_segments = 7
+	mesh.rings = 1
+	mesh.material = snow
+	var paths: Array[Vector2]
+	match day:
+		1: paths = [Vector2(29.2,-19.55), Vector2(24.3,-18.88)]
+		2: paths = [Vector2(23.6,-8.20), Vector2(19.05,-7.05), Vector2(15.43,-6.3)]
+		_: paths = [Vector2(3.3,20.1), Vector2(2.2,16.5), Vector2(.15,12.43)]
+	for i in paths.size() - 1:
+		var origin := paths[i]
+		var direction := origin.direction_to(paths[i+1])
+		for j in int(origin.distance_to(paths[i+1]) / .59):
+			var point := origin + direction * (.15 + j * .59) + direction.orthogonal() * (.12 if j % 2 else -.12)
+			_add_print(mesh, point, direction, j % 2 == 0, _day_tracks)
 
 
 func begin_ladder_reveal() -> void:
@@ -255,7 +625,7 @@ func _build_tracks() -> void:
 				step += 1
 
 
-func _add_print(mesh: Mesh, pos: Vector2, direction: Vector2, left: bool) -> void:
+func _add_print(mesh: Mesh, pos: Vector2, direction: Vector2, left: bool, parent: Node3D = null) -> void:
 	var point := Vector3(pos.x, -0.2, pos.y)
 	var query := PhysicsRayQueryParameters3D.create(point + Vector3.UP * 0.65, point - Vector3.UP * 0.12, 1, [player.get_rid()])
 	var hit := get_world_3d().direct_space_state.intersect_ray(query)
@@ -272,5 +642,5 @@ func _add_print(mesh: Mesh, pos: Vector2, direction: Vector2, left: bool) -> voi
 		var mark := MeshInstance3D.new()
 		mark.mesh = mesh
 		mark.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
-		$BareTracks.add_child(mark)
+		(parent if parent else $BareTracks).add_child(mark)
 		mark.global_transform = Transform3D(Basis(Vector3.UP, atan2(direction.x, direction.y)) * Basis.from_scale(part[0]), hit.position + part[1] + Vector3.UP * 0.008)

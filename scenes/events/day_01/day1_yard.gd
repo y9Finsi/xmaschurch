@@ -18,6 +18,12 @@ const AXE_FOLEY := [
 	preload("res://assets/audio/story_a/tree_axe_1.wav"),
 	preload("res://assets/audio/story_a/tree_axe_2.wav"),
 ]
+const FALL_MEMORY := preload("res://assets/audio/story_a/tree_falling.wav")
+const BREATH_MEMORY := preload("res://assets/audio/story_a/intro_breath.ogg")
+const LAUGH_FOLEY := preload("res://assets/audio/sfx/it_laughs_at_you.wav")
+const FOREST_RUSTLE := preload("res://assets/audio/foley_b/branch_lift.ogg")
+const FOREST_WINGS := preload("res://assets/audio/foley_b/wind_gust.ogg")
+const Flash := preload("res://scenes/events/day_01/day1_axe_memory.gd")
 const WOOD_FOLEY := preload("res://assets/audio/foley_b/stool_move.ogg")
 const TARGETS := {
 	&"Shovel": [^"Shovel", Vector3(0, .45, 0), Vector3(.38, .90, .40)],
@@ -41,7 +47,7 @@ const DRIFT_GEOMETRY := {
 	&"DriftOuter": [^"EastDriftOuter", Vector3(0, .225, 0), Vector3(1.65, .45, .65)],
 	&"DriftInner": [^"EastDriftInner", Vector3(0, .29, 0), Vector3(1.65, .58, .65)],
 }
-const WELL_RAISE_TIME := 2.22
+const WELL_RAISE_TIME := 3.35
 
 @export var art_path: NodePath = ^"../../YardArt"
 @export var water_art_path: NodePath = ^"../../WaterArt"
@@ -72,6 +78,7 @@ var _prior_look := true
 var _prior_hidden := false
 var _well_mode := 0 # 0 free, 1 raising, 2 recovering
 var _well_progress := 0.0
+var _well_laugh_played := false
 var _well_eye: Node3D
 var _well_bottom: Node3D
 var _well_rim: Node3D
@@ -86,6 +93,7 @@ var _cook_threshold: Node3D
 var _cook_reveal: Node3D
 var _cook_wait: Node3D
 var _talk: ConfessionBalloon
+var _axe_memory_running := false
 
 
 func _ready() -> void:
@@ -182,6 +190,8 @@ func _on_state_changed() -> void:
 	else:
 		if not _was_day:
 			_was_day = true
+			_state.erase("split_pending")
+			_state.erase("bucket_delivering")
 			_cook_state = 0
 			if flag("encounter_seen") and not GameState.current_tasks.get("deliver_water", false):
 				_cook_state = 3
@@ -268,7 +278,8 @@ func _refresh() -> void:
 	_yard_call(&"set_split_count", [_count("split")])
 	_yard_call(&"set_block_log", [not _block_log().is_empty()])
 	_yard_call(&"set_bucket_visible", [_cargo_key() != &"Bucket" and not flag("bucket_delivering") and not _task_done("deliver_water")])
-	_yard_call(&"set_well_progress", [_well_progress])
+	if _well_mode == 0:
+		_yard_call(&"set_well_progress", [1.0])
 
 
 func _refresh_drifts() -> void:
@@ -328,12 +339,18 @@ func fixture_prompt(id: StringName) -> String:
 				return ""
 			if String(cargo).begins_with("Log"):
 				return "[E] Поставить полено" if _block_log().is_empty() else "На колоде уже лежит полено"
-			if hands_free and flag("axe") and not _block_log().is_empty() and not _split_pending():
-				return "[Удерживать E] Разрубить полено"
+			if hands_free and flag("axe") and not _block_log().is_empty() and not _split_pending() and not _axe_memory_running:
+				return "[E] Разрубить полено"
 			return ""
 		&"Well":
 			if not hands_free or _well_mode == 2 or flag("bucket_delivering") or _task_done("deliver_water"):
 				return ""
+			if _well_mode == 1:
+				if _well_progress < .40:
+					return "[Удерживать E] Опустить ведро"
+				if _well_progress < .51:
+					return "[Удерживать E] Набрать воды"
+				return "[Удерживать E] Поднять ведро"
 			return "[E] Взять полное ведро" if flag("bucket_full") else "[Удерживать E] Набрать воды"
 		&"Cook":
 			return "[E] Передать воду" if cargo == &"Bucket" and _cook_state == 3 else ""
@@ -367,7 +384,7 @@ func fixture_tap(id: StringName, player: Node) -> void:
 			_present_tool = 1.35
 			_equip_tool(&"Axe")
 			_sfx(WOOD_FOLEY, _fixture_position(id), -17.0)
-			_thought_once("axe_taken","Этот топор кажется знакомым", 2.2, true)
+			_flashback()
 		&"Log1", &"Log2", &"Log3", &"Log4", &"Branch3", &"Branch4":
 			_take_cargo(id)
 			_sfx(BRANCH_FOLEY if String(id).begins_with("Branch") else WOOD_FOLEY, _fixture_position(id), -17.0)
@@ -379,9 +396,13 @@ func fixture_tap(id: StringName, player: Node) -> void:
 			_maybe_complete_yard()
 		&"ChopBlock":
 			var log_id := _cargo_key()
-			_put_down_cargo()
-			_state["block_log"] = log_id
-			_sfx(WOOD_FOLEY, _fixture_position(id), -13.0)
+			if log_id.is_empty():
+				_equip_tool(&"Axe")
+				_split_log()
+			else:
+				_put_down_cargo()
+				_state["block_log"] = log_id
+				_sfx(WOOD_FOLEY, _fixture_position(id), -13.0)
 		&"Well":
 			_take_cargo(&"Bucket")
 			_arm_cook()
@@ -395,8 +416,7 @@ func fixture_hold_begin(id: StringName) -> void:
 		return
 	if id == &"Well" and _well_mode == 0:
 		_start_well()
-	elif id == &"ChopBlock":
-		_equip_tool(&"Axe")
+
 	elif id in [&"Snow1", &"Snow2", &"Snow3", &"DriftOuter", &"DriftInner"]:
 		_equip_tool(&"Shovel")
 
@@ -404,8 +424,7 @@ func fixture_hold_begin(id: StringName) -> void:
 func fixture_hold_update(id: StringName, progress: float) -> void:
 	if id == &"Well" and _well_mode == 1:
 		_set_well_progress(progress)
-	elif id == &"ChopBlock" and _tool_id == &"Axe" and is_instance_valid(_tool):
-		_tool.rotation.x = clampf(progress, 0.0, 1.0) * -.47
+
 	elif id in [&"Snow1", &"Snow2", &"Snow3", &"DriftOuter", &"DriftInner"] and _tool_id == &"Shovel" and is_instance_valid(_tool):
 		_tool.rotation.x = sin(clampf(progress, 0.0, 1.0) * TAU) * .12
 
@@ -437,8 +456,6 @@ func fixture_hold_finish(id: StringName) -> void:
 			_mark_unique("small", id)
 			_sfx(BRANCH_FOLEY, _fixture_position(id), -14.0)
 			_maybe_complete_yard()
-		&"ChopBlock":
-			_split_log()
 		&"Well":
 			if _well_mode == 1:
 				_end_well(true)
@@ -469,6 +486,9 @@ func _split_log() -> void:
 		reset.tween_property(_tool, "rotation:x", 0.0, .22)
 	_mark_unique("split", landed)
 	_state["block_log"] = &""
+	match _count("split"):
+		3: _forest_answer(false)
+		4: _forest_answer(true)
 	_sfx(AXE_FOLEY[(_count("split") - 1) % AXE_FOLEY.size()], _fixture_position(&"ChopBlock"), -11.0)
 	_refresh()
 	await _wait(.24)
@@ -600,8 +620,6 @@ func _do_proximity_thoughts() -> void:
 	if not is_instance_valid(_player) or _player.has_active_hint() or _player.is_world_hud_masked() or GameState.day1_routine.get("reading_feedback", false):
 		return
 	var pos: Vector3 = _player.global_position
-	if flag("axe") and _thought_once("axe_taken", "Этот топор кажется знакомым", 2.1):
-		return
 	if not flag("shovel") and not _task_done("clean_yard") and _nearest(pos, [&"Snow1",&"Snow2",&"Snow3",&"DriftOuter",&"DriftInner"], true) < 3.15:
 		if _thought_once("snow_thought", "Вот это намело, стоит поискать лопату", 2.3):
 			return
@@ -662,8 +680,10 @@ func _start_well() -> void:
 	_lock_control(false)
 	_equip_tool(&"")
 	_player.set_scripted_interaction(_registry[&"Well"])
+	_well_laugh_played = false
 	_set_well_progress(0)
 	_update_well_view()
+	_water_call(&"return_through_side_door")
 	_well_camera.force_update_transform()
 	_well_camera.priority = 29
 	var crank_path := "res://assets/audio/day1_v2/crank.ogg"
@@ -673,13 +693,22 @@ func _start_well() -> void:
 
 func _set_well_progress(progress: float) -> void:
 	_well_progress = clampf(progress, 0.0, 1.0)
-	_yard_call(&"set_well_progress", [_well_progress])
+	var physical := 1.0
+	if _well_progress < .40:
+		physical = 1.0 - smoothstep(0.0, .40, _well_progress)
+	else:
+		physical = smoothstep(.51, 1.0, _well_progress)
+	_yard_call(&"set_well_progress", [physical])
+	if _well_mode == 1 and _well_progress >= .58 and not _well_laugh_played:
+		_well_laugh_played = true
+		_sfx(LAUGH_FOLEY, _well_bottom.global_position - Vector3.UP * .35, -32.0, .91)
 
 
 func _update_well_view() -> void:
 	if not is_instance_valid(_well_eye) or not is_instance_valid(_well_bottom) or not is_instance_valid(_well_rim) or not is_instance_valid(_well_camera):
 		return
-	var target := _well_bottom.global_position.lerp(_well_rim.global_position, _well_progress)
+	var depth := .57 + .43 * smoothstep(.62, 1.0, _well_progress)
+	var target := _well_bottom.global_position.lerp(_well_rim.global_position, depth)
 	var eye := _well_eye.global_position
 	# Let the near lip and farther side frame the shaft; the lens never moves
 	# through the stone body when the bucket reaches the rim.
@@ -788,7 +817,7 @@ func _water_scare() -> void:
 	balloon.name = "WaterDialogue"
 	_talk = balloon
 	add_child(balloon)
-	balloon.start(Dialogue, "water")
+	balloon.start(Dialogue, "water", [self])
 	await balloon.tree_exited
 	_talk = null
 	if not _valid_token(token):
@@ -817,11 +846,77 @@ func _transfer_water() -> void:
 		await _water_art.finish_water()
 	if not _valid_token(token):
 		return
+	if GameState.day1_routine.get("woman_kitchen_seen", false) or woman_seen_in_yard():
+		var balloon := Balloon.instantiate() as ConfessionBalloon
+		balloon.name = "WaterDialogue"
+		_talk = balloon
+		add_child(balloon)
+		balloon.start(Dialogue, "water_woman", [self])
+		await balloon.tree_exited
+		_talk = null
+		if not _valid_token(token):
+			return
+	_water_call(&"resume_cooking")
 	_state.erase("bucket_delivering")
 	_cook_state = 0
 	_restore_control()
 	GameState.complete_task("deliver_water")
 	_refresh()
+
+
+func woman_seen_in_yard() -> bool:
+	return bool(GameState.day1_routine.get("woman_yard_seen", false))
+
+
+func shrug_cook() -> void:
+	_water_call(&"shrug")
+
+
+func _flashback() -> void:
+	if flag("axe_taken") or _axe_memory_running:
+		return
+	_state["axe_taken"] = true
+	_axe_memory_running = true
+	_lock_control(true)
+	var token := _token
+	var exterior := get_tree().get_nodes_in_group("world_wind")
+	var wind: AudioStreamPlayer3D = exterior.front() if not exterior.is_empty() else get_node_or_null("%Ветер") as AudioStreamPlayer3D
+	var original := wind.volume_db if wind else 0.0
+	if wind:
+		wind.volume_db = original - 22.0
+	var memory := Flash.new()
+	add_child(memory)
+	var origin: Vector3 = _player.head.global_position
+	_sfx(FALL_MEMORY, origin + Vector3.UP * .75, -9.0, 1.04)
+	await memory.play()
+	if wind:
+		var swell := create_tween()
+		swell.tween_property(wind, "volume_db", original, .4)
+	if not _valid_token(token):
+		return
+	_sfx(BREATH_MEMORY, origin, -12.0, 1.0)
+	_axe_memory_running = false
+	_restore_control()
+	_player.show_temp_hint("Этот топор…", 2.25)
+	_refresh()
+
+
+func _forest_answer(near: bool) -> void:
+	var token := _token
+	await _wait(.45 if near else .57)
+	if not _valid_token(token):
+		return
+	var away: Vector3 = _fixture_position(&"ChopBlock") + Vector3(7.5, .28, -5.9)
+	if near:
+		var camera := get_viewport().get_camera_3d()
+		away = _player.global_position + (camera.global_basis.z if camera else Vector3.BACK) * 4.6 + Vector3.UP * .42
+	else:
+		_sfx(FOREST_WINGS, away + Vector3.UP * 2.7, -13.0, 1.18, 24.0)
+	_sfx(FOREST_RUSTLE, away, -12.0 if near else -15.0, .94 if near else 1.13, 22.0)
+	if near:
+		await _wait(.63)
+		if _valid_token(token):
+			_player.show_temp_hint("Эй! Есть кто?", 2.65)
 
 
 func _lock_control(hide_prompt: bool) -> void:
@@ -870,12 +965,12 @@ func _water_call(method: StringName, args := []) -> void:
 		_water_art.callv(method, args)
 
 
-func _sfx(stream: AudioStream, where: Vector3, volume: float, pitch := 1.0) -> AudioStreamPlayer3D:
+func _sfx(stream: AudioStream, where: Vector3, volume: float, pitch := 1.0, reach := 8.0) -> AudioStreamPlayer3D:
 	var sound := AudioStreamPlayer3D.new()
 	sound.stream = stream
 	sound.volume_db = volume
 	sound.pitch_scale = pitch
-	sound.max_distance = 8.0
+	sound.max_distance = reach
 	sound.unit_size = 1.7
 	add_child(sound)
 	sound.global_position = where

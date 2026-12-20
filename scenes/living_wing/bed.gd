@@ -12,14 +12,18 @@ const DREAM_SCENES: Dictionary = {
 }
 
 const SLEEP_PROMPTS: Dictionary = {
-	0: Day0Data.PROMPT_SLEEP,
-	1: "[E] Лечь спать (Сон 2)",
-	2: "[E] Лечь спать (Сон 3)",
+	0: "[E] Лечь спать (Сон 0)",
+	1: "[E] Лечь спать (Сон 1)",
+	2: "[E] Лечь спать (Сон 2)",
 }
 
 const PROMPT_DAY_EARLY := "Рано. Сначала дела"
 const PROMPT_EVENING_WAITING := "Кто-то ждёт у алтаря"
 const PROMPT_NO_DREAM := "Сейчас нельзя спать"
+const FIRST_PHONE_RING := "res://assets/audio/dream_2/rotary_ring.wav"
+const BED_CLOTH := preload("res://assets/audio/foley_b/cloth_layers.ogg")
+const NIGHT_BREATH := preload("res://assets/audio/story_a/intro_breath.ogg")
+var _settling := false
 
 
 func _day0_ready() -> bool:
@@ -44,12 +48,17 @@ func _sleep_blocker() -> String:
 	if GameState.needs_wash():
 		return "Сначала отмыться в бане за храмом"
 	if GameState.day == 1:
-		var desk := get_node_or_null("%Аналой")
-		if desk and desk.work_light_pending:
-			return "Нужно погасить свет у аналоя"
-		var entrance := get_node_or_null("%Здание/Structure/Doors/MainDoor")
-		if entrance and entrance.is_open:
-			return "Нужно закрыть входную дверь"
+		if _settling:
+			return "Ложусь спать"
+		var night := get_tree().get_first_node_in_group("day1_night_beats")
+		if is_instance_valid(night) and night.has_method("get_day1_sleep_blocker"):
+			return night.get_day1_sleep_blocker()
+		if not bool(GameState.day1_routine.get("night_door_checked", false)):
+			return "Сначала проверить входную дверь"
+		if not bool(GameState.day1_routine.get("night_window_seen", false)):
+			return "Сначала проверить окно"
+		if not bool(GameState.day1_routine.get("night_curtains_closed", false)):
+			return "Сначала задёрнуть шторы"
 	return ""
 
 
@@ -65,7 +74,54 @@ func interact() -> void:
 			player.show_temp_hint(get_prompt(), 2.2, false, "")
 		return
 	var dream_scene: String = DREAM_SCENES[GameState.day]
+	if GameState.day == 1:
+		await _fall_asleep(dream_scene)
+		return
 	var mark_bed := func():
 		if GameState.day == 0:
 			GameState.complete_task("bedroom")
 	await SceneHandoff.go(dream_scene, SceneHandoff.NORMAL, mark_bed)
+
+
+func _fall_asleep(path: String) -> void:
+	if _settling or SceneHandoff.busy:
+		return
+	var player := get_tree().get_first_node_in_group("player")
+	if not is_instance_valid(player):
+		return
+	_settling = true
+	var old_fade: bool = player.is_fading
+	player.is_fading = true
+	var cover := player.get("fade_rect") as ColorRect
+	if cover:
+		cover.show()
+		var fade := create_tween().set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_IN_OUT)
+		fade.tween_property(cover, "color:a", 1.0, 1.25)
+	_play_bedroom(BED_CLOTH, -16.0, Vector3(0.0, 0.45, 0.0))
+	await get_tree().create_timer(1.32, false).timeout
+	_play_bedroom(NIGHT_BREATH, -22.0, Vector3(0.0, 0.55, 0.0))
+	await get_tree().create_timer(1.15, false).timeout
+	if ResourceLoader.exists(FIRST_PHONE_RING):
+		GameState.day1_routine["dream1_ring_started_msec"] = Time.get_ticks_msec()
+		_play_bedroom(load(FIRST_PHONE_RING) as AudioStream, -13.0, Vector3(0.8, 0.5, -1.2))
+		await get_tree().create_timer(.67, false).timeout
+	var result := await SceneHandoff.go(path, SceneHandoff.NORMAL, Callable(), cover != null)
+	if result != OK and is_inside_tree() and is_instance_valid(player):
+		player.is_fading = old_fade
+		if cover:
+			cover.color.a = 0.0
+		GameState.day1_routine.erase("dream1_ring_started_msec")
+		_settling = false
+
+
+func _play_bedroom(stream: AudioStream, level: float, offset: Vector3) -> void:
+	if stream == null:
+		return
+	var sound := AudioStreamPlayer3D.new()
+	sound.stream = stream
+	sound.volume_db = level
+	sound.max_distance = 17.0
+	add_child(sound)
+	sound.global_position = global_position + offset
+	sound.finished.connect(sound.queue_free)
+	sound.play()

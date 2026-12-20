@@ -7,6 +7,11 @@ const RoofDriver = preload("res://tools/smoke_roof.gd")
 const MorningDriver = preload("res://tools/day1_morning_route.gd")
 const ChoreDriver = preload("res://tools/day1_routine_probe.gd")
 
+var qa_stage := "boot"
+var qa_summary: Dictionary = {}
+var _qa_acknowledged := false
+var _day1_only := OS.get_cmdline_user_args().has("day1-only")
+var _red_branch := "ignore"
 var world: Node
 var player: CharacterBody3D
 var _skip_optional := OS.get_cmdline_user_args().has("demon")
@@ -24,18 +29,35 @@ func _ready() -> void:
 
 func _campaign() -> void:
 	var tree := get_tree()
+	for protocol in ["ignore", "answer-turn", "answer-ignore-look"]:
+		if OS.get_cmdline_user_args().has(protocol):
+			_red_branch = protocol
 	tree.current_scene = null
 	GameState.reset_game()
-	tree.change_scene_to_file("res://main.tscn")
-	await tree.scene_changed
-	await _intro(tree.current_scene)
-	await _sleep_and_play_dream(0)
+	if _day1_only:
+		# This suite begins at the actual end-of-dream → wake handoff. Do
+		# not replay the unrelated Day 0 intro in each choice combination.
+		GameState.has_entered_church = true
+		GameState.day0_stage = GameState.Day0Stage.BEDROOM
+		GameState.set_phase(GameState.Phase.NIGHT)
+		tree.change_scene_to_file("res://scenes/dreams/dream_1.tscn")
+		await tree.scene_changed
+		tree.current_scene.finish_dream()
+		await tree.scene_changed
+		await _bind_arrived_world(0)
+	else:
+		tree.change_scene_to_file("res://main.tscn")
+		await tree.scene_changed
+		await _intro(tree.current_scene)
+		await _sleep_and_play_dream(0)
 
+	qa_stage = "day1-morning"
 	var wash = world.get_node("Двор/Баня/WashInteract")
 	wash.hold_interact()
 	assert(not wash._at_glass and not GameState.washed_night_two)
 	var morning := MorningDriver.new()
 	assert(await morning.run(self, world), "Day 1 morning route failed")
+	qa_stage = "day1-yard"
 	var chores := ChoreDriver.new()
 	chores.standalone = false
 	add_child(chores)
@@ -43,6 +65,7 @@ func _campaign() -> void:
 	chores.queue_free()
 	await _wait_phase(GameState.Phase.EVENING)
 
+	qa_stage = "day1-queue"
 	var driver := QueueDriver.new()
 	driver.standalone = false
 	add_child(driver)
@@ -52,42 +75,28 @@ func _campaign() -> void:
 	assert(driver.fails.is_empty())
 	driver.queue_free()
 	assert(GameState.phase == GameState.Phase.NIGHT)
-	var desk = world.get_node("%Аналой")
-	var bed = world.get_node("Жилое крыло/Спальня/Кровать")
-	var entrance = world.get_node("%Здание/Structure/Doors/MainDoor")
-	assert(not bed.can_sleep() and desk.work_light_pending)
-	desk.interact()
-	assert(not desk.work_light_pending)
-	# The queue finishes before the last visible visitor reaches the exit.
-	# Wait for their door choreography before checking the player's closure.
-	var departure_deadline := tree.create_timer(16.0, false)
-	while desk.has_departing_visitors() and departure_deadline.time_left > 0.0:
-		await tree.physics_frame
-	assert(not desk.has_departing_visitors(), "Parishioners did not finish departing")
-	if not entrance.is_open:
-		entrance.set_open_immediate(true)
-	assert(not bed.can_sleep())
-	entrance.interact()
-	await tree.create_timer(0.7).timeout
-	assert(bed.can_sleep())
-	var beats = world.get_node("События двора")
-	if not _skip_optional:
-		player.global_position = world.get_node("Точки/У окна").global_position
-		var wake: Marker3D = world.get_node("Точки/Пробуждение")
-		var figure: Sprite3D = beats.get_node("PorchFigure")
-		var look: Node3D = player.get_node("Head")
-		look.look_at(figure.global_position, Vector3.UP)
-		await tree.create_timer(0.35).timeout
-		assert(figure.visible and beats._window_seen)
-		assert(_clear_view(wake.global_position + Vector3.UP * 1.64, figure.global_position))
-		await tree.create_timer(2.5).timeout
-		assert(not figure.visible and not beats.get_node("PassingLight").visible,
-			"Seen window silhouette and its light must vanish")
-		assert(bed.can_sleep(), bed.get_prompt())
-		print("CAMPAIGN WINDOW sighting and disappearance verified")
+	qa_stage = "day1-night"
+	assert(await _day1_night(), "Day 1 night route failed")
+	qa_stage = "red-room"
+	var faith_before := GameState.faith
+	var temptation_before := GameState.temptation
 	await _sleep_and_play_dream(1)
+	assert(GameState.faith == faith_before + int(_red_branch == "ignore"))
+	assert(GameState.temptation == temptation_before + int(_red_branch != "ignore"))
+	assert(bool(GameState.day1_routine.get("dream1_phone_answered", false)) == (_red_branch != "ignore"))
+	var beats = world.get_node("События двора")
+	qa_stage = "day2-wake"
+	qa_summary = {"branch": _red_branch, "day": GameState.day, "faith_delta": GameState.faith-faith_before, "temptation_delta": GameState.temptation-temptation_before, "controlled": player.can_move, "floor": player.is_on_floor(), "candle": GameState.day1_routine.get("day1_widow_candle", -1), "fedor": GameState.day1_routine.get("fedor_gave_wood", false)}
+	if _day1_only:
+		print("DAY1_DREAM1_FLOW PASS ", qa_summary)
+		qa_stage = "passed"
+		if OS.get_environment("XMAS_DAY1_MCP_QA") == "1":
+			var wall_deadline := Time.get_ticks_msec() + 12000
+			while not _qa_acknowledged and Time.get_ticks_msec() < wall_deadline:
+				await tree.process_frame
+		tree.quit(0)
+		return
 
-	beats = world.get_node("События двора")
 	assert(beats.mitten.visible)
 	var cemetery_story := get_tree().get_first_node_in_group("day2_cemetery_story")
 	assert(cemetery_story and GameState.day2_stage==GameState.Day2Stage.MORNING)
@@ -188,6 +197,83 @@ func _campaign() -> void:
 	await _finale(verdict or _final_only_accept or _threshold_accept)
 
 
+func qa_runtime_ack() -> bool:
+	_qa_acknowledged = qa_stage == "passed"
+	return _qa_acknowledged
+
+
+# Live readout for the headless Godot MCP client, independent of console text.
+func qa_snapshot() -> Dictionary:
+	var current := get_tree().current_scene
+	var live_player := get_tree().get_first_node_in_group("player")
+	var camera := get_viewport().get_camera_3d()
+	var lighting := {}
+	if is_instance_valid(current):
+		for light in current.find_children("*", "Light3D", true, false):
+			if light.is_visible_in_tree() and light.light_energy > 0.001:
+				var kind: String = light.get_class()
+				lighting[kind] = int(lighting.get(kind, 0)) + 1
+	return {
+		"stage": qa_stage, "path": current.scene_file_path if current else "",
+		"day": GameState.day, "phase": GameState.get_phase_name(),
+		"camera": str(camera.global_position) if camera else "",
+		"fov": camera.fov if camera else 0.0, "live_lights": lighting,
+		"floor": live_player.is_on_floor() if live_player else false,
+		"objective": str(live_player.status_label.text) if live_player else "",
+		"result": qa_summary,
+	}
+
+
+func _day1_night() -> bool:
+	var tree := get_tree()
+	var desk = world.get_node("%Аналой")
+	var bed = world.get_node("Жилое крыло/Спальня/Кровать")
+	var entrance = world.get_node("%Здание/Structure/Doors/MainDoor")
+	assert(not bed.can_sleep() and not desk.work_light_pending)
+	var departure_deadline := tree.create_timer(16.0, false)
+	while desk.has_departing_visitors() and departure_deadline.time_left > 0.0:
+		await tree.physics_frame
+	assert(not desk.has_departing_visitors())
+	assert(entrance.is_open, "Main door should be open as the silent scene ends")
+	# The night handler deliberately ignores remote door changes by NPCs.
+	player.global_position = entrance.global_position + Vector3(0.0, 0.05, -1.40)
+	player.velocity = Vector3.ZERO
+	await tree.physics_frame
+	entrance.interact()
+	var close_limit := tree.create_timer(4.0, false)
+	while not bool(GameState.day1_routine.get("night_door_checked", false)) and close_limit.time_left > 0.0:
+		await tree.physics_frame
+	assert(not entrance.is_open and GameState.day1_routine.get("night_door_checked", false))
+	assert(not bed.can_sleep() and bed.get_prompt().contains("окно"), bed.get_prompt())
+	var window := world.get_node("Точки/У окна") as Marker3D
+	player.global_position = window.global_position
+	player.velocity = Vector3.ZERO
+	# Look toward the curtains, not at a particular pixel of the woman.
+	player.head.look_at(Vector3(12.0, 1.69, -8.64), Vector3.UP)
+	var window_limit := tree.create_timer(14.0, false)
+	while not bool(GameState.day1_routine.get("night_window_seen", false)) and window_limit.time_left > 0.0:
+		await tree.physics_frame
+	assert(GameState.day1_routine.get("night_window_seen", false))
+	assert(not bed.can_sleep() and bed.get_prompt().contains("штор"), bed.get_prompt())
+	player.global_position = window.global_position + Vector3(0.0, 0.0, 0.70)
+	await tree.physics_frame
+	player.head.look_at(Vector3(12.0, 1.69, -8.64), Vector3.UP)
+	await tree.physics_frame
+	for down: bool in [true, false]:
+		var event := InputEventAction.new()
+		event.action = "interact"
+		event.pressed = down
+		Input.parse_input_event(event)
+		await tree.physics_frame
+	var curtain_limit := tree.create_timer(4.0, false)
+	while not bool(GameState.day1_routine.get("night_curtains_closed", false)) and curtain_limit.time_left > 0.0:
+		await tree.physics_frame
+	assert(GameState.day1_routine.get("night_curtains_closed", false))
+	assert(bed.can_sleep(), bed.get_prompt())
+	print("CAMPAIGN NIGHT door/open, window, curtains, bed verified")
+	return true
+
+
 func _day2_caption_until(stage: int, mission: Node) -> void:
 	for _frame in 1200:
 		if int(GameState.day2_stage)==stage and not mission._locked:
@@ -247,10 +333,8 @@ func _sleep_and_play_dream(night: int) -> void:
 			dream.finish_dream()
 			await tree.scene_changed
 		1:
-			dream.get_node("AngelInteract").interact()
-			assert(await _read_manual_caption(dream._player, "Время здесь"))
-			assert(await _read_manual_caption(dream._player, "Но завтра"))
-			await tree.scene_changed
+			assert(await _drive_red_room(dream, _red_branch, OS.get_cmdline_user_args().has("all-topics")),
+				"New red room path did not reach Day 2")
 		2:
 			var controller = dream.get_node("CutsceneController")
 			assert(await _read_manual_caption(dream._player, "Последний день"))
@@ -260,6 +344,11 @@ func _sleep_and_play_dream(night: int) -> void:
 			controller._choose(dream, _skip_optional)
 			assert(await _read_manual_caption(dream._player, "холод будто" if _skip_optional else "Нет. Я дойду"))
 			await tree.scene_changed
+	await _bind_arrived_world(night)
+
+
+func _bind_arrived_world(night: int) -> void:
+	var tree := get_tree()
 	world = tree.current_scene
 	player = world.get_node("Игрок")
 	if night == 0:
@@ -271,7 +360,9 @@ func _sleep_and_play_dream(night: int) -> void:
 		assert(morning.morning_step() == "find_kitchen",
 			"Day 1 genuine wake/title did not finish: %s" % morning.morning_step())
 	else:
-		await tree.create_timer(2.2).timeout
+		var restored := tree.create_timer(24.0, false)
+		while (not player.can_move or player.is_fading or not player.is_on_floor()) and restored.time_left > 0.0:
+			await tree.physics_frame
 	assert(GameState.day == night + 1 and GameState.phase == GameState.Phase.DAY and player.can_move)
 	print("CAMPAIGN MORNING ", GameState.day)
 

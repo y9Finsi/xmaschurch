@@ -43,17 +43,14 @@ func _cycle(probe: QALifecycle) -> bool:
 		var world := tree.current_scene
 		var player = world.get_node("Игрок")
 		var bed = world.get_node("Жилое крыло/Спальня/Кровать")
-		var desk = world.get_node("%Аналой")
-		var door = world.get_node("%Здание/Structure/Doors/MainDoor")
 		if night > 0:
 			GameState.set_phase(GameState.Phase.NIGHT)
 		if night == 1:
-			desk.work_light_pending = true
 			assert(not bed.can_sleep())
-			desk.work_light_pending = false
-			door.set_open_immediate(true)
-			assert(not bed.can_sleep())
-			door.set_open_immediate(false)
+			# This fixture tests lifecycle only. smoke_campaign drives the real
+			# door → bedroom encounter → curtains route before the handoff.
+			for key in ["night_door_checked", "night_window_seen", "night_curtains_closed"]:
+				GameState.day1_routine[key] = true
 		if night == 2:
 			assert(not bed.can_sleep())
 			GameState.finish_wash(false)
@@ -72,9 +69,7 @@ func _cycle(probe: QALifecycle) -> bool:
 		probe.watch(tree.current_scene)
 		var dream := tree.current_scene
 		if night == 1:
-			dream.get_node("AngelInteract").interact()
-			assert(await _read_manual_caption(dream._player, "Время здесь", 4.2))
-			assert(await _read_manual_caption(dream._player, "Но завтра"))
+			assert(await _drive_red_room(dream, "ignore"))
 		elif night == 2:
 			var controller := dream.get_node("CutsceneController")
 			assert(await _read_manual_caption(dream._player, "Последний день", 4.2))
@@ -89,7 +84,8 @@ func _cycle(probe: QALifecycle) -> bool:
 			assert(await _read_manual_caption(dream._player, "Нет. Я дойду"))
 		else:
 			dream.finish_dream()
-		await tree.scene_changed
+		if night != 1:
+			await tree.scene_changed
 		world = tree.current_scene
 		player = world.get_node("Игрок")
 		if night == 0:
@@ -101,7 +97,9 @@ func _cycle(probe: QALifecycle) -> bool:
 				push_error("Глава Дня 1 и мысли не завершились")
 				return false
 		else:
-			await tree.create_timer(2.4).timeout
+			var restored := tree.create_timer(24.0, false)
+			while (not player.can_move or player.is_fading or not player.is_on_floor()) and restored.time_left > 0.0:
+				await tree.physics_frame
 		var wake = world.get_node("Точки/Пробуждение")
 		print("MORNING ",GameState.day," ",player.global_position)
 		var expected_yaw: float = PI * .5 if night == 0 else wake.rotation.y
@@ -115,6 +113,18 @@ func _cycle(probe: QALifecycle) -> bool:
 			push_error("Утром можно повторно уснуть")
 			return false
 	return true
+
+
+# Kept dynamic so the lifecycle runner is also useful on early integration snapshots.
+func _drive_red_room(dream: Node, branch: String, all_topics := false) -> bool:
+	var test := load("res://tools/dream2_phone_probe.gd") as GDScript
+	if test == null:
+		return false
+	var driver := test.new() as Node
+	add_child(driver)
+	var passed: bool = await driver.play(dream, branch, all_topics)
+	driver.queue_free()
+	return passed
 
 
 # Compare the actual label while ignoring only typographic pair spacing.

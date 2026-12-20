@@ -649,7 +649,7 @@ transform = Transform3D(-1.2, 0, -1.0053619e-07, 0, 1.15, 0, 1.04907336e-07, 0, 
 [node name="Место 1" type="Marker3D" parent="Храм/Мебель/Скамьи/Левая 2" unique_id=1590045511]
 position = Vector3(0.42, 0.02, 0.04)
 script = ExtResource("confession_seat_script")
-occupant = "day1_04_woman"
+occupant = "day1_01_oldwoman"
 
 [node name="Место 2" type="Marker3D" parent="Храм/Мебель/Скамьи/Левая 2" unique_id=498990461]
 position = Vector3(-0.42, 0.02, 0.04)
@@ -726,6 +726,7 @@ transform = Transform3D(-1.2, 0, -1.0053619e-07, 0, 1.15, 0, 1.04907336e-07, 0, 
 [node name="Место 1" type="Marker3D" parent="Храм/Мебель/Скамьи/Правая 4" unique_id=2121955601]
 position = Vector3(-0.42, 0.02, 0.04)
 script = ExtResource("confession_seat_script")
+occupant = "day1_06_silent"
 
 [node name="Место 2" type="Marker3D" parent="Храм/Мебель/Скамьи/Правая 4" unique_id=1665567821]
 position = Vector3(0.42, 0.02, 0.04)

@@ -6,9 +6,9 @@ const STOPS: Array[Dictionary] = [
 	{"name": "1/8 Орган (диссонанс)", "scene": "res://main.tscn", "sfx": "res://assets/audio/story_a/organ_dissonance.wav", "pos": Vector3(-3.2, 0.2, -4.5)},
 	{"name": "2/8 Забор (починка)", "scene": "res://main.tscn", "sfx": "res://assets/audio/foley_b/fence_hammer.ogg", "pos": Vector3(21.5, 0.2, 16.0)},
 	{"name": "3/8 Баня — выбор", "scene": "res://main.tscn", "sfx": "res://assets/audio/foley_b/wash_glass.ogg", "pos": Vector3(2.32, -59.78, -49.81)},
-	{"name": "4/8 Сон 1 — Ёлка", "scene": "res://scenes/dreams/dream_1.tscn", "sfx": "res://assets/audio/story_a/tree_axe_1.wav", "dream_1_clearing": true},
-	{"name": "5/8 Сон 2 — Твин Пикс", "scene": "res://scenes/dreams/dream_2.tscn", "sfx": "res://assets/audio/story_a/dream_2_red_room.ogg"},
-	{"name": "6/8 Сон 3 — Демоница", "scene": "res://scenes/dreams/dream_3.tscn", "sfx": "res://assets/audio/story_a/dream_3_intrusion.ogg"},
+	{"name": "4/8 Сон 0 — Ёлка", "scene": "res://scenes/dreams/dream_1.tscn", "sfx": "res://assets/audio/story_a/tree_axe_1.wav", "dream_1_clearing": true},
+	{"name": "5/8 Сон 1 — Твин Пикс", "scene": "res://scenes/dreams/dream_2.tscn", "sfx": "res://assets/audio/story_a/dream_2_red_room.ogg"},
+	{"name": "6/8 Сон 2 — Демоница", "scene": "res://scenes/dreams/dream_3.tscn", "sfx": "res://assets/audio/story_a/dream_3_intrusion.ogg"},
 	{"name": "7/8 Ночь 3 — Дверь и тени", "scene": "res://main.tscn", "sfx": "res://assets/audio/story_a/altar_door_heavy.wav", "night3": true},
 	{"name": "8/8 Концовка Демона", "scene": "res://scenes/ui/ending_screen.tscn", "sfx": "res://assets/audio/story_a/ending_image.ogg", "ending": "demon"},
 ]

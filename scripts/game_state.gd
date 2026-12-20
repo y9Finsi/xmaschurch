@@ -168,6 +168,14 @@ func daylight_progress() -> float:
 	var total := 0.
 	for id in current_tasks:
 		total += 1. if current_tasks[id] else float(_partial_tasks.get(id, 0.))
+	# Day 1 sunsets are chore-count based, not tied to which task was
+	# chosen. Equal partial work takes the same path in every permutation.
+	if day == 1 and current_tasks.size() == DAY_TASKS[1].size():
+		if total < 1.0:
+			return lerpf(0.0, 0.20, total)
+		if total < 2.0:
+			return lerpf(0.20, 0.50, total - 1.0)
+		return lerpf(0.50, 1.0, clampf(total - 2.0, 0.0, 1.0))
 	return total / current_tasks.size()
 
 

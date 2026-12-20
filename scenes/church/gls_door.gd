@@ -17,6 +17,7 @@ var is_open: bool = false:
 		is_open = value
 		open_changed.emit(value)
 var story_open_requested: Callable
+var story_interact_prompt := ""
 var _leaves: Array[Dictionary] = []
 var _audio: AudioStreamPlayer3D
 var _tween: Tween
@@ -98,7 +99,7 @@ func set_open_immediate(open: bool) -> void:
 
 func get_prompt() -> String:
 	if story_open_requested.is_valid():
-		return "[E] Толкнуть дверь"
+		return story_interact_prompt if not story_interact_prompt.is_empty() else "[E] Толкнуть дверь"
 	if is_locked:
 		return locked_prompt
 	return "[E] Закрыть дверь" if is_open else "[E] Открыть дверь"

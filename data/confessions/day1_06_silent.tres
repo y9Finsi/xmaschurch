@@ -1,27 +1,26 @@
 [gd_resource type="Resource" script_class="ConfessionData" format=3]
 
-[ext_resource type="Resource" path="res://data/dialogues/day1_06_silent.dialogue" id="1_up3ww"]
-[ext_resource type="Script" path="res://scripts/confession_data.gd" id="2_ca6gn"]
-[ext_resource type="Texture2D" path="res://assets/characters/parishioners/day1_06_silent/base.png" id="3_2uknt"]
+[ext_resource type="Resource" path="res://data/dialogues/day1_06_silent.dialogue" id="1_dialogue"]
+[ext_resource type="Script" path="res://scripts/confession_data.gd" id="2_script"]
+[ext_resource type="Texture2D" path="res://assets/characters/parishioners/day1_06_silent/base.png" id="3_base"]
+[ext_resource type="Resource" path="res://assets/characters/parishioners/day1_06_silent/day1_06_silent.character.tres" id="4_art"]
 
 [resource]
-script = ExtResource("2_ca6gn")
+script = ExtResource("2_script")
 id = "day1_06_silent"
 penitent_name = "Молчащий"
 day = 1
-order = 6
-silhouette_texture = ExtResource("3_2uknt")
-dialogue = ExtResource("1_up3ww")
+order = 4
+silhouette_texture = ExtResource("3_base")
+dialogue = ExtResource("1_dialogue")
+manual_dialogue_source = true
+performance = ExtResource("4_art")
 voice_pitch = 0.7
-entry_point = "Close"
-stop_point = "Close"
-exit_point = "Vestibule"
+walk_speed = 1.37
 height = 1.92
+animation = "none"
+entry_point = "Waiting"
+exit_point = "Vestibule"
 anomaly = "silent"
 bell_fails = true
-bless_fails = true
 vanish_on_leave = true
-listen_lines = Array[Dictionary]([{
-"pause_after": 3.6,
-"text": "…"
-}])

@@ -40,6 +40,13 @@ extends Sprite3D
 		visible_part = v
 		_apply_look()
 
+## Use the base texture's pixel scale and origin for every variant.
+## Opt-in: the PNGs must be authored against its canvas and foot line.
+@export var pin_pose_canvas := false:
+	set(v):
+		pin_pose_canvas = v
+		_apply_look()
+
 @export_group("Позы")
 ## Пресеты поз: имя -> {emotion, animation, animation_speed, animation_amount,
 ## lean_deg, pitch_deg, face_camera, height}. Заполняется из CharacterDef или вручную.
@@ -82,6 +89,8 @@ extends Sprite3D
 @export_range(0.0, 100.0, 0.1) var route_start_offset: float = 0.0
 
 var _native_billboard: BaseMaterial3D.BillboardMode = BaseMaterial3D.BILLBOARD_FIXED_Y
+var _last_base_texture: Texture2D
+var _last_base_bounds := Rect2i()
 var _base_pixel_size: float = 0.01
 var _base_offset: Vector2 = Vector2.ZERO
 var _base_region_h: float = 1.0
@@ -318,7 +327,20 @@ func _apply_look() -> void:
 		return
 	if texture != tex:
 		texture = tex
-	if height > 0.0:
+	if height > 0.0 and pin_pose_canvas and base_texture != null:
+		if _last_base_texture != base_texture:
+			_last_base_texture = base_texture
+			_last_base_bounds = base_texture.get_image().get_used_rect()
+		var base := _last_base_bounds
+		var h := float(maxi(base.size.y, 1))
+		var shown := mini(tex.get_height(), base.position.y + roundi(h * visible_part))
+		var foot_line := base.end.y if is_equal_approx(visible_part, 1.0) else shown
+		region_enabled = true
+		region_rect = Rect2(0, 0, tex.get_width(), shown)
+		pixel_size = height / h
+		offset = Vector2(tex.get_width() * 0.5 - base.get_center().x, foot_line - shown * 0.5)
+		centered = true
+	elif height > 0.0:
 		var img: Image = tex.get_image()
 		if img != null:
 			var rect := img.get_used_rect()
