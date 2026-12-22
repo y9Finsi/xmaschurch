@@ -1,0 +1,45 @@
+[gd_resource type="Resource" script_class="CharacterDef" format=3]
+
+[ext_resource type="Script" path="res://addons/sprite_rig/rig/character_def.gd" id="1_def"]
+[ext_resource type="Texture2D" path="res://assets/characters/parishioners/day1_03_boy/base.png" id="2_tex"]
+[ext_resource type="Texture2D" path="res://assets/characters/parishioners/day1_03_boy/expressions/down.png" id="down"]
+[ext_resource type="Texture2D" path="res://assets/characters/parishioners/day1_03_boy/expressions/fidget.png" id="fidget"]
+[ext_resource type="Texture2D" path="res://assets/characters/parishioners/day1_03_boy/expressions/question.png" id="question"]
+[ext_resource type="Texture2D" path="res://assets/characters/parishioners/day1_03_boy/expressions/reach_1.png" id="reach_1"]
+[ext_resource type="Texture2D" path="res://assets/characters/parishioners/day1_03_boy/expressions/reach_2.png" id="reach_2"]
+[ext_resource type="Texture2D" path="res://assets/characters/parishioners/day1_03_boy/expressions/relief.png" id="relief"]
+[ext_resource type="Texture2D" path="res://assets/characters/parishioners/day1_03_boy/expressions/waiting.png" id="waiting"]
+
+[ext_resource type="Resource" path="res://scenes/characters/profiles/day1_03_boy.tres" id="live"]
+
+[resource]
+script = ExtResource("1_def")
+motion_profile = ExtResource("live")
+id = "day1_03_boy"
+display_name = "Мальчик"
+category = "parishioner"
+notes = "Сценические позы поверх существующей палитры. Опора — стопы базового кадра."
+base_texture = ExtResource("2_tex")
+expressions = {
+"down": ExtResource("down"),
+"fidget": ExtResource("fidget"),
+"question": ExtResource("question"),
+"reach_1": ExtResource("reach_1"),
+"reach_2": ExtResource("reach_2"),
+"relief": ExtResource("relief"),
+"waiting": ExtResource("waiting")
+}
+height = 1.28
+animation = "breathing"
+animation_amount = 0.8
+face_camera = true
+poses = {
+"down": {"emotion": "down", "animation": "breathing", "animation_speed": 0.8, "animation_amount": 0.55, "pitch_deg": 0.0, "lean_deg": 0.0},
+"fidget": {"emotion": "fidget", "animation": "breathing", "animation_speed": 0.8, "animation_amount": 0.55, "pitch_deg": 0.0, "lean_deg": 0.0},
+"question": {"emotion": "question", "animation": "none", "animation_speed": 1, "animation_amount": 0, "pitch_deg": 0.0, "lean_deg": 0.0},
+"reach_1": {"emotion": "reach_1", "animation": "breathing", "animation_speed": 0.8, "animation_amount": 0.55, "pitch_deg": 0.0, "lean_deg": 0.0},
+"reach_2": {"emotion": "reach_2", "animation": "breathing", "animation_speed": 0.8, "animation_amount": 0.55, "pitch_deg": 0.0, "lean_deg": 0.0},
+"relief": {"emotion": "relief", "animation": "breathing", "animation_speed": 0.8, "animation_amount": 0.55, "pitch_deg": 0.0, "lean_deg": 0.0},
+"waiting": {"emotion": "waiting", "animation": "breathing", "animation_speed": 1.05, "animation_amount": 0.8, "pitch_deg": 0.0, "lean_deg": 0.0}
+}
+default_pose = "waiting"

@@ -1,0 +1,126 @@
+[gd_resource type="Resource" script_class="SpriteRigDef" format=3]
+
+[ext_resource type="Script" path="res://addons/sprite_rig/rig/sprite_rig_layer.gd" id="1_b0upb"]
+[ext_resource type="Script" path="res://addons/sprite_rig/rig/sprite_rig_def.gd" id="2_r0ayg"]
+
+[sub_resource type="Resource" id="Resource_atmko"]
+script = ExtResource("1_b0upb")
+key = "legs"
+node_name = "Legs"
+pivot = Vector2(638, 2930)
+texture_path = "res://assets/characters/demon_girl/legs.png"
+normal_path = "res://assets/characters/demon_girl/normals/legs_n.png"
+
+[sub_resource type="Resource" id="Resource_iv7dr"]
+script = ExtResource("1_b0upb")
+key = "torso"
+node_name = "Torso"
+parent = "legs"
+pivot = Vector2(630, 1280)
+z_index = 3
+parallax = Vector2(8, 4)
+depth = 8.0
+texture_path = "res://assets/characters/demon_girl/angry/torso.png"
+normal_path = "res://assets/characters/demon_girl/angry/normals/torso_n.png"
+
+[sub_resource type="Resource" id="Resource_pn10v"]
+script = ExtResource("1_b0upb")
+key = "arm_left"
+node_name = "ArmLeft"
+parent = "torso"
+pivot = Vector2(563, 635)
+z_index = 1
+depth = -16.0
+texture_path = "res://assets/characters/demon_girl/angry/arm_left.png"
+normal_path = "res://assets/characters/demon_girl/angry/normals/arm_left_n.png"
+
+[sub_resource type="Resource" id="Resource_civ42"]
+script = ExtResource("1_b0upb")
+key = "arm_right"
+node_name = "ArmRight"
+parent = "torso"
+pivot = Vector2(690, 820)
+z_index = 4
+parallax = Vector2(2, 1)
+depth = 18.0
+texture_path = "res://assets/characters/demon_girl/angry/arm_right.png"
+normal_path = "res://assets/characters/demon_girl/angry/normals/arm_right_n.png"
+
+[sub_resource type="Resource" id="Resource_8iqe1"]
+script = ExtResource("1_b0upb")
+key = "head"
+node_name = "Head"
+parent = "torso"
+pivot = Vector2(735, 520)
+z_index = 2
+parallax = Vector2(6, 4)
+depth = 14.0
+texture_path = "res://assets/characters/demon_girl/head.png"
+normal_path = "res://assets/characters/demon_girl/normals/head_n.png"
+
+[sub_resource type="Resource" id="Resource_h6qhy"]
+script = ExtResource("1_b0upb")
+key = "eyes"
+node_name = "Eyes"
+parent = "head"
+pivot = Vector2(660, 322)
+z_index = 5
+parallax = Vector2(14, 8)
+depth = 22.0
+texture_path = "res://assets/characters/demon_girl/angry/eyes.png"
+normal_path = "res://assets/characters/demon_girl/angry/normals/eyes_n.png"
+
+[sub_resource type="Resource" id="Resource_wjw5c"]
+script = ExtResource("1_b0upb")
+key = "brows"
+node_name = "Brows"
+parent = "head"
+pivot = Vector2(655, 216)
+z_index = 6
+parallax = Vector2(15, 9)
+depth = 24.0
+texture_path = "res://assets/characters/demon_girl/angry/brows.png"
+normal_path = "res://assets/characters/demon_girl/angry/normals/brows_n.png"
+
+[sub_resource type="Resource" id="Resource_4hhlu"]
+script = ExtResource("1_b0upb")
+key = "nose"
+node_name = "Nose"
+parent = "head"
+pivot = Vector2(657, 398)
+z_index = 6
+parallax = Vector2(19, 11)
+depth = 28.0
+texture_path = "res://assets/characters/demon_girl/nose.png"
+normal_path = "res://assets/characters/demon_girl/normals/nose_n.png"
+
+[sub_resource type="Resource" id="Resource_amxcx"]
+script = ExtResource("1_b0upb")
+key = "mouth"
+node_name = "Mouth"
+parent = "head"
+pivot = Vector2(660, 455)
+z_index = 6
+parallax = Vector2(16, 9)
+depth = 26.0
+texture_path = "res://assets/characters/demon_girl/angry/mouth.png"
+normal_path = "res://assets/characters/demon_girl/angry/normals/mouth_n.png"
+
+[sub_resource type="Resource" id="Resource_kcjos"]
+script = ExtResource("1_b0upb")
+key = "hair"
+node_name = "Hair"
+parent = "head"
+pivot = Vector2(675, 220)
+z_index = 7
+parallax = Vector2(18, 10)
+depth = 32.0
+texture_path = "res://assets/characters/demon_girl/hair.png"
+normal_path = "res://assets/characters/demon_girl/normals/hair_n.png"
+
+[resource]
+script = ExtResource("2_r0ayg")
+id = "demon_girl_angry"
+display_name = "Demon Girl Angry"
+layers = Array[ExtResource("1_b0upb")]([SubResource("Resource_atmko"), SubResource("Resource_iv7dr"), SubResource("Resource_pn10v"), SubResource("Resource_civ42"), SubResource("Resource_8iqe1"), SubResource("Resource_h6qhy"), SubResource("Resource_wjw5c"), SubResource("Resource_4hhlu"), SubResource("Resource_amxcx"), SubResource("Resource_kcjos")])
+composite_normal = "res://assets/characters/demon_girl/angry/normals/composite_n.png"
