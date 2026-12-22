@@ -15,6 +15,7 @@ var _tour_index := -1
 var _tour_world: WeakRef
 var _tour: Array[Dictionary] = []
 const STARTUP := "res://scenes/ui/startup.tscn"
+const TITLE_SCREEN := "res://scenes/ui/main_menu/main_menu.tscn"
 var _last_destination: PackedScene
 var _loading := Label.new()
 var _loading_cover := ColorRect.new()
@@ -96,7 +97,7 @@ func _start_project() -> void:
 	if _start_enabled():
 		toggle_menu(true)
 	else:
-		_go_to({"scene": CHURCH_SCENE, "title": "Храм"}, false)
+		_go_to({"scene": TITLE_SCREEN, "title": "Главное меню"}, false)
 
 
 func _input(event: InputEvent) -> void:

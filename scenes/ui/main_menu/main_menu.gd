@@ -38,6 +38,12 @@ var _lang_popup: PanelContainer
 var _settings_modal: Control
 var _credits_modal: Control
 var _main_buttons_box: VBoxContainer
+var _start_button: Button
+var _settings_focus: Control
+var _credits_focus: Control
+var _graphics_modal: Control
+var _graphics_button: Button
+var _graphics_options: Dictionary = {}
 
 # Real TapePreferences UI refs for Reset
 var _sound_slider: HSlider
@@ -108,13 +114,6 @@ func _ready() -> void:
 	_build_audio()
 
 
-func _sound_pref() -> float:
-	var tp := get_node_or_null("/root/TapePreferences")
-	if tp != null:
-		return clampf(float(tp.get("sound")), 0.0, 1.0)
-	return 1.0
-
-
 func _process(delta: float) -> void:
 	_elapsed += delta
 	if _shader_mat != null:
@@ -130,19 +129,24 @@ func _process(delta: float) -> void:
 
 	# Gentle organic breathing on the calm wind loop so it never feels monotonous
 	if _wind_player != null and _wind_player.playing:
-		var base_gain := linear_to_db(maxf(_sound_pref(), 0.0001))
 		var swell := sin(_elapsed * 0.23) * 2.4 + sin(_elapsed * 0.51 + 1.2) * 1.1
-		_wind_player.volume_db = -14.0 + swell + base_gain
+		_wind_player.volume_db = -14.0 + swell
 
 	_tick_ambient_events(delta)
 
 
 func _unhandled_input(event: InputEvent) -> void:
-	if event is InputEventKey and event.pressed and not event.echo:
-		if event.keycode == KEY_ESCAPE:
-			if _settings_modal.visible or _credits_modal.visible or _lang_popup.visible:
-				_close_overlays()
-				get_viewport().set_input_as_handled()
+	if event.is_echo() or not (event.is_action_pressed(&"ui_cancel") or (
+		event is InputEventKey and event.pressed and (
+			event.keycode == KEY_ESCAPE or event.physical_keycode == KEY_ESCAPE))):
+		return
+	if is_instance_valid(_graphics_modal) and _graphics_modal.visible:
+		_on_settings_pressed(_graphics_button)
+	elif _settings_modal.visible or _credits_modal.visible or _lang_popup.visible:
+		_close_overlays()
+	else:
+		return
+	get_viewport().set_input_as_handled()
 
 
 func _load_fonts() -> void:
@@ -411,7 +415,8 @@ func _build_layout() -> void:
 	bottom_spacer.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	root_col.add_child(bottom_spacer)
 
-	btn_start.grab_focus()
+	_start_button = btn_start
+	_start_button.grab_focus()
 
 
 func _make_menu_button(label_text: String, base_color: Color, tilt_sign: float = -1.0) -> Button:
@@ -516,9 +521,9 @@ func _build_modals() -> void:
 		if p != null:
 			p.set("sound", v)
 			p.call("save")
-		_apply_audio_volumes()
 	)
 	_sound_slider = sound_row["slider"]
+	_settings_focus = _sound_slider
 	_sound_value = sound_row["label"]
 
 	var look_row := _add_slider_row(scol, "Чувствительность мыши", 0.5, 1.75, 0.05, cur_look, "×", func(v: float):
@@ -584,6 +589,15 @@ func _build_modals() -> void:
 	s_back_btn.pressed.connect(_close_overlays)
 	s_actions.add_child(s_back_btn)
 
+	# Older main does not expose graphics controls yet. The local project and
+	# newer builds share the existing preference API with the in-game menu.
+	if tp != null and tp.has_method("set_graphics") and tp.has_method("reset_graphics"):
+		_graphics_button = _make_bordered_button("Графика", COLOR_WHITE)
+		_graphics_button.pressed.connect(_show_graphics)
+		scol.add_child(_graphics_button)
+		scol.move_child(_graphics_button, s_actions.get_index())
+		_build_graphics_modal(tp)
+
 	# --- Credits modal ---
 	var cm := _make_modal_panel("Титры")
 	_credits_modal = cm["backdrop"] as Control
@@ -612,6 +626,94 @@ func _build_modals() -> void:
 	var c_back_btn := _make_bordered_button("Назад", COLOR_WHITE)
 	c_back_btn.pressed.connect(_close_overlays)
 	c_actions.add_child(c_back_btn)
+	_credits_focus = c_back_btn
+
+
+func _build_graphics_modal(tp: Node) -> void:
+	var modal := _make_modal_panel("Графика")
+	_graphics_modal = modal["backdrop"] as Control
+	var column := modal["col"] as VBoxContainer
+
+	var caption := Label.new()
+	caption.text = "Настройки экрана и кадров. Свет, текстуры и эффекты остаются прежними."
+	caption.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	caption.add_theme_font_override("font", _font_medium)
+	caption.add_theme_font_size_override("font_size", 16)
+	caption.add_theme_color_override("font_color", COLOR_SOFT)
+	column.add_child(caption)
+
+	_graphics_option(column, tp, &"screen_mode", "Режим окна",
+		["Как в игре", "Оконный", "Полноэкранный"], [0, 1, 2])
+	_graphics_option(column, tp, &"vsync_mode", "Вертикальная синхронизация",
+		["Как в игре", "Включена", "Выключена"], [0, 1, 2])
+	var frame_caps: Array = tp.get_script().get_script_constant_map().get("FRAME_CAPS", [0])
+	var cap_labels: Array[String] = []
+	for cap: int in frame_caps:
+		cap_labels.append("Как в игре" if cap == 0 else "%d FPS" % cap)
+	_graphics_option(column, tp, &"frame_cap", "Ограничение частоты кадров", cap_labels, frame_caps)
+
+	var actions := HBoxContainer.new()
+	actions.alignment = BoxContainer.ALIGNMENT_END
+	actions.add_theme_constant_override("separation", 24)
+	column.add_child(actions)
+	var reset_btn := _make_bordered_button("Сброс", COLOR_SOFT)
+	reset_btn.pressed.connect(func() -> void:
+		tp.call("reset_graphics")
+		_sync_graphics(tp)
+	)
+	actions.add_child(reset_btn)
+	var back_btn := _make_bordered_button("Назад", COLOR_WHITE)
+	back_btn.pressed.connect(_on_settings_pressed.bind(_graphics_button))
+	actions.add_child(back_btn)
+
+
+func _graphics_option(parent: VBoxContainer, tp: Node, key: StringName, title: String,
+		choices: Array, values: Array) -> void:
+	var row := HBoxContainer.new()
+	row.add_theme_constant_override("separation", 12)
+	parent.add_child(row)
+	var caption := Label.new()
+	caption.text = title
+	caption.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	caption.add_theme_font_override("font", _font_medium)
+	caption.add_theme_font_size_override("font_size", 18)
+	caption.add_theme_color_override("font_color", COLOR_WHITE)
+	row.add_child(caption)
+
+	var option := OptionButton.new()
+	option.custom_minimum_size.x = 148
+	option.mouse_default_cursor_shape = Control.CURSOR_POINTING_HAND
+	option.add_theme_font_override("font", _font_medium)
+	option.add_theme_font_size_override("font_size", 17)
+	for i in choices.size():
+		option.add_item(str(choices[i]), int(values[i]))
+	option.item_selected.connect(func(selection: int) -> void:
+		var mode := int(tp.get("screen_mode"))
+		var sync_mode := int(tp.get("vsync_mode"))
+		var frame_cap := int(tp.get("frame_cap"))
+		var value := option.get_item_id(selection)
+		match key:
+			&"screen_mode": mode = value
+			&"vsync_mode": sync_mode = value
+			&"frame_cap": frame_cap = value
+		tp.call("set_graphics", mode, sync_mode, frame_cap)
+	)
+	row.add_child(option)
+	_graphics_options[key] = option
+
+
+func _sync_graphics(tp: Node) -> void:
+	for field: StringName in _graphics_options:
+		var option: OptionButton = _graphics_options[field]
+		option.select(maxi(0, option.get_item_index(int(tp.get(field)))))
+
+
+func _show_graphics() -> void:
+	var tp := get_node_or_null("/root/TapePreferences")
+	if not is_instance_valid(tp) or not is_instance_valid(_graphics_modal):
+		return
+	_sync_graphics(tp)
+	_show_modal(_graphics_modal, _graphics_options.get(&"screen_mode") as Control)
 
 
 func _format_setting_value(v: float, unit: String) -> String:
@@ -690,7 +792,6 @@ func _build_audio() -> void:
 	_wolf_player = _make_audio_player(WOLF_PATH, -15.0, false)
 	_crow_player = _make_audio_player(CROW_PATH, -14.0, false)
 
-	_apply_audio_volumes()
 	if _wind_player != null and _wind_player.stream != null:
 		_wind_player.play()
 
@@ -715,16 +816,6 @@ func _make_audio_player(path: String, vol_db: float, should_loop: bool) -> Audio
 	p.volume_db = vol_db
 	add_child(p)
 	return p
-
-
-func _apply_audio_volumes() -> void:
-	var gain := linear_to_db(maxf(_sound_pref(), 0.0001))
-	if _wind_player != null:
-		_wind_player.volume_db = -14.0 + gain
-	if _wolf_player != null:
-		_wolf_player.volume_db = -15.0 + gain
-	if _crow_player != null:
-		_crow_player.volume_db = -14.0 + gain
 
 
 func _tick_ambient_events(delta: float) -> void:
@@ -753,10 +844,29 @@ func _toggle_lang_popup() -> void:
 	_lang_popup.visible = not _lang_popup.visible
 
 
+func _set_title_focus(enabled: bool) -> void:
+	var mode := Control.FOCUS_ALL if enabled else Control.FOCUS_NONE
+	_lang_btn.focus_mode = mode
+	for child: Button in _main_buttons_box.get_children():
+		child.focus_mode = mode
+
+
 func _close_overlays() -> void:
-	_lang_popup.visible = false
-	_settings_modal.visible = false
-	_credits_modal.visible = false
+	_lang_popup.hide()
+	_settings_modal.hide()
+	_credits_modal.hide()
+	if is_instance_valid(_graphics_modal):
+		_graphics_modal.hide()
+	_set_title_focus(true)
+	_start_button.grab_focus()
+
+
+func _show_modal(modal: Control, focus: Control) -> void:
+	_close_overlays()
+	_set_title_focus(false)
+	modal.show()
+	if is_instance_valid(focus):
+		focus.grab_focus()
 
 
 func _on_start_pressed() -> void:
@@ -768,20 +878,23 @@ func _on_start_pressed() -> void:
 		_wind_player.stop()
 	var sh := get_node_or_null("/root/SceneHandoff")
 	var gs := get_node_or_null("/root/GameState")
+	var result: int
 	if sh != null and gs != null:
-		await sh.go("res://main.tscn", sh.NORMAL, gs.reset_game)
+		result = await sh.go("res://main.tscn", sh.NORMAL, gs.reset_game)
 	else:
-		get_tree().change_scene_to_file("res://main.tscn")
+		result = get_tree().change_scene_to_file("res://main.tscn")
+	if result != OK and is_inside_tree():
+		_starting = false
+		if _wind_player != null:
+			_wind_player.play()
 
 
-func _on_settings_pressed() -> void:
-	_close_overlays()
-	_settings_modal.visible = true
+func _on_settings_pressed(focus: Control = null) -> void:
+	_show_modal(_settings_modal, focus if is_instance_valid(focus) else _settings_focus)
 
 
 func _on_credits_pressed() -> void:
-	_close_overlays()
-	_credits_modal.visible = true
+	_show_modal(_credits_modal, _credits_focus)
 
 
 func _on_reset_settings_pressed() -> void:
@@ -802,7 +915,6 @@ func _on_reset_settings_pressed() -> void:
 	_speed_slider.value = 1.0
 	_speed_value.text = _format_setting_value(1.0, "%")
 	_aim_check.button_pressed = true
-	_apply_audio_volumes()
 
 
 func _on_quit_pressed() -> void:
