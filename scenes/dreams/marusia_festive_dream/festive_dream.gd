@@ -25,6 +25,10 @@ var tables: Array[Node3D] = []
 var jelly_body: MeshInstance3D
 var wobble: Tween
 var elapsed := 0.0
+var soldier := Node3D.new()
+var holiday := AudioStreamPlayer.new()
+var winter := AudioStreamPlayer.new()
+var music_mix := 0.0
 var reveal := 0.0
 var star_light: OmniLight3D
 const SNOW_LANDINGS := [11,14,18,21,24,27,29]
@@ -47,6 +51,7 @@ func _ready() -> void:
 	_make_route()
 	_make_room()
 	_make_snow()
+	_play_loop(holiday, preload("res://scenes/dreams/marusia_festive_dream/feast.ogg"), -12.0)
 	player.show_temp_hint("…Где я? Что это за стол?", 4.0)
 
 
@@ -117,12 +122,15 @@ func _make_route() -> void:
 	_platform(start, Vector3(7, .7, 6), cream, false)
 	_model(KITCHEN + "table_01.glb", start - Vector3(0, 4, 0), Vector3(7, 4, 6), route_root)
 	_cloth(route_root,start,7,6)
-	_model(DECOR + "nutcracker-soldier.glb", Vector3(-2.25,20,-2.1), Vector3(.84,2.25,.74), route_root)
+	soldier.name = "FloatingNutcracker"
+	route_root.add_child(soldier)
+	_model(DECOR + "nutcracker-soldier.glb", Vector3.DOWN * 7, Vector3(5.23,14,4.59), soldier)
+	_float_soldier()
 	_model(DECOR + "christmas-lantern-candle.glb",Vector3(2.42,20,-2.35),Vector3(.88,1.8,.88),route_root)
 	_model(DECOR + "christmas-cookies-plate.glb",Vector3(-1.58,20,-.94),Vector3(1.9,.30,1.9),route_root)
 	_model(KITCHEN + "clean_plate.glb",Vector3(1.62,20,-1.30),Vector3(2.45,.21,2.45),route_root)
 	_sandwich(route_root,Vector3(1.62,20.16,-1.30),.97)
-	_flute(Vector3(-4.25,19.8,-7.8),-.23)
+	_flute(Vector3(-3.3,18.3,-10.8),-.23)
 	_flute(Vector3(5.5,20.2,-9.6),.26)
 	_flute(Vector3(3.2,21.6,-11.2),-.18)
 	player.position.z = 1.35
@@ -334,6 +342,36 @@ func _bounds(node: Node3D, root: Node3D) -> AABB:
 	return result
 
 
+func _float_soldier() -> void:
+	soldier.position = Vector3(-10.2, 19.3 + .52 * sin(elapsed * .83), -12.4)
+	# Local +Z faces the table. Lean forward around the waist.
+	soldier.rotation = Vector3(.24 + .035 * sin(elapsed * .64), .64, -.052 + .04 * sin(elapsed * .79))
+
+
+func _play_loop(channel: AudioStreamPlayer, stream: AudioStreamOggVorbis, db: float) -> void:
+	stream.loop = true
+	channel.stream = stream
+	channel.volume_db = db
+	if AudioServer.get_bus_index("Music") >= 0:
+		channel.bus = &"Music"
+	add_child(channel)
+	channel.play()
+
+
+func _score(delta: float) -> void:
+	# Start the second recording at its opening, once per dream.
+	if reveal <= 0 or music_mix >= 1:
+		return
+	if music_mix == 0:
+		_play_loop(winter, preload("res://scenes/dreams/marusia_festive_dream/frost.ogg"), -80.0)
+	music_mix = move_toward(music_mix, 1.0, delta / 4.5)
+	var phase := smoothstep(0, 1, music_mix) * PI * .5
+	holiday.volume_db = -12 + linear_to_db(maxf(.0001, cos(phase)))
+	winter.volume_db = -7.5 + linear_to_db(maxf(.0001, sin(phase)))
+	if music_mix >= 1:
+		holiday.stop()
+
+
 func _physics_process(delta: float) -> void:
 	if room_entered or recovering:
 		return
@@ -343,9 +381,11 @@ func _physics_process(delta: float) -> void:
 		coldness = move_toward(coldness, target_coldness, delta * .34)
 		_update_atmosphere()
 	elapsed += delta
+	_float_soldier()
 	for i in tables.size():
 		tables[i].rotation.z = .055 * sin(elapsed * .72 + i * 2.4)
 	reveal = maxf(reveal, smoothstep(34.0, 44.0, -pos.z))
+	_score(delta)
 	crown.visible = reveal > 0
 	crown.position.y = -35.0 * (1.0 - reveal)
 	star_light.light_energy = 2.5 + .55 * sin(elapsed * 2.1)
@@ -463,6 +503,11 @@ func _enter_room() -> void:
 	if room_entered:
 		return
 	room_entered = true
+	for channel in [holiday, winter]:
+		if channel.playing:
+			var fade := create_tween()
+			fade.tween_property(channel, "volume_db", -70.0, 1.5)
+			fade.tween_callback(channel.stop)
 	room.show()
 	snow.emitting = false
 	route_root.hide()

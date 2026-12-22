@@ -19,3 +19,11 @@
 - [Звезда](https://stuffin3d.com/en/model/christmas-tree-star-gold)
 
 Посуда, столы, хвоя Picea Abies, лесные ели, персонаж игрока и Ангелесса взяты из самого проекта. Скатерть, бокалы, бутерброды, ветви и горная долина создаются в festive_dream.gd.
+## Музыка
+
+Обе записи предоставлены Kevin MacLeod ([incompetech.com](https://incompetech.com/)) по лицензии [Creative Commons Attribution 4.0](https://creativecommons.org/licenses/by/4.0/).
+
+- feast.ogg — [We Wish you a Merry Christmas](https://incompetech.com/music/royalty-free/index.html?isrc=USUAN1100369), Kevin MacLeod.
+- frost.ogg — [Dance of the Sugar Plum Fairies](https://incompetech.com/music/royalty-free/index.html?isrc=USUAN1100270), П. И. Чайковский, запись Kevin MacLeod.
+
+Записи переведены в Ogg Vorbis. В сцене меняются громкость и повтор воспроизведения, на топоре одна запись плавно сменяет другую. При публикации игры укажите авторство и лицензию обеих записей в титрах или в прилагаемом файле с указанием авторов.
