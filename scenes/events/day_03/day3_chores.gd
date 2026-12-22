@@ -114,5 +114,5 @@ func refresh() -> void:
 	for i in litter.size():litter[i].visible=i not in record.litter
 	for t in fixtures:t.sync()
 func _physics_process(_dt:float) -> void:
-	if is_instance_valid(_held_axe) and not _swinging and director.player.global_position.distance_to(art.get_node("ChopBlock").global_position)>2.7:_unequip()
+	if is_instance_valid(_held_axe) and not _swinging and GameState.current_tasks.get("chop_wood",false):_unequip()
 func _exit_tree() -> void:_unequip()
