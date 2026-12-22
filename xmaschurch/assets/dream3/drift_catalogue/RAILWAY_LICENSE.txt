@@ -1,0 +1,119 @@
+JAPANESE RAILWAY STARTER KIT — FREE ASSET LICENCE v1.0
+Licensor: kimuj5090
+Creator: https://kimuj5090.itch.io/
+Pack: Japanese Railway Starter Kit — Free
+
+The English terms below govern this licence. The Korean and Japanese summaries
+are explanations only.
+
+1. Scope
+
+"Assets" means the model files and accompanying documentation supplied in this
+pack. "You" means the individual or single legal entity that legitimately
+obtains the pack from the Licensor. The Assets are licensed, not transferred
+into your ownership. This licence grants only rights controlled by the Licensor.
+
+2. Permitted use
+
+Subject to these terms, the Licensor grants you a non-exclusive, worldwide,
+perpetual right to copy, use, adapt and modify the Assets in any number of your
+personal, educational or commercial projects. You may use any software or game
+engine. There are no project-count, revenue or seat limits and no additional
+royalties under this licence.
+
+You may distribute and sell finished games, applications, films, videos,
+rendered images and other creative works incorporating the Assets. Assets may
+be embedded in distributed games and applications for their use in that work;
+you may not provide them as a reusable asset download or asset library. Rendered
+images and videos may be distributed as finished creative works.
+
+You may make private backup and working copies. You may provide the Assets to
+employees, contractors and collaborators only as needed to work on your projects.
+They must follow these terms and may not keep or reuse the Assets for independent
+projects without their own licence. Give them a copy of this licence and keep
+access limited to the relevant project work. This permission does not allow a
+public repository or a shared general-purpose asset library.
+
+Attribution is required when you publicly distribute, publish or display a work
+incorporating the Assets, including modified Assets. Include the following credit
+in a reasonably accessible place associated with that work:
+
+Japanese Railway Starter Kit by kimuj5090 — https://kimuj5090.itch.io/
+
+For games and applications, the credits, an acknowledgements screen or an
+accompanying credits document are acceptable. For videos and rendered images,
+the description, caption, credits or an accompanying page are acceptable. A
+permanent on-screen watermark, title-screen logo or repeated credit on every
+frame is not required. A clickable link is preferred where the medium supports
+links; otherwise the written URL is sufficient. Do not imply endorsement.
+
+Private, unpublished use does not require a public credit. Keep this licence
+and ATTRIBUTION.txt with your private source copies. Optional tips or donations
+for this Free pack do not waive the attribution requirement. A waiver requires
+a separate licence expressly granting it.
+
+3. Restrictions
+
+You may not sell, give away, sublicense, upload or redistribute the Assets as
+standalone models, source files, stock assets, asset packs, reusable templates
+or libraries, whether alone or with other assets. This also applies to modified
+Assets and conversions to other formats. The finished-project distribution and
+limited collaboration permissions in section 2 are exceptions to this rule.
+
+You may not claim that the original Assets were created by you or that you own
+the Licensor's original model data. You may describe your own modifications
+accurately. You may not imply endorsement or an official relationship with the
+Licensor or any railway operator or manufacturer.
+
+4. Third-party rights and independence
+
+The Assets depict generic railway infrastructure and are independent creative
+models. No railway operator or manufacturer endorses this pack. This licence
+grants only rights controlled by the Licensor; it does not grant rights in any
+third-party trademarks, patents or other protected material. Do not imply an
+official relationship with a railway operator or manufacturer.
+
+5. Warranty and statutory rights
+
+To the extent permitted by applicable law, the Assets are supplied "as is"
+without express or implied warranties, including fitness for a particular
+purpose, merchantability or non-infringement. The Licensor does not promise
+compatibility with a particular engine, platform, performance target or workflow.
+To the extent permitted by applicable law, the Licensor is not liable for loss
+or damage arising from use of the Assets. Nothing in this licence excludes
+rights, warranties or remedies that applicable law does not allow to be excluded.
+
+6. Version
+
+Keep this licence with your private source copies. Any later licence issued
+for a future version of the pack does not replace the rights granted for this
+version unless you agree to that replacement.
+
+한국어 안내 — 위 영문 조건이 적용됩니다.
+
+무료 철도 환경팩은 개인·교육·상업 프로젝트에서 사용하고 수정할 수 있습니다.
+에셋 또는 수정한 에셋이 포함된 게임·앱·영상·이미지 등을 공개하거나 배포할
+때에는 제작자와 출처 URL을 표시해야 합니다. 게임·앱의 크레딧/출처 화면이나
+동봉 문서, 영상 설명란, 이미지 캡션 또는 연결된 소개 페이지 등에 아래 문구를
+표시하면 됩니다. 화면에 항상 표시되는 워터마크나 시작 화면 로고는 필요하지
+않습니다. 비공개 작업에서는 공개 표기가 필요하지 않습니다.
+
+Japanese Railway Starter Kit by kimuj5090 — https://kimuj5090.itch.io/
+
+무료팩에 대한 자발적 후원이나 결제만으로 출처표시 의무가 면제되지는 않습니다.
+별도 라이선스에서 명시적으로 면제한 경우에만 면제됩니다. 원본·수정본·포맷
+변환본을 에셋 자체로 재판매·재배포하거나 공개 저장소에 올리는 것은 허용되지
+않습니다. 완성된 게임·앱·이미지·영상의 배포와 프로젝트에 필요한 제한적
+협업 공유는 위 영문 조건에 따라 허용됩니다. 기존 유료 차량팩이나 향후 별도
+유료 상품의 라이선스를 변경하지 않습니다.
+
+日本語の案内 — 上記の英語の条項が適用されます。
+
+個人・教育・商用の制作物で利用・改変できます。素材または改変した素材を
+含むゲーム・アプリ・動画・画像などを公開・配布する場合、上記の作者名と
+出典URLを、クレジット、説明欄、キャプション、付属文書などの確認しやすい
+場所に表記してください。常時表示の透かしや起動画面のロゴは不要です。
+非公開の作業には公開クレジットは不要です。この無料パックへの任意の
+寄付・支払いによって表記義務が免除されることはありません。素材そのものの
+再販売・再配布は禁止です。完成作品の配布と必要な範囲の共同作業は上記の
+英語の条項に従って認められます。

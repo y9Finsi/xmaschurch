@@ -1,0 +1,45 @@
+XMASCHURCH: THE SNOW ROAD / СНЕЖНАЯ ДОРОГА
+Third-party credits for this chapter. Include this notice with distributions.
+
+“woman crying” by FreyaMaluk — https://freesound.org/people/FreyaMaluk/sounds/319537/
+Creative Commons Attribution 3.0 Unported — https://creativecommons.org/licenses/by/3.0/
+Adaptation: 6.5-second selection, downmixed to mono, fades, converted to Ogg Vorbis. No endorsement implied.
+
+“Child Giggle.MP3” by FunWithSound — https://freesound.org/people/FunWithSound/sounds/367493/
+“Voices - male laughter - mild chuckles.wav” by jodybruchon — https://freesound.org/people/jodybruchon/sounds/459455/
+“Female laugh” by OwlStorm — https://freesound.org/people/OwlStorm/sounds/151223/
+These three recordings are public-domain dedications under CC0 1.0 — https://creativecommons.org/publicdomain/zero/1.0/
+Adaptations: mono mix, trimmed/faded, converted to Ogg Vorbis.
+
+PSX Post-Soviet Yard: BusStop by AHTu20 — https://ahtu20.itch.io/psx-post-soviet-yard
+Used in this project under the author's personal/commercial game-use permission; no standalone asset redistribution.
+
+WRAD ARMS by wriks — https://wriks.itch.io/wrad-arms
+Creative Commons Zero v1.0 Universal — https://creativecommons.org/publicdomain/zero/1.0/
+Author package WRAD_ARMS.zip, GLB dated 2026-04-21 (no numbered release in archive).
+Archive SHA-256: d5f91fdc9bd6465dc59b54265ca2aefe2dc881c00b6c7a9c76bd0b80fa498093
+The supplied pale GLB and its license are under assets/models/wrad_arms/;
+Xmaschurch adds sleeves, socket constraints, and runtime posing while retaining the original skinning.
+
+Floating Memories / Snow Road skyline (models used as parts of the game):
+
+“Covered Car” by MP (Poly Haven), Covered Car - Free CC0 GLB 3D Prop v1 package by Eclair Assets — https://eclair-assets.itch.io/covered-car-free-cc0-glb-3d-prop
+Original — https://polyhaven.com/a/covered_car
+CC0 1.0 Universal — https://creativecommons.org/publicdomain/zero/1.0/ (no attribution required).
+In-game GLB: meshes consolidated, albedo resized, unused maps removed from the exterior unlit material. Wheels remain part of the model. No endorsement implied.
+
+“1947 Off-Roader — Rigged Classic Military Vehicle (Intact & Damaged Pack)” by Alicreator — https://alicreator.itch.io/1947-off-roader-rigged-classic-military-vehicle
+Free asset; 15 December 2026 release ZIP; the author permits personal and commercial use (attribution appreciated, not required). Do not redistribute or re-upload raw source as standalone assets.
+In-game adaptation “classic_utility”: intact static pose only, render meshes/materials consolidated, rig and scene scaffolding excluded. No endorsement implied.
+
+“Khrushchyovka Soviet Apartment Building (Free)” by awesomeness3242 — https://awesomeness3242.itch.io/khrushchyovka-soviet-apartment-building-free
+Free source Apt_Frame2.FBX + MaterialsAndTextures.zip (source files dated June 2026; no numbered release listed). Author grants personal and commercial project use. Credit appreciated, not required.
+In-game adaptation: sky-facing facade shell with selected material maps, hidden interior faces/collision removed; no source package distributed with game.
+
+Japanese Railway Starter Kit by kimuj5090 — https://kimuj5090.itch.io/
+Product page — https://kimuj5090.itch.io/japanese-railway-starter-kit
+Free asset kit v1.0.0; custom Free Asset Licence v1.0, commercial games and adaptations permitted with this attribution. Three GLB bridge render meshes joined per source span; no standalone asset redistribution or public source repository. Full licence and origin notice supplied in drift_catalogue. No endorsement implied.
+
+“FREE! HQ Realistic Low Poly FPS Bridge Lite” by Top Bit Studios — https://top-bit-studios.itch.io/free-hq-realistic-low-poly-fps-bridge-lite
+LPFPS series, pack 2 (Lite GLB, no version number listed); CC0 1.0 Universal — https://creativecommons.org/publicdomain/zero/1.0/
+Original concrete/asphalt texture sources are included under CC0, as noted by the author. In-game GLB: meshes consolidated, adapted placement and mist treatment. Attribution not required.

@@ -1,0 +1,14 @@
+REQUIRED CREDIT / 필수 출처표시 / 必須クレジット
+
+Japanese Railway Starter Kit by kimuj5090 — https://kimuj5090.itch.io/
+
+Place this credit with publicly released works using this pack or modified
+versions of its assets. Credits screens, accompanying credits documents,
+video descriptions and image captions or accompanying pages are acceptable.
+No persistent watermark or title-screen logo is required.
+
+이 팩 또는 수정한 에셋을 사용한 결과물을 공개·배포할 때 위 문구를 표시해 주세요.
+크레딧/출처 화면, 동봉 문서, 영상 설명란, 이미지 캡션 또는 연결된 소개 페이지에
+표시할 수 있습니다. 상시 워터마크나 시작 화면 로고는 필요하지 않습니다.
+
+Full terms: LICENSE.txt

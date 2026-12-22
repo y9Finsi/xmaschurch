@@ -1,0 +1,305 @@
+{
+  "girl_home": {
+    "source": "1797903144625.png",
+    "author_drawing": true,
+    "sha256": "aa694a57f7df473fd77c1c1b80e2cd33ff96616f6aad77b5857575f9f884fe0e",
+    "canvas": [
+      672,
+      1036
+    ],
+    "height_m": 0.7,
+    "pins": {}
+  },
+  "girl_glass": {
+    "source": "1797902685553.png",
+    "author_drawing": true,
+    "sha256": "32c6fd307b3ae78e587817ea1800d4e43af09c040164ab17581177e02d2e09f8",
+    "canvas": [
+      354,
+      1036
+    ],
+    "height_m": 1.1,
+    "pins": {
+      "eyes": [
+        0.48,
+        0.138
+      ],
+      "star_grip": [
+        0.5,
+        0.48
+      ]
+    }
+  },
+  "girl_glass_reach": {
+    "source": "girl_glass_reach.png",
+    "author_drawing": false,
+    "sha256": "e80098336f89527c4f66f2e4dc75736d5c5ce205ce58ebc12fc636991c9ab507",
+    "canvas": [
+      323,
+      1036
+    ],
+    "height_m": 1.1,
+    "pins": {
+      "eyes": [
+        0.47,
+        0.144
+      ],
+      "palm": [
+        0.916,
+        0.209
+      ],
+      "star_grip": [
+        0.078,
+        0.593
+      ]
+    }
+  },
+  "girl_star": {
+    "source": "1797904613781.png",
+    "author_drawing": true,
+    "sha256": "85f4b37d7b3096670a70f50223db1e7192e26c7ca035dd4a29e9ec96d10da4f9",
+    "canvas": [
+      819,
+      1036
+    ],
+    "height_m": 0.83,
+    "pins": {
+      "palm": [
+        0.072,
+        0.143
+      ],
+      "support": [
+        0.57,
+        0.647
+      ]
+    }
+  },
+  "father_stand": {
+    "source": "1797907136554.png",
+    "author_drawing": true,
+    "sha256": "c4de7474995aa5ce46133e4802d03104a16d5ccfcc3b7e435b7369b7175cd92c",
+    "canvas": [
+      427,
+      1036
+    ],
+    "height_m": 1.73,
+    "pins": {
+      "eyes": [
+        0.426,
+        0.091
+      ]
+    }
+  },
+  "father_push": {
+    "source": "father_push.png",
+    "author_drawing": false,
+    "sha256": "066a4498ca01f146a0a890a5b89abb3102c95c10afd5a119dc901cc2d87d0c88",
+    "canvas": [
+      775,
+      1036
+    ],
+    "height_m": 1.44,
+    "pins": {
+      "palm": [
+        0.929,
+        0.625
+      ]
+    }
+  },
+  "swing_boy": {
+    "source": "swing_boy.png",
+    "author_drawing": false,
+    "sha256": "fb6b91fe3c67ab81641c934e980ac4d46d766173681e824fff4afd670444a3dc",
+    "canvas": [
+      519,
+      1036
+    ],
+    "height_m": 0.89,
+    "pins": {
+      "seat": [
+        0.502,
+        0.645
+      ],
+      "back_contact": [
+        0.54,
+        0.574
+      ],
+      "left_grip": [
+        0.069,
+        0.374
+      ],
+      "right_grip": [
+        0.929,
+        0.374
+      ]
+    },
+    "pose_reference": "1797904151814.png"
+  },
+  "guest_woman": {
+    "source": "1797908053534.png",
+    "author_drawing": true,
+    "sha256": "cc888fe29720b5f9c8b842efad6710ed1e7a5134b22d5281ad41b592ce4417ad",
+    "canvas": [
+      464,
+      1036
+    ],
+    "height_m": 1.58,
+    "pins": {}
+  },
+  "guest_cap": {
+    "source": "1797907486298.png",
+    "author_drawing": true,
+    "sha256": "5bcb8c9db45c1de5fdb25d154c9ccf8c14b425a33742192d475f9a1b9a3a7b4a",
+    "canvas": [
+      508,
+      1036
+    ],
+    "height_m": 1.75,
+    "pins": {
+      "cane_tip": [
+        0.899,
+        0.999
+      ]
+    }
+  },
+  "guest_scarf": {
+    "source": "1797906610703.png",
+    "author_drawing": true,
+    "sha256": "242f84fff84b0bb6cca99d6e6233f1c06e78228acb7b39a36a25976baa8615ff",
+    "canvas": [
+      221,
+      1036
+    ],
+    "height_m": 1.66,
+    "pins": {}
+  },
+  "guest_man": {
+    "source": "1797906626570.png",
+    "author_drawing": true,
+    "sha256": "3f864b44e8935ba18adabe15049200889657c9b30a30c8b05f26d838cef24250",
+    "canvas": [
+      430,
+      1036
+    ],
+    "height_m": 1.7,
+    "pins": {}
+  },
+  "guest_jacket": {
+    "source": "1797906614339.png",
+    "author_drawing": true,
+    "sha256": "fe92ea5fb7ad458b9b2dffdce4ff0403b8893ab40521c4fcd8422773283522c8",
+    "canvas": [
+      266,
+      1036
+    ],
+    "height_m": 1.74,
+    "pins": {}
+  },
+  "guest_braid": {
+    "source": "1797906620668.png",
+    "author_drawing": true,
+    "sha256": "a117bcc29457238008a46b093bda81c4975832dd957eb1ea3833be2b830a2100",
+    "canvas": [
+      255,
+      1036
+    ],
+    "height_m": 1.66,
+    "pins": {}
+  },
+  "father_carry": {
+    "source": "father_carry.png",
+    "author_drawing": false,
+    "sha256": "650598025f36f292d1044f3d80626119a24eecd2fa5a9c6b22d84a38c0f68118",
+    "canvas": [
+      322,
+      1036
+    ],
+    "height_m": 1.83,
+    "pins": {
+      "support": [
+        0.742,
+        0.42
+      ],
+      "frame": [
+        0.7,
+        0.324
+      ]
+    }
+  },
+  "father_seat": {
+    "source": "father_seat.png",
+    "author_drawing": false,
+    "sha256": "c8c6a0592c8fb831c57841632d35437720062b27068b5ae18108bacbc68f86b1",
+    "canvas": [
+      580,
+      1036
+    ],
+    "height_m": 1.18,
+    "pins": {
+      "seat": [
+        0.52,
+        0.603
+      ]
+    }
+  },
+  "boy_ground": {
+    "source": "boy_ground.png",
+    "author_drawing": false,
+    "sha256": "81b1bba4b1a05341cd86d3fc8223c6bcd4e92e279ed10c82eb5a95474431156c",
+    "canvas": [
+      634,
+      859
+    ],
+    "height_m": 0.62,
+    "pins": {
+      "hand": [
+        0.535,
+        0.927
+      ]
+    }
+  },
+  "holiday_hold": {
+    "source": "holiday_hold.png",
+    "author_drawing": false,
+    "sha256": "93ff24e834680d4cc85e54df43f1a06db5317fc96bb287a47ca7d49851ecf1bf",
+    "canvas": [
+      434,
+      1036
+    ],
+    "height_m": 1.83,
+    "pins": {
+      "palm": [
+        0.911,
+        0.121
+      ],
+      "support_arm": [
+        0.559,
+        0.365
+      ],
+      "child_seat": [
+        0.555,
+        0.361
+      ],
+      "brace_arm": [
+        0.599,
+        0.279
+      ],
+      "child_back": [
+        0.596,
+        0.275
+      ],
+      "frame": [
+        0.535,
+        0.342
+      ],
+      "foot_root": [
+        0.291,
+        1.0
+      ]
+    },
+    "pose_reference": [
+      "father_carry.png",
+      "1797904613781.png"
+    ]
+  }
+}
