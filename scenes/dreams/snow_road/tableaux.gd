@@ -434,6 +434,14 @@ func last_call()->void:
 		actor.rotation.y=atan2(toward_grave.x,toward_grave.z)*.77+.12*sin(j*1.4)
 	var mourner:=shadow_actor(funeral,"SonAtTheGrave",3,Vector3(.79,.01,.89),.98,0.,2)
 	mourner.alternate=false
+	var angel_rig:=preload("res://scenes/characters/angel/angel_3d.tscn").instantiate() as Node3D
+	angel_rig.name="CemeteryAngel"
+	angel_rig.position=Vector3(-.15,.01,-6.10)
+	angel_rig.set("current_pose","idle")
+	angel_rig.set("world_height",1.68)
+	angel_rig.set("self_illumination",0.06)
+	angel_rig.set("glow_strength",0.0)
+	mourners.add_child(angel_rig)
 	lamp(funeral,"SnowGlare",Vector3(-1.25,2.72,-.34),"aabbae",.72,5.8)
 	funeral.hide()
 

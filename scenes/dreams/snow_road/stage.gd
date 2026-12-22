@@ -823,7 +823,8 @@ func _draw_drink_stream(mesh:MeshInstance3D,from:Vector3,to:Vector3)->void:
 
 
 func _align_first_pour()->void:
-	_first_friend.pouring_bend=_first_pour_weight*.57
+	# Keep the rigged friend's arm locked at 0 so torso.png's cutout never exposes a duplicate sleeve/hand.
+	_first_friend.pouring_bend=0.
 	_first_friend._process(0.)
 	var grip:Vector3=_first_friend.animated_pin_world(Vector2(.925,.218),&"arm")
 	var rim:=_first_shot.to_global(Vector3(0,.117,0))
