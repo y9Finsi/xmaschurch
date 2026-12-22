@@ -1,0 +1,18 @@
+AIR08   0.50m min/med/max coverage 0.0003 0.0006 0.0018 median dense error 0.0002
+AIR08   1.00m min/med/max coverage 0.0013 0.0023 0.0070 median dense error 0.0011
+AIR08   1.45m min/med/max coverage 0.0027 0.0049 0.0146 median dense error 0.0016
+AIR08   2.00m min/med/max coverage 0.0065 0.0138 0.0398 median dense error 0.0025
+AIR08   3.00m min/med/max coverage 0.0208 0.0521 0.1524 median dense error 0.0017
+AIR08   5.00m min/med/max coverage 0.0552 0.1553 0.3929 median dense error 0.0014
+AIR08   9.00m min/med/max coverage 0.1121 0.3486 0.6854 median dense error 0.0038
+AIR08  11.40m min/med/max coverage 0.1358 0.4067 0.7496 median dense error 0.0028
+AIR08  18.50m min/med/max coverage 0.2227 0.4928 0.8009 median dense error 0.0038
+AIR08  24.00m min/med/max coverage 0.2595 0.5522 0.8339 median dense error 0.0040
+AIR08  32.00m min/med/max coverage 0.3338 0.6375 0.8725 median dense error 0.0034
+AIR08  48.00m min/med/max coverage 0.4711 0.7538 0.9334 median dense error 0.0043
+AIR08  82.00m min/med/max coverage 0.6598 0.9072 0.9852 median dense error 0.0051
+AIR08 178.00m min/med/max coverage 0.8567 0.9948 0.9998 median dense error 0.0010
+FATHER08 arrival 8m veil=0.2785
+FATHER08 swallow 8m veil=0.9917
+FATHER08 swing open 8m veil=0.3625
+AIR08 rays=234 last-step max=0.001435 monotonic failures=0

@@ -1,0 +1,71 @@
+Godot Engine v4.8.stable.official.6b1d9928d - https://godotengine.org
+
+[MCPRuntimeServer] port 6651 (pinned via GODOT_MCP_RUNTIME_PORT)
+[MCPRuntimeServer] listening on 127.0.0.1:6651
+[MCPRegistry] runtime port 6651 registered for /users/bogdan/desktop/проекты/xmaschurch/xmaschurch
+DREAM3_SCORE OK captures the summed dedicated score bus
+DREAM3_SCORE OK waiting Vorbis ends before baked distortion and loops on a matched phrase
+DREAM3_SCORE OK matched 65 BPM phrases mix on one score bus
+DREAM3_MIX EntryScore frames=90112 peak=-35.6 dBFS; rms=-48.8
+DREAM3_MIX AfterWarmMemories frames=73728 peak=-34.8 dBFS; rms=-49.2
+DREAM3_MIX ThroughThePhone frames=57344 peak=-35.6 dBFS; rms=-45.9
+DREAM3_SCORE OK phone/warm ending must not stop score
+DREAM3_SCORE OK pause holds the live position
+DREAM3_MIX PausedSound frames=12288 peak=-140.0 dBFS; rms=-140.0
+DREAM3_MIX UnpausedSound frames=20480 peak=-36.2 dBFS; rms=-44.3
+DREAM3_SCORE OK F1 tree unpause resumes the playback clock
+DREAM3_SCORE OK front threshold begins a gradual lift
+DREAM3_SCORE OK wind ducks gradually at the same threshold
+DREAM3_MIX QuickRetreat frames=90112 peak=-27.2 dBFS; rms=-40.6
+DREAM3_SCORE OK retreat during lift keeps the playhead
+DREAM3_SCORE OK quick reversal restores the normal balance
+DREAM3_MIX CemeteryScoreBright frames=45056 peak=-25.6 dBFS; rms=-34.2
+DREAM3_SCORE OK score is louder and uninterrupted at the grave
+DREAM3_SCORE OK cemetery wind bed ducked 18 dB without replacing it
+DREAM3_SCORE OK F1 holds the playhead at the grave
+DREAM3_MIX CemeteryAfterPause frames=20480 peak=-23.4 dBFS; rms=-30.3
+DREAM3_SCORE OK after F1 the music continues in the cemetery
+DREAM3_SCORE OK leaving cemetery keeps the continuous playhead
+DREAM3_MIX AfterCemetery frames=86016 peak=-25.3 dBFS; rms=-35.1
+DREAM3_SCORE OK taking the road restores both normal levels
+DREAM3_MIX AcrossLoop frames=49152 peak=-31.6 dBFS; rms=-41.8
+DREAM3_SCORE OK real Godot mixer crossed the clean loop
+DREAM3_MIX FirstPourOmen frames=28672 peak=-26.6 dBFS; rms=-38.7
+DREAM3_SCORE OK first drink offers only a small foreshadow of the baked texture
+DREAM3_SCORE OK foreshadow releases before the EmptyHall exit
+DREAM3_MIX EmptyHallRise frames=20480 peak=-19.5 dBFS; rms=-30.2
+DREAM3_SCORE OK distortion follows a partial approach from EmptyHall
+DREAM3_SCORE OK retreat neither rewinds nor relaunches the build
+DREAM3_MIX GarageClimax frames=24576 peak=-16.7 dBFS; rms=-26.7
+DREAM3_SCORE OK maximum uses the original baked section at row entry
+DREAM3_SCORE OK line 1 protects speech and typing
+DREAM3_SCORE OK line 2 protects speech and typing
+DREAM3_SCORE OK line 3 protects speech and typing
+DREAM3_SCORE OK line 4 protects speech and typing
+DREAM3_SCORE OK line 5 protects speech and typing
+DREAM3_SCORE OK line 6 protects speech and typing
+DREAM3_SCORE OK line 7 protects speech and typing
+DREAM3_SCORE OK music sustains the row rather than firing an isolated sting
+D3_ROW_MOTION index=7 player=(0.0, 0.0, -317.0) station_z=-325.0 original_leaves=4 climax=true
+D3_ROW_MOTION index=6 player=(0.0, 0.0, -317.0) station_z=-317.0 original_leaves=4 climax=false
+DREAM3_SCORE OK music yields while the closing leaves have not yet collided
+DREAM3_SCORE OK real garage leaves touched before final sound
+DREAM3_MIX Gate frames=28672 peak=-28.0 dBFS; rms=-51.0
+DREAM3_MIX QuietAfterSteel frames=126976 peak=-131.0 dBFS; rms=-140.0
+DREAM3_SCORE OK music remains silent until the distinct bottle reveal cue
+DREAM3_MIX BottleResidue frames=61440 peak=-42.8 dBFS; rms=-56.0
+DREAM3_SCORE OK only a quiet clean residue can resume
+DREAM3_MIX GlassResidue frames=28672 peak=-39.4 dBFS; rms=-50.9
+DREAM3_SCORE OK the garage peak does not return at the daughter's line
+DREAM3_SCORE OK guilt cue fades the quiet residue, not an abrupt stop
+DREAM3_MIX FinaleSilent frames=32768 peak=-140.0 dBFS; rms=-140.0
+DREAM3_SCORE OK score stays off through finale
+DREAM3_MIX FinaleBacktrackSilent frames=24576 peak=-140.0 dBFS; rms=-140.0
+DREAM3_MIX Child frames=57344 peak=-24.7 dBFS; rms=-47.1
+DREAM3_MIX Father frames=77824 peak=-21.1 dBFS; rms=-41.5
+DREAM3_MIX Liza frames=65536 peak=-20.0 dBFS; rms=-43.1
+DREAM3_MIX Rotary frames=65536 peak=-19.7 dBFS; rms=-34.4
+DREAM3_MIX Mourner frames=110592 peak=-36.6 dBFS; rms=-56.5
+DREAM3_MIX Hands frames=53248 peak=-140.0 dBFS; rms=-140.0
+DREAM3_SOUND_REVIEW_OK
+ERROR: 1 RID allocations of type 'N13RendererDummy15MaterialStorage11DummyShaderE' were leaked at exit.

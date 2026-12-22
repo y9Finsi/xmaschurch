@@ -1,0 +1,256 @@
+{"case":"angel-family-direct","manual":true,"ok":true,"row":1,"speaker":"Мама","ui_speaker":"Мама","ui_whole_phrase":"Смотри, какую башню построил!","words":"Смотри, какую башню построил!"}
+{"case":"angel-family-direct","manual":true,"ok":true,"row":2,"speaker":"Отец","ui_speaker":"Отец","ui_whole_phrase":"Прям дворец или храм какой-то.","words":"Прям дворец или храм какой-то."}
+{"case":"angel-family-direct","manual":true,"ok":true,"row":3,"speaker":"Мальчик","ui_speaker":"Мальчик","ui_whole_phrase":"Пап, выше, выше!","words":"Пап, выше, выше!"}
+{"case":"angel-family-direct","manual":true,"ok":true,"row":4,"speaker":"Отец","ui_speaker":"Отец","ui_whole_phrase":"Не испугаешься?","words":"Не испугаешься?"}
+{"case":"angel-family-direct","manual":true,"ok":true,"row":5,"speaker":"Мальчик","ui_speaker":"Мальчик","ui_whole_phrase":"Не!","words":"Не!"}
+{"case":"angel-family-direct","manual":true,"ok":true,"row":6,"speaker":"Отец","ui_speaker":"Отец","ui_whole_phrase":"Вдруг упадёшь?","words":"Вдруг упадёшь?"}
+{"case":"angel-family-direct","manual":true,"ok":true,"row":7,"speaker":"Мальчик","ui_speaker":"Мальчик","ui_whole_phrase":"Я знаю, но ты ж меня поймаешь!","words":"Я знаю, но ты ж меня поймаешь!"}
+{"case":"angel-family-direct","manual":true,"ok":true,"row":8,"speaker":"Отец","ui_speaker":"Отец","ui_whole_phrase":"Поймаю, конечно, юный Гагарин!","words":"Поймаю, конечно, юный Гагарин!"}
+{"case":"angel-family-direct","manual":true,"ok":true,"row":9,"speaker":"Молодой ГГ","ui_speaker":"Молодой ГГ","ui_whole_phrase":"Да уж… Сколько можно уже.","words":"Да уж… Сколько можно уже."}
+{"case":"angel-family-direct","manual":true,"ok":true,"row":10,"speaker":"Девушка","ui_speaker":"Девушка","ui_whole_phrase":"Я до вас минут сорок уже сижу.","words":"Я до вас минут сорок уже сижу."}
+{"case":"angel-family-direct","manual":true,"ok":true,"row":11,"speaker":"Молодой ГГ","ui_speaker":"Молодой ГГ","ui_whole_phrase":"А… Ну мне тогда ещё повезло, ахахах.","words":"А… Ну мне тогда ещё повезло, ахахах."}
+{"case":"angel-family-direct","manual":true,"ok":true,"row":12,"speaker":"Молодой ГГ","ui_speaker":"Молодой ГГ","ui_whole_phrase":"Чай будете?","words":"Чай будете?"}
+{"case":"angel-family-direct","manual":true,"ok":true,"row":13,"speaker":"Девушка","ui_speaker":"Девушка","ui_whole_phrase":"У вас чай с собой?","words":"У вас чай с собой?"}
+{"case":"angel-family-direct","manual":true,"ok":true,"row":14,"speaker":"Молодой ГГ","ui_speaker":"Молодой ГГ","ui_whole_phrase":"У меня мама предусмотрительная.","words":"У меня мама предусмотрительная."}
+{"case":"angel-family-direct","manual":true,"ok":true,"row":15,"speaker":"Девушка","ui_speaker":"Девушка","ui_whole_phrase":"Спасибо.","words":"Спасибо."}
+{"case":"angel-family-direct","manual":true,"ok":true,"row":16,"speaker":"Девушка","ui_speaker":"Девушка","ui_whole_phrase":"Господи, автобус сегодня вообще будет?","words":"Господи, автобус сегодня вообще будет?"}
+{"case":"angel-family-direct","manual":true,"ok":true,"row":17,"speaker":"Молодой ГГ","ui_speaker":"Молодой ГГ","ui_whole_phrase":"Ну хотя бы не скучно…","words":"Ну хотя бы не скучно…"}
+{"case":"angel-family-direct","manual":true,"ok":true,"row":18,"speaker":"Молодой ГГ","ui_speaker":"Молодой ГГ","ui_whole_phrase":"Так как вас зовут?","words":"Так как вас зовут?"}
+{"case":"angel-family-direct","manual":true,"ok":true,"row":19,"speaker":"Девушка","ui_speaker":"Девушка","ui_whole_phrase":"Лиза.","words":"Лиза."}
+{"case":"angel-family-direct","manual":true,"ok":true,"row":20,"speaker":"Жена","ui_speaker":"Жена","ui_whole_phrase":"Ну-ка, улыбнитесь!","words":"Ну-ка, улыбнитесь!"}
+{"case":"angel-family-direct","manual":true,"ok":true,"row":21,"speaker":"Отец","ui_speaker":"Отец","ui_whole_phrase":"Сын, сегодня зайдёшь?","words":"Сын, сегодня зайдёшь?"}
+{"case":"angel-family-direct","manual":true,"ok":true,"row":22,"speaker":"ГГ из прошлого","ui_speaker":"ГГ из прошлого","ui_whole_phrase":"Пап, я сегодня уже никак. Давай завтра?","words":"Пап, я сегодня уже никак. Давай завтра?"}
+{"case":"angel-family-direct","manual":true,"ok":true,"row":23,"speaker":"Отец","ui_speaker":"Отец","ui_whole_phrase":"Эх, брат, так мы никогда не встретимся. Завтра так завтра.","words":"Эх, брат, так мы никогда не встретимся. Завтра так завтра."}
+{"case":"angel-family-direct","manual":true,"ok":true,"row":24,"speaker":"ГГ","ui_speaker":"","ui_whole_phrase":"Я с утра приеду. Обещаю.","words":"Я с утра приеду. Обещаю."}
+{"case":"angel-family-direct","manual":true,"ok":true,"row":25,"speaker":"Отец","ui_speaker":"Отец","ui_whole_phrase":"Ловлю на слове. Я буду ждать.","words":"Ловлю на слове. Я буду ждать."}
+{"case":"angel-family-direct","manual":true,"ok":true,"row":26,"speaker":"ГГ из прошлого","ui_speaker":"ГГ из прошлого","ui_whole_phrase":"За что?","words":"За что?"}
+{"case":"angel-family-direct","manual":true,"ok":true,"row":27,"speaker":"Друг","ui_speaker":"Друг","ui_whole_phrase":"Давай, брат. За батю.","words":"Давай, брат. За батю."}
+{"case":"angel-family-direct","manual":true,"ok":true,"row":28,"speaker":"ГГ","ui_speaker":"","ui_whole_phrase":"Да я не буду, мужики.","words":"Да я не буду, мужики."}
+{"case":"angel-family-direct","manual":true,"ok":true,"row":29,"speaker":"Друг","ui_speaker":"Друг","ui_whole_phrase":"Хороший мужик был. Помянуть надо.","words":"Хороший мужик был. Помянуть надо."}
+{"case":"angel-family-direct","manual":true,"ok":true,"row":30,"speaker":"Жена","ui_speaker":"Жена","ui_whole_phrase":"Ты где был?","words":"Ты где был?"}
+{"case":"angel-family-direct","manual":true,"ok":true,"row":31,"speaker":"ГГ","ui_speaker":"","ui_whole_phrase":"Да мы с мужиками сидели, блин, нахрен.","words":"Да мы с мужиками сидели, блин, нахрен."}
+{"case":"angel-family-direct","manual":true,"ok":true,"row":32,"speaker":"Жена","ui_speaker":"Жена","ui_whole_phrase":"А позвонить хотя бы мог?","words":"А позвонить хотя бы мог?"}
+{"case":"angel-family-direct","manual":true,"ok":true,"row":33,"speaker":"ГГ","ui_speaker":"","ui_whole_phrase":"Я скоро буду.","words":"Я скоро буду."}
+{"case":"angel-family-direct","manual":true,"ok":true,"row":34,"speaker":"ГГ","ui_speaker":"","ui_whole_phrase":"Да я уже выхожу.","words":"Да я уже выхожу."}
+{"case":"angel-family-direct","manual":true,"ok":true,"row":35,"speaker":"ГГ","ui_speaker":"","ui_whole_phrase":"Последнюю и домой.","words":"Последнюю и домой."}
+{"case":"angel-family-direct","manual":true,"ok":true,"row":36,"speaker":"ГГ","ui_speaker":"","ui_whole_phrase":"Я обещаю.","words":"Я обещаю."}
+{"case":"angel-family-direct","manual":true,"ok":true,"row":37,"speaker":"ГГ","ui_speaker":"","ui_whole_phrase":"Завтра.","words":"Завтра."}
+{"case":"angel-family-direct","manual":true,"ok":true,"row":38,"speaker":"ГГ","ui_speaker":"","ui_whole_phrase":"Завтра.","words":"Завтра."}
+{"case":"angel-family-direct","manual":true,"ok":true,"row":39,"speaker":"ГГ","ui_speaker":"","ui_whole_phrase":"Завтра…","words":"Завтра…"}
+{"case":"angel-family-direct","manual":true,"ok":true,"row":40,"speaker":"Дочь","ui_speaker":"Дочь","ui_whole_phrase":"Пап…","words":"Пап…"}
+{"case":"angel-family-direct","manual":true,"ok":true,"row":41,"speaker":"ГГ · мысль","ui_speaker":"","ui_whole_phrase":"Сколько боли я им причинил…","words":"Сколько боли я им причинил…"}
+{"case":"angel-family-direct","manual":true,"ok":true,"row":42,"speaker":"Демоница","ui_speaker":"Демоница","ui_whole_phrase":"Вот она.","words":"Вот она."}
+{"case":"angel-family-direct","manual":true,"ok":true,"row":43,"speaker":"Демоница","ui_speaker":"Демоница","ui_whole_phrase":"Твоя жизнь.","words":"Твоя жизнь."}
+{"case":"angel-family-direct","manual":true,"ok":true,"row":44,"speaker":"Демоница","ui_speaker":"Демоница","ui_whole_phrase":"И эту жизнь ты хочешь вернуть?","words":"И эту жизнь ты хочешь вернуть?"}
+{"case":"angel-family-direct","manual":true,"ok":true,"row":45,"speaker":"Демоница","ui_speaker":"Демоница","ui_whole_phrase":"Ты правда веришь, что после стольких страданий ты им нужен?","words":"Ты правда веришь, что после стольких страданий ты им нужен?"}
+{"case":"angel-family-direct","manual":true,"ok":true,"row":46,"speaker":"ГГ","ui_speaker":"","ui_whole_phrase":"Я брошу.","words":"Я брошу."}
+{"case":"angel-family-direct","manual":true,"ok":true,"row":47,"speaker":"Демоница","ui_speaker":"Демоница","ui_whole_phrase":"Вспомни, сколько раз ты уже говорил это себе.","words":"Вспомни, сколько раз ты уже говорил это себе."}
+{"case":"angel-family-direct","manual":true,"ok":true,"row":48,"speaker":"ГГ","ui_speaker":"","ui_whole_phrase":"В этот раз точно…","words":"В этот раз точно…"}
+{"case":"angel-family-direct","manual":true,"ok":true,"row":49,"speaker":"Демоница","ui_speaker":"Демоница","ui_whole_phrase":"В прошлый раз ты тоже так сказал.","words":"В прошлый раз ты тоже так сказал."}
+{"case":"angel-family-direct","manual":true,"ok":true,"row":50,"speaker":"Демоница","ui_speaker":"Демоница","ui_whole_phrase":"Ладно, не будем об этом.","words":"Ладно, не будем об этом."}
+{"case":"angel-family-direct","manual":true,"ok":true,"row":51,"speaker":"Демоница","ui_speaker":"Демоница","ui_whole_phrase":"Ты думаешь, всё потеряно, ты чувствуешь себя жалко.","words":"Ты думаешь, всё потеряно, ты чувствуешь себя жалко."}
+{"case":"angel-family-direct","manual":true,"ok":true,"row":52,"speaker":"Демоница","ui_speaker":"Демоница","ui_whole_phrase":"Ты жалкий.","words":"Ты жалкий."}
+{"case":"angel-family-direct","manual":true,"ok":true,"row":53,"speaker":"Демоница","ui_speaker":"Демоница","ui_whole_phrase":"Пока что…","words":"Пока что…"}
+{"case":"angel-family-direct","manual":true,"ok":true,"row":54,"speaker":"Демоница","ui_speaker":"Демоница","ui_whole_phrase":"А если я скажу тебе, что всё можно изменить?","words":"А если я скажу тебе, что всё можно изменить?"}
+{"case":"angel-family-direct","manual":true,"ok":true,"row":55,"speaker":"ГГ","ui_speaker":"","ui_whole_phrase":"Как?","words":"Как?"}
+{"case":"angel-family-direct","manual":true,"ok":true,"row":56,"speaker":"Демоница","ui_speaker":"Демоница","ui_whole_phrase":"Вернуться туда, где всё началось.","words":"Вернуться туда, где всё началось."}
+{"case":"angel-family-direct","manual":true,"ok":true,"row":57,"speaker":"Демоница","ui_speaker":"Демоница","ui_whole_phrase":"Вернуться назад.","words":"Вернуться назад."}
+{"case":"angel-family-direct","manual":true,"ok":true,"row":58,"speaker":"Демоница","ui_speaker":"Демоница","ui_whole_phrase":"Узнаёшь? Он тогда был жив, а у тебя всё было впереди.","words":"Узнаёшь? Он тогда был жив, а у тебя всё было впереди."}
+{"case":"angel-family-direct","manual":true,"ok":true,"row":59,"speaker":"Демоница","ui_speaker":"Демоница","ui_whole_phrase":"Ты ведь хотел бы ещё раз его увидеть?","words":"Ты ведь хотел бы ещё раз его увидеть?"}
+{"case":"angel-family-direct","manual":true,"ok":true,"row":60,"speaker":"Демоница","ui_speaker":"Демоница","ui_whole_phrase":"Даже после всего этого?","words":"Даже после всего этого?"}
+{"case":"angel-family-direct","manual":true,"ok":true,"row":61,"speaker":"ГГ","ui_speaker":"","ui_whole_phrase":"Я не могу изменить то, что сделал. Но я ещё могу изменить то, что сделаю завтра.","words":"Я не могу изменить то, что сделал. Но я ещё могу изменить то, что сделаю завтра."}
+{"case":"angel-father-clarify","manual":true,"ok":true,"row":1,"speaker":"Мама","ui_speaker":"Мама","ui_whole_phrase":"Смотри, какую башню построил!","words":"Смотри, какую башню построил!"}
+{"case":"angel-father-clarify","manual":true,"ok":true,"row":2,"speaker":"Отец","ui_speaker":"Отец","ui_whole_phrase":"Прям дворец или храм какой-то.","words":"Прям дворец или храм какой-то."}
+{"case":"angel-father-clarify","manual":true,"ok":true,"row":3,"speaker":"Мальчик","ui_speaker":"Мальчик","ui_whole_phrase":"Пап, выше, выше!","words":"Пап, выше, выше!"}
+{"case":"angel-father-clarify","manual":true,"ok":true,"row":4,"speaker":"Отец","ui_speaker":"Отец","ui_whole_phrase":"Не испугаешься?","words":"Не испугаешься?"}
+{"case":"angel-father-clarify","manual":true,"ok":true,"row":5,"speaker":"Мальчик","ui_speaker":"Мальчик","ui_whole_phrase":"Не!","words":"Не!"}
+{"case":"angel-father-clarify","manual":true,"ok":true,"row":6,"speaker":"Отец","ui_speaker":"Отец","ui_whole_phrase":"Вдруг упадёшь?","words":"Вдруг упадёшь?"}
+{"case":"angel-father-clarify","manual":true,"ok":true,"row":7,"speaker":"Мальчик","ui_speaker":"Мальчик","ui_whole_phrase":"Я знаю, но ты ж меня поймаешь!","words":"Я знаю, но ты ж меня поймаешь!"}
+{"case":"angel-father-clarify","manual":true,"ok":true,"row":8,"speaker":"Отец","ui_speaker":"Отец","ui_whole_phrase":"Поймаю, конечно, юный Гагарин!","words":"Поймаю, конечно, юный Гагарин!"}
+{"case":"angel-father-clarify","manual":true,"ok":true,"row":9,"speaker":"Молодой ГГ","ui_speaker":"Молодой ГГ","ui_whole_phrase":"Да уж… Сколько можно уже.","words":"Да уж… Сколько можно уже."}
+{"case":"angel-father-clarify","manual":true,"ok":true,"row":10,"speaker":"Девушка","ui_speaker":"Девушка","ui_whole_phrase":"Я до вас минут сорок уже сижу.","words":"Я до вас минут сорок уже сижу."}
+{"case":"angel-father-clarify","manual":true,"ok":true,"row":11,"speaker":"Молодой ГГ","ui_speaker":"Молодой ГГ","ui_whole_phrase":"А… Ну мне тогда ещё повезло, ахахах.","words":"А… Ну мне тогда ещё повезло, ахахах."}
+{"case":"angel-father-clarify","manual":true,"ok":true,"row":12,"speaker":"Молодой ГГ","ui_speaker":"Молодой ГГ","ui_whole_phrase":"Чай будете?","words":"Чай будете?"}
+{"case":"angel-father-clarify","manual":true,"ok":true,"row":13,"speaker":"Девушка","ui_speaker":"Девушка","ui_whole_phrase":"У вас чай с собой?","words":"У вас чай с собой?"}
+{"case":"angel-father-clarify","manual":true,"ok":true,"row":14,"speaker":"Молодой ГГ","ui_speaker":"Молодой ГГ","ui_whole_phrase":"У меня мама предусмотрительная.","words":"У меня мама предусмотрительная."}
+{"case":"angel-father-clarify","manual":true,"ok":true,"row":15,"speaker":"Девушка","ui_speaker":"Девушка","ui_whole_phrase":"Спасибо.","words":"Спасибо."}
+{"case":"angel-father-clarify","manual":true,"ok":true,"row":16,"speaker":"Девушка","ui_speaker":"Девушка","ui_whole_phrase":"Господи, автобус сегодня вообще будет?","words":"Господи, автобус сегодня вообще будет?"}
+{"case":"angel-father-clarify","manual":true,"ok":true,"row":17,"speaker":"Молодой ГГ","ui_speaker":"Молодой ГГ","ui_whole_phrase":"Ну хотя бы не скучно…","words":"Ну хотя бы не скучно…"}
+{"case":"angel-father-clarify","manual":true,"ok":true,"row":18,"speaker":"Молодой ГГ","ui_speaker":"Молодой ГГ","ui_whole_phrase":"Так как вас зовут?","words":"Так как вас зовут?"}
+{"case":"angel-father-clarify","manual":true,"ok":true,"row":19,"speaker":"Девушка","ui_speaker":"Девушка","ui_whole_phrase":"Лиза.","words":"Лиза."}
+{"case":"angel-father-clarify","manual":true,"ok":true,"row":20,"speaker":"Жена","ui_speaker":"Жена","ui_whole_phrase":"Ну-ка, улыбнитесь!","words":"Ну-ка, улыбнитесь!"}
+{"case":"angel-father-clarify","manual":true,"ok":true,"row":21,"speaker":"Отец","ui_speaker":"Отец","ui_whole_phrase":"Сын, сегодня зайдёшь?","words":"Сын, сегодня зайдёшь?"}
+{"case":"angel-father-clarify","manual":true,"ok":true,"row":22,"speaker":"ГГ из прошлого","ui_speaker":"ГГ из прошлого","ui_whole_phrase":"Пап, я сегодня уже никак. Давай завтра?","words":"Пап, я сегодня уже никак. Давай завтра?"}
+{"case":"angel-father-clarify","manual":true,"ok":true,"row":23,"speaker":"Отец","ui_speaker":"Отец","ui_whole_phrase":"Эх, брат, так мы никогда не встретимся. Завтра так завтра.","words":"Эх, брат, так мы никогда не встретимся. Завтра так завтра."}
+{"case":"angel-father-clarify","manual":true,"ok":true,"row":24,"speaker":"ГГ","ui_speaker":"","ui_whole_phrase":"Я с утра приеду. Обещаю.","words":"Я с утра приеду. Обещаю."}
+{"case":"angel-father-clarify","manual":true,"ok":true,"row":25,"speaker":"Отец","ui_speaker":"Отец","ui_whole_phrase":"Ловлю на слове. Я буду ждать.","words":"Ловлю на слове. Я буду ждать."}
+{"case":"angel-father-clarify","manual":true,"ok":true,"row":26,"speaker":"ГГ из прошлого","ui_speaker":"ГГ из прошлого","ui_whole_phrase":"За что?","words":"За что?"}
+{"case":"angel-father-clarify","manual":true,"ok":true,"row":27,"speaker":"Друг","ui_speaker":"Друг","ui_whole_phrase":"Давай, брат. За батю.","words":"Давай, брат. За батю."}
+{"case":"angel-father-clarify","manual":true,"ok":true,"row":28,"speaker":"ГГ","ui_speaker":"","ui_whole_phrase":"Да я не буду, мужики.","words":"Да я не буду, мужики."}
+{"case":"angel-father-clarify","manual":true,"ok":true,"row":29,"speaker":"Друг","ui_speaker":"Друг","ui_whole_phrase":"Хороший мужик был. Помянуть надо.","words":"Хороший мужик был. Помянуть надо."}
+{"case":"angel-father-clarify","manual":true,"ok":true,"row":30,"speaker":"Жена","ui_speaker":"Жена","ui_whole_phrase":"Ты где был?","words":"Ты где был?"}
+{"case":"angel-father-clarify","manual":true,"ok":true,"row":31,"speaker":"ГГ","ui_speaker":"","ui_whole_phrase":"Да мы с мужиками сидели, блин, нахрен.","words":"Да мы с мужиками сидели, блин, нахрен."}
+{"case":"angel-father-clarify","manual":true,"ok":true,"row":32,"speaker":"Жена","ui_speaker":"Жена","ui_whole_phrase":"А позвонить хотя бы мог?","words":"А позвонить хотя бы мог?"}
+{"case":"angel-father-clarify","manual":true,"ok":true,"row":33,"speaker":"ГГ","ui_speaker":"","ui_whole_phrase":"Я скоро буду.","words":"Я скоро буду."}
+{"case":"angel-father-clarify","manual":true,"ok":true,"row":34,"speaker":"ГГ","ui_speaker":"","ui_whole_phrase":"Да я уже выхожу.","words":"Да я уже выхожу."}
+{"case":"angel-father-clarify","manual":true,"ok":true,"row":35,"speaker":"ГГ","ui_speaker":"","ui_whole_phrase":"Последнюю и домой.","words":"Последнюю и домой."}
+{"case":"angel-father-clarify","manual":true,"ok":true,"row":36,"speaker":"ГГ","ui_speaker":"","ui_whole_phrase":"Я обещаю.","words":"Я обещаю."}
+{"case":"angel-father-clarify","manual":true,"ok":true,"row":37,"speaker":"ГГ","ui_speaker":"","ui_whole_phrase":"Завтра.","words":"Завтра."}
+{"case":"angel-father-clarify","manual":true,"ok":true,"row":38,"speaker":"ГГ","ui_speaker":"","ui_whole_phrase":"Завтра.","words":"Завтра."}
+{"case":"angel-father-clarify","manual":true,"ok":true,"row":39,"speaker":"ГГ","ui_speaker":"","ui_whole_phrase":"Завтра…","words":"Завтра…"}
+{"case":"angel-father-clarify","manual":true,"ok":true,"row":40,"speaker":"Дочь","ui_speaker":"Дочь","ui_whole_phrase":"Пап…","words":"Пап…"}
+{"case":"angel-father-clarify","manual":true,"ok":true,"row":41,"speaker":"ГГ · мысль","ui_speaker":"","ui_whole_phrase":"Сколько боли я им причинил…","words":"Сколько боли я им причинил…"}
+{"case":"angel-father-clarify","manual":true,"ok":true,"row":42,"speaker":"Демоница","ui_speaker":"Демоница","ui_whole_phrase":"Вот она.","words":"Вот она."}
+{"case":"angel-father-clarify","manual":true,"ok":true,"row":43,"speaker":"Демоница","ui_speaker":"Демоница","ui_whole_phrase":"Твоя жизнь.","words":"Твоя жизнь."}
+{"case":"angel-father-clarify","manual":true,"ok":true,"row":44,"speaker":"Демоница","ui_speaker":"Демоница","ui_whole_phrase":"И эту жизнь ты хочешь вернуть?","words":"И эту жизнь ты хочешь вернуть?"}
+{"case":"angel-father-clarify","manual":true,"ok":true,"row":45,"speaker":"Демоница","ui_speaker":"Демоница","ui_whole_phrase":"Ты правда веришь, что после стольких страданий ты им нужен?","words":"Ты правда веришь, что после стольких страданий ты им нужен?"}
+{"case":"angel-father-clarify","manual":true,"ok":true,"row":46,"speaker":"ГГ","ui_speaker":"","ui_whole_phrase":"Я брошу.","words":"Я брошу."}
+{"case":"angel-father-clarify","manual":true,"ok":true,"row":47,"speaker":"Демоница","ui_speaker":"Демоница","ui_whole_phrase":"Вспомни, сколько раз ты уже говорил это себе.","words":"Вспомни, сколько раз ты уже говорил это себе."}
+{"case":"angel-father-clarify","manual":true,"ok":true,"row":48,"speaker":"ГГ","ui_speaker":"","ui_whole_phrase":"В этот раз точно…","words":"В этот раз точно…"}
+{"case":"angel-father-clarify","manual":true,"ok":true,"row":49,"speaker":"Демоница","ui_speaker":"Демоница","ui_whole_phrase":"В прошлый раз ты тоже так сказал.","words":"В прошлый раз ты тоже так сказал."}
+{"case":"angel-father-clarify","manual":true,"ok":true,"row":50,"speaker":"Демоница","ui_speaker":"Демоница","ui_whole_phrase":"Ладно, не будем об этом.","words":"Ладно, не будем об этом."}
+{"case":"angel-father-clarify","manual":true,"ok":true,"row":51,"speaker":"Демоница","ui_speaker":"Демоница","ui_whole_phrase":"Ты думаешь, всё потеряно, ты чувствуешь себя жалко.","words":"Ты думаешь, всё потеряно, ты чувствуешь себя жалко."}
+{"case":"angel-father-clarify","manual":true,"ok":true,"row":52,"speaker":"Демоница","ui_speaker":"Демоница","ui_whole_phrase":"Ты жалкий.","words":"Ты жалкий."}
+{"case":"angel-father-clarify","manual":true,"ok":true,"row":53,"speaker":"Демоница","ui_speaker":"Демоница","ui_whole_phrase":"Пока что…","words":"Пока что…"}
+{"case":"angel-father-clarify","manual":true,"ok":true,"row":54,"speaker":"Демоница","ui_speaker":"Демоница","ui_whole_phrase":"А если я скажу тебе, что всё можно изменить?","words":"А если я скажу тебе, что всё можно изменить?"}
+{"case":"angel-father-clarify","manual":true,"ok":true,"row":55,"speaker":"ГГ","ui_speaker":"","ui_whole_phrase":"Как?","words":"Как?"}
+{"case":"angel-father-clarify","manual":true,"ok":true,"row":56,"speaker":"Демоница","ui_speaker":"Демоница","ui_whole_phrase":"Вернуться туда, где всё началось.","words":"Вернуться туда, где всё началось."}
+{"case":"angel-father-clarify","manual":true,"ok":true,"row":57,"speaker":"Демоница","ui_speaker":"Демоница","ui_whole_phrase":"Вернуться назад.","words":"Вернуться назад."}
+{"case":"angel-father-clarify","manual":true,"ok":true,"row":58,"speaker":"Демоница","ui_speaker":"Демоница","ui_whole_phrase":"Узнаёшь? Он тогда был жив, а у тебя всё было впереди.","words":"Узнаёшь? Он тогда был жив, а у тебя всё было впереди."}
+{"case":"angel-father-clarify","manual":true,"ok":true,"row":59,"speaker":"Демоница","ui_speaker":"Демоница","ui_whole_phrase":"Ты ведь хотел бы ещё раз его увидеть?","words":"Ты ведь хотел бы ещё раз его увидеть?"}
+{"case":"angel-father-clarify","manual":true,"ok":true,"row":60,"speaker":"Демоница","ui_speaker":"Демоница","ui_whole_phrase":"Твоя жизнь будет другой.","words":"Твоя жизнь будет другой."}
+{"case":"angel-father-clarify","manual":true,"ok":true,"row":61,"speaker":"ГГ","ui_speaker":"","ui_whole_phrase":"Их не будет?","words":"Их не будет?"}
+{"case":"angel-father-clarify","manual":true,"ok":true,"row":62,"speaker":"ГГ","ui_speaker":"","ui_whole_phrase":"Моя дочь? Семья. Моя жена.","words":"Моя дочь? Семья. Моя жена."}
+{"case":"angel-father-clarify","manual":true,"ok":true,"row":63,"speaker":"ГГ","ui_speaker":"","ui_whole_phrase":"Отвечай.","words":"Отвечай."}
+{"case":"angel-father-clarify","manual":true,"ok":true,"row":64,"speaker":"Демоница","ui_speaker":"Демоница","ui_whole_phrase":"Ты достаточно причинил им боли. Не думаешь, что им будет лучше без тебя?","words":"Ты достаточно причинил им боли. Не думаешь, что им будет лучше без тебя?"}
+{"case":"angel-father-clarify","manual":true,"ok":true,"row":65,"speaker":"ГГ","ui_speaker":"","ui_whole_phrase":"Ты же обещала вернуть меня к ним!!","words":"Ты же обещала вернуть меня к ним!!"}
+{"case":"angel-father-clarify","manual":true,"ok":true,"row":66,"speaker":"Демоница","ui_speaker":"Демоница","ui_whole_phrase":"Ну… Я передумала. Доверять дьяволу может быть опасно.","words":"Ну… Я передумала. Доверять дьяволу может быть опасно."}
+{"case":"angel-father-clarify","manual":true,"ok":true,"row":67,"speaker":"Демоница","ui_speaker":"Демоница","ui_whole_phrase":"Я знаю.","words":"Я знаю."}
+{"case":"demon-family-clarify","manual":true,"ok":true,"row":1,"speaker":"Мама","ui_speaker":"Мама","ui_whole_phrase":"Смотри, какую башню построил!","words":"Смотри, какую башню построил!"}
+{"case":"demon-family-clarify","manual":true,"ok":true,"row":2,"speaker":"Отец","ui_speaker":"Отец","ui_whole_phrase":"Прям дворец или храм какой-то.","words":"Прям дворец или храм какой-то."}
+{"case":"demon-family-clarify","manual":true,"ok":true,"row":3,"speaker":"Мальчик","ui_speaker":"Мальчик","ui_whole_phrase":"Пап, выше, выше!","words":"Пап, выше, выше!"}
+{"case":"demon-family-clarify","manual":true,"ok":true,"row":4,"speaker":"Отец","ui_speaker":"Отец","ui_whole_phrase":"Не испугаешься?","words":"Не испугаешься?"}
+{"case":"demon-family-clarify","manual":true,"ok":true,"row":5,"speaker":"Мальчик","ui_speaker":"Мальчик","ui_whole_phrase":"Не!","words":"Не!"}
+{"case":"demon-family-clarify","manual":true,"ok":true,"row":6,"speaker":"Отец","ui_speaker":"Отец","ui_whole_phrase":"Вдруг упадёшь?","words":"Вдруг упадёшь?"}
+{"case":"demon-family-clarify","manual":true,"ok":true,"row":7,"speaker":"Мальчик","ui_speaker":"Мальчик","ui_whole_phrase":"Я знаю, но ты ж меня поймаешь!","words":"Я знаю, но ты ж меня поймаешь!"}
+{"case":"demon-family-clarify","manual":true,"ok":true,"row":8,"speaker":"Отец","ui_speaker":"Отец","ui_whole_phrase":"Поймаю, конечно, юный Гагарин!","words":"Поймаю, конечно, юный Гагарин!"}
+{"case":"demon-family-clarify","manual":true,"ok":true,"row":9,"speaker":"Молодой ГГ","ui_speaker":"Молодой ГГ","ui_whole_phrase":"Да уж… Сколько можно уже.","words":"Да уж… Сколько можно уже."}
+{"case":"demon-family-clarify","manual":true,"ok":true,"row":10,"speaker":"Девушка","ui_speaker":"Девушка","ui_whole_phrase":"Я до вас минут сорок уже сижу.","words":"Я до вас минут сорок уже сижу."}
+{"case":"demon-family-clarify","manual":true,"ok":true,"row":11,"speaker":"Молодой ГГ","ui_speaker":"Молодой ГГ","ui_whole_phrase":"А… Ну мне тогда ещё повезло, ахахах.","words":"А… Ну мне тогда ещё повезло, ахахах."}
+{"case":"demon-family-clarify","manual":true,"ok":true,"row":12,"speaker":"Молодой ГГ","ui_speaker":"Молодой ГГ","ui_whole_phrase":"Чай будете?","words":"Чай будете?"}
+{"case":"demon-family-clarify","manual":true,"ok":true,"row":13,"speaker":"Девушка","ui_speaker":"Девушка","ui_whole_phrase":"У вас чай с собой?","words":"У вас чай с собой?"}
+{"case":"demon-family-clarify","manual":true,"ok":true,"row":14,"speaker":"Молодой ГГ","ui_speaker":"Молодой ГГ","ui_whole_phrase":"У меня мама предусмотрительная.","words":"У меня мама предусмотрительная."}
+{"case":"demon-family-clarify","manual":true,"ok":true,"row":15,"speaker":"Девушка","ui_speaker":"Девушка","ui_whole_phrase":"Спасибо.","words":"Спасибо."}
+{"case":"demon-family-clarify","manual":true,"ok":true,"row":16,"speaker":"Девушка","ui_speaker":"Девушка","ui_whole_phrase":"Господи, автобус сегодня вообще будет?","words":"Господи, автобус сегодня вообще будет?"}
+{"case":"demon-family-clarify","manual":true,"ok":true,"row":17,"speaker":"Молодой ГГ","ui_speaker":"Молодой ГГ","ui_whole_phrase":"Ну хотя бы не скучно…","words":"Ну хотя бы не скучно…"}
+{"case":"demon-family-clarify","manual":true,"ok":true,"row":18,"speaker":"Молодой ГГ","ui_speaker":"Молодой ГГ","ui_whole_phrase":"Так как вас зовут?","words":"Так как вас зовут?"}
+{"case":"demon-family-clarify","manual":true,"ok":true,"row":19,"speaker":"Девушка","ui_speaker":"Девушка","ui_whole_phrase":"Лиза.","words":"Лиза."}
+{"case":"demon-family-clarify","manual":true,"ok":true,"row":20,"speaker":"Жена","ui_speaker":"Жена","ui_whole_phrase":"Ну-ка, улыбнитесь!","words":"Ну-ка, улыбнитесь!"}
+{"case":"demon-family-clarify","manual":true,"ok":true,"row":21,"speaker":"Отец","ui_speaker":"Отец","ui_whole_phrase":"Сын, сегодня зайдёшь?","words":"Сын, сегодня зайдёшь?"}
+{"case":"demon-family-clarify","manual":true,"ok":true,"row":22,"speaker":"ГГ из прошлого","ui_speaker":"ГГ из прошлого","ui_whole_phrase":"Пап, я сегодня уже никак. Давай завтра?","words":"Пап, я сегодня уже никак. Давай завтра?"}
+{"case":"demon-family-clarify","manual":true,"ok":true,"row":23,"speaker":"Отец","ui_speaker":"Отец","ui_whole_phrase":"Эх, брат, так мы никогда не встретимся. Завтра так завтра.","words":"Эх, брат, так мы никогда не встретимся. Завтра так завтра."}
+{"case":"demon-family-clarify","manual":true,"ok":true,"row":24,"speaker":"ГГ","ui_speaker":"","ui_whole_phrase":"Я с утра приеду. Обещаю.","words":"Я с утра приеду. Обещаю."}
+{"case":"demon-family-clarify","manual":true,"ok":true,"row":25,"speaker":"Отец","ui_speaker":"Отец","ui_whole_phrase":"Ловлю на слове. Я буду ждать.","words":"Ловлю на слове. Я буду ждать."}
+{"case":"demon-family-clarify","manual":true,"ok":true,"row":26,"speaker":"ГГ из прошлого","ui_speaker":"ГГ из прошлого","ui_whole_phrase":"За что?","words":"За что?"}
+{"case":"demon-family-clarify","manual":true,"ok":true,"row":27,"speaker":"Друг","ui_speaker":"Друг","ui_whole_phrase":"Давай, брат. За батю.","words":"Давай, брат. За батю."}
+{"case":"demon-family-clarify","manual":true,"ok":true,"row":28,"speaker":"ГГ","ui_speaker":"","ui_whole_phrase":"Да я не буду, мужики.","words":"Да я не буду, мужики."}
+{"case":"demon-family-clarify","manual":true,"ok":true,"row":29,"speaker":"Друг","ui_speaker":"Друг","ui_whole_phrase":"Хороший мужик был. Помянуть надо.","words":"Хороший мужик был. Помянуть надо."}
+{"case":"demon-family-clarify","manual":true,"ok":true,"row":30,"speaker":"Жена","ui_speaker":"Жена","ui_whole_phrase":"Ты где был?","words":"Ты где был?"}
+{"case":"demon-family-clarify","manual":true,"ok":true,"row":31,"speaker":"ГГ","ui_speaker":"","ui_whole_phrase":"Да мы с мужиками сидели, блин, нахрен.","words":"Да мы с мужиками сидели, блин, нахрен."}
+{"case":"demon-family-clarify","manual":true,"ok":true,"row":32,"speaker":"Жена","ui_speaker":"Жена","ui_whole_phrase":"А позвонить хотя бы мог?","words":"А позвонить хотя бы мог?"}
+{"case":"demon-family-clarify","manual":true,"ok":true,"row":33,"speaker":"ГГ","ui_speaker":"","ui_whole_phrase":"Я скоро буду.","words":"Я скоро буду."}
+{"case":"demon-family-clarify","manual":true,"ok":true,"row":34,"speaker":"ГГ","ui_speaker":"","ui_whole_phrase":"Да я уже выхожу.","words":"Да я уже выхожу."}
+{"case":"demon-family-clarify","manual":true,"ok":true,"row":35,"speaker":"ГГ","ui_speaker":"","ui_whole_phrase":"Последнюю и домой.","words":"Последнюю и домой."}
+{"case":"demon-family-clarify","manual":true,"ok":true,"row":36,"speaker":"ГГ","ui_speaker":"","ui_whole_phrase":"Я обещаю.","words":"Я обещаю."}
+{"case":"demon-family-clarify","manual":true,"ok":true,"row":37,"speaker":"ГГ","ui_speaker":"","ui_whole_phrase":"Завтра.","words":"Завтра."}
+{"case":"demon-family-clarify","manual":true,"ok":true,"row":38,"speaker":"ГГ","ui_speaker":"","ui_whole_phrase":"Завтра.","words":"Завтра."}
+{"case":"demon-family-clarify","manual":true,"ok":true,"row":39,"speaker":"ГГ","ui_speaker":"","ui_whole_phrase":"Завтра…","words":"Завтра…"}
+{"case":"demon-family-clarify","manual":true,"ok":true,"row":40,"speaker":"Дочь","ui_speaker":"Дочь","ui_whole_phrase":"Пап…","words":"Пап…"}
+{"case":"demon-family-clarify","manual":true,"ok":true,"row":41,"speaker":"ГГ · мысль","ui_speaker":"","ui_whole_phrase":"Сколько боли я им причинил…","words":"Сколько боли я им причинил…"}
+{"case":"demon-family-clarify","manual":true,"ok":true,"row":42,"speaker":"Демоница","ui_speaker":"Демоница","ui_whole_phrase":"Вот она.","words":"Вот она."}
+{"case":"demon-family-clarify","manual":true,"ok":true,"row":43,"speaker":"Демоница","ui_speaker":"Демоница","ui_whole_phrase":"Твоя жизнь.","words":"Твоя жизнь."}
+{"case":"demon-family-clarify","manual":true,"ok":true,"row":44,"speaker":"Демоница","ui_speaker":"Демоница","ui_whole_phrase":"И эту жизнь ты хочешь вернуть?","words":"И эту жизнь ты хочешь вернуть?"}
+{"case":"demon-family-clarify","manual":true,"ok":true,"row":45,"speaker":"Демоница","ui_speaker":"Демоница","ui_whole_phrase":"Ты правда веришь, что после стольких страданий ты им нужен?","words":"Ты правда веришь, что после стольких страданий ты им нужен?"}
+{"case":"demon-family-clarify","manual":true,"ok":true,"row":46,"speaker":"ГГ","ui_speaker":"","ui_whole_phrase":"Я брошу.","words":"Я брошу."}
+{"case":"demon-family-clarify","manual":true,"ok":true,"row":47,"speaker":"Демоница","ui_speaker":"Демоница","ui_whole_phrase":"Вспомни, сколько раз ты уже говорил это себе.","words":"Вспомни, сколько раз ты уже говорил это себе."}
+{"case":"demon-family-clarify","manual":true,"ok":true,"row":48,"speaker":"ГГ","ui_speaker":"","ui_whole_phrase":"В этот раз точно…","words":"В этот раз точно…"}
+{"case":"demon-family-clarify","manual":true,"ok":true,"row":49,"speaker":"Демоница","ui_speaker":"Демоница","ui_whole_phrase":"В прошлый раз ты тоже так сказал.","words":"В прошлый раз ты тоже так сказал."}
+{"case":"demon-family-clarify","manual":true,"ok":true,"row":50,"speaker":"Демоница","ui_speaker":"Демоница","ui_whole_phrase":"Ладно, не будем об этом.","words":"Ладно, не будем об этом."}
+{"case":"demon-family-clarify","manual":true,"ok":true,"row":51,"speaker":"Демоница","ui_speaker":"Демоница","ui_whole_phrase":"Ты думаешь, всё потеряно, ты чувствуешь себя жалко.","words":"Ты думаешь, всё потеряно, ты чувствуешь себя жалко."}
+{"case":"demon-family-clarify","manual":true,"ok":true,"row":52,"speaker":"Демоница","ui_speaker":"Демоница","ui_whole_phrase":"Ты жалкий.","words":"Ты жалкий."}
+{"case":"demon-family-clarify","manual":true,"ok":true,"row":53,"speaker":"Демоница","ui_speaker":"Демоница","ui_whole_phrase":"Пока что…","words":"Пока что…"}
+{"case":"demon-family-clarify","manual":true,"ok":true,"row":54,"speaker":"Демоница","ui_speaker":"Демоница","ui_whole_phrase":"А если я скажу тебе, что всё можно изменить?","words":"А если я скажу тебе, что всё можно изменить?"}
+{"case":"demon-family-clarify","manual":true,"ok":true,"row":55,"speaker":"ГГ","ui_speaker":"","ui_whole_phrase":"Как?","words":"Как?"}
+{"case":"demon-family-clarify","manual":true,"ok":true,"row":56,"speaker":"Демоница","ui_speaker":"Демоница","ui_whole_phrase":"Вернуться туда, где всё началось.","words":"Вернуться туда, где всё началось."}
+{"case":"demon-family-clarify","manual":true,"ok":true,"row":57,"speaker":"Демоница","ui_speaker":"Демоница","ui_whole_phrase":"Вернуться назад.","words":"Вернуться назад."}
+{"case":"demon-family-clarify","manual":true,"ok":true,"row":58,"speaker":"Демоница","ui_speaker":"Демоница","ui_whole_phrase":"Узнаёшь? Он тогда был жив, а у тебя всё было впереди.","words":"Узнаёшь? Он тогда был жив, а у тебя всё было впереди."}
+{"case":"demon-family-clarify","manual":true,"ok":true,"row":59,"speaker":"Демоница","ui_speaker":"Демоница","ui_whole_phrase":"Ты ведь хотел бы ещё раз его увидеть?","words":"Ты ведь хотел бы ещё раз его увидеть?"}
+{"case":"demon-family-clarify","manual":true,"ok":true,"row":60,"speaker":"Демоница","ui_speaker":"Демоница","ui_whole_phrase":"Твоя жизнь будет другой.","words":"Твоя жизнь будет другой."}
+{"case":"demon-family-clarify","manual":true,"ok":true,"row":61,"speaker":"ГГ","ui_speaker":"","ui_whole_phrase":"Их не будет?","words":"Их не будет?"}
+{"case":"demon-family-clarify","manual":true,"ok":true,"row":62,"speaker":"ГГ","ui_speaker":"","ui_whole_phrase":"Моя дочь? Семья. Моя жена.","words":"Моя дочь? Семья. Моя жена."}
+{"case":"demon-family-clarify","manual":true,"ok":true,"row":63,"speaker":"ГГ","ui_speaker":"","ui_whole_phrase":"Отвечай.","words":"Отвечай."}
+{"case":"demon-family-clarify","manual":true,"ok":true,"row":64,"speaker":"Демоница","ui_speaker":"Демоница","ui_whole_phrase":"Ты достаточно причинил им боли. Не думаешь, что им будет лучше без тебя?","words":"Ты достаточно причинил им боли. Не думаешь, что им будет лучше без тебя?"}
+{"case":"demon-family-clarify","manual":true,"ok":true,"row":65,"speaker":"ГГ","ui_speaker":"","ui_whole_phrase":"Ты же обещала вернуть меня к ним!!","words":"Ты же обещала вернуть меня к ним!!"}
+{"case":"demon-family-clarify","manual":true,"ok":true,"row":66,"speaker":"Демоница","ui_speaker":"Демоница","ui_whole_phrase":"Ну… Я передумала. Доверять дьяволу может быть опасно.","words":"Ну… Я передумала. Доверять дьяволу может быть опасно."}
+{"case":"demon-family-clarify","manual":true,"ok":true,"row":67,"speaker":"Демоница","ui_speaker":"Демоница","ui_whole_phrase":"Даже после всего этого?","words":"Даже после всего этого?"}
+{"case":"demon-family-clarify","manual":true,"ok":true,"row":68,"speaker":"ГГ","ui_speaker":"","ui_whole_phrase":"Я не могу изменить то, что сделал. Но я ещё могу изменить то, что сделаю завтра.","words":"Я не могу изменить то, что сделал. Но я ещё могу изменить то, что сделаю завтра."}
+{"case":"demon-father-direct","manual":true,"ok":true,"row":1,"speaker":"Мама","ui_speaker":"Мама","ui_whole_phrase":"Смотри, какую башню построил!","words":"Смотри, какую башню построил!"}
+{"case":"demon-father-direct","manual":true,"ok":true,"row":2,"speaker":"Отец","ui_speaker":"Отец","ui_whole_phrase":"Прям дворец или храм какой-то.","words":"Прям дворец или храм какой-то."}
+{"case":"demon-father-direct","manual":true,"ok":true,"row":3,"speaker":"Мальчик","ui_speaker":"Мальчик","ui_whole_phrase":"Пап, выше, выше!","words":"Пап, выше, выше!"}
+{"case":"demon-father-direct","manual":true,"ok":true,"row":4,"speaker":"Отец","ui_speaker":"Отец","ui_whole_phrase":"Не испугаешься?","words":"Не испугаешься?"}
+{"case":"demon-father-direct","manual":true,"ok":true,"row":5,"speaker":"Мальчик","ui_speaker":"Мальчик","ui_whole_phrase":"Не!","words":"Не!"}
+{"case":"demon-father-direct","manual":true,"ok":true,"row":6,"speaker":"Отец","ui_speaker":"Отец","ui_whole_phrase":"Вдруг упадёшь?","words":"Вдруг упадёшь?"}
+{"case":"demon-father-direct","manual":true,"ok":true,"row":7,"speaker":"Мальчик","ui_speaker":"Мальчик","ui_whole_phrase":"Я знаю, но ты ж меня поймаешь!","words":"Я знаю, но ты ж меня поймаешь!"}
+{"case":"demon-father-direct","manual":true,"ok":true,"row":8,"speaker":"Отец","ui_speaker":"Отец","ui_whole_phrase":"Поймаю, конечно, юный Гагарин!","words":"Поймаю, конечно, юный Гагарин!"}
+{"case":"demon-father-direct","manual":true,"ok":true,"row":9,"speaker":"Молодой ГГ","ui_speaker":"Молодой ГГ","ui_whole_phrase":"Да уж… Сколько можно уже.","words":"Да уж… Сколько можно уже."}
+{"case":"demon-father-direct","manual":true,"ok":true,"row":10,"speaker":"Девушка","ui_speaker":"Девушка","ui_whole_phrase":"Я до вас минут сорок уже сижу.","words":"Я до вас минут сорок уже сижу."}
+{"case":"demon-father-direct","manual":true,"ok":true,"row":11,"speaker":"Молодой ГГ","ui_speaker":"Молодой ГГ","ui_whole_phrase":"А… Ну мне тогда ещё повезло, ахахах.","words":"А… Ну мне тогда ещё повезло, ахахах."}
+{"case":"demon-father-direct","manual":true,"ok":true,"row":12,"speaker":"Молодой ГГ","ui_speaker":"Молодой ГГ","ui_whole_phrase":"Чай будете?","words":"Чай будете?"}
+{"case":"demon-father-direct","manual":true,"ok":true,"row":13,"speaker":"Девушка","ui_speaker":"Девушка","ui_whole_phrase":"У вас чай с собой?","words":"У вас чай с собой?"}
+{"case":"demon-father-direct","manual":true,"ok":true,"row":14,"speaker":"Молодой ГГ","ui_speaker":"Молодой ГГ","ui_whole_phrase":"У меня мама предусмотрительная.","words":"У меня мама предусмотрительная."}
+{"case":"demon-father-direct","manual":true,"ok":true,"row":15,"speaker":"Девушка","ui_speaker":"Девушка","ui_whole_phrase":"Спасибо.","words":"Спасибо."}
+{"case":"demon-father-direct","manual":true,"ok":true,"row":16,"speaker":"Девушка","ui_speaker":"Девушка","ui_whole_phrase":"Господи, автобус сегодня вообще будет?","words":"Господи, автобус сегодня вообще будет?"}
+{"case":"demon-father-direct","manual":true,"ok":true,"row":17,"speaker":"Молодой ГГ","ui_speaker":"Молодой ГГ","ui_whole_phrase":"Ну хотя бы не скучно…","words":"Ну хотя бы не скучно…"}
+{"case":"demon-father-direct","manual":true,"ok":true,"row":18,"speaker":"Молодой ГГ","ui_speaker":"Молодой ГГ","ui_whole_phrase":"Так как вас зовут?","words":"Так как вас зовут?"}
+{"case":"demon-father-direct","manual":true,"ok":true,"row":19,"speaker":"Девушка","ui_speaker":"Девушка","ui_whole_phrase":"Лиза.","words":"Лиза."}
+{"case":"demon-father-direct","manual":true,"ok":true,"row":20,"speaker":"Жена","ui_speaker":"Жена","ui_whole_phrase":"Ну-ка, улыбнитесь!","words":"Ну-ка, улыбнитесь!"}
+{"case":"demon-father-direct","manual":true,"ok":true,"row":21,"speaker":"Отец","ui_speaker":"Отец","ui_whole_phrase":"Сын, сегодня зайдёшь?","words":"Сын, сегодня зайдёшь?"}
+{"case":"demon-father-direct","manual":true,"ok":true,"row":22,"speaker":"ГГ из прошлого","ui_speaker":"ГГ из прошлого","ui_whole_phrase":"Пап, я сегодня уже никак. Давай завтра?","words":"Пап, я сегодня уже никак. Давай завтра?"}
+{"case":"demon-father-direct","manual":true,"ok":true,"row":23,"speaker":"Отец","ui_speaker":"Отец","ui_whole_phrase":"Эх, брат, так мы никогда не встретимся. Завтра так завтра.","words":"Эх, брат, так мы никогда не встретимся. Завтра так завтра."}
+{"case":"demon-father-direct","manual":true,"ok":true,"row":24,"speaker":"ГГ","ui_speaker":"","ui_whole_phrase":"Я с утра приеду. Обещаю.","words":"Я с утра приеду. Обещаю."}
+{"case":"demon-father-direct","manual":true,"ok":true,"row":25,"speaker":"Отец","ui_speaker":"Отец","ui_whole_phrase":"Ловлю на слове. Я буду ждать.","words":"Ловлю на слове. Я буду ждать."}
+{"case":"demon-father-direct","manual":true,"ok":true,"row":26,"speaker":"ГГ из прошлого","ui_speaker":"ГГ из прошлого","ui_whole_phrase":"За что?","words":"За что?"}
+{"case":"demon-father-direct","manual":true,"ok":true,"row":27,"speaker":"Друг","ui_speaker":"Друг","ui_whole_phrase":"Давай, брат. За батю.","words":"Давай, брат. За батю."}
+{"case":"demon-father-direct","manual":true,"ok":true,"row":28,"speaker":"ГГ","ui_speaker":"","ui_whole_phrase":"Да я не буду, мужики.","words":"Да я не буду, мужики."}
+{"case":"demon-father-direct","manual":true,"ok":true,"row":29,"speaker":"Друг","ui_speaker":"Друг","ui_whole_phrase":"Хороший мужик был. Помянуть надо.","words":"Хороший мужик был. Помянуть надо."}
+{"case":"demon-father-direct","manual":true,"ok":true,"row":30,"speaker":"Жена","ui_speaker":"Жена","ui_whole_phrase":"Ты где был?","words":"Ты где был?"}
+{"case":"demon-father-direct","manual":true,"ok":true,"row":31,"speaker":"ГГ","ui_speaker":"","ui_whole_phrase":"Да мы с мужиками сидели, блин, нахрен.","words":"Да мы с мужиками сидели, блин, нахрен."}
+{"case":"demon-father-direct","manual":true,"ok":true,"row":32,"speaker":"Жена","ui_speaker":"Жена","ui_whole_phrase":"А позвонить хотя бы мог?","words":"А позвонить хотя бы мог?"}
+{"case":"demon-father-direct","manual":true,"ok":true,"row":33,"speaker":"ГГ","ui_speaker":"","ui_whole_phrase":"Я скоро буду.","words":"Я скоро буду."}
+{"case":"demon-father-direct","manual":true,"ok":true,"row":34,"speaker":"ГГ","ui_speaker":"","ui_whole_phrase":"Да я уже выхожу.","words":"Да я уже выхожу."}
+{"case":"demon-father-direct","manual":true,"ok":true,"row":35,"speaker":"ГГ","ui_speaker":"","ui_whole_phrase":"Последнюю и домой.","words":"Последнюю и домой."}
+{"case":"demon-father-direct","manual":true,"ok":true,"row":36,"speaker":"ГГ","ui_speaker":"","ui_whole_phrase":"Я обещаю.","words":"Я обещаю."}
+{"case":"demon-father-direct","manual":true,"ok":true,"row":37,"speaker":"ГГ","ui_speaker":"","ui_whole_phrase":"Завтра.","words":"Завтра."}
+{"case":"demon-father-direct","manual":true,"ok":true,"row":38,"speaker":"ГГ","ui_speaker":"","ui_whole_phrase":"Завтра.","words":"Завтра."}
+{"case":"demon-father-direct","manual":true,"ok":true,"row":39,"speaker":"ГГ","ui_speaker":"","ui_whole_phrase":"Завтра…","words":"Завтра…"}
+{"case":"demon-father-direct","manual":true,"ok":true,"row":40,"speaker":"Дочь","ui_speaker":"Дочь","ui_whole_phrase":"Пап…","words":"Пап…"}
+{"case":"demon-father-direct","manual":true,"ok":true,"row":41,"speaker":"ГГ · мысль","ui_speaker":"","ui_whole_phrase":"Сколько боли я им причинил…","words":"Сколько боли я им причинил…"}
+{"case":"demon-father-direct","manual":true,"ok":true,"row":42,"speaker":"Демоница","ui_speaker":"Демоница","ui_whole_phrase":"Вот она.","words":"Вот она."}
+{"case":"demon-father-direct","manual":true,"ok":true,"row":43,"speaker":"Демоница","ui_speaker":"Демоница","ui_whole_phrase":"Твоя жизнь.","words":"Твоя жизнь."}
+{"case":"demon-father-direct","manual":true,"ok":true,"row":44,"speaker":"Демоница","ui_speaker":"Демоница","ui_whole_phrase":"И эту жизнь ты хочешь вернуть?","words":"И эту жизнь ты хочешь вернуть?"}
+{"case":"demon-father-direct","manual":true,"ok":true,"row":45,"speaker":"Демоница","ui_speaker":"Демоница","ui_whole_phrase":"Ты правда веришь, что после стольких страданий ты им нужен?","words":"Ты правда веришь, что после стольких страданий ты им нужен?"}
+{"case":"demon-father-direct","manual":true,"ok":true,"row":46,"speaker":"ГГ","ui_speaker":"","ui_whole_phrase":"Я брошу.","words":"Я брошу."}
+{"case":"demon-father-direct","manual":true,"ok":true,"row":47,"speaker":"Демоница","ui_speaker":"Демоница","ui_whole_phrase":"Вспомни, сколько раз ты уже говорил это себе.","words":"Вспомни, сколько раз ты уже говорил это себе."}
+{"case":"demon-father-direct","manual":true,"ok":true,"row":48,"speaker":"ГГ","ui_speaker":"","ui_whole_phrase":"В этот раз точно…","words":"В этот раз точно…"}
+{"case":"demon-father-direct","manual":true,"ok":true,"row":49,"speaker":"Демоница","ui_speaker":"Демоница","ui_whole_phrase":"В прошлый раз ты тоже так сказал.","words":"В прошлый раз ты тоже так сказал."}
+{"case":"demon-father-direct","manual":true,"ok":true,"row":50,"speaker":"Демоница","ui_speaker":"Демоница","ui_whole_phrase":"Ладно, не будем об этом.","words":"Ладно, не будем об этом."}
+{"case":"demon-father-direct","manual":true,"ok":true,"row":51,"speaker":"Демоница","ui_speaker":"Демоница","ui_whole_phrase":"Ты думаешь, всё потеряно, ты чувствуешь себя жалко.","words":"Ты думаешь, всё потеряно, ты чувствуешь себя жалко."}
+{"case":"demon-father-direct","manual":true,"ok":true,"row":52,"speaker":"Демоница","ui_speaker":"Демоница","ui_whole_phrase":"Ты жалкий.","words":"Ты жалкий."}
+{"case":"demon-father-direct","manual":true,"ok":true,"row":53,"speaker":"Демоница","ui_speaker":"Демоница","ui_whole_phrase":"Пока что…","words":"Пока что…"}
+{"case":"demon-father-direct","manual":true,"ok":true,"row":54,"speaker":"Демоница","ui_speaker":"Демоница","ui_whole_phrase":"А если я скажу тебе, что всё можно изменить?","words":"А если я скажу тебе, что всё можно изменить?"}
+{"case":"demon-father-direct","manual":true,"ok":true,"row":55,"speaker":"ГГ","ui_speaker":"","ui_whole_phrase":"Как?","words":"Как?"}
+{"case":"demon-father-direct","manual":true,"ok":true,"row":56,"speaker":"Демоница","ui_speaker":"Демоница","ui_whole_phrase":"Вернуться туда, где всё началось.","words":"Вернуться туда, где всё началось."}
+{"case":"demon-father-direct","manual":true,"ok":true,"row":57,"speaker":"Демоница","ui_speaker":"Демоница","ui_whole_phrase":"Вернуться назад.","words":"Вернуться назад."}
+{"case":"demon-father-direct","manual":true,"ok":true,"row":58,"speaker":"Демоница","ui_speaker":"Демоница","ui_whole_phrase":"Узнаёшь? Он тогда был жив, а у тебя всё было впереди.","words":"Узнаёшь? Он тогда был жив, а у тебя всё было впереди."}
+{"case":"demon-father-direct","manual":true,"ok":true,"row":59,"speaker":"Демоница","ui_speaker":"Демоница","ui_whole_phrase":"Ты ведь хотел бы ещё раз его увидеть?","words":"Ты ведь хотел бы ещё раз его увидеть?"}
+{"case":"demon-father-direct","manual":true,"ok":true,"row":60,"speaker":"Демоница","ui_speaker":"Демоница","ui_whole_phrase":"Я знаю.","words":"Я знаю."}

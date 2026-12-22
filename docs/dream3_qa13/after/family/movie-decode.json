@@ -1,0 +1,11 @@
+{
+  "decoder_exit": 0,
+  "streams": [
+    "Stream #0:0[0x1](und): Video: h264 (High) (avc1 / 0x31637661), yuvj420p(pc, bt470bg/unknown/unknown, progressive), 720x406 [SAR 1:1 DAR 360:203], 619 kb/s, 12.26 fps, 25 tbr, 12800 tbn (default)",
+    "Stream #0:1[0x2](und): Audio: aac (LC) (mp4a / 0x6134706D), 48000 Hz, stereo, fltp, 131 kb/s (default)"
+  ],
+  "container_duration": "Duration: 00:00:06.28, start: 0.000000, bitrate: 756 kb/s",
+  "first_caption_to_first_step_seconds": 5.533,
+  "source_frames": 77,
+  "largest_capture_gap_ms": 896
+}

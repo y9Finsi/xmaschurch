@@ -1,0 +1,266 @@
+Godot Engine v4.8.stable.official.6b1d9928d - https://godotengine.org
+Metal 4.0 - Forward+ - Using Device #0: Apple - Apple M4 (Apple9)
+
+[MCPRuntimeServer] port 6912 (pinned via GODOT_MCP_RUNTIME_PORT)
+[MCPRuntimeServer] listening on 127.0.0.1:6912
+[MCPRegistry] runtime port 6912 registered for /users/bogdan/desktop/проекты/xmaschurch/xmaschurch
+QA13_BOOT data=/private/tmp/d3-qa13-0724/basefather/home/Library/Application Support/Godot/app_userdata/xmaschurch drv=macOS api=4.0 gpu=Apple M4 (Apple9) out=CoreAudio fps_cap=30
+QA13_LAUNCH scene=res://tools/smoke_dream3.tscn error=0
+D3_MCP_CONNECTED runtime.get_node_state /root/SmokeDream3
+DREAM3_LAUNCH dream_4_trust_demon F1 start
+DREAM3_LAUNCH dream_4_trust_demon F1 done
+D3_LIVE_MODELS {"actors":58,"drift_groups":28,"drift_lights":0,"fir_variants":[1,1],"holders":154,"issues":[],"layer_uploads":406,"meshes":1897,"minimum_garage_clearance_m":1.46,"original_garage_leaves":28,"submerged_surfaces":144,"unique_meshes":119,"uv_surfaces":44}
+DREAM3_LAUNCH dream_4_trust_demon physics ready
+D3_CAPTURE 00_approach pos=(0.0, 0.000873, 2.541665) cam=[X: (1.0, 0.0, 0.0), Y: (0.0, 1.0, 0.0), Z: (0.0, 0.0, 1.0), O: (0.0, 1.700873, 2.774999)] fov=75.0 phase=
+DREAM3_CUE apartment_start at 2s
+D3_CAPTION Мама: Смотри, какую башню построил!
+D3_CAPTURE 01 pos=(0.0, 0.000007, -11.37996) cam=[X: (1.0, 0.0, 0.0), Y: (0.0, 1.0, 0.0), Z: (0.0, 0.0, 1.0), O: (0.0, 1.700873, -10.99168)] fov=75.0 phase=FirstApartment
+D3_PROGRESS 10 p=(0.0, 0.000007, -11.37996) stage=FirstApartment hint=true yaw=0.0 W=false body=["/root/SnowRoad/StoryStage/GroundCollision"]
+D3_HOLD kept caption 7s while W held, barrier reached (0.0, 0.000007, -11.37996)
+D3_CAPTION Отец: Прям дворец или храм какой-то.
+D3_PROGRESS 20 p=(0.0, 0.000007, -11.37996) stage=FirstApartment hint=true yaw=0.0 W=false body=["/root/SnowRoad/StoryStage/GroundCollision"]
+DREAM3_CUE apartment_laugh at 22s
+DREAM3_CUE cube_fall at 23s
+D3_CAPTURE cube_fall pos=(0.0, 0.000007, -11.37996) cam=[X: (1.0, 0.0, 0.0), Y: (0.0, 1.0, 0.0), Z: (0.0, 0.0, 1.0), O: (0.0, 1.700007, -11.37996)] fov=75.0 phase=FirstApartment
+DREAM3_CUE cube_rest at 23s
+D3_CAPTURE cube_rest pos=(0.151611, 0.000007, -12.47788) cam=[X: (0.9906, 0.0, 0.136792), Y: (0.0, 1.0, 0.0), Z: (-0.136792, 0.0, 0.9906), O: (0.111713, 1.700007, -12.18895)] fov=75.0 phase=FirstApartment
+DREAM3_CUE cube_taken at 23s
+D3_CAPTURE 02_between pos=(0.293956, 0.000007, -26.18218) cam=[X: (0.999952, 0.0, 0.009845), Y: (0.0, 1.0, 0.0), Z: (-0.009845, 0.0, 0.999952), O: (0.29051, 1.700007, -25.83219)] fov=75.0 phase=
+D3_ART_LOOK side_sky pos=(0.303144, 0.000007, -27.11547) yaw=-0.64611047506332 pitch=0.32080841064453
+D3_PROGRESS 30 p=(0.072418, 0.000007, -35.04025) stage= hint=false yaw=0.02911344543099 W=true body=[]
+DREAM3_CUE swing_start at 30s
+D3_CAPTION Мальчик: Пап, выше, выше!
+D3_CAPTURE 03 pos=(0.051648, 0.000007, -43.3664) cam=[X: (0.999977, 0.0, -0.006828), Y: (-0.000366, 0.998564, -0.053576), Z: (0.006818, 0.053577, 0.99854), O: (0.051648, 1.700007, -43.3664)] fov=75.0 phase=Swing
+D3_CAPTION Отец: Не испугаешься?
+D3_PROGRESS 40 p=(0.051648, 0.000007, -43.3664) stage=Swing hint=true yaw=0.00682827457786 W=false body=["/root/SnowRoad/StoryStage/GroundCollision"]
+D3_CAPTION Мальчик: Не!
+D3_CAPTURE 05 pos=(0.051648, 0.000007, -43.3664) cam=[X: (0.999977, 0.0, -0.006828), Y: (-0.000366, 0.998564, -0.053576), Z: (0.006818, 0.053577, 0.99854), O: (0.051648, 1.700007, -43.3664)] fov=75.0 phase=Swing
+D3_CAPTION Отец: Вдруг упадёшь?
+D3_PROGRESS 50 p=(0.051648, 0.000007, -43.3664) stage=Swing hint=true yaw=0.00682827457786 W=false body=["/root/SnowRoad/StoryStage/GroundCollision"]
+D3_CAPTION Мальчик: Я знаю, но ты ж меня поймаешь!
+D3_CAPTION Отец: Поймаю, конечно, юный Гагарин!
+DREAM3_CUE swing_father_laugh at 57s
+D3_PROGRESS 60 p=(0.051648, 0.000007, -43.3664) stage=Swing hint=true yaw=0.00682827457786 W=false body=["/root/SnowRoad/StoryStage/GroundCollision"]
+DREAM3_CUE swing_empty at 63s
+D3_CAPTURE swing_empty pos=(0.051648, 0.000007, -43.3664) cam=[X: (0.999977, 0.0, -0.006828), Y: (-0.000366, 0.998564, -0.053576), Z: (0.006818, 0.053577, 0.99854), O: (0.051648, 1.700007, -43.3664)] fov=75.0 phase=Swing
+DREAM3_CUE swing_passed at 65s
+D3_PROGRESS 70 p=(0.191954, 0.000007, -36.97704) stage= hint=false yaw=-0.93041968345642 W=true body=[]
+DREAM3_CUE bus_stop_start at 79s
+D3_PROGRESS 80 p=(0.335781, 0.000007, -71.88091) stage=BusStop hint=false yaw=-0.00374902971089 W=true body=[]
+D3_CAPTION Молодой ГГ: Да уж… Сколько можно уже.
+D3_CAPTION Девушка: Я до вас минут сорок уже сижу.
+D3_PROGRESS 90 p=(0.348894, 0.000007, -75.37868) stage=BusStop hint=true yaw=-0.00374902971089 W=false body=["/root/SnowRoad/StoryStage/GroundCollision"]
+D3_CAPTION Молодой ГГ: А… Ну мне тогда ещё повезло, ахахах.
+D3_CAPTURE 11 pos=(0.348894, 0.000007, -75.37868) cam=[X: (0.999993, 0.0, 0.003749), Y: (0.000201, 0.998564, -0.053577), Z: (-0.003744, 0.053577, 0.998557), O: (0.348894, 1.700007, -75.37868)] fov=75.0 phase=BusStop
+D3_CAPTION Молодой ГГ: Чай будете?
+DREAM3_CUE bus_stop_tea at 99s
+D3_PROGRESS 100 p=(0.348894, 0.000007, -75.37868) stage=BusStop hint=true yaw=-0.00374902971089 W=false body=["/root/SnowRoad/StoryStage/GroundCollision"]
+D3_CAPTION Девушка: У вас чай с собой?
+D3_CAPTION Молодой ГГ: У меня мама предусмотрительная.
+DREAM3_CUE tea_pour at 109s
+D3_CAPTURE tea_pour pos=(0.348894, 0.000007, -75.37868) cam=[X: (0.999993, 0.0, 0.003749), Y: (0.000201, 0.998564, -0.053577), Z: (-0.003744, 0.053577, 0.998557), O: (0.348894, 1.700007, -75.37868)] fov=75.0 phase=BusStop
+D3_ART_LOOK liza_seated pos=(0.348894, 0.000007, -75.37868) yaw=0.45275321602821 pitch=-0.18991105258465
+D3_PROGRESS 110 p=(0.348894, 0.000007, -75.37868) stage=BusStop hint=true yaw=-0.15567868947983 W=false body=["/root/SnowRoad/StoryStage/GroundCollision"]
+D3_CAPTION Девушка: Спасибо.
+DREAM3_CUE tea_sip at 115s
+D3_CAPTURE tea_sip pos=(0.348894, 0.000007, -75.37868) cam=[X: (0.999986, 0.0, 0.005301), Y: (0.000043, 0.999967, -0.008166), Z: (-0.005301, 0.008167, 0.999953), O: (0.348894, 1.700007, -75.37868)] fov=75.0 phase=BusStop
+D3_CAPTION Девушка: Господи, автобус сегодня вообще будет?
+D3_PROGRESS 120 p=(0.348894, 0.000007, -75.37868) stage=BusStop hint=true yaw=-0.00530088273808 W=false body=["/root/SnowRoad/StoryStage/GroundCollision"]
+D3_CAPTION Молодой ГГ: Ну хотя бы не скучно…
+D3_PROGRESS 130 p=(0.348894, 0.000007, -75.37868) stage=BusStop hint=true yaw=-0.00530088273808 W=false body=["/root/SnowRoad/StoryStage/GroundCollision"]
+D3_CAPTION Молодой ГГ: Так как вас зовут?
+D3_CAPTION Девушка: Лиза.
+D3_CAPTURE 19 pos=(0.348894, 0.000007, -75.37868) cam=[X: (0.999986, 0.0, 0.005301), Y: (0.000043, 0.999967, -0.008166), Z: (-0.005301, 0.008167, 0.999953), O: (0.348894, 1.700007, -75.37868)] fov=75.0 phase=BusStop
+D3_PROGRESS 140 p=(0.348894, 0.000007, -75.37868) stage=BusStop hint=true yaw=-0.00530088273808 W=false body=["/root/SnowRoad/StoryStage/GroundCollision"]
+DREAM3_CUE bus_stop_laugh at 140s
+D3_HOLIDAY_LANE (-0.768236, 0.000007, -100.1199) requested=-0.65
+DREAM3_CUE new_year_start at 148s
+D3_PROGRESS 150 p=(-0.715455, 0.000007, -105.7783) stage=NewYear hint=false yaw=-0.00932823494077 W=true body=[]
+DREAM3_CUE new_year_countdown at 150s
+D3_HOLIDAY_MOMENT new_year_countdown frame=18 wall=1469
+DREAM3_CUE new_year_plant_star at 151s
+D3_HOLIDAY_MOMENT new_year_plant_star frame=26 wall=2135
+DREAM3_CUE new_year_star_set at 151s
+D3_HOLIDAY_MOMENT new_year_star_set frame=35 wall=2867
+D3_CAPTION Жена: Ну-ка, улыбнитесь!
+D3_CAPTURE 20 pos=(-0.691191, 0.000007, -108.3796) cam=[X: (0.999956, 0.0, 0.009328), Y: (-0.000025, 0.999996, 0.002722), Z: (-0.009328, -0.002722, 0.999953), O: (-0.691191, 1.700007, -108.3796)] fov=75.0 phase=NewYear
+DREAM3_CUE new_year_flash at 156s
+D3_HOLIDAY_MOMENT new_year_flash frame=96 wall=7995
+DREAM3_CUE new_year_garland at 156s
+D3_HOLIDAY_MOMENT new_year_garland frame=99 wall=8205
+D3_LIZA_PHOTO (512, 588) drawn from camcorder
+DREAM3_CUE new_year_chimes at 157s
+D3_HOLIDAY_MOMENT new_year_chimes frame=103 wall=8550
+DREAM3_CUE new_year_laughter at 157s
+D3_HOLIDAY_MOMENT new_year_laughter frame=115 wall=9535
+D3_PROGRESS 160 p=(-0.691191, 0.000007, -108.3796) stage=NewYear hint=false yaw=-0.00932823494077 W=true body=["/root/SnowRoad/Dream3Story/UnfinishedMemoryThreshold"]
+DREAM3_CUE warmth_end at 161s
+DREAM3_CUE phone_ring at 169s
+D3_PROGRESS 170 p=(-0.48121, 0.000007, -138.188) stage= hint=false yaw=0.0240149628371 W=true body=[]
+DREAM3_CUE phone_pickup at 173s
+D3_CAPTION Отец: Сын, сегодня зайдёшь?
+D3_CAPTION ГГ из прошлого: Пап, я сегодня уже никак. Давай завтра?
+D3_CAPTURE 22 pos=(0.653178, 0.000007, -148.8692) cam=[X: (0.988399, 0.0, 0.15188), Y: (-0.000413, 0.999996, 0.002691), Z: (-0.15188, -0.002722, 0.988395), O: (0.653178, 1.700007, -148.8692)] fov=75.0 phase=
+D3_PROGRESS 180 p=(0.653178, 0.000007, -148.8692) stage= hint=true yaw=-0.15247026085854 W=false body=["/root/SnowRoad/StoryStage/GroundCollision"]
+D3_CAPTION Отец: Эх, брат, так мы никогда не встретимся. Завтра так завтра.
+D3_PROGRESS 190 p=(0.653178, 0.000007, -148.8692) stage= hint=true yaw=-0.15247026085854 W=false body=["/root/SnowRoad/StoryStage/GroundCollision"]
+D3_CAPTION ГГ: Я с утра приеду. Обещаю.
+D3_CAPTION Отец: Ловлю на слове. Я буду ждать.
+DREAM3_CUE phone_hangup at 199s
+D3_PROGRESS 200 p=(0.653178, 0.000007, -148.8692) stage= hint=false yaw=-0.15247026085854 W=false body=["/root/SnowRoad/StoryStage/GroundCollision"]
+DREAM3_CUE cemetery_reveal at 201s
+DREAM3_CUE cemetery_start at 207s
+D3_PROGRESS 210 p=(-1.435684, 0.000007, -173.3797) stage=Cemetery hint=false yaw=0.00812253076583 W=true body=["/root/SnowRoad/Dream3Story/UnfinishedMemoryThreshold"]
+DREAM3_CUE grief_question at 212s
+D3_CAPTION ГГ из прошлого: За что?
+D3_ART_LOOK grave pos=(-1.435684, 0.000007, -173.3797) yaw=-0.07618892937899 pitch=-0.26249769330025
+DREAM3_CUE cemetery_fade at 219s
+D3_CAPTURE cemetery_fade pos=(-1.435684, 0.000007, -173.3797) cam=[X: (0.999838, 0.0, 0.018024), Y: (-0.00164, 0.995851, 0.090988), Z: (-0.017949, -0.091003, 0.995689), O: (-1.435684, 1.700007, -173.3797)] fov=75.0 phase=Cemetery
+D3_PROGRESS 220 p=(-1.435684, 0.000007, -173.3797) stage=Cemetery hint=false yaw=-0.01802505366504 W=true body=["/root/SnowRoad/Dream3Story/UnfinishedMemoryThreshold"]
+DREAM3_CUE first_drink_start at 228s
+D3_PROGRESS 230 p=(-0.979365, 0.000007, -198.6902) stage=FirstDrink hint=false yaw=-0.01802505366504 W=true body=[]
+D3_CAPTION Друг: Давай, брат. За батю.
+D3_CAPTURE 27 pos=(-0.952028, 0.000007, -200.2065) cam=[X: (0.999838, 0.0, 0.018024), Y: (-0.00164, 0.995851, 0.090988), Z: (-0.017949, -0.091003, 0.995689), O: (-0.956234, 1.700007, -199.9732)] fov=75.0 phase=FirstDrink
+D3_CAPTION ГГ: Да я не буду, мужики.
+D3_PROGRESS 240 p=(-0.948915, 0.000007, -200.3792) stage=FirstDrink hint=true yaw=-0.01802505366504 W=false body=["/root/SnowRoad/StoryStage/GroundCollision"]
+D3_CAPTION Друг: Хороший мужик был. Помянуть надо.
+DREAM3_CUE first_pour at 241s
+D3_CAPTURE first_pour pos=(-0.948915, 0.000007, -200.3792) cam=[X: (0.999838, 0.0, 0.018024), Y: (-0.00164, 0.995851, 0.090988), Z: (-0.017949, -0.091003, 0.995689), O: (-0.948915, 1.700007, -200.3792)] fov=75.0 phase=FirstDrink
+DREAM3_CUE bottle_distant at 241s
+D3_PROGRESS 250 p=(-0.823795, 0.000007, -207.3192) stage= hint=false yaw=-0.01802505366504 W=true body=[]
+DREAM3_CUE dinner_start at 254s
+D3_CAPTION Жена: Ты где был?
+D3_CAPTION ГГ: Да мы с мужиками сидели, блин, нахрен.
+D3_PROGRESS 260 p=(-0.444232, 0.000007, -228.3723) stage=Dinner hint=true yaw=-0.01802505366504 W=false body=["/root/SnowRoad/StoryStage/GroundCollision"]
+D3_CAPTION Жена: А позвонить хотя бы мог?
+D3_PROGRESS 270 p=(-0.444232, 0.000007, -228.3723) stage=Dinner hint=true yaw=-0.01802505366504 W=false body=["/root/SnowRoad/StoryStage/GroundCollision"]
+DREAM3_CUE empty_hall_start at 277s
+D3_ART_LOOK empty_hall pos=(-0.111989, 0.000007, -246.8012) yaw=-0.25063017010689 pitch=-0.20047794282436
+D3_PROGRESS 280 p=(-0.083055, 0.000007, -250.3792) stage=EmptyHall hint=false yaw=-0.0127903977409 W=true body=["/root/SnowRoad/Dream3Story/UnfinishedMemoryThreshold"]
+DREAM3_CUE garages_start at 287s
+DREAM3_CUE garage_voice_1 at 288s
+D3_CAPTION ГГ: Я скоро буду.
+D3_CAPTURE 33 pos=(0.203442, 0.000007, -272.7752) cam=[X: (0.999918, 0.0, 0.01279), Y: (-0.002395, 0.982318, 0.187204), Z: (-0.012564, -0.18722, 0.982238), O: (0.203442, 1.700007, -272.7752)] fov=75.0 phase=
+D3_PROGRESS 290 p=(0.203442, 0.000007, -272.7752) stage= hint=true yaw=-0.0127903977409 W=false body=["/root/SnowRoad/StoryStage/GroundCollision"]
+DREAM3_CUE garage_line_done_1 at 292s
+D3_ROW_MOTION index=1 player=(0.204934, 0.000007, -272.8918) station_z=-277.0 original_leaves=4 climax=false
+DREAM3_CUE garage_voice_2 at 294s
+D3_CAPTION ГГ: Да я уже выхожу.
+DREAM3_CUE garage_line_done_2 at 299s
+D3_ROW_MOTION index=2 player=(0.132969, 0.000007, -280.9399) station_z=-285.0 original_leaves=4 climax=false
+D3_PROGRESS 300 p=(0.08387, 0.000007, -283.331) stage= hint=false yaw=0.02053064666688 W=true body=[]
+DREAM3_CUE garage_voice_3 at 301s
+D3_CAPTION ГГ: Последнюю и домой.
+DREAM3_CUE garage_line_done_3 at 306s
+D3_ROW_MOTION index=3 player=(-0.029896, 0.000007, -288.8713) station_z=-293.0 original_leaves=4 climax=false
+DREAM3_CUE garage_voice_4 at 308s
+D3_CAPTION ГГ: Я обещаю.
+D3_PROGRESS 310 p=(-0.186774, 0.000007, -296.5111) stage= hint=true yaw=0.02053064666688 W=false body=["/root/SnowRoad/StoryStage/GroundCollision"]
+DREAM3_CUE garage_line_done_4 at 312s
+D3_ROW_MOTION index=4 player=(-0.195156, 0.000007, -296.9193) station_z=-301.0 original_leaves=4 climax=false
+DREAM3_CUE garage_voice_5 at 314s
+D3_CAPTION ГГ: Завтра.
+DREAM3_CUE garage_line_done_5 at 318s
+D3_ROW_MOTION index=5 player=(-0.358022, 0.000007, -304.8507) station_z=-309.0 original_leaves=4 climax=false
+D3_PROGRESS 320 p=(-0.466999, 0.000007, -310.1577) stage= hint=false yaw=0.02053064666688 W=true body=[]
+DREAM3_CUE garage_voice_6 at 320s
+D3_CAPTION ГГ: Завтра.
+D3_CAPTURE 38 pos=(-0.520841, 0.000007, -312.7798) cam=[X: (0.999789, 0.0, -0.020529), Y: (0.003843, 0.982318, 0.18718), Z: (0.020166, -0.18722, 0.982111), O: (-0.520841, 1.700007, -312.7798)] fov=75.0 phase=
+DREAM3_CUE garage_line_done_6 at 324s
+D3_ROW_MOTION index=6 player=(-0.523236, 0.000007, -312.8965) station_z=-317.0 original_leaves=4 climax=false
+DREAM3_CUE garage_voice_7 at 326s
+D3_CAPTION ГГ: Завтра…
+DREAM3_CUE garage_line_done_7 at 329s
+D3_PROGRESS 330 p=(-0.670942, 0.000007, -320.0898) stage= hint=false yaw=0.02053064666688 W=true body=["/root/SnowRoad/Dream3Story/UnfinishedMemoryThreshold"]
+DREAM3_CUE garages_before_slam at 330s
+D3_ROW_MOTION index=7 player=(-0.670942, 0.001, -320.0898) station_z=-325.0 original_leaves=4 climax=true
+DREAM3_CUE garages_slam at 330s
+D3_CAPTURE garages_before_slam pos=(-0.670942, 0.001, -320.0898) cam=[X: (0.999789, 0.0, -0.020529), Y: (0.003843, 0.982318, 0.18718), Z: (0.020166, -0.18722, 0.982111), O: (-0.670942, 1.701, -320.0898)] fov=75.0 phase=
+DREAM3_CUE garages_contact at 330s
+DREAM3_CUE bottle_reveal at 330s
+D3_ART_LOOK bottle_scale pos=(-0.670942, 0.000873, -320.0693) yaw=0.05738700553775 pitch=0.56414753198624
+D3_ART_LOOK water pos=(-0.812192, 0.000873, -337.1568) yaw=0.0610128864646 pitch=0.2204372882843
+DREAM3_CUE glass_ready at 336s
+D3_CAPTURE glass_ready pos=(-0.450176, 0.000873, -344.0818) cam=[X: (0.996139, 0.0, 0.087791), Y: (-0.000931, 0.999944, 0.010558), Z: (-0.087786, -0.010599, 0.996083), O: (-0.486024, 1.700873, -343.675)] fov=75.0 phase=
+DREAM3_CUE glass_touch at 337s
+D3_CAPTURE glass_touch pos=(-0.056546, 0.000873, -347.7933) cam=[X: (0.999058, 0.0, 0.043398), Y: (0.006254, 0.989563, -0.143964), Z: (-0.042945, 0.1441, 0.988631), O: (-0.056546, 1.700873, -347.7933)] fov=75.0 phase=
+DREAM3_CUE glass_fingers at 337s
+D3_CAPTION Дочь: Пап…
+D3_CAPTURE glass_fingers pos=(-0.056546, 0.000873, -347.7933) cam=[X: (0.9995, 0.0, -0.031608), Y: (-0.009162, 0.957065, -0.289728), Z: (0.030251, 0.289873, 0.956587), O: (-0.056546, 1.700873, -347.7933)] fov=75.0 phase=
+D3_PROGRESS 340 p=(-0.056546, 0.000873, -347.7933) stage= hint=true yaw=0.03161340579391 W=false body=["/root/SnowRoad/StoryStage/GroundCollision"]
+D3_CAPTION ГГ · мысль: Сколько боли я им причинил…
+DREAM3_CUE bottle_guilt at 341s
+D3_PROGRESS 350 p=(-0.056546, 0.000873, -347.7933) stage= hint=false yaw=0.03161340579391 W=false body=["/root/SnowRoad/StoryStage/GroundCollision"]
+DREAM3_CUE demon_start_demon at 351s
+D3_CAPTION Демоница: Вот она.
+DREAM3_CUE demon_turn at 359s
+D3_CAPTION Демоница: Твоя жизнь.
+D3_PROGRESS 360 p=(-0.056546, 0.000873, -347.7933) stage= hint=true yaw=-1.34171724319458 W=false body=["/root/SnowRoad/StoryStage/GroundCollision"]
+DREAM3_CUE demon_approach at 364s
+DREAM3_CUE demon_close at 365s
+D3_CAPTION Демоница: И эту жизнь ты хочешь вернуть?
+D3_CAPTURE 44 pos=(-0.056546, 0.000873, -347.7933) cam=[X: (0.220944, 0.0, 0.975287), Y: (0.179383, 0.98294, -0.040638), Z: (-0.958648, 0.183928, 0.217174), O: (-0.056546, 1.700873, -347.7933)] fov=32.0 phase=
+D3_PROGRESS 370 p=(-0.056546, 0.000873, -347.7933) stage= hint=true yaw=-1.3480144739151 W=false body=["/root/SnowRoad/StoryStage/GroundCollision"]
+D3_CAPTION Демоница: Ты правда веришь, что после стольких страданий ты им нужен?
+D3_PROGRESS 380 p=(-0.056546, 0.000873, -347.7933) stage= hint=true yaw=-1.3480144739151 W=false body=["/root/SnowRoad/StoryStage/GroundCollision"]
+D3_CAPTION ГГ: Я брошу.
+D3_CAPTION Демоница: Вспомни, сколько раз ты уже говорил это себе.
+D3_PROGRESS 390 p=(-0.056546, 0.000873, -347.7933) stage= hint=true yaw=-0.58831137418747 W=false body=["/root/SnowRoad/StoryStage/GroundCollision"]
+D3_CAPTION ГГ: В этот раз точно…
+D3_CAPTURE 48 pos=(-0.056546, 0.000873, -347.7933) cam=[X: (0.831879, 0.0, 0.554957), Y: (-0.000935, 0.999999, 0.001402), Z: (-0.554956, -0.001685, 0.831878), O: (-0.056546, 1.700873, -347.7933)] fov=32.0 phase=
+D3_PROGRESS 400 p=(-0.056546, 0.000873, -347.7933) stage= hint=true yaw=-0.58831137418747 W=false body=["/root/SnowRoad/StoryStage/GroundCollision"]
+D3_CAPTION Демоница: В прошлый раз ты тоже так сказал.
+DREAM3_CUE demon_smile at 400s
+D3_CAPTION Демоница: Ладно, не будем об этом.
+D3_PROGRESS 410 p=(-0.056546, 0.000873, -347.7933) stage= hint=true yaw=-0.58831137418747 W=false body=["/root/SnowRoad/StoryStage/GroundCollision"]
+D3_CAPTION Демоница: Ты думаешь, всё потеряно, ты чувствуешь себя жалко.
+D3_PROGRESS 420 p=(-0.056546, 0.000873, -347.7933) stage= hint=true yaw=-0.58831137418747 W=false body=["/root/SnowRoad/StoryStage/GroundCollision"]
+D3_CAPTION Демоница: Ты жалкий.
+D3_CAPTION Демоница: Пока что…
+D3_PROGRESS 430 p=(-0.056546, 0.000873, -347.7933) stage= hint=true yaw=-0.58831137418747 W=false body=["/root/SnowRoad/StoryStage/GroundCollision"]
+D3_CAPTION Демоница: А если я скажу тебе, что всё можно изменить?
+D3_CAPTION ГГ: Как?
+D3_PROGRESS 440 p=(-0.056546, 0.000873, -347.7933) stage= hint=true yaw=-0.58831137418747 W=false body=["/root/SnowRoad/StoryStage/GroundCollision"]
+D3_CAPTION Демоница: Вернуться туда, где всё началось.
+D3_CAPTURE 56 pos=(-0.056546, 0.000873, -347.7933) cam=[X: (0.831879, 0.0, 0.554957), Y: (-0.000935, 0.999999, 0.001402), Z: (-0.554956, -0.001685, 0.831878), O: (-0.056546, 1.700873, -347.7933)] fov=32.0 phase=
+D3_PROGRESS 450 p=(-0.056546, 0.000873, -347.7933) stage= hint=false yaw=-0.58831137418747 W=false body=["/root/SnowRoad/StoryStage/GroundCollision"]
+D3_CAPTION Демоница: Вернуться назад.
+D3_CAPTURE 57 pos=(-0.056546, 0.000873, -347.7933) cam=[X: (0.831879, 0.0, 0.554957), Y: (-0.000935, 0.999999, 0.001402), Z: (-0.554956, -0.001685, 0.831878), O: (-0.056546, 1.700873, -347.7933)] fov=32.0 phase=
+DREAM3_CUE father_offer at 454s
+D3_CAPTURE father_offer pos=(-0.056546, 0.000873, -347.7933) cam=[X: (0.831879, 0.0, 0.554957), Y: (-0.000935, 0.999999, 0.001402), Z: (-0.554956, -0.001685, 0.831878), O: (-0.056546, 1.700873, -347.7933)] fov=32.0 phase=
+D3_CAPTION Демоница: Узнаёшь? Он тогда был жив, а у тебя всё было впереди.
+D3_PROGRESS 460 p=(-0.056546, 0.000873, -347.7933) stage= hint=true yaw=-0.58831137418747 W=false body=["/root/SnowRoad/StoryStage/GroundCollision"]
+D3_CAPTION Демоница: Ты ведь хотел бы ещё раз его увидеть?
+D3_PROGRESS 470 p=(-0.056546, 0.000873, -347.7933) stage= hint=true yaw=-0.58831137418747 W=false body=["/root/SnowRoad/StoryStage/GroundCollision"]
+DREAM3_CUE demon_frown at 474s
+D3_CAPTURE demon_frown pos=(-0.056546, 0.000873, -347.7933) cam=[X: (0.831879, 0.0, 0.554957), Y: (-0.000935, 0.999999, 0.001402), Z: (-0.554956, -0.001685, 0.831878), O: (-0.056546, 1.700873, -347.7933)] fov=32.0 phase=
+D3_CAPTION Демоница: Твоя жизнь будет другой.
+D3_PROGRESS 480 p=(-0.056546, 0.000873, -347.7933) stage= hint=true yaw=-0.58831137418747 W=false body=["/root/SnowRoad/StoryStage/GroundCollision"]
+D3_CAPTION ГГ: Их не будет?
+D3_CAPTION ГГ: Моя дочь? Семья. Моя жена.
+D3_PROGRESS 490 p=(-0.056546, 0.000873, -347.7933) stage= hint=true yaw=-0.58831137418747 W=false body=["/root/SnowRoad/StoryStage/GroundCollision"]
+D3_CAPTION ГГ: Отвечай.
+D3_CAPTION Демоница: Ты достаточно причинил им боли. Не думаешь, что им будет лучше без тебя?
+D3_PROGRESS 500 p=(-0.056546, 0.000873, -347.7933) stage= hint=true yaw=-0.58831137418747 W=false body=["/root/SnowRoad/StoryStage/GroundCollision"]
+D3_CAPTION ГГ: Ты же обещала вернуть меня к ним!!
+D3_PROGRESS 510 p=(-0.056546, 0.000873, -347.7933) stage= hint=true yaw=-1.62124109268188 W=false body=["/root/SnowRoad/StoryStage/GroundCollision"]
+D3_CAPTION Демоница: Ну… Я передумала. Доверять дьяволу может быть опасно.
+D3_PROGRESS 520 p=(-0.056546, 0.000873, -347.7933) stage= hint=true yaw=-1.62124109268188 W=false body=["/root/SnowRoad/StoryStage/GroundCollision"]
+DREAM3_CUE demon_laugh at 524s
+DREAM3_CUE father_ending at 526s
+D3_CAPTION Демоница: Я знаю.
+D3_PROGRESS 530 p=(-0.056546, 0.000873, -347.7933) stage= hint=true yaw=-1.62124109268188 W=true body=["/root/SnowRoad/StoryStage/GroundCollision"]
+DREAM3_CUE father_path_walk at 530s
+D3_CAPTURE father_path_walk pos=(0.93386, 0.000873, -347.7435) cam=[X: (-0.050423, 0.0, 0.998728), Y: (0.209804, 0.977686, 0.010593), Z: (-0.976442, 0.210072, -0.049298), O: (0.642564, 1.700873, -347.7581)] fov=75.0 phase=
+WARNING: 'res://assets/models/wrad_arms/arms.glb': In external resource #0, invalid UID: 'uid://cvetxevwu3mdm' - using text path instead: 'res://assets/models/wrad_arms/arms_arm_albedo_pale.png'.
+   at: open (core/io/resource_format_binary.cpp:1014)
+   GDScript backtrace (most recent call first):
+       [0] go (res://scripts/scene_handoff.gd:74)
+       [1] _alpha (res://scripts/scene_handoff.gd:125)
+D3_FINALE_TAKE /tmp/dream3-mcp-live-mcp_father-cast4_qa13baseline_nyproof_film62_held_audio/live_finale frames=1319 W_held_during_choice=true attempted_look_back=true
+D3_RESAMPLE [{"caption":30,"from":"(-0.467363, 0.000007, -227.0893)","label":"30","phase":"Dinner","to":"(-0.444232, 0.000007, -228.3723)"},{"caption":39,"from":"(-0.670942, 0.001, -320.0898)","label":"garages_slam","phase":"","to":"(-0.670942, 0.000873, -320.0693)"},{"caption":39,"from":"(-0.670942, 0.000873, -320.0693)","label":"garages_contact","phase":"","to":"(-0.681548, 0.000873, -321.3523)"},{"caption":39,"from":"(-0.670942, 0.000873, -320.0693)","label":"bottle_reveal","phase":"","to":"(-0.690708, 0.000873, -322.4604)"},{"caption":43,"from":"(-0.056546, 0.000873, -347.7933)","label":"demon_close","phase":"","to":"(-0.056546, 0.000873, -347.7933)"},{"caption":66,"from":"(-0.056546, 0.000873, -347.7933)","label":"father_ending","phase":"","to":"(-0.056546, 0.000873, -347.7933)"}]
+D3_VISIBILITY { &"FirstApartment": 0.97817967217524, &"Swing": 0.99269629168296, &"BusStop": 0.97799501734313, &"NewYear": 0.99905621814212, &"Cemetery": 0.99961804670235, &"FirstDrink": 0.94977378736721, &"Dinner": 0.98524480079728 } road={ &"before": true, &"between": true }
+D3_MCP_PROOF exact_lines=67 expected=67 snapshots={ "00_approach": (1280, 540), "01": (1280, 540), "cube_fall": (1280, 540), "cube_rest": (1280, 540), "02_between": (1280, 540), "side_sky": (1280, 540), "03": (1280, 540), "05": (1280, 540), "swing_empty": (1280, 540), "11": (1280, 540), "tea_pour": (1280, 540), "liza_seated": (1280, 540), "tea_sip": (1280, 540), "19": (1280, 540), "20": (1280, 540), "22": (1280, 540), "grave": (1280, 540), "cemetery_fade": (1280, 540), "27": (1280, 540), "first_pour": (1280, 540), "empty_hall": (1280, 540), "33": (1280, 540), "38": (1280, 540), "garages_before_slam": (1280, 540), "bottle_scale": (1280, 540), "water": (1280, 540), "glass_ready": (1280, 540), "glass_touch": (1280, 540), "glass_fingers": (1280, 540), "44": (1280, 540), "48": (1280, 540), "56": (1280, 540), "57": (1280, 540), "father_offer": (1280, 540), "demon_frown": (1280, 540), "father_path_walk": (1280, 540) }
+DREAM3_CASE trust=demon father=true clarify=true skip_cube=false reading=true time_sec=539 cues=[&"apartment_start", &"apartment_laugh", &"cube_fall", &"cube_rest", &"cube_taken", &"swing_start", &"swing_father_laugh", &"swing_empty", &"swing_passed", &"bus_stop_start", &"bus_stop_tea", &"tea_pour", &"tea_sip", &"bus_stop_laugh", &"new_year_start", &"new_year_countdown", &"new_year_plant_star", &"new_year_star_set", &"new_year_flash", &"new_year_garland", &"new_year_chimes", &"new_year_laughter", &"warmth_end", &"phone_ring", &"phone_pickup", &"phone_hangup", &"cemetery_reveal", &"cemetery_start", &"grief_question", &"cemetery_fade", &"first_drink_start", &"first_pour", &"bottle_distant", &"dinner_start", &"empty_hall_start", &"garages_start", &"garage_voice_1", &"garage_line_done_1", &"garage_voice_2", &"garage_line_done_2", &"garage_voice_3", &"garage_line_done_3", &"garage_voice_4", &"garage_line_done_4", &"garage_voice_5", &"garage_line_done_5", &"garage_voice_6", &"garage_line_done_6", &"garage_voice_7", &"garage_line_done_7", &"garages_before_slam", &"garages_slam", &"garages_contact", &"bottle_reveal", &"glass_ready", &"glass_touch", &"glass_fingers", &"bottle_guilt", &"demon_start_demon", &"demon_turn", &"demon_approach", &"demon_close", &"demon_smile", &"father_offer", &"demon_frown", &"demon_laugh", &"father_ending", &"father_path_walk"]
+D3_MIX /tmp/dream3-mcp-live-mcp_father-cast4_qa13baseline_nyproof_film62_held_audio bytes=28122112 discarded=0 times=68
+DREAM3_SMOKE count=0 issues=[]

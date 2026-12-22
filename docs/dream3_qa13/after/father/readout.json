@@ -1,0 +1,111 @@
+{
+  "wav": "/private/tmp/d3-qa13-0724/final-father-r1/stereo.wav",
+  "sampling_rate": 48000,
+  "gap_audio_seconds": 4.128,
+  "gap_wall_seconds": 4.129,
+  "score_pcm": [
+    {
+      "segment": "first_pour",
+      "z_at_max_grit": "-200.380",
+      "grit": "0.169749",
+      "z_at_max_pcm": "-200.380",
+      "peak_dBFS": -22.84,
+      "RMS_dBFS": -33.74,
+      "sample_weighted_RMS_dBFS": -33.76,
+      "frames": 110592,
+      "largest_sample_change_dBFS": -39.17
+    },
+    {
+      "segment": "rise",
+      "z_at_max_grit": "-268.985",
+      "grit": "0.973893",
+      "z_at_max_pcm": "-262.103",
+      "peak_dBFS": -15.14,
+      "RMS_dBFS": -28.45,
+      "sample_weighted_RMS_dBFS": -28.42,
+      "frames": 541696,
+      "largest_sample_change_dBFS": -31.81
+    },
+    {
+      "segment": "garage_row",
+      "z_at_max_grit": "-272.775",
+      "grit": "1.000000",
+      "z_at_max_pcm": "-284.206",
+      "peak_dBFS": -14.18,
+      "RMS_dBFS": -28.8,
+      "sample_weighted_RMS_dBFS": -28.79,
+      "frames": 2090496,
+      "largest_sample_change_dBFS": -30.94
+    },
+    {
+      "segment": "shutting",
+      "z_at_max_grit": "-321.605",
+      "grit": "1.000000",
+      "z_at_max_pcm": "-321.838",
+      "peak_dBFS": -15.98,
+      "RMS_dBFS": -29.44,
+      "sample_weighted_RMS_dBFS": -29.47,
+      "frames": 29184,
+      "largest_sample_change_dBFS": -34.81
+    },
+    {
+      "segment": "quiet",
+      "z_at_max_grit": "-321.955",
+      "grit": "0.000000",
+      "z_at_max_pcm": "-321.955",
+      "peak_dBFS": -128.45,
+      "RMS_dBFS": -143.28,
+      "sample_weighted_RMS_dBFS": -143.16,
+      "frames": 196608,
+      "largest_sample_change_dBFS": -144.01
+    },
+    {
+      "segment": "residue",
+      "z_at_max_grit": "-321.955",
+      "grit": "0.000000",
+      "z_at_max_pcm": "-349.402",
+      "peak_dBFS": -36.62,
+      "RMS_dBFS": -49.94,
+      "sample_weighted_RMS_dBFS": -50.0,
+      "frames": 806400,
+      "largest_sample_change_dBFS": -50.53
+    }
+  ],
+  "wave_cover_black_frames": 1,
+  "rgb_max_while_opaque": 0.0,
+  "wake_frames": 181,
+  "largest_frame_interval_ms": 2828,
+  "wake_audio_seconds": 16.853333333333353,
+  "foley": [
+    {
+      "ms": "624085",
+      "sample": "29956096",
+      "marker": "foley:LastSwingCreak"
+    },
+    {
+      "ms": "624755",
+      "sample": "29987840",
+      "marker": "foley:"
+    },
+    {
+      "ms": "627639",
+      "sample": "30126592",
+      "marker": "foley:Day4RoomTone"
+    },
+    {
+      "ms": "628097",
+      "sample": "30148608",
+      "marker": "foley:Day4RoomTone+Day4Linen"
+    },
+    {
+      "ms": "629138",
+      "sample": "30198272",
+      "marker": "foley:Day4RoomTone"
+    },
+    {
+      "ms": "630177",
+      "sample": "30248448",
+      "marker": "foley:"
+    }
+  ]
+}

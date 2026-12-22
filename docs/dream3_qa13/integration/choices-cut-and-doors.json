@@ -1,0 +1,238 @@
+[
+	{
+		"captions": 61,
+		"case": "angel-family-direct",
+		"cube": false,
+		"doors": [
+			[
+				1,
+				-273.652893066406,
+				-277.0,
+				4
+			],
+			[
+				2,
+				-281.654479980469,
+				-285.0,
+				4
+			],
+			[
+				3,
+				-289.654724121094,
+				-293.0,
+				4
+			],
+			[
+				4,
+				-297.653594970703,
+				-301.0,
+				4
+			],
+			[
+				5,
+				-305.653839111328,
+				-309.0,
+				4
+			],
+			[
+				6,
+				-313.654083251953,
+				-317.0,
+				4
+			],
+			[
+				7,
+				-321.663879394531,
+				-325.0,
+				4
+			]
+		],
+		"expected": 61,
+		"manual_hud_matches": true,
+		"manual_hud_rows": 61,
+		"matched": true,
+		"real_door_impact": {
+			"all_rows_adjacent": true,
+			"count": 28,
+			"largest_hinge_radians_at_impact": 0.0,
+			"min_row_count": 7
+		}
+	},
+	{
+		"captions": 67,
+		"case": "angel-father-clarify",
+		"cube": true,
+		"doors": [
+			[
+				1,
+				-273.653442382812,
+				-277.0,
+				4
+			],
+			[
+				2,
+				-281.653686523438,
+				-285.0,
+				4
+			],
+			[
+				3,
+				-289.653930664062,
+				-293.0,
+				4
+			],
+			[
+				4,
+				-297.654174804688,
+				-301.0,
+				4
+			],
+			[
+				5,
+				-305.654418945312,
+				-309.0,
+				4
+			],
+			[
+				6,
+				-313.654663085938,
+				-317.0,
+				4
+			],
+			[
+				7,
+				-321.664459228516,
+				-325.0,
+				4
+			]
+		],
+		"expected": 67,
+		"manual_hud_matches": true,
+		"manual_hud_rows": 67,
+		"matched": true,
+		"real_door_impact": {
+			"all_rows_adjacent": true,
+			"count": 28,
+			"largest_hinge_radians_at_impact": 0.0,
+			"min_row_count": 7
+		}
+	},
+	{
+		"captions": 68,
+		"case": "demon-family-clarify",
+		"cube": false,
+		"doors": [
+			[
+				1,
+				-273.652862548828,
+				-277.0,
+				4
+			],
+			[
+				2,
+				-281.654449462891,
+				-285.0,
+				4
+			],
+			[
+				3,
+				-289.654693603516,
+				-293.0,
+				4
+			],
+			[
+				4,
+				-297.654937744141,
+				-301.0,
+				4
+			],
+			[
+				5,
+				-305.65380859375,
+				-309.0,
+				4
+			],
+			[
+				6,
+				-313.654052734375,
+				-317.0,
+				4
+			],
+			[
+				7,
+				-321.663848876953,
+				-325.0,
+				4
+			]
+		],
+		"expected": 68,
+		"manual_hud_matches": true,
+		"manual_hud_rows": 68,
+		"matched": true,
+		"real_door_impact": {
+			"all_rows_adjacent": true,
+			"count": 28,
+			"largest_hinge_radians_at_impact": 0.0,
+			"min_row_count": 7
+		}
+	},
+	{
+		"captions": 60,
+		"case": "demon-father-direct",
+		"cube": true,
+		"doors": [
+			[
+				1,
+				-273.653442382812,
+				-277.0,
+				4
+			],
+			[
+				2,
+				-281.653686523438,
+				-285.0,
+				4
+			],
+			[
+				3,
+				-289.653930664062,
+				-293.0,
+				4
+			],
+			[
+				4,
+				-297.654174804688,
+				-301.0,
+				4
+			],
+			[
+				5,
+				-305.654418945312,
+				-309.0,
+				4
+			],
+			[
+				6,
+				-313.654663085938,
+				-317.0,
+				4
+			],
+			[
+				7,
+				-321.664459228516,
+				-325.0,
+				4
+			]
+		],
+		"expected": 60,
+		"manual_hud_matches": true,
+		"manual_hud_rows": 60,
+		"matched": true,
+		"real_door_impact": {
+			"all_rows_adjacent": true,
+			"count": 28,
+			"largest_hinge_radians_at_impact": 0.0,
+			"min_row_count": 7
+		}
+	}
+]

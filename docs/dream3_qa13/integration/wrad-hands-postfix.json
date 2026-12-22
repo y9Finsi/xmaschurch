@@ -1,0 +1,13 @@
+{
+  "game_exit": 0,
+  "foreground_exit": 0,
+  "runtime_port": 59568,
+  "passive_debugger": {
+    "connected": true,
+    "bytes": 25680,
+    "context_seen": true,
+    "mouse_mode_seen": true,
+    "mouse_warp_seen": false
+  },
+  "launcher_failure": ""
+}
