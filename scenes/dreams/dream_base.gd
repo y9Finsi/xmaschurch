@@ -4,7 +4,7 @@ extends Node3D
 
 const CHURCH_SCENE := "res://main.tscn"
 
-@export var angel_sprite: Sprite3D
+@export var angel_sprite: Node3D
 @export var demon_sprite: Sprite3D
 @export var player_path: NodePath = NodePath("Player")
 
@@ -16,14 +16,15 @@ func _ready() -> void:
 	_player = get_node_or_null(player_path)
 	if angel_sprite:
 		angel_sprite.visible = false
-		preload("res://addons/sprite_rig/live/cutout.gd").attach(angel_sprite, 1.0, preload("res://scenes/characters/profiles/winter.tres"))
+		if angel_sprite is Sprite3D:
+			preload("res://addons/sprite_rig/live/cutout.gd").attach(angel_sprite, 1.0, preload("res://scenes/characters/profiles/winter.tres"))
 	if demon_sprite:
 		demon_sprite.visible = false
 		preload("res://addons/sprite_rig/live/cutout.gd").attach(demon_sprite, 1.0, preload("res://scenes/characters/profiles/winter.tres"))
 
 
 func show_entity(who: String, alpha: float = 0.92, duration: float = 0.55) -> void:
-	var target: Sprite3D = null
+	var target: Node3D = null
 	if who == "angel":
 		target = angel_sprite
 	elif who == "demon":
@@ -31,19 +32,32 @@ func show_entity(who: String, alpha: float = 0.92, duration: float = 0.55) -> vo
 	if not target:
 		return
 	target.visible = true
-	target.modulate.a = 0.0
-	var tw := create_tween()
-	tw.tween_property(target, "modulate:a", alpha, duration).set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_IN_OUT)
-	await tw.finished
+	if target is Sprite3D:
+		target.modulate.a = 0.0
+		var tw := create_tween()
+		tw.tween_property(target, "modulate:a", alpha, duration).set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_IN_OUT)
+		await tw.finished
+	elif target.has_method("set_glow_strength"):
+		target.call("set_glow_strength", 0.0)
+		var tw := create_tween()
+		tw.tween_method(func(v: float): target.call("set_glow_strength", v), 0.0, 1.25 * alpha, duration).set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_IN_OUT)
+		await tw.finished
+	else:
+		await get_tree().create_timer(duration, false).timeout
 
 
 func hide_entity(who: String, duration: float = 0.35) -> void:
-	var target: Sprite3D = angel_sprite if who == "angel" else demon_sprite
+	var target: Node3D = angel_sprite if who == "angel" else demon_sprite
 	if not target or not target.visible:
 		return
-	var tw := create_tween()
-	tw.tween_property(target, "modulate:a", 0.0, duration)
-	await tw.finished
+	if target is Sprite3D:
+		var tw := create_tween()
+		tw.tween_property(target, "modulate:a", 0.0, duration)
+		await tw.finished
+	elif target.has_method("set_glow_strength"):
+		var tw := create_tween()
+		tw.tween_method(func(v: float): target.call("set_glow_strength", v), 1.0, 0.0, duration)
+		await tw.finished
 	target.visible = false
 
 

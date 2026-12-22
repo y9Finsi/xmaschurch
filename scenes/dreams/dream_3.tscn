@@ -7,6 +7,7 @@
 
 [ext_resource type="Shader" path="res://assets/characters/angel/effects/angel_glow.gdshader" id="90_angel_shader"]
 [ext_resource type="Texture2D" path="res://assets/characters/angel/angel.png" id="91_angel_tex"]
+[ext_resource type="PackedScene" path="res://scenes/characters/angel/angel_3d.tscn" id="angel_rig_scene"]
 [ext_resource type="Script" path="res://scenes/dreams/dream_base.gd" id="1_base"]
 [ext_resource type="Script" path="res://scenes/dreams/dream_3_cutscene.gd" id="2_cutscene"]
 [ext_resource type="PackedScene" path="res://scenes/characters/player.tscn" id="3_player"]
@@ -159,19 +160,12 @@ light_specular = 0.20
 omni_range = 11.4
 omni_attenuation = 1.22
 
-[node name="AngelSprite" type="Sprite3D" parent="."]
-script = ExtResource("chsp_script")
-motion_profile = ExtResource("live_winter")
-animation = "float"
-animation_amount = 0.8
+[node name="AngelSprite" parent="." instance=ExtResource("angel_rig_scene")]
 visible = false
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.45, -3.8)
-modulate = Color(1, 0.97, 0.85, 0.95)
-pixel_size = 0.0022
-billboard = 2
-texture_filter = 4
-material_override = SubResource("Mat_angel_glow")
-texture = ExtResource("91_angel_tex")
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.0, -3.8)
+current_pose = "idle"
+world_height = 2.05
+glow_strength = 0.9
 
 [node name="DemonActor" parent="." instance=ExtResource("5_demon_actor")]
 visible = false
