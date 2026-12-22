@@ -566,6 +566,12 @@ func _load_destination(path: String) -> PackedScene:
 		return _last_destination
 	if not ResourceLoader.exists(path,"PackedScene"):
 		return null
+	# This scene's authored stage has deeply nested script preloads (art,
+	# audio, and rig materials). On a cold F1/quickstart Godot 4.8 can fail
+	# to resolve them from the threaded loader even though they exist.
+	# Gameplay already loads it synchronously behind the persistent cover.
+	if path in [CHURCH_SCENE, "res://scenes/dreams/dream_4.tscn"]:
+		return load(path) as PackedScene
 	if ResourceLoader.load_threaded_request(path,"PackedScene") != OK:
 		return null
 	while ResourceLoader.load_threaded_get_status(path) == ResourceLoader.THREAD_LOAD_IN_PROGRESS:
@@ -681,8 +687,17 @@ func _apply_game_state(entry: Dictionary) -> void:
 		GameState.phase = _phase_from_name(str(entry["phase"]))
 	if entry.has("day") or entry.has("phase"):
 		GameState._load_tasks_for_day(GameState.day)
+	if entry.get("day3_roof_jobs",false) and GameState.day==3:
+		GameState.day3_routine.merge({"white_read":true,"cross_news":true,"metal_cued":true,"gate_cleared":true,"axe":true,"litter":[0,1,2,3],"split":["Log1","Log2","Log3","Log4"],"toys":{0:0,1:1,2:2,3:3,4:4,5:5},"wire":4,"tree_done":true},true)
+		GameState._load_tasks_for_day(3)
 	for task_id in entry.get("done_tasks", []):
 		GameState.complete_task(task_id)
+	if entry.get("day2_pilgrimage",false) and GameState.day==2:
+		# F1 reproduces only the known state after the morning and service.
+		# The crawl, ring, moving statues, gate, bath and bed remain live.
+		GameState.day2_story_active=true
+		GameState.day2_stage=GameState.Day2Stage.PILGRIMAGE
+		for task in GameState.current_tasks: GameState.current_tasks[task]=true
 	# Дни 1+: телепорт из отладки — DayFlow не должен перебрасывать в спальню.
 	if GameState.day >= 1 and (entry.has("pos") or entry.has("spawn_node")):
 		GameState.skip_day_spawn = true
