@@ -1,0 +1,25 @@
+[remap]
+
+importer="wavefront_obj"
+importer_version=1
+type="Mesh"
+uid="uid://csfll1ppu5iqd"
+path="res://.godot/imported/SM_Motel_DisposableRazor.obj-58832fb09ed8c06ac9fa3f7fe185d16c.mesh"
+
+[deps]
+
+files=["res://.godot/imported/SM_Motel_DisposableRazor.obj-58832fb09ed8c06ac9fa3f7fe185d16c.mesh"]
+
+source_file="res://assets/models/psx_bathroom/detailed/obj/SM_Motel_DisposableRazor.obj"
+dest_files=["res://.godot/imported/SM_Motel_DisposableRazor.obj-58832fb09ed8c06ac9fa3f7fe185d16c.mesh", "res://.godot/imported/SM_Motel_DisposableRazor.obj-58832fb09ed8c06ac9fa3f7fe185d16c.mesh"]
+
+[params]
+
+generate_tangents=true
+generate_lods=true
+generate_shadow_mesh=true
+generate_lightmap_uv2=false
+generate_lightmap_uv2_texel_size=0.2
+scale_mesh=Vector3(1, 1, 1)
+offset_mesh=Vector3(0, 0, 0)
+force_disable_mesh_compression=false

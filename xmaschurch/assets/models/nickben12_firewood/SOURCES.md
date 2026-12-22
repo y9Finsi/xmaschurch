@@ -1,0 +1,3 @@
+# Firewood Pile
+ 
+Firewood_Pile_01, Nickben12, [PSX Forest Camp Starter Pack](https://nickben12.itch.io/psx-forest-camp-starter-pack), free v1.0 distribution. The creator marks the pack no generative AI. Source GLB unchanged (SHA-256 10aeb6089eabea6a7f0268dd179996cd94118576bbd90288d26e7c2975aab7d5); the PNG is Godot's extraction of its embedded atlas. See the included LICENSE.txt: use in commercial projects and modifications permitted, no standalone redistribution or AI training. Only this prop is included in the project. The shelter frame uses Xmaschurch's existing timber, slate and snow resources.

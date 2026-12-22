@@ -1,0 +1,52 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" path="res://models/SM_Motel_DisposableRazor.glb" id="1_gxmxl"]
+[ext_resource type="PackedScene" path="res://models/SM_Motel_ShampooBottle.glb" id="2_n4w22"]
+[ext_resource type="PackedScene" path="res://models/SM_Motel_SoapBar.glb" id="3_884kg"]
+[ext_resource type="PackedScene" path="res://models/SM_Motel_ToiletPaper.glb" id="4_d4o4o"]
+[ext_resource type="PackedScene" path="res://models/SM_Motel_ToothbrushCup.glb" id="5_gdsc3"]
+[ext_resource type="PackedScene" path="res://models/SM_Motel_TowelStack.glb" id="6_svejp"]
+[ext_resource type="Script" path="res://orbit_camera.gd" id="7_36gju"]
+
+[sub_resource type="PlaneMesh" id="PlaneMesh_tql22"]
+size = Vector2(11.8, 11.8)
+
+[sub_resource type="Environment" id="Environment_jbdfk"]
+background_mode = 1
+background_color = Color(0.08, 0.08, 0.09, 1)
+ambient_light_source = 2
+ambient_light_color = Color(0.55, 0.55, 0.6, 1)
+
+[node name="Demo" type="Node3D" unique_id=1958847088]
+
+[node name="SM_Motel_DisposableRazor" type="Node3D" parent="." unique_id=79545476 instance=ExtResource("1_gxmxl")]
+
+[node name="SM_Motel_ShampooBottle" type="Node3D" parent="." unique_id=151817047 instance=ExtResource("2_n4w22")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.6, 0, 0)
+
+[node name="SM_Motel_SoapBar" type="Node3D" parent="." unique_id=2030612672 instance=ExtResource("3_884kg")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5.2, 0, 0)
+
+[node name="SM_Motel_ToiletPaper" type="Node3D" parent="." unique_id=404000574 instance=ExtResource("4_d4o4o")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 2.6)
+
+[node name="SM_Motel_ToothbrushCup" type="Node3D" parent="." unique_id=492523639 instance=ExtResource("5_gdsc3")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.6, 0, 2.6)
+
+[node name="SM_Motel_TowelStack" type="Node3D" parent="." unique_id=105842057 instance=ExtResource("6_svejp")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5.2, 0, 2.6)
+
+[node name="Floor" type="MeshInstance3D" parent="." unique_id=329765127]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.6, -0.001, 2.6)
+mesh = SubResource("PlaneMesh_tql22")
+
+[node name="Sun" type="DirectionalLight3D" parent="." unique_id=1534497817]
+transform = Transform3D(0.81915206, -0.43938506, 0.36868784, 0, 0.64278764, 0.76604444, -0.57357645, -0.62750685, 0.5265408, 0, 0, 0)
+shadow_enabled = true
+
+[node name="Environment" type="WorldEnvironment" parent="." unique_id=1647831652]
+environment = SubResource("Environment_jbdfk")
+
+[node name="Camera" type="Camera3D" parent="." unique_id=1009242706]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.6, 5.46, 9.62)
+script = ExtResource("7_36gju")
