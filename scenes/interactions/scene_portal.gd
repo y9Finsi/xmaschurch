@@ -9,6 +9,8 @@ var _busy: bool = false
 
 
 func get_prompt() -> String:
+	var story := get_tree().get_first_node_in_group("day2_evening")
+	if story and story.active(): return story.portal_prompt(global_position.y < -20.)
 	return "[E] " + prompt_text
 
 
@@ -16,6 +18,9 @@ func interact(player: Node = null) -> void:
 	var target := get_node_or_null(destination) as Marker3D
 	if not target or _busy or not player or ("is_fading" in player and player.is_fading):
 		return
+	var interior := global_position.y < -20.
+	var story := get_tree().get_first_node_in_group("day2_evening")
+	if story and story.active() and not story.portal_allows(interior): return
 	_busy = true
 	var sound := AudioStreamPlayer3D.new()
 	sound.stream = preload("res://assets/audio/foley_b/door_bath_out.ogg") if global_position.y < -20.0 else preload("res://assets/audio/foley_b/door_bath_in.ogg")
@@ -39,6 +44,7 @@ func interact(player: Node = null) -> void:
 			head.rotation.x = 0.0
 		if player.has_method("reset_physics_interpolation"):
 			player.reset_physics_interpolation()
+		if is_instance_valid(story) and story.active(): story.portal_arrived(interior)
 		_busy = false
 	if player.has_method("sleep_fade"):
 		player.sleep_fade(do_tp)

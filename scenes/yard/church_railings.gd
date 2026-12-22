@@ -31,6 +31,9 @@ var _groups := {}
 var _gates: Array[Node3D] = []
 var _closed := [false, false]
 var _swings := [null, null]
+var _settled := [true, true]
+var _bolt: Node3D
+signal gate_settled(gate_name: StringName, closed: bool)
 
 
 func _ready() -> void:
@@ -48,6 +51,7 @@ func _ready() -> void:
 	_gate("Main",Vector3(0,0,28))
 	_gate("Churchyard",Vector3(-14,0,-30))
 	if not Engine.is_editor_hint():
+		add_to_group("church_railings")
 		_sync_gates(true)
 		GameState.state_changed.connect(_sync_gates)
 	for x in [-GATE_HINGE,GATE_HINGE]:
@@ -119,27 +123,86 @@ func _gate(label: String, at: Vector3) -> void:
 	barrier.position.y = 1.15
 	barrier.disabled = true
 	gate.add_child(barrier)
+	if label == "Churchyard":
+		_build_bolt(gate)
+
+
+func _build_bolt(gate: Node3D) -> void:
+	var iron := preload("res://assets/materials/finish_library/forged_iron.tres")
+	var left := gate.get_child(0) as Node3D
+	var right := gate.get_child(1) as Node3D
+	_bolt = Node3D.new()
+	_bolt.name = "Задвижка"
+	left.add_child(_bolt)
+	_bolt.position = Vector3(.74,1.08,.10)
+	for part: Array in [[_bolt,Vector3(.34,.039,.035),Vector3.ZERO],[_bolt,Vector3(.035,.093,.042),Vector3(-.095,.038,.026)],[left,Vector3(.062,.086,.076),Vector3(.75,1.08,.083)],[right,Vector3(.063,.08,.076),Vector3(-.94,1.08,.083)]]:
+		var view := MeshInstance3D.new()
+		var box := BoxMesh.new()
+		box.size = part[1]
+		box.material = iron
+		view.mesh = box
+		part[0].add_child(view)
+		view.position = part[2]
+
+
+func is_gate_settled(gate_name: StringName, closed: bool) -> bool:
+	if gate_name != &"Main" and gate_name != &"Churchyard":
+		return false
+	var i := int(gate_name == &"Churchyard")
+	return _settled[i] and _closed[i] == closed
+
+
+func _gate_finished(i: int, closed: bool) -> void:
+	_settled[i] = true
+	_gates[i].get_child(2).set_deferred("disabled",not closed)
+	gate_settled.emit(_gates[i].name,closed)
+
+
+func _bolt_sound() -> void:
+	var sound := AudioStreamPlayer3D.new()
+	sound.name = "Щелчок скобы"
+	sound.stream = preload("res://assets/audio/foley_b/latch_iron.ogg")
+	sound.volume_db = -7.5
+	sound.max_distance = 16.
+	_bolt.add_child(sound)
+	sound.finished.connect(sound.queue_free)
+	sound.play()
 
 
 func _sync_gates(instant := false) -> void:
 	for i in 2:
-		var closed := GameState.front_gate_closed() if i == 0 else GameState.day == 0
+		var closed := GameState.front_gate_closed() if i == 0 else (GameState.day == 0 or GameState.churchyard_latched)
 		if not instant and _closed[i] == closed:
 			continue
 		_closed[i] = closed
 		var gate := _gates[i]
-		gate.get_child(2).set_deferred("disabled",not closed)
+		_settled[i] = instant
+		# On opening the physical barrier only releases after the leaves clear. A closing
+		# pair never applies an impulse: the static barrier switches on after the bolt.
+		if instant:
+			gate.get_child(2).set_deferred("disabled",not closed)
 		if _swings[i]:
 			_swings[i].kill()
 		if not instant:
 			_swings[i] = create_tween().set_parallel().set_trans(Tween.TRANS_SINE)
+		var retract := .27 if i == 1 and not closed else 0.0
+		if i == 1:
+			var bolt_x := .955 if closed else .74
+			if instant:
+				_bolt.position.x = bolt_x
+			else:
+				var lag := 1.33 if closed else .0
+				_swings[i].tween_property(_bolt,"position:x",bolt_x,.27).set_delay(lag)
+				_swings[i].tween_callback(_bolt_sound).set_delay(lag+.20)
 		for j in 2:
 			var hinge := gate.get_child(j) as Node3D
 			var angle := 0.0 if closed else -hinge.position.x * 1.68
 			if instant:
 				hinge.rotation.y = angle
 			else:
-				_swings[i].tween_property(hinge,"rotation:y",angle,1.05 + .28*j)
+				_swings[i].tween_property(hinge,"rotation:y",angle,1.05 + .28*j).set_delay(retract)
+		if not instant:
+			_swings[i].chain().tween_callback(_gate_finished.bind(i,closed))
 
 
 func _pier(at: Vector3,width: float,height: float,main := false) -> void:

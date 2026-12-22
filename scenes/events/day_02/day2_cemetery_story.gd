@@ -37,6 +37,8 @@ var _entry: StaticBody3D
 var _shade: Node3D
 var _silhouette_done := false
 var _spoken_scare := false
+var _shadow_elapsed:=0.
+var _shadow_beat:Tween
 var _lit_busy := false
 var _locked := false
 var _search_warned := false
@@ -60,7 +62,19 @@ var _poll := 0.0
 var _beat := 0.0
 var _angel_sound := 1.1
 var _sound_rng := RandomNumberGenerator.new()
-var _night_wash_goal := false
+var _memorial_ring: MeshInstance3D
+var _evening: Node3D
+var _hands: Node3D
+var _air: Node3D
+var _gate_target: StaticBody3D
+var _gate_moving := false
+var _last_world := Vector3.INF
+var _noticed_face := false
+var _chase_age := 0.
+var _fallback_wait := 0.
+var _second_step := false
+var _track_origin := Vector3.ZERO
+var _cut_gust: CPUParticles3D
 var _spawned := false
 var _built := false
 var _previous_stage := -1
@@ -107,28 +121,36 @@ func _sync() -> void:
 	_ring.visible = stage == S.RING
 	_tomb_fixture(stage >= S.LITIA)
 	_set_tree(stage >= S.SEARCH)
-	cemetery.set_day2_breach(stage >= S.SEARCH and GameState.day2_retry % 2 == 1)
+	cemetery.set_day2_breach(stage >= S.SEARCH and GameState.day2_retry % 2 == 0)
+	if is_instance_valid(_memorial_ring): _memorial_ring.visible = GameState.day2_ring_placed or stage >= S.SEARCH
 	if _previous_stage != stage:
 		_previous_stage = stage
 		if stage == S.MORNING:
 			_silhouette_done = false
 			_lit_busy = false
-			_night_wash_goal = false
 		if stage == S.SEARCH:
-			_search_warned = false
+			_search_warned = GameState.day2_retry > 0
+			_noticed_face = GameState.day2_retry>0
+			_spoken_scare = GameState.day2_retry>0
+			_shadow_elapsed=2.0 if _spoken_scare else 0.0
+			if _shadow_beat and _shadow_beat.is_valid(): _shadow_beat.kill()
 			_inside_breach = false
 			_clear_angels()
 		if stage == S.ESCAPED:
 			_scare_shown = false
 			_behind_sound = false
 			_walked = 0.
+			_chase_age = 0.
+			_fallback_wait = 0.
+			_second_step = false
+			_last_world = Vector3.INF
 			_trail.clear()
-		if stage == S.COMPLETE:
+		if stage in [S.YARD_SAFE,S.LATCHED,S.COMPLETE]:
 			_mic.stop()
-			_clear_angels()
-			_night_wash_goal = GameState.needs_wash()
-	if not GameState.needs_wash():
-		_night_wash_goal = false
+			_trail.clear()
+			if stage == S.YARD_SAFE or (stage in [S.LATCHED,S.COMPLETE] and GameState.day2_bath < GameState.Day2Bath.ANSWERED):
+				_evening.ensure_watchers.call_deferred()
+	if is_instance_valid(_gate_target): _gate_target.set_deferred("collision_layer",2 if stage == S.YARD_SAFE else 0)
 	_update_goal()
 
 
@@ -161,12 +183,10 @@ func _update_goal() -> void:
 			goal = " · ".join(remaining)
 		S.MOLEBEN: goal = "Отслужите молебен у аналоя"
 		S.PILGRIMAGE: goal = "Спуститесь по лесной тропе к кладбищу"
-		S.LITIA: goal = "Найдите могилу Самуила Игнатовича Надеждина"
-		S.SEARCH: goal = "Найдите выход через пролом в ограде"
-		S.ESCAPED, S.CHASE: goal = "Вернитесь в храм"
-		S.COMPLETE:
-			if _night_wash_goal:
-				goal = "Отмойтесь в бане за храмом"
+		S.LITIA: goal = "Отслужить заупокойную литию" if GameState.day2_ring_placed else "Найдите могилу Самуила Игнатовича Надеждина"
+		S.SEARCH: goal = "Найти выход с кладбища"
+		S.ESCAPED,S.CHASE: goal = "Добраться до калитки храма"
+		S.YARD_SAFE,S.LATCHED,S.COMPLETE: goal = GameState.day2_evening_goal()
 	_player.set_cemetery_objective(goal if GameState.day2_stage >= S.PILGRIMAGE else "")
 	_player.set_routine_objective(goal if GameState.day2_stage < S.PILGRIMAGE else "")
 
@@ -192,6 +212,7 @@ func _build() -> void:
 	visitor.alpha_cut = SpriteBase3D.ALPHA_CUT_DISCARD
 	visitor.set_script(OLD_WOMAN_RIG)
 	visitor.base_texture = WOMAN
+	visitor.motion_profile = preload("res://scenes/characters/profiles/day1_01_oldwoman.tres")
 	visitor.height = 1.56
 	visitor.face_camera = true
 	visitor.animation = "breathing"
@@ -211,8 +232,8 @@ func _build() -> void:
 	var offered_hand := _put_mesh(_ring,sleeve,Vector3(-.035,-.16,-.04),cloth)
 	offered_hand.rotation_degrees = Vector3(37,0,-21)
 	_grave = _target("Могила Самуила Игнатовича Надеждина", _site(GRAVE_STATION,GRAVE_LATERAL),Vector3(1.05,1.35,.42),
-		func(): return "[E] Отслужить заупокойную литию" if _stage(S.LITIA) and not _lit_busy else "",
-		_begin_litia, 3)
+		func(): return ("[E] Отслужить заупокойную литию" if GameState.day2_ring_placed else "[E] Положить кольцо") if _stage(S.LITIA) and not _lit_busy and not _locked else "",
+		_on_grave, 3)
 	_grave.rotation.y = .79
 	var stone := GRAVE.instantiate() as Node3D
 	_grave.add_child(stone)
@@ -270,11 +291,35 @@ func _build() -> void:
 	_grave_candle.material_override = flame_mat
 	_grave_candle.position = Vector3(.47,.197,.27)
 	_grave.add_child(_grave_candle)
+	_memorial_ring = _ring_mesh()
+	_memorial_ring.name = "Кольцо у свечи"
+	_memorial_ring.position = Vector3(.36,.21,.258)
+	_memorial_ring.rotation.z = -.095
+	_grave.add_child(_memorial_ring)
+	_memorial_ring.hide()
+	_gate_target = _target("Засов калитки",to_local(Vector3(-14.,.73,-29.74)),Vector3(.51,.52,.24),
+		func(): return "[E] Закрыть калитку" if _stage(S.YARD_SAFE) and not _locked and not _gate_moving and _player.global_position.z > -29.6 else "",_close_yard_gate,0)
+	_hands = preload("res://scenes/events/day_02/day2_view_hands.gd").new()
+	_hands.name = "Руки героя"
+	add_child(_hands)
+	_evening = preload("res://scenes/events/day_02/day2_evening.gd").new()
+	_evening.name = "Вторая ночь"
+	_evening.story = self
+	add_child(_evening)
+	_air = preload("res://scenes/events/day_02/day2_night_air.gd").new()
+	_air.name = "Метель на спуске"
+	add_child(_air)
+	var gust_tree:=SPRUCE.instantiate() as Node3D
+	gust_tree.name="Ель на ветру"
+	gust_tree.position=_site(-24.,-2.65)
+	gust_tree.scale=Vector3.ONE*.78
+	add_child(gust_tree)
 	var perch := SPRUCE.instantiate() as Node3D
 	perch.name = "Ель у привала"
 	perch.position = _site(SILHOUETTE_STATION + .45,-3.68)
 	perch.scale = Vector3.ONE * .73
 	add_child(perch)
+	_air.bind_spruce(gust_tree)
 	_build_fallen_tree()
 	_build_shadows()
 	_horror_ui = CanvasLayer.new()
@@ -499,45 +544,22 @@ func _spirit_on_tree(camera: Camera3D) -> void:
 	var branch_axis := (branch_tip-trunk_world).normalized()
 	var branch_side := branch_axis.cross(Vector3.UP).normalized()
 	branch.global_basis = Basis(branch_side,branch_axis,branch_side.cross(branch_axis))
-	# The interior stays black and blank. A narrow moon-coloured rim makes
-	# the horns readable against dark conifer needles without drawing a face.
+	# Keep the artist's real horn/hair/arm silhouette. Its alpha alone is
+	# sampled, so no face or colour leaks out of the branch-side shadow.
 	var tint := ShaderMaterial.new()
-	var shade_shader := Shader.new()
-	shade_shader.code = """
-shader_type spatial;
-render_mode unshaded, depth_prepass_alpha;
-uniform float opacity : hint_range(0.0, 1.0) = 1.0;
-void fragment() {
-	float edge = smoothstep(0.34, 0.92, 1.0 - max(dot(normalize(NORMAL), normalize(VIEW)), 0.0));
-	ALBEDO = mix(vec3(0.004, 0.004, 0.008), vec3(0.072, 0.094, 0.134), edge);
-	ALPHA = opacity;
-}
-"""
-	tint.shader = shade_shader
-	var cloak := PrismMesh.new()
-	cloak.size = Vector3(.64,1.16,.24)
-	var trunk := _put_mesh(_shade,cloak,Vector3(.03,.45,0.),tint)
-	trunk.rotation.z = .24
-	var head := SphereMesh.new()
-	head.radius = .19
-	head.height = .43
-	head.radial_segments = 12
-	_put_mesh(_shade,head,Vector3(-.03,1.06,0.),tint)
-	for side: float in [-1.,1.]:
-		var cone := CylinderMesh.new()
-		cone.top_radius = .008
-		cone.bottom_radius = .067
-		cone.height = .36
-		cone.radial_segments = 7
-		var horn := _put_mesh(_shade,cone,Vector3(.165*side,1.31,0.),tint)
-		horn.rotation.z = -.55*side
-		var leg := _make_box("Folded leg",Vector3(.13,.38,.15),Vector3(.20*side,-.052,.09),tint)
-		leg.rotation_degrees = Vector3(30,0,-14*side)
-		_shade.add_child(leg)
+	tint.shader = preload("res://scenes/events/day_02/day2_tree_spirit.gdshader")
+	tint.set_shader_parameter("portrait",preload("res://assets/characters/demon_girl/reference.png"))
+	var painting := QuadMesh.new()
+	painting.size = Vector2(.755,1.68)
+	painting.subdivide_depth = 26
+	painting.subdivide_width = 4
+	var perched := _put_mesh(_shade,painting,Vector3(.035,.135,.065),tint)
+	perched.name="Силуэт Демонессы на ветви"
+	perched.cast_shadow=GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
 	_shade.look_at(Vector3(camera.global_position.x,_shade.global_position.y,camera.global_position.z), Vector3.UP)
 	_spatial(_shade.global_position,LAUGH,-10.5,.88)
 	# The player is on the real trail; do not fake a cut or change its position.
-	_face(_shade.global_position + Vector3.UP)
+	_face(_shade.global_position + Vector3.UP*.70)
 	await get_tree().create_timer(.49,false).timeout
 	await _say([
 		["Незнакомка","Не спеши. На этой тропе все к кому-нибудь идут."],
@@ -575,8 +597,30 @@ func _face(at: Vector3) -> void:
 	move.tween_property(head,"rotation:x",pitch,.48)
 
 
+func _on_grave() -> void:
+	if GameState.day2_ring_placed:
+		await _begin_litia()
+	elif _stage(S.LITIA) and not _locked:
+		_lock()
+		await _hands.present(get_viewport().get_camera_3d(),.16,true)
+		var drop := _ring_mesh()
+		_actor_root.add_child(drop)
+		var eye := get_viewport().get_camera_3d()
+		drop.global_position = eye.global_transform*Vector3(.13,-.12,-.31)
+		var arc := create_tween().set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_IN_OUT)
+		arc.tween_property(drop,"global_position",_memorial_ring.global_position+Vector3.UP*.08,.31)
+		arc.tween_property(drop,"global_position",_memorial_ring.global_position,.15)
+		await arc.finished
+		drop.queue_free()
+		GameState.day2_ring_placed = true
+		_memorial_ring.show()
+		_spatial(_memorial_ring.global_position,preload("res://assets/audio/foley_b/pendant_impact.ogg"),-16.,1.21,7.)
+		await _hands.lower()
+		_unlock()
+
+
 func _begin_litia() -> void:
-	if not _stage(S.LITIA) or _lit_busy or _locked:
+	if not _stage(S.LITIA) or not GameState.day2_ring_placed or _lit_busy or _locked:
 		return
 	_lit_busy = true
 	_lock()
@@ -592,12 +636,25 @@ func _begin_litia() -> void:
 		_unlock()
 		_lit_busy = false
 		return
-	_spatial(to_global(_site(36,.0)),CRASH,-3.3,.84,55.)
+	_spatial(to_global(_site(36,.0)),preload("res://assets/audio/foley_b/branch_lift.ogg"),-15.,.79,42.)
+	await _say([["ГГ","Вечная память рабу Божию Самуилу."]])
+	if not _stage(S.LITIA):
+		_lit_busy = false
+		_unlock()
+		return
+	# The crown folds out of the treeline on the held breath after the last line.
+	# Do not present a completed log as geometry popping into view.
+	_tree.show()
+	_tree.rotation_degrees.z = -31.
+	var fall:=create_tween().set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_IN)
+	fall.tween_property(_tree,"rotation_degrees:z",-84.,.40)
+	await fall.finished
+	_spatial(to_global(_site(36,.0)),CRASH,-4.3,.84,55.)
 	_set_tree(true)
-	await _say([
-		["ГГ","Вечная память рабу Божию Самуилу."],
-		"Получилось… А ведь раньше я никогда не был батюшкой.",
-	])
+	_cut_gust.restart()
+	_cut_gust.emitting = true
+	await get_tree().create_timer(.53,false).timeout
+	await _say(["Получилось… А ведь раньше я никогда не был батюшкой."])
 	if _stage(S.LITIA):
 		GameState.set_day2_stage(S.SEARCH)
 	_lit_busy = false
@@ -687,6 +744,28 @@ func _build_fallen_tree() -> void:
 	_entry.position = _site(36)
 	add_child(_entry)
 	_attach_box(_entry,Vector3(2.85,2.57,1.12),Vector3(0,1.26,-.055))
+	_cut_gust = CPUParticles3D.new()
+	_cut_gust.name = "Снег после удара"
+	_cut_gust.one_shot = true
+	_cut_gust.emitting = false
+	_cut_gust.explosiveness = .85
+	_cut_gust.amount = 65
+	_cut_gust.lifetime = .9
+	_cut_gust.direction = Vector3.UP
+	_cut_gust.spread = 74.
+	_cut_gust.initial_velocity_min = 1.
+	_cut_gust.initial_velocity_max = 3.9
+	_cut_gust.gravity = Vector3(1.8,-5.,-.3)
+	_cut_gust.emission_shape = CPUParticles3D.EMISSION_SHAPE_BOX
+	_cut_gust.emission_box_extents = Vector3(2.2,.12,.32)
+	var dust := SphereMesh.new()
+	dust.radius = .027
+	dust.height = .033
+	dust.radial_segments = 5
+	dust.rings = 2
+	_cut_gust.mesh = dust
+	_cut_gust.position = _entry.position+Vector3.UP*.45
+	add_child(_cut_gust)
 
 
 func _set_tree(enabled: bool) -> void:
@@ -696,25 +775,45 @@ func _set_tree(enabled: bool) -> void:
 
 
 func _build_shadows() -> void:
-	var shadow_mat := StandardMaterial3D.new()
-	shadow_mat.albedo_color = Color(.016,.018,.026,.39)
-	shadow_mat.transparency = BaseMaterial3D.TRANSPARENCY_ALPHA
-	shadow_mat.shading_mode = BaseMaterial3D.SHADING_MODE_UNSHADED
-	shadow_mat.cull_mode = BaseMaterial3D.CULL_DISABLED
+	var ink := StandardMaterial3D.new()
+	ink.albedo_color = Color(.016,.018,.026,.50)
+	ink.vertex_color_use_as_albedo = true
+	ink.transparency = BaseMaterial3D.TRANSPARENCY_ALPHA
+	ink.shading_mode = BaseMaterial3D.SHADING_MODE_UNSHADED
+	ink.cull_mode = BaseMaterial3D.CULL_DISABLED
+	# A short feather opens at the far end of the cast, rather than a hard
+	# decal cutout. One little real votive nearby motivates light on the snow.
+	var shape:=PackedVector2Array([Vector2(0,-.07),Vector2(-.25,.48),Vector2(-1.5,.87),Vector2(-1.23,1.56),Vector2(-.55,1.3),Vector2(-.24,1.74),Vector2(-.20,2.30),Vector2(.20,2.30),Vector2(.24,1.74),Vector2(.55,1.3),Vector2(1.23,1.56),Vector2(1.5,.87),Vector2(.25,.48)])
+	var outer:=PackedVector2Array()
+	for pt in shape: outer.append(Vector2(pt.x*1.105,(pt.y-.66)*1.10+.66))
+	var surface:=SurfaceTool.new()
+	surface.begin(Mesh.PRIMITIVE_TRIANGLES)
+	for i in Geometry2D.triangulate_polygon(shape):
+		surface.set_color(Color.WHITE)
+		surface.add_vertex(Vector3(shape[i].x,.022,-shape[i].y))
+	for i in shape.size():
+		var j:=(i+1)%shape.size()
+		for corner in [ [shape[i],1.], [outer[i],0.], [outer[j],0.], [shape[i],1.], [outer[j],0.], [shape[j],1.] ]:
+			var v:Vector2=corner[0]
+			surface.set_color(Color(1,1,1,corner[1]))
+			surface.add_vertex(Vector3(v.x,.022,-v.y))
+	var paper:=surface.commit()
 	for angel in cemetery._angels:
-		var surface := SurfaceTool.new()
-		surface.begin(Mesh.PRIMITIVE_TRIANGLES)
-		# Hand-authored wing and head silhouette, flat on the burial ground.
-		var shape := PackedVector2Array([Vector2(0,-.07),Vector2(-.25,.48),Vector2(-1.5,.87),Vector2(-1.23,1.56),Vector2(-.55,1.3),Vector2(-.24,1.74),Vector2(-.20,2.30),Vector2(.20,2.30),Vector2(.24,1.74),Vector2(.55,1.3),Vector2(1.23,1.56),Vector2(1.5,.87),Vector2(.25,.48)])
-		var indices := Geometry2D.triangulate_polygon(shape)
-		for i in indices:
-			surface.add_vertex(Vector3(shape[i].x,.016,-shape[i].y))
-		var shade := _put_mesh(angel,surface.commit(),Vector3.ZERO,shadow_mat)
-		shade.name = "Отдельная тень ангела"
-		shade.top_level = true
-		shade.global_position = angel.global_position
+		var shade:=_put_mesh(angel,paper,Vector3.ZERO,ink)
+		shade.name="Отдельная тень ангела"
+		shade.cast_shadow=GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+		shade.top_level=true
+		shade.global_position=angel.global_position
+		shade.global_rotation.y= -.72 if angel.global_position.x < cemetery.to_global(cemetery._point(49,0)).x else .72
 		shade.hide()
 		_shadow_places.append(shade)
+	var votive:=OmniLight3D.new()
+	votive.name="Свечи у первой каменной фигуры"
+	add_child(votive)
+	votive.global_position=cemetery.to_global(cemetery._point(37.,-2.56))+Vector3(.19,.32,.04)
+	votive.light_color=Color("ffd29f");votive.light_energy=.48;votive.light_specular=.23
+	votive.omni_range=4.2;votive.omni_attenuation=1.15
+	votive.distance_fade_enabled=true;votive.distance_fade_begin=14.;votive.distance_fade_length=5.
 
 
 func _spatial(at: Vector3, sample: AudioStream, volume: float, pitch := 1., distance := 21.) -> void:
@@ -739,6 +838,17 @@ func _physics_process(delta: float) -> void:
 	var local: Vector3 = cemetery.to_local(_player.global_position)
 	var d: float = float(cemetery.GATE) - 30. - local.z
 	var x: float = local.x - float(cemetery._point(d).x)
+	var gap_data: Dictionary = cemetery.day2_breach_info()
+	_air.drive(_player,d,GameState.day2_stage,delta,cemetery.to_global(gap_data.outside))
+	if GameState.day2_stage in [S.YARD_SAFE,S.LATCHED,S.COMPLETE] and _evening._watcher_site < 0 and GameState.day2_bath < GameState.Day2Bath.ANSWERED: _evening.ensure_watchers()
+	if _stage(S.ESCAPED) or _stage(S.CHASE):
+		# A real crossing of the churchyard plane wins a same-frame capture.
+		var at := _player.global_position
+		if _last_world.is_finite() and _last_world.z <= -30. and at.z > -30. and absf(at.x+14.) < 1.36:
+			GameState.set_day2_stage(S.YARD_SAFE)
+			_gate_target.set_deferred("collision_layer",2)
+			return
+		_last_world = at
 	match GameState.day2_stage:
 		S.PILGRIMAGE:
 			if d >= SILHOUETTE_STATION - 4.5 and absf(x) < 2.4:
@@ -753,19 +863,28 @@ func _physics_process(delta: float) -> void:
 
 
 func _search_by_statues(camera: Camera3D, delta: float, d: float, x: float) -> void:
-	var gap: float = cemetery.day2_breach_station()
-	if absf(d-gap)<1.3 and x>16.5 and x<18.0:
-		_inside_breach = true
-	if _inside_breach and absf(d-gap)<1.3 and x>18.29:
+	var desc: Dictionary = cemetery.day2_breach_info()
+	var signed_x := x*float(desc.side)
+	if absf(d-float(desc.station)) < 1.02 and signed_x >16.15 and signed_x <18.: _inside_breach = true
+	elif absf(d-float(desc.station)) >1.39 or signed_x <15.8: _inside_breach = false
+	if _inside_breach and absf(d-float(desc.station)) <1.09 and signed_x >18.30:
 		GameState.set_day2_stage(S.ESCAPED)
-		_trail.append(_player.global_position)
-		_player.show_temp_hint("За оградой тихо. Где-то впереди за деревьями храм…",3.8)
+		_track_origin = _player.global_position
+		_trail.append(_track_origin)
 		return
-	if d > 36.85 and d < 44.3 and absf(x) < 3.4 and not _search_warned:
+	if GameState.day2_old_breach >= 0 and GameState.day2_last_breach_line != GameState.day2_retry:
+		var old: Dictionary = cemetery.day2_breach_info(GameState.day2_old_breach)
+		var spot: Vector3 = cemetery.to_global(old.interior)+Vector3.UP*.8
+		if camera.global_position.distance_to(spot)<3.7 and camera.is_position_in_frustum(spot) and _line_clear(camera.global_position,spot):
+			GameState.day2_last_breach_line = GameState.day2_retry
+			_player.show_temp_hint("Я точно помню, выход был здесь. Куда он делся?",4.8)
+	if d > 36.5 and d < 48.4 and absf(x)<4.3 and not _search_warned:
 		var gate := to_global(_site(36.0))+Vector3.UP*.8
 		if camera.is_position_in_frustum(gate):
 			_search_warned = true
-			_player.show_temp_hint("Та же ель. Под той сейчас моё тело… Нет. Надо найти другой выход.",5.8)
+			_notice_blockade()
+			return
+	if _spoken_scare:_shadow_elapsed+=delta
 	_poll += delta
 	if _poll < .14:
 		return
@@ -779,17 +898,25 @@ func _search_by_statues(camera: Camera3D, delta: float, d: float, x: float) -> v
 		var dist := Vector2(offset.x,offset.z).length()
 		if dist < 15.:
 			shadow.show()
-			# First the ground shadow moves on its own. Statues only turn out of frame.
-			var previous := shadow.rotation.y
-			var original := angel.rotation.y
-			shadow.rotation.y = lerp_angle(previous,atan2(-offset.x,-offset.z),.63)
-			if original == angel.rotation.y and absf(angle_difference(previous,shadow.rotation.y)) > .24:
-				if not _spoken_scare and camera.is_position_in_frustum(shadow.global_position + Vector3.UP*.02):
-					_spoken_scare = true
-					Cues.turn(self)
-					_player.show_temp_hint("Что это было? Не могло же мне показаться…",4.5)
-			if _spoken_scare or dist < 5.4:
+			var cast_tip:=shadow.to_global(Vector3(.08,.03,-1.62))
+			if not _spoken_scare and camera.is_position_in_frustum(cast_tip) and _line_clear(eye,cast_tip+Vector3.UP*.11):
+				# Do not rotate the mesh in this beat. Let the player actually see
+				# the penumbra move first; the recognisable stone remains still.
+				_spoken_scare=true
+				_shadow_elapsed=0.
+				var angle:=angle_difference(shadow.rotation.y,atan2(-offset.x,-offset.z))
+				if absf(angle)<.46:angle=.46 if angle>=0. else -.46
+				_shadow_beat=shadow.create_tween().set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_IN_OUT)
+				_shadow_beat.tween_property(shadow,"rotation:y",shadow.rotation.y+clampf(angle,-.91,.91),.57)
+				_shadow_beat.parallel().tween_callback(_evening._mark.bind("тень_до_поворота")).set_delay(.34)
+				_spatial(angel.global_position,STONE_STEP,-15.,.75)
+				_player.show_temp_hint("Что это было? Не могло же мне показаться…",4.5)
+			if not angel.hidden_from(planes,angel.global_position):angel.seen=true
+			if _spoken_scare and _shadow_elapsed>.78:
 				angel.watch(planes,eye)
+				if not _noticed_face and angel.pose != 0 and camera.is_position_in_frustum(angel.global_position+Vector3.UP*1.7) and _line_clear(eye,angel.global_position+Vector3.UP*2.5):
+					_noticed_face = true
+					_player.show_temp_hint("Что за чертовщина тут творится? Где этот чёртов выход?!",5.2)
 		else:
 			shadow.hide()
 
@@ -806,27 +933,33 @@ func _walk_forest(camera: Camera3D, delta: float) -> void:
 			for actor in _angels:
 				actor.route_index = maxi(0,int(actor.route_index) - 1)
 	if _stage(S.ESCAPED):
-		if not _scare_shown and _walked >= REVEAL_WALK:
+		if not _scare_shown and _walked >= REVEAL_WALK and now.distance_to(_track_origin)>3.6:
 			var facing := -camera.global_transform.basis.z
 			facing.y = 0.
 			var reveal_spot := now+facing.normalized()*2.6
 			reveal_spot.y = _ground_height(reveal_spot,now.y)
-			if camera.is_position_in_frustum(reveal_spot+Vector3.UP*1.0):
+			if camera.is_position_in_frustum(reveal_spot+Vector3.UP*1.0) and _line_clear(camera.global_position,reveal_spot+Vector3.UP) and _line_clear(now+Vector3.UP*.62,reveal_spot+Vector3.UP*.62):
 				_scare_shown = true
 				_flash(reveal_spot)
 		if not _behind_sound and _scare_shown and _walked > REVEAL_WALK + 4.5 and _trail.size() > 8:
 			_behind_sound = true
 			_reveal_point = _trail[maxi(0,_trail.size()-9)]
 			_spatial(_reveal_point,STONE_STEP,-7.8,.79)
+		if _behind_sound:
+			_fallback_wait += delta
+			if not _second_step and _fallback_wait > 1.8:
+				_second_step = true
+				_spatial(_reveal_point,STONE_STEP,-16.,.72)
 		if _behind_sound and camera.is_position_in_frustum(_reveal_point+Vector3.UP) and _line_clear(camera.global_position,_reveal_point+Vector3.UP):
 			_spawn_pursuers(camera,true)
-		elif _behind_sound and now.distance_to(_reveal_point) > 12.:
+		elif _behind_sound and (now.distance_to(_reveal_point) > 12. or _fallback_wait > 4.8):
 			# A player who refuses to turn can still run; the statues are first
 			# shown on their first look, and now have room to follow without spawning on them.
 			_spawn_pursuers(camera,false)
 		return
 	if not _stage(S.CHASE):
 		return
+	_chase_age += delta
 	_beat -= delta
 	if _beat <= 0.:
 		var danger := clampf(1.-_nearest_distance()/9.,0.,1.)
@@ -841,7 +974,7 @@ func _walk_forest(camera: Camera3D, delta: float) -> void:
 		var flat := node.global_position
 		flat.y = now.y
 		var gap := flat.distance_to(now)
-		if gap < 1.03 and not _can_see(camera, node.global_position):
+		if gap < 1.03 and _chase_age > 2.3 and _line_clear(now+Vector3.UP*.74,node.global_position+Vector3.UP*.74) and not _can_see(camera, node.global_position):
 			_caught()
 			return
 		if _can_see(camera,node.global_position):
@@ -880,12 +1013,16 @@ func _spawn_pursuers(camera: Camera3D, seen: bool) -> void:
 	if side.is_zero_approx():
 		side = camera.global_transform.basis.x.normalized()
 	for i in [-1,0,1]:
-		var origin := _reveal_point+side*.83*float(i)
+		var lag := [4,0,8][i+1] as int
+		var marker := maxi(0,index-lag)
+		var mid: Vector3 = _trail[marker]
+		var origin := mid+side*.64*float(i)
+		if not _line_clear(mid+Vector3.UP*.89,origin+Vector3.UP*.89): origin = mid
 		origin.y = _ground_height(origin,_reveal_point.y)
 		var node := _pursuer(origin,.53 if i else .63)
 		var face: Vector3 = _player.global_position-origin
 		node.rotation.y = atan2(face.x,face.z)
-		_angels.append({"node":node,"route_index":maxi(0,index-absi(i)*2),"advance":1.88 if i==0 else 1.67 + .04*float(i),"seen":seen,"flank":float(i)})
+		_angels.append({"node":node,"route_index":marker,"advance":1.88 if i==0 else 1.67 + .04*float(i),"seen":seen,"flank":float(i)})
 	GameState.set_day2_stage(S.CHASE)
 	if seen:
 		Cues.scare(_actor_root,.89)
@@ -977,9 +1114,11 @@ func _caught() -> void:
 	_lock()
 	var had_mic := bool(_mic.consent)
 	_mic.stop()
-	Cues.scare(_actor_root,.68)
+	var ear := _player.get_node("Head") as Node3D
+	_spatial(ear.global_position+ear.global_basis.x*.25,STONE_STEP,-5.5,.61,4.)
 	await _fade(1.,.21)
 	if _stage(S.CHASE):
+		GameState.day2_old_breach = int(cemetery.day2_breach_info().id)
 		GameState.day2_retry += 1
 		GameState.set_day2_stage(S.SEARCH)
 		_player.velocity = Vector3.ZERO
@@ -994,7 +1133,8 @@ func _caught() -> void:
 	_recovering = false
 	_unlock()
 	if _stage(S.SEARCH):
-		_player.show_temp_hint("Снова здесь… И пролом теперь в другом месте.",5.0)
+		var thoughts := ["Почему я снова тут?","Господи, знал бы — взял бы крест у алтаря","Да когда этот кошмар закончится?"]
+		_player.show_temp_hint(thoughts[clampi(GameState.day2_retry-1,0,2)],5.0)
 		if had_mic:
 			_mic.consent = true
 			_mic.begin()
@@ -1021,9 +1161,35 @@ func _clear_angels() -> void:
 		projection.hide()
 
 
-func arrived_at_church(body: Node3D) -> void:
-	if body != _player or not (_stage(S.ESCAPED) or _stage(S.CHASE)):
+func _notice_blockade() -> void:
+	_lock()
+	await _say(["Ну и ветер… Такую ель завалил"])
+	await get_tree().create_timer(.26,false).timeout
+	await _say(["Здесь не пройти. Придётся искать другой выход"])
+	_unlock()
+
+
+func _close_yard_gate() -> void:
+	if not _stage(S.YARD_SAFE) or _gate_moving or _player.global_position.z < -29.60: return
+	_gate_moving = true
+	var rail := get_tree().get_first_node_in_group("church_railings")
+	if not is_instance_valid(rail):
+		_gate_moving = false
 		return
-	GameState.set_day2_stage(S.COMPLETE)
-	GameState.notify_confessions_finished()
-	_player.show_temp_hint("Я в храме. Они остались снаружи.",4.4)
+	GameState.set_churchyard_latched(true)
+	while is_instance_valid(rail) and _stage(S.YARD_SAFE) and not rail.is_gate_settled(&"Churchyard",true):
+		await get_tree().process_frame
+	_gate_moving = false
+	if _stage(S.YARD_SAFE):
+		GameState.set_day2_stage(S.LATCHED)
+		_gate_target.set_deferred("collision_layer",0)
+		_player.lock_interact_until_released()
+
+
+func arrived_at_church(body: Node3D) -> void:
+	if body != _player: return
+	if _stage(S.YARD_SAFE):
+		_player.show_temp_hint("Калитка осталась открытой. Надо вернуться к засову.",3.5)
+	elif _stage(S.LATCHED) or (_stage(S.COMPLETE) and GameState.day2_bath==GameState.Day2Bath.NONE):
+		GameState.set_day2_stage(S.COMPLETE)
+		_evening.inspect_hands()

@@ -1,5 +1,6 @@
 [gd_scene format=3 uid="uid://ba7wba3wci51x"]
 
+[ext_resource type="Resource" path="res://scenes/characters/profiles/winter.tres" id="live_winter"]
 [ext_resource type="Script" path="res://scenes/dreams/dream_1_flow.gd" id="1_base"]
 [ext_resource type="Script" path="res://scenes/dreams/dream_1/outdoor_lullaby.gd" id="outdoor_lullaby"]
 [ext_resource type="PackedScene" path="res://scenes/props/spruce_a.tscn" id="2_spruce_a"]
@@ -250,6 +251,7 @@ omni_range = 14.0
 
 [node name="AngelSprite" type="Sprite3D" parent="." unique_id=1979463093]
 script = ExtResource("chsp_script")
+motion_profile = ExtResource("live_winter")
 transform = Transform3D(0.9252741, -0.006335228, 0.37924644, 0.31077474, 0.5858913, -0.7484322, -0.21745564, 0.81036496, 0.54407877, -0.5696892, 0.6372875, -11.633252)
 material_override = SubResource("Mat_angel_glow")
 modulate = Color(1, 0.97, 0.88, 1)

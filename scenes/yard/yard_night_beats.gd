@@ -10,11 +10,11 @@ const FAR_WOLF := preload("res://assets/audio/foley_b/forest_wolf.ogg")
 const WINDOW_KNOCK := preload("res://assets/audio/foley_b/knock_bath_01.ogg")
 const LAUGH := preload("res://assets/audio/sfx/it_laughs_at_you.wav")
 const CURTAIN_SOUND := preload("res://assets/audio/foley_b/cloth_layers.ogg")
-const STEAM := preload("res://scenes/events/day_01/art/day1_steam.gdshader")
+const WINDOW_BUST := preload("res://scenes/yard/window_bust/bedroom_demoness.tscn")
 const WINDOW_PANE := Vector3(12.0, 1.75, -8.91)
 const YARD_WOMAN := Vector3(27.0, .79, -18.9)
 const TRACKS_AT_FENCE := Vector3(23.15, -.2, -18.92)
-const CURTAIN_POS := Vector3(12.0, 1.71, -8.54)
+const CURTAIN_POS := Vector3(12.0, 1.71, -8.79)
 const ThoughtUI := preload("res://scenes/ui/tape_ui.gd")
 
 class MittenInspect extends StaticBody3D:
@@ -32,27 +32,35 @@ class CurtainInteract extends StaticBody3D:
 	func get_prompt() -> String:
 		return director.curtain_prompt()
 	func interact() -> void:
-		if not get_prompt().is_empty():
-			director.close_day1_curtains()
+		director.interact_with_curtains()
 
 @onready var player := $"%Игрок" as CharacterBody3D
-@onready var head := player.get_node("Head") as Node3D
 @onready var window: Marker3D = $"../Точки/У окна"
+@onready var _glass: MeshInstance3D = $"../Храм/Здание/Structure/EastWing/NorthGlass"
 @onready var bath := $"../Двор/Сруб" as Node3D
 @onready var figure: Sprite3D = $PorchFigure
 @onready var portal: Node3D = bath.get_node("Крыльцо/Вход в баню")
 @onready var mitten: Node3D = MITTEN.instantiate()
 
 var _knock_delay := 0.0
-var _window_running := false
-var _night_overlay: CanvasLayer
+enum WindowBeat { WAITING, WATCHING, EMPTY_GLASS, FACE, DONE }
+var _window_beat := WindowBeat.WAITING
+var _window_glimpse := 0.0
+var _near_window_time := 0.0
+var _empty_window_time := 0.0
+var _close_seen_for := 0.0
+var _close_beat_age := 0.0
+var _heard_knock := false
+var _face_laughed := false
 var _close_face: Node3D
+var _window_impressions: Node3D
 var _curtain_action: CurtainInteract
 var _curtains: Node3D
 var _panels: Array[MeshInstance3D] = []
 var _beam: Light3D
 var _beam_energy := 0.0
 var _closing := false
+var _curtain_tween: Tween
 var _entrance: Node3D
 var _last_day1_night := false
 var _day_tracks: Node3D
@@ -230,133 +238,152 @@ func _bedroom(feet: Vector3) -> bool:
 
 
 func _observe_window(feet: Vector3, delta: float) -> void:
-	if not GameState.day1_routine.get("night_door_checked", false) or GameState.day1_routine.get("night_window_seen", false) or _window_running:
+	if not GameState.day1_routine.get("night_door_checked", false) or GameState.day1_routine.get("night_window_seen", false):
 		return
-	var in_room: bool = _bedroom(feet) and not player.is_fading and player.can_move
-	figure.global_position = _porch_position
-	figure.visible = in_room
-	$PassingLight.visible = in_room
-	$PassingLight.light_energy = 1.4
+	var in_room: bool = _bedroom(feet) and not player.is_fading and player.can_move and not player.is_world_hud_masked()
 	if not in_room:
-		_knock_delay = 0.0
+		if _window_beat == WindowBeat.FACE:
+			_finish_window_check()
+		else:
+			_reset_window_visit()
 		return
-	_knock_delay -= delta
-	if _knock_delay <= 0.0:
-		_knock_delay = 6.4
-		_sound(WINDOW_PANE, WINDOW_KNOCK, 1.09, -7.0, 14.0, 3.3)
-		_sync_night_objective()
-	var at_window := Vector2(feet.x - window.global_position.x, feet.z - window.global_position.z).length() <= 1.30
+	var range_xz := Vector2(feet.x - window.global_position.x, feet.z - window.global_position.z).length()
+	var at_window := range_xz <= 1.40
 	var camera := get_viewport().get_camera_3d()
-	if camera and camera.is_position_in_frustum(_porch_position) and _window_ray_clear():
-		GameState.day1_routine["woman_bedroom_distant_seen"] = true
-	if at_window:
-		_play_window()
+	var glass_in_view := _window_visible(camera, _glass.to_global(Vector3(0, 0, -.05)), .56)
+	if _window_beat == WindowBeat.WAITING:
+		_sound(WINDOW_PANE, WINDOW_KNOCK, 1.09, -7.0, 14.0, 3.3)
+		_heard_knock = true
+		_qa_mark("bedroom-first-knock")
+		_window_beat = WindowBeat.WATCHING
+		_knock_delay = 6.4
+		_sync_night_objective()
+		_refresh_curtains()
+		return
+	if _window_beat == WindowBeat.WATCHING:
+		figure.global_position = _porch_position
+		figure.show()
+		$PassingLight.show()
+		$PassingLight.light_energy = 1.4
+		_knock_delay -= delta
+		if _knock_delay <= 0.0:
+			_knock_delay = 6.4
+			_sound(WINDOW_PANE, WINDOW_KNOCK, 1.09, -7.0, 14.0, 3.3)
+		var far_face := _porch_position + Vector3.UP * .28
+		if _window_visible(camera, far_face, .56) or _window_visible(camera, _porch_position, .56):
+			_window_glimpse += delta
+		else:
+			_window_glimpse = 0.0
+		if _window_glimpse >= .52:
+			if not GameState.day1_routine.get("woman_bedroom_distant_seen", false):
+				_qa_mark("bedroom-porch-seen")
+			GameState.day1_routine["woman_bedroom_distant_seen"] = true
+		if at_window and glass_in_view and GameState.day1_routine.get("woman_bedroom_distant_seen", false):
+			_qa_mark("bedroom-empty-glass")
+			_window_beat = WindowBeat.EMPTY_GLASS
+			_empty_window_time = 0.0
+			figure.hide()
+			$PassingLight.hide()
+		elif at_window:
+			_near_window_time += delta
+			if _near_window_time >= 7.2:
+				# A player checking the frame from the side still progresses.
+				# Never play the close face or its laugh as a timeout reward.
+				_finish_window_check()
+			elif _near_window_time >= 2.8 and _near_window_time - delta < 2.8:
+				_refresh_curtains()
+		else:
+			_near_window_time = 0.0
+		return
+	if _window_beat == WindowBeat.EMPTY_GLASS:
+		if at_window and glass_in_view:
+			_empty_window_time += delta
+			if _empty_window_time >= .72:
+				_begin_window_face()
+		else:
+			_empty_window_time = 0.0
+			if at_window:
+				_near_window_time += delta
+				if _near_window_time >= 7.2:
+					_finish_window_check()
+				elif _near_window_time >= 2.8 and _near_window_time - delta < 2.8:
+					_refresh_curtains()
+		return
+	if _window_beat == WindowBeat.FACE:
+		_close_beat_age += delta
+		_close_face.play_at(_close_beat_age)
+		# Intention is not observation. Require a visible eye in the live
+		# portrait, through the clear opening, after it actually leans in.
+		var eyes_in_view := _close_beat_age >= .12 and (_window_visible(camera, _close_face.left_eye.global_position, .62)
+			or _window_visible(camera, _close_face.right_eye.global_position, .62))
+		if at_window and eyes_in_view:
+			_close_seen_for += delta
+			if _close_seen_for >= .22:
+				GameState.day1_routine["woman_bedroom_seen"] = true
+			if _close_seen_for >= .60 and not _face_laughed:
+				_face_laughed = true
+				_sound(WINDOW_PANE, LAUGH, 1.04, -11.0, 13.0, 3.2)
+		else:
+			_close_seen_for = 0.0
+		if _close_beat_age >= 2.35:
+			_finish_window_check()
 
 
-func _play_window() -> void:
-	_window_running = true
+func _window_visible(camera: Camera3D, point: Vector3, minimum_dot: float) -> bool:
+	if _curtains.visible or not camera or not camera.is_position_in_frustum(point):
+		return false
+	var direction := camera.global_position.direction_to(point)
+	if -camera.global_basis.z.dot(direction) < minimum_dot:
+		return false
+	# The segment must cross this exact glazing in the gap between the
+	# jambs and the gathered linen, never merely be aimed at the right XYZ.
+	var origin := _glass.to_local(camera.global_position)
+	var end := _glass.to_local(point)
+	if origin.z <= .0125 or end.z >= -.0125:
+		return false
+	var through := origin.lerp(end, origin.z / (origin.z - end.z))
+	if absf(through.x) > .91 or absf(through.y) > .77:
+		return false
+	var query := PhysicsRayQueryParameters3D.create(camera.global_position, point, 1, [player.get_rid()])
+	return get_world_3d().direct_space_state.intersect_ray(query).is_empty()
+
+
+func _reset_window_visit() -> void:
+	if _window_beat == WindowBeat.WAITING or _window_beat == WindowBeat.DONE:
+		return
+	_window_beat = WindowBeat.WAITING
+	_window_glimpse = 0.0
+	_near_window_time = 0.0
+	_heard_knock = false
 	figure.hide()
 	$PassingLight.hide()
-	var old_move: bool = player.can_move
-	var old_look: bool = player._look_enabled
-	var old_hidden: bool = player._interaction_hidden
-	player.can_move = false
-	player.set_look_enabled(false)
-	player.set_interaction_hidden(true)
-	player.velocity = Vector3.ZERO
-	_night_overlay = CanvasLayer.new()
-	_night_overlay.layer = 19
-	add_child(_night_overlay)
-	var blackout := ColorRect.new()
-	blackout.color = Color.BLACK
-	blackout.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	_night_overlay.add_child(blackout)
-	blackout.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
-	var point := WINDOW_PANE - head.global_position
-	var yaw := atan2(-point.x, -point.z)
-	var pitch := atan2(point.y, Vector2(point.x, point.z).length())
-	var nudge := create_tween().set_parallel(true).set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_IN_OUT)
-	var initial := player.rotation.y
-	nudge.tween_method(func(t: float) -> void: player.rotation.y = lerp_angle(initial, yaw, t), 0.0, 1.0, .30)
-	nudge.tween_property(head, "rotation:x", pitch, .30)
-	await nudge.finished
-	if _day1_night() and is_instance_valid(blackout):
-		_build_close_face()
-		blackout.hide()
-		GameState.day1_routine["woman_bedroom_seen"] = true
-		var tilt := create_tween().set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_IN_OUT)
-		tilt.tween_property(_close_face, "rotation:z", -.23, .58)
-		await tilt.finished
-		if _day1_night():
-			_sound(WINDOW_PANE, LAUGH, 1.04, -9.0, 13.0, 3.2)
-		await get_tree().create_timer(.82, false).timeout
-	if is_instance_valid(_close_face):
-		_close_face.queue_free()
-	if is_instance_valid(_night_overlay):
-		_night_overlay.queue_free()
-	_close_face = null
-	_night_overlay = null
-	_window_running = false
-	player.can_move = old_move
-	player.set_look_enabled(old_look)
-	player.set_interaction_hidden(old_hidden)
-	player.lock_interact_until_released()
-	if _day1_night():
-		GameState.day1_routine["night_window_seen"] = true
-		_refresh_curtains()
-		_sync_night_objective()
+	_refresh_curtains()
 
 
-func _build_close_face() -> void:
-	_close_face = Node3D.new()
-	_close_face.name = "FaceAtBedroomGlass"
+func _begin_window_face() -> void:
+	_window_beat = WindowBeat.FACE
+	_face_laughed = false
+	_close_beat_age = 0.0
+	_close_seen_for = 0.0
+	_qa_mark("bedroom-close-face")
+	_close_face = WINDOW_BUST.instantiate()
 	add_child(_close_face)
-	# Slightly in front of the transparent pane to avoid sorting the sprite out.
-	_close_face.global_position = WINDOW_PANE + Vector3(0.0, .035, .022)
-	var face := Sprite3D.new()
-	face.texture = figure.texture
-	face.region_enabled = true
-	face.region_rect = Rect2(10, 9, 44, 33)
-	face.pixel_size = .013
-	face.texture_filter = BaseMaterial3D.TEXTURE_FILTER_NEAREST
-	face.alpha_cut = SpriteBase3D.ALPHA_CUT_DISCARD
-	face.modulate = Color(.58, .65, .75)
-	_close_face.add_child(face)
-	var mouth := ImmediateMesh.new()
-	var tooth := StandardMaterial3D.new()
-	tooth.shading_mode = BaseMaterial3D.SHADING_MODE_UNSHADED
-	tooth.albedo_color = Color(.45,.45,.43)
-	mouth.surface_begin(Mesh.PRIMITIVE_TRIANGLE_STRIP, tooth)
-	for i in 9:
-		var t := float(i) / 8.0
-		var x := lerpf(-.105, .085, t)
-		var sag := sin(PI * t)
-		mouth.surface_add_vertex(Vector3(x, -.048 - .038 * sag, .014))
-		mouth.surface_add_vertex(Vector3(x, -.048 - .014 * sag, .014))
-	mouth.surface_end()
-	var teeth := MeshInstance3D.new()
-	teeth.mesh = mouth
-	_close_face.add_child(teeth)
-	var plume := QuadMesh.new()
-	plume.size = Vector2(.32, .38)
-	var vapor := ShaderMaterial.new()
-	vapor.shader = STEAM
-	vapor.set_shader_parameter("wisp_strength", .37)
-	vapor.set_shader_parameter("steam_tint", Color(.83,.89,.95))
-	var breath := MeshInstance3D.new()
-	breath.mesh = plume
-	breath.material_override = vapor
-	breath.position = Vector3(.012,-.12,.045)
-	_close_face.add_child(breath)
+	_close_face.global_transform = _glass.global_transform
+	_refresh_curtains()
 
 
-func _window_ray_clear() -> bool:
-	var origin := head.global_position
-	var target := figure.global_position
-	var query := PhysicsRayQueryParameters3D.create(origin, target, 1, [player.get_rid()])
-	var hit := get_world_3d().direct_space_state.intersect_ray(query)
-	# Glazing is not an opaque wall here; its existing visual is kept.
-	return hit.is_empty() or str(hit.collider.name) in ["Glazing", "NorthWindowGuard"]
+func _finish_window_check() -> void:
+	_qa_mark("bedroom-window-resolved")
+	_window_beat = WindowBeat.DONE
+	figure.hide()
+	$PassingLight.hide()
+	if is_instance_valid(_close_face):
+		_window_impressions = _close_face
+		_window_impressions.leave_impressions()
+	_close_face = null
+	GameState.day1_routine["night_window_seen"] = true
+	_refresh_curtains()
+	_sync_night_objective()
 
 
 func _make_curtains() -> void:
@@ -393,32 +420,54 @@ func _make_curtains() -> void:
 	_curtain_action = CurtainInteract.new()
 	_curtain_action.name = "DrawBedroomCurtains"
 	_curtain_action.director = self
-	_curtain_action.collision_layer = 0
+	# A fixed layer-2 target behind the closest reachable head position.
+	# Prompt availability is authoritative; never defer a collision layer
+	# flip and leave a restore or first E racing the physics broadphase.
+	_curtain_action.collision_layer = 2
 	_curtain_action.collision_mask = 0
 	add_child(_curtain_action)
 	_curtain_action.global_position = CURTAIN_POS
 	var shape := CollisionShape3D.new()
 	var box := BoxShape3D.new()
-	box.size = Vector3(2.02, 1.35, .18)
+	box.size = Vector3(2.02, 1.48, .105)
 	shape.shape = box
 	_curtain_action.add_child(shape)
 
 
 func curtain_prompt() -> String:
-	if _day1_night() and GameState.day1_routine.get("night_window_seen", false) and not GameState.day1_routine.get("night_curtains_closed", false) and not _closing:
+	if not _day1_night() or _closing:
+		return ""
+	if GameState.day1_routine.get("night_window_seen", false) and not GameState.day1_routine.get("night_curtains_closed", false):
 		return "[E] Задёрнуть шторы"
+	if _heard_knock and _near_window_time >= 2.8 and _window_beat in [WindowBeat.WATCHING, WindowBeat.EMPTY_GLASS]:
+		return "[E] Проверить окно"
 	return ""
 
 
-func close_day1_curtains() -> void:
-	if curtain_prompt().is_empty():
+func interact_with_curtains() -> void:
+	var prompt := curtain_prompt()
+	if prompt == "[E] Проверить окно":
+		_finish_window_check()
+		player.lock_interact_until_released()
 		return
+	if prompt == "[E] Задёрнуть шторы":
+		close_day1_curtains()
+
+
+func close_day1_curtains() -> void:
+	if curtain_prompt() != "[E] Задёрнуть шторы":
+		return
+	_qa_mark("bedroom-curtains")
 	_closing = true
 	_refresh_curtains()
 	_sound(CURTAIN_POS, CURTAIN_SOUND, 1.05, -9.0, 8.0, 2.3)
-	var tween := create_tween().set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_IN_OUT)
-	tween.tween_method(_set_curtain_progress, 0.0, 1.0, .92)
-	await tween.finished
+	_curtain_tween = create_tween().set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_IN_OUT)
+	_curtain_tween.tween_method(_set_curtain_progress, 0.0, 1.0, .92)
+	_curtain_tween.tween_callback(_finish_closing_curtains)
+
+
+func _finish_closing_curtains() -> void:
+	_curtain_tween = null
 	_closing = false
 	if _day1_night():
 		GameState.day1_routine["night_curtains_closed"] = true
@@ -437,10 +486,24 @@ func _set_curtain_progress(t: float) -> void:
 
 func _refresh_curtains() -> void:
 	_curtains.visible = _day1_night() and (_closing or GameState.day1_routine.get("night_curtains_closed", false))
-	_curtain_action.set_deferred("collision_layer", 0 if curtain_prompt().is_empty() else 2)
 
 
 func _cleanup_night() -> void:
+	if is_instance_valid(_window_impressions):
+		_window_impressions.queue_free()
+	_window_impressions = null
+	if _curtain_tween:
+		_curtain_tween.kill()
+		_curtain_tween = null
+	_closing = false
+	_set_curtain_progress(0.0)
+	if is_instance_valid(_close_face):
+		_close_face.queue_free()
+	_close_face = null
+	_window_beat = WindowBeat.WAITING
+	_window_glimpse = 0.0
+	_near_window_time = 0.0
+	_heard_knock = false
 	if _entrance and _entrance.story_open_requested == day1_door_checked:
 		_entrance.story_open_requested = Callable()
 		_entrance.story_interact_prompt = ""
@@ -472,18 +535,19 @@ func _update_day_stranger(feet: Vector3, delta: float) -> void:
 	figure.global_position = YARD_WOMAN
 	figure.visible = range_to_prints < 15.0 and not GameState.day1_routine.get("yard_woman_departed", false)
 	if not figure.visible:
+		_yard_figure_view = 0.0
 		return
 	var camera := get_viewport().get_camera_3d()
-	if camera and camera.is_position_in_frustum(YARD_WOMAN) and not player.is_fading:
-		var exclude: Array[RID] = [player.get_rid()]
-		var fence := get_node_or_null("../Двор/Ограда/Colliders") as StaticBody3D
-		if fence:
-			exclude.append(fence.get_rid())
-		var view := PhysicsRayQueryParameters3D.create(camera.global_position, YARD_WOMAN, 1, exclude)
-		if get_world_3d().direct_space_state.intersect_ray(view).is_empty():
-			_yard_figure_view += delta
-			if _yard_figure_view >= .24:
-				GameState.day1_routine["woman_yard_seen"] = true
+	var target := YARD_WOMAN + Vector3.UP * .37
+	var sight := preload("res://scenes/events/day_01/day1_stranger.gd")
+	var fence := get_node_or_null("../Двор/Ограда/Colliders") as StaticBody3D
+	if player.can_move and not player.is_fading and sight.gazing(camera, target, .88) \
+			and sight.visible_from(get_world_3d(), camera.global_position, target, player.get_rid(), fence):
+		_yard_figure_view += delta
+		if _yard_figure_view >= .30:
+			GameState.day1_routine["woman_yard_seen"] = true
+	else:
+		_yard_figure_view = 0.0
 	# Once approached, she slips off the lane rather than disappearing in
 	# response to the player passing the yard without looking.
 	if range_to_prints < 2.65 and GameState.day1_routine.get("woman_yard_seen", false):
@@ -554,7 +618,7 @@ func play_cross_cue() -> void:
 func _inspect_mitten(actor: Node) -> void:
 	if not mitten.visible or not is_instance_valid(actor) or not actor.has_method("show_temp_hint"):
 		return
-	actor.show_temp_hint("Та самая варежка. Она ждала, что он вернётся к ёлке." if not _mitten_seen else "Варежка всё ещё холодная.", 3.5)
+	actor.show_temp_hint("Варежка того мальчишки… Так и не забрал." if not _mitten_seen else "Варежка всё ещё холодная.", 3.5)
 	_mitten_seen = true
 
 
@@ -644,3 +708,8 @@ func _add_print(mesh: Mesh, pos: Vector2, direction: Vector2, left: bool, parent
 		mark.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
 		(parent if parent else $BareTracks).add_child(mark)
 		mark.global_transform = Transform3D(Basis(Vector3.UP, atan2(direction.x, direction.y)) * Basis.from_scale(part[0]), hit.position + part[1] + Vector3.UP * 0.008)
+
+
+func _qa_mark(label: String) -> void:
+	if OS.get_environment("XMAS_QA_CAPTURE") == "1":
+		print("QA_MARK ", Engine.get_process_frames(), " ", label)

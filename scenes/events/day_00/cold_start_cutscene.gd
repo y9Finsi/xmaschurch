@@ -7,6 +7,7 @@ const ChapterTitle := preload("res://scenes/ui/chapter_title.gd")
 ## Непрерывный проход от сугроба до притвора. Управление возвращается после титра.
 enum Stage { IDLE, PLAYING, TITLE, DONE }
 
+const StepMix := preload("res://scripts/player_step_mix.gd")
 const STEP_SNOW := "res://assets/audio/foley_b/step_snow_01.ogg"
 const CLOTH := "res://assets/audio/foley_b/cloth_layers.ogg"
 const DOOR_CREAK := "res://assets/audio/foley_b/door_intro.ogg"
@@ -182,7 +183,7 @@ func _play_timeline() -> void:
 	_play_sfx(CLOTH, .72, -15)
 	_tween_cam(2.0, Vector3(.16, .74, 32.9), -12, -46, 4, 72)
 	await _wait_plain(2.2)
-	_play_sfx(STEP_SNOW, .89, -15)
+	_play_sfx(STEP_SNOW, .89, -15.0 + StepMix.SCRIPTED_TRIM_DB + StepMix.SNOW_TRIM_DB)
 	_tween_cam(1.8, STAND_POS, 1, 0, 0, 70)
 	await _wait_plain(1.8)
 	_dip_wind()
@@ -323,7 +324,7 @@ func _process(delta: float) -> void:
 			var step := floori(_walk_time / .42)
 			_walk_time += delta
 			if floori(_walk_time / .42) != step:
-				_play_sfx("res://assets/audio/foley_b/step_snow_0%d.ogg" % (1 + step % 4), randf_range(.86, .98), -18)
+				_play_sfx("res://assets/audio/foley_b/step_snow_0%d.ogg" % (1 + step % 4), randf_range(.86, .98), -18.0 + StepMix.SCRIPTED_TRIM_DB + StepMix.SNOW_TRIM_DB)
 		_apply_camera()
 
 

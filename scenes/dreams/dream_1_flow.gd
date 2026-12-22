@@ -691,7 +691,18 @@ func finish_dream() -> void:
 		if _church_requested:
 			await get_tree().process_frame
 	var style := SceneHandoff.DREAM_DAWN if stylized_dawn else SceneHandoff.MORNING
-	await _return_to_church(style, true, _church_warm_cache)
+	var origin_day := GameState.day
+	var origin_phase := GameState.phase
+	var advance := func():
+		if GameState.day == origin_day and GameState.phase == origin_phase:
+			GameState.advance_phase()
+	# END prevents replaying the finale, not retrying its handoff. Keep
+	# the same covered shot while a competing transition releases it.
+	var result := ERR_BUSY
+	while result == ERR_BUSY and is_inside_tree() and get_tree().current_scene == self:
+		result = await SceneHandoff.go(CHURCH_SCENE, style, advance, true, _church_warm_cache)
+		while result == ERR_BUSY and is_inside_tree() and SceneHandoff.busy:
+			await get_tree().process_frame
 	if is_inside_tree():
 		_fade.material = null
 		_set_black(0.0)

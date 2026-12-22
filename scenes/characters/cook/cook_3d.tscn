@@ -3,8 +3,11 @@
 [ext_resource type="Script" path="res://scenes/characters/cook/cook_3d.gd" id="1"]
 [ext_resource type="Resource" path="res://scenes/characters/cook/cook.rig.tres" id="2"]
 
+[ext_resource type="Resource" path="res://scenes/characters/cook/cook_live.tres" id="live"]
+
 [node name="Cook" type="Node3D"]
 script = ExtResource("1")
+motion_profile = ExtResource("live")
 rig_def = ExtResource("2")
 world_height = 1.67
 billboard_mode = 0

@@ -6,10 +6,10 @@ extends StaticBody3D
 
 func get_prompt() -> String:
 	var flow := get_node_or_null(room)
-	return flow.interaction_prompt(fixture) if flow else ""
+	return flow.interaction_prompt(fixture) if flow and flow.has_method(&"interaction_prompt") else ""
 
 
 func interact(_actor: Node = null) -> void:
 	var flow := get_node_or_null(room)
-	if flow:
+	if flow and flow.has_method(&"use_fixture"):
 		flow.use_fixture(fixture)

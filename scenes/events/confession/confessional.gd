@@ -32,11 +32,11 @@ const DAY1_SILENT := "day1_06_silent"
 const DAY1_PLACEMENT := preload("res://scenes/events/confession/offered_log.gd")
 const WIDOW_CANDLE_KEY := "day1_widow_candle"
 const DAY1_GESTURES := {
-	"startle": [0.125, ["startled", "startled", "waiting"]],
-	"widow_bow": [0.125, ["bow_1", "bow_2", "bow_2", "bow_1"]],
-	"offer": [0.125, ["offer_1", "offer_2"]],
-	"man_bow": [0.125, ["bow_1", "bow_2", "bow_2", "bow_2", "bow_1"]],
-	"fidget": [0.125, ["waiting", "fidget", "waiting"]],
+	"startle": [0.145, ["startled", "startled", "waiting"]],
+	"widow_bow": [0.155, ["bow_1", "bow_2", "bow_2", "bow_1"]],
+	"offer": [0.17, ["offer_1", "offer_2"]],
+	"man_bow": [0.155, ["bow_1", "bow_2", "bow_2", "bow_2", "bow_1"]],
+	"fidget": [0.15, ["waiting", "fidget", "waiting"]],
 }
 const GLASS_FOLEY := "res://assets/audio/foley_b/wash_glass.ogg"
 const FALLEN_PROP_FOLEY := "res://assets/audio/foley_b/pendant_impact.ogg"
@@ -393,6 +393,7 @@ func _call_visitor() -> void:
 	if GameState.day == 1:
 		# Wait for the walking tween's final update before dialogue poses.
 		silhouette_sprite.global_position = end
+		silhouette_sprite.scale.y = 1.0
 		set_pose("head_down" if _current.id == DAY1_SILENT else ("winded" if _current.id == DAY1_FEDOR else "waiting"))
 	if shadow_sprite and _current.has_anomaly("wrong_shadow"):
 		_pose(shadow_sprite, _current, end + Vector3(-0.62, 0, 0.35))
@@ -497,6 +498,7 @@ func _pose(sprite: Sprite3D, data: ConfessionData, feet: Vector3) -> void:
 		person.show()
 		return
 	sprite.texture = data.silhouette_texture
+	preload("res://addons/sprite_rig/live/cutout.gd").attach(sprite)
 	var rect := sprite.texture.get_image().get_used_rect()
 	sprite.region_enabled = true
 	sprite.region_rect = Rect2(rect)
@@ -1006,6 +1008,12 @@ func _enter_confession_cam() -> void:
 		_cam.fov = current_view.fov
 		_cam.near = current_view.near
 		_cam.far = current_view.far
+	if GameState.day == 1 and priest:
+		var head := priest.get_node_or_null("Head") as Node3D
+		# A just-spawned or reloaded phantom camera can still be easing
+		# from the gate. Never borrow that stale pose for an altar visit.
+		if head and _visit_view.origin.distance_to(head.global_position) > .75:
+			_visit_view = head.global_transform
 	_set_player_locked(true, false)
 	_set_visit_hud(true)
 	Input.mouse_mode = Input.MOUSE_MODE_CAPTURED
@@ -1115,6 +1123,10 @@ func _is_day1_visitor(id: String) -> bool:
 func _apply_performance(sprite: CharacterSprite, data: ConfessionData) -> void:
 	var art := data.performance
 	sprite.pin_pose_canvas = art != null
+	sprite.motion_profile = art.motion_profile if art else preload("res://scenes/characters/profiles/day0_silhouette.tres")
+	# The same node stages each visitor. Clear the previous pose first so
+	# even an identical default preset name is applied to the new art.
+	sprite.pose = ""
 	sprite.poses = art.poses if art else {}
 	if art:
 		sprite.expressions = art.expressions
@@ -1144,7 +1156,8 @@ func _update_seated_performances(delta: float) -> void:
 ## Persistent pose and transient frame sequence share a generation counter.
 ## New lines and departures invalidate the older sequence without touching items.
 func set_pose(key: String) -> void:
-	if not _current or not silhouette_sprite is CharacterSprite:
+	var person := silhouette_sprite as CharacterSprite
+	if not _current or not person or not person.poses.has(key):
 		return
 	_pose_sequence += 1
 	_settled_pose = key
@@ -1162,6 +1175,10 @@ func _apply_pose_frame(key: String) -> void:
 
 func play_gesture(key: String) -> void:
 	if not _current or not DAY1_GESTURES.has(key):
+		return
+	# A refused log remains physically tucked under the arm; the open-arm
+	# bow is for an empty-handed visitor only.
+	if key == "man_bow" and is_instance_valid(_day1_log) and _day1_log.get_parent() == silhouette_sprite:
 		return
 	var beat: Array = DAY1_GESTURES[key]
 	_pose_sequence += 1
@@ -1371,64 +1388,109 @@ func _begin_silent_nave() -> void:
 
 
 func _finish_silent_beat() -> void:
+	if not _is_day1_visitor(DAY1_SILENT) or _state == State.LEAVE:
+		return
 	_set_state(State.LEAVE)
-	# Deliberately stationary torso/feet. Only these drawn head pixels move.
+	# Deliberately stationary torso and feet. Only the head pixels move.
 	for key in ["tilt_1", "tilt_2", "tilt_3"]:
 		set_pose(key)
-		await get_tree().create_timer(0.21 if key != "tilt_3" else 0.36, false).timeout
-	_sound(silhouette_sprite, SLOW_CREAK, 1.28, -18.0)
-	await get_tree().create_timer(0.19, false).timeout
-	var forward := -_cam.global_basis.z.normalized()
+		await get_tree().create_timer(.25 if key != "tilt_3" else .48, false).timeout
+	_sound(silhouette_sprite, SLOW_CREAK, 1.28, -21.0)
+	await get_tree().create_timer(.22, false).timeout
 	var rear := Node3D.new()
 	rear.name = "SilentDroppedObject"
 	add_child(rear)
-	rear.global_position = _cam.global_position - forward * 2.35 - Vector3.UP * 1.1
-	_sound(rear, FALLEN_PROP_FOLEY, 1.12, -10.0)
+	# The drop belongs to the altar side behind the lectern, not the
+	# camera. A pre-emptive turn cannot put it behind the far wall.
+	rear.global_position = cam_base_position + Vector3(-1.25, -1.38, -1.42)
+	_qa_mark("silent-drop")
+	_sound(rear, FALLEN_PROP_FOLEY, 1.12, -16.0)
 	get_tree().create_timer(3.5, false).timeout.connect(rear.queue_free)
-	# Let the player look on their own. Not looking resolves to the same
-	# blackout and aftermath; there is no required camera sweep or blessing.
-	var bearing := _cam.global_position.direction_to(silhouette_sprite.global_position + Vector3.UP * 1.48)
-	var clock := get_tree().create_timer(3.0, false)
-	var looked_away := false
+	var original := silhouette_sprite.global_position
+	var away_for := 0.0
+	var returned_for := 0.0
+	var brought_near := false
+	var original_scale := silhouette_sprite.scale
+	var close_light: SpotLight3D
+	var clock := get_tree().create_timer(4.5, false)
 	while clock.time_left > 0.0:
+		var face := silhouette_sprite.global_position + Vector3.UP * (1.46 if brought_near else 1.51)
 		var gaze := -_cam.global_basis.z.normalized()
-		var planar := Vector2(gaze.x, gaze.z).normalized().dot(Vector2(bearing.x, bearing.z).normalized())
-		if planar < 0.15 and not looked_away:
-			looked_away = true
-			var flat := Vector3(bearing.x, 0.0, bearing.z).normalized()
-			var near := _cam.global_position + flat * 0.62
-			near.y = silhouette_sprite.global_position.y
-			silhouette_sprite.global_position = near
-			silhouette_sprite.reset_physics_interpolation()
-		if looked_away and planar > 0.85 and absf(gaze.y) < 0.72:
-			_scare_via_look = true
-			await get_tree().create_timer(0.11, false).timeout
-			break
+		var bearing := _cam.global_position.direction_to(face)
+		if not brought_near:
+			if gaze.dot(bearing) < .22 and not _cam.is_position_in_frustum(face):
+				away_for += get_process_delta_time()
+				if away_for >= .19:
+					var flat := Vector3(original.x - _cam.global_position.x, 0.0, original.z - _cam.global_position.z).normalized()
+					var gap := minf(1.08, Vector2(original.x - _cam.global_position.x, original.z - _cam.global_position.z).length())
+					var near := _cam.global_position + flat * gap
+					near.y = original.y
+					silhouette_sprite.global_position = near
+					silhouette_sprite.reset_physics_interpolation()
+					set_pose("distorted_close")
+					silhouette_sprite.scale = original_scale * Vector3(1.11, 1.08, 1.0)
+					_qa_mark("silent-distorted-pose")
+					brought_near = true
+					_qa_mark("silent-close-position")
+			else:
+				away_for = 0.0
+		elif _cam.is_position_in_frustum(face) and gaze.dot(bearing) >= .78:
+			returned_for += get_process_delta_time()
+			if returned_for >= .13 and not is_instance_valid(close_light):
+				close_light = _silent_backlight(silhouette_sprite.global_position)
+			if returned_for >= .53:
+				_scare_via_look = true
+				break
+		else:
+			returned_for = 0.0
 		await get_tree().process_frame
-	_scare_accent_count += 1
-	_scare.shake_left = _scare.shake_time
-	_sound(silhouette_sprite, "res://assets/audio/story_a/altar_demon.wav", 0.91, -6.0)
-	blessing_scare.emit(_current.id)
-	# An actual brief blackout; the sustained votive is not extinguished.
+
 	var player := _get_player()
 	var cover := player.get("fade_rect") as ColorRect if player else null
 	var old_alpha := cover.color.a if cover else 0.0
 	var old_visible := cover.visible if cover else false
-	if cover:
-		cover.show()
-		cover.color.a = 1.0
 	var light := get_node_or_null("%Свет свечей") as Light3D
+	var desk_candle := get_node_or_null("Свеча на аналое")
+	if _scare_via_look:
+		_qa_mark("silent-visible-accent")
+		_scare_accent_count += 1
+		_scare.shake_left = _scare.shake_time
+		_sound(silhouette_sprite, "res://assets/audio/story_a/altar_demon.wav", .91, -8.0)
+		blessing_scare.emit(_current.id)
+		if cover:
+			cover.show()
+			var blink := create_tween()
+			blink.tween_property(cover, "color:a", 1.0, .10)
+			await blink.finished
+	else:
+		_qa_mark("silent-quiet-fallback")
+		# If the player never looked back, the desk candle gutters and the
+		# visitor is gone. No loud demon accent and no forced black frame.
+		if light:
+			var gutter := create_tween().set_trans(Tween.TRANS_SINE)
+			gutter.tween_property(light, "light_energy", light.light_energy * .36, .15)
+			gutter.tween_property(light, "light_energy", 0.0, .30)
+			await gutter.finished
+		else:
+			await get_tree().create_timer(.45, false).timeout
 	if light:
 		light.light_energy = 0.0
-	var desk_candle := get_node_or_null("Свеча на аналое")
 	if desk_candle:
 		desk_candle.set_lit(false)
 	silhouette_sprite.hide()
+	silhouette_sprite.scale = original_scale
+	if is_instance_valid(close_light):
+		close_light.queue_free()
+	_qa_mark("silent-vanished")
 	_open_for_passage()
-	await get_tree().create_timer(0.18, false).timeout
-	if cover:
+	if is_instance_valid(_door) and _door.has_method("rock_open_leaves"):
+		_door.rock_open_leaves()
+		_qa_mark("silent-door-settles")
+		_sound(_door, "res://assets/audio/foley_b/door_window_creak.ogg", .83, -20.0)
+	await get_tree().create_timer(.19, false).timeout
+	if cover and _scare_via_look:
 		var uncover := create_tween()
-		uncover.tween_property(cover, "color:a", old_alpha, 0.25)
+		uncover.tween_property(cover, "color:a", old_alpha, .27)
 		await uncover.finished
 		cover.visible = old_visible
 	if _wind:
@@ -1438,6 +1500,29 @@ func _finish_silent_beat() -> void:
 		recovered.tween_property(_votive_crackle, "volume_db", -38.0, 1.1)
 	if not _start_dialogue("aftermath"):
 		_leave()
+
+
+func _silent_backlight(feet: Vector3) -> SpotLight3D:
+	# A small pool from the passage side, behind the figure. Avoid global
+	# exposure, bloom, strobe or an extra shadow-map pass on mobile.
+	var backing := Vector3(feet.x - _cam.global_position.x, 0, feet.z - _cam.global_position.z).normalized()
+	var side := backing.cross(Vector3.UP)
+	var accent := SpotLight3D.new()
+	accent.name = "SilentPassageSpill"
+	accent.light_color = Color(.84, .79, .68)
+	accent.light_energy = 0.0
+	accent.spot_range = 3.3
+	accent.spot_angle = 47.0
+	accent.spot_attenuation = 1.4
+	accent.shadow_enabled = false
+	add_child(accent)
+	accent.global_position = feet + backing * 1.43 + side * .52 + Vector3.UP * 2.06
+	accent.look_at(feet + backing * .35 - side * .36 + Vector3.UP * .07)
+	var breathe := accent.create_tween().set_trans(Tween.TRANS_SINE)
+	breathe.tween_property(accent, "light_energy", .36, .18)
+	breathe.tween_property(accent, "light_energy", .09, .36)
+	_qa_mark("silent-passage-spill")
+	return accent
 
 
 func _leave_day1() -> void:
@@ -1513,3 +1598,8 @@ func _resume_day1_queue() -> void:
 	_day1_waiting_for_player = false
 	_prompt_ui.hide_all()
 	_call_visitor()
+
+
+func _qa_mark(label: String) -> void:
+	if OS.get_environment("XMAS_QA_CAPTURE") == "1":
+		print("QA_MARK ", Engine.get_process_frames(), " ", label)

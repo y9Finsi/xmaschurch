@@ -22,6 +22,9 @@ func on_dropped(_unused_transform: Transform3D, _unused_impulse: Vector3) -> voi
 func drop_prompt() -> String:
 	match item_id:
 		"day1_dish": return "[Удерживать E] Вернуть посуду на стол"
-		"day1_bucket": return "[Удерживать E] Оставить ведро у колодца"
+		"day1_bucket":
+			if is_instance_valid(routine) and routine.has_method("show_bucket_drop_prompt") and not routine.show_bucket_drop_prompt():
+				return ""
+			return "[Удерживать E] Оставить ведро у колодца"
 		"day1_branch": return "[Удерживать E] Вернуть ветку на место"
 		_: return "[Удерживать E] Вернуть полено на место"

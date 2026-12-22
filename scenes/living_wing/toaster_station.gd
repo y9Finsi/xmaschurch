@@ -40,7 +40,7 @@ func _process(delta: float) -> void:
 
 
 func get_prompt() -> String:
-	if GameState.day == 1 or (GameState.day2_cemetery_pending() and GameState.day2_stage < GameState.Day2Stage.BREAKFAST):
+	if GameState.day in [1, 3] or (GameState.day2_cemetery_pending() and GameState.day2_stage < GameState.Day2Stage.BREAKFAST):
 		return ""
 	match state:
 		State.IDLE:
@@ -55,7 +55,7 @@ func get_prompt() -> String:
 
 
 func interact(player: Node = null) -> void:
-	if GameState.day == 1 or (GameState.day2_cemetery_pending() and GameState.day2_stage < GameState.Day2Stage.BREAKFAST):
+	if GameState.day in [1, 3] or (GameState.day2_cemetery_pending() and GameState.day2_stage < GameState.Day2Stage.BREAKFAST):
 		return
 	if player:
 		_player = player

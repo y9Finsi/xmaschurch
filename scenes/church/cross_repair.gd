@@ -19,6 +19,8 @@ var _progress: float = 0.5
 var _dir: float = 1.0
 var _player: Node = null
 var _choice_ui: CanvasLayer = null
+var _tilt:Tween
+var _tilt_target := -99.0
 var _choice_mouse_before := Input.MOUSE_MODE_CAPTURED
 var _sweep := 0
 var _attempt_sweep := -1
@@ -35,8 +37,15 @@ func _ready() -> void:
 func _refresh_tilt() -> void:
 	_is_fixed = GameState.completed_repairs.has(task_id)
 	var cross := get_node_or_null(cross_visual_path) as Node3D
-	if cross and not _choice_ui:
-		cross.rotation.z = 0.0 if _is_fixed else deg_to_rad(18.0)
+	if cross:
+		var angle:float=deg_to_rad(18.0) if (debug_ignore_day or GameState.day3_routine.get("metal_cued",false)) and not (_is_fixed or GameState.day3_routine.get("cross_straight",false)) else 0.0
+		if angle!=_tilt_target:
+			if _tilt:_tilt.kill()
+			if _tilt_target < -90.:cross.rotation.z=angle
+			else:
+				_tilt=create_tween().set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_IN_OUT)
+				_tilt.tween_property(cross,"rotation:z",angle,.55)
+			_tilt_target=angle
 
 func _process(delta: float) -> void:
 	if not _playing:
@@ -69,7 +78,9 @@ func get_prompt() -> String:
 	if _playing:
 		return "[E] Удержать крест (%d/%d)" % [_hits, REQUIRED_HITS]
 	if not debug_ignore_day and not GameState.roof_work_open():
-		return "Сначала нужно закончить дела во дворе и на кухне"
+		return ""
+	if GameState.day==3 and GameState.day3_routine.get("cross_straight",false):
+		return "[E] Оглянуться"
 	return "[E] Починить крест"
 
 
@@ -79,10 +90,13 @@ func interact(player: Node = null) -> void:
 	if player:
 		_player = player
 	if not debug_ignore_day and not GameState.roof_work_open():
-		if _player and _player.has_method("show_temp_hint"):
-			_player.show_temp_hint("Сначала закончу дела во дворе и на кухне.", 2.5)
 		return
 
+	# A rebuilt church after the last hit keeps the fixed geometry. The
+	# missing conversation can be resumed without repeating three strikes.
+	if GameState.day==3 and GameState.day3_routine.get("cross_straight",false) and not GameState.day3_routine.get("roof_answer",""):
+		_finish_repair()
+		return
 	if not _playing:
 		_playing = true
 		set_process(true)
@@ -114,42 +128,11 @@ func _finish_repair() -> void:
 	_playing = false
 	set_process(false)
 	_staging_choice = true
-	var beats := get_tree().current_scene.find_child("События двора", true, false) if get_tree().current_scene else null
-	if is_instance_valid(beats) and beats.has_method("play_cross_cue"):
-		beats.play_cross_cue()
-	const LINE := "Снизу, со стороны бани, раздался её голос."
 	if is_instance_valid(_player):
-		_player.update_toast_bar(0.0, SWEET_MIN, SWEET_MAX, false, "cross")
-		_player.can_move = false
-		_player.set_interaction_hidden(true)
-		_player.show_temp_hint(LINE, .85, false, "")
-	await get_tree().create_timer(float(LINE.length()) / 38.0 + .70, false).timeout
-	_show_temptation_choice()
-
-
-func _show_temptation_choice() -> void:
-	_choice_mouse_before = Input.mouse_mode
-	Input.mouse_mode = Input.MOUSE_MODE_VISIBLE
-	if is_instance_valid(_player):
-		_player.hint_label.hide()
-		_player.mask_world_hud(true)
-	_choice_ui = UI.choices(self, "«Брось её наставления. Прими меня.»", [
-		["Я закончу начатое", _choose.bind(false)], ["Хватит держаться за её обещание", _choose.bind(true)],
-	], true, "Демоница")
-
-
-func _choose(accepted: bool) -> void:
-	if not _choice_ui:
-		return
-	_choice_ui.queue_free()
-	_choice_ui = null
+		_player.update_toast_bar(0., SWEET_MIN, SWEET_MAX, false, "cross")
+	GameState.day3_routine["cross_straight"]=true
+	_refresh_tilt()
+	var story:=get_tree().get_first_node_in_group("day3_director")
+	if story and is_instance_valid(story.visit):
+		await story.visit.roof()
 	_staging_choice = false
-	if is_instance_valid(_player):
-		_player.can_move = true
-		_player.set_interaction_hidden(false)
-		_player.mask_world_hud(false)
-		_player.show_temp_hint("Крест закреплён. Спущусь по лестнице и вернусь в храм.", 4.5)
-	Input.mouse_mode = _choice_mouse_before
-	if not GameState.completed_repairs.has(task_id):
-		GameState.apply_deltas(int(accepted), int(not accepted))
-		GameState.complete_task(task_id)

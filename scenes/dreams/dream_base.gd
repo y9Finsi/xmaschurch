@@ -16,8 +16,10 @@ func _ready() -> void:
 	_player = get_node_or_null(player_path)
 	if angel_sprite:
 		angel_sprite.visible = false
+		preload("res://addons/sprite_rig/live/cutout.gd").attach(angel_sprite, 1.0, preload("res://scenes/characters/profiles/winter.tres"))
 	if demon_sprite:
 		demon_sprite.visible = false
+		preload("res://addons/sprite_rig/live/cutout.gd").attach(demon_sprite, 1.0, preload("res://scenes/characters/profiles/winter.tres"))
 
 
 func show_entity(who: String, alpha: float = 0.92, duration: float = 0.55) -> void:

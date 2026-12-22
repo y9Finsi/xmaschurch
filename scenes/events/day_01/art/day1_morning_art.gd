@@ -398,9 +398,11 @@ func _calibrate_rear() -> void:
 	# Feet stay on the same floor pivot as the approved front rig. The back
 	# artwork is a separate cutout, never the reversed/mirrored front face.
 	var sprite: Sprite3D = $Cook/Rear/Sprite
+	preload("res://addons/sprite_rig/live/cutout.gd").attach(sprite, .42)
 	sprite.pixel_size = 1.614 / float(sprite.texture.get_height())
 	_rear_material = sprite.material_override.duplicate() as ShaderMaterial
 	sprite.material_override = _rear_material
+	preload("res://scenes/characters/profiles/apron.tres").bind_paper(_rear_material)
 
 
 func _build_breakfast() -> void:

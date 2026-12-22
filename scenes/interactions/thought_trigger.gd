@@ -10,6 +10,8 @@ extends Area3D
 @export var max_day: int = -1
 ## Если задано — мысль срабатывает, пока задача дня не выполнена.
 @export var condition_task: String = ""
+## -1: any phase. Set on the third morning’s porch thought so it never speaks over the silent visit.
+@export var only_phase: int = -1
 
 var _triggered_days: Dictionary = {}
 
@@ -20,6 +22,8 @@ func _ready() -> void:
 
 func _on_body_entered(body: Node) -> void:
 	if not body.is_in_group("player"):
+		return
+	if only_phase>=0 and int(GameState.phase)!=only_phase:
 		return
 	if GameState.day < min_day:
 		return

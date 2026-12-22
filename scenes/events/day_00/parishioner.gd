@@ -30,6 +30,8 @@ func _ready() -> void:
 		_apply_editor_preview({}, false)
 		return
 	visible = false
+	if _sprite is CharacterSprite:
+		_sprite.motion_profile = preload("res://scenes/characters/profiles/day1_02_man.tres")
 	_step = AudioStreamPlayer3D.new()
 	_step.stream = preload("res://assets/audio/foley_b/step_stone_02.ogg")
 	_step.volume_db = -17

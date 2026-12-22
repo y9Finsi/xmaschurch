@@ -247,6 +247,7 @@ func _hang_photo() -> void:
 	print_mesh.size = Vector2(.175,.201)
 	var tint := ShaderMaterial.new()
 	tint.shader = PHOTO
+	tint.set_shader_parameter("print_texture", preload("res://assets/dream3/family_print.res"))
 	print_mesh.material = tint
 	picture.name = "FadedPhoto"
 	picture.mesh = print_mesh

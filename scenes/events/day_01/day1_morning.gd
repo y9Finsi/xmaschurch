@@ -25,6 +25,7 @@ const GOALS := {
 	"eat": "Съесть завтрак",
 	"tea": "Выпить чай",
 	"dishes": "Убрать посуду",
+	"kitchen_lamp": "Осмотреться на кухне",
 	"find_schedule": "Прочитать записку на столе",
 }
 
@@ -82,6 +83,7 @@ func _ready() -> void:
 		_dish_actions[id] = _new_action(StringName("Dish_" + String(id)), id, null, Vector3(.107, .15, .11) if id == &"cup" else Vector3(.21, .13, .21))
 	_kitchen_beat = KitchenBeat.new()
 	add_child(_kitchen_beat)
+	_kitchen_beat.resolved.connect(_on_kitchen_beat_resolved)
 	_audio = AudioStreamPlayer.new()
 	_audio.name = "MorningFoley"
 	add_child(_audio)
@@ -180,8 +182,14 @@ func _on_state_changed() -> void:
 		if schedule_read():
 			_set_step("ready")
 			_art_call(&"apply_morning_finished")
-		elif stored in ["dishes", "find_schedule"]:
-			_set_step(stored)
+		elif stored in ["dishes", "kitchen_lamp", "find_schedule"]:
+			var all_placed := _stored_dishes().size() == DISHES.size()
+			if all_placed:
+				_set_step("find_schedule" if GameState.day1_routine.get("kitchen_lamp_fallen", false) else "kitchen_lamp")
+				if morning_step() == "kitchen_lamp":
+					_arm_kitchen_beat.call_deferred()
+			else:
+				_set_step("dishes")
 			_art_call(&"apply_morning_finished")
 			for id: StringName in _stored_dishes():
 				_art_call(&"stack_dish", [id])
@@ -205,7 +213,7 @@ func _refresh_actions() -> void:
 	var active := _active()
 	_chair_action.set_deferred("collision_layer", 2 if active and step == "sit" else 0)
 	_schedule_action.set_deferred("collision_layer", 2 if active and step in ["find_schedule", "ready"] else 0)
-	_art_call(&"set_schedule_available", [active and step in ["find_schedule", "ready"], active and step in ["farewell", "eat", "eating", "dishes", "find_schedule", "ready"]])
+	_art_call(&"set_schedule_available", [active and step in ["find_schedule", "ready"], active and step in ["farewell", "eat", "eating", "dishes", "kitchen_lamp", "find_schedule", "ready"]])
 	for id: StringName in _dish_actions:
 		var target := _dish_actions[id] as StaticBody3D
 		target.set_deferred("collision_layer", 2 if not action_prompt(id).is_empty() else 0)
@@ -478,10 +486,21 @@ func _put_dish() -> void:
 	GameState.day1_routine["dishes_at_sink"] = placed
 	_foley(DISH_CLINK, _sink_action.global_position, -17.0)
 	if placed.size() == DISHES.size():
-		_set_step("find_schedule")
-		_kitchen_beat.arm()
+		_set_step("kitchen_lamp")
+		_arm_kitchen_beat()
 	else:
 		_refresh_actions()
+
+
+func _arm_kitchen_beat() -> void:
+	if _active() and morning_step() == "kitchen_lamp" and not _kitchen_beat.arm():
+		# A missing fixture must never keep the schedule or yard locked.
+		_on_kitchen_beat_resolved()
+
+
+func _on_kitchen_beat_resolved() -> void:
+	if _active() and morning_step() == "kitchen_lamp":
+		_set_step("find_schedule")
 
 
 func _foley(stream: AudioStream, point: Vector3, db: float) -> void:

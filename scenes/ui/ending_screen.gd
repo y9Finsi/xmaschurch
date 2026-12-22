@@ -23,6 +23,11 @@ func _ready() -> void:
 	retry_btn.pressed.connect(_on_retry)
 	UI.focus_if_live.call_deferred(retry_btn.get_instance_id())
 	match GameState.last_ending:
+		"father":
+			bg.color = Color.BLACK
+			chapter.text = "СОН 3"
+			title_label.text = "Конец"
+			desc_label.hide()
 		"angel":
 			bg.color = Color.BLACK
 			chapter.text = "КОНЦОВКА I"

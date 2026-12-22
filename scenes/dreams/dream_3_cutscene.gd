@@ -131,11 +131,13 @@ func _show_choice(dream: Node) -> void:
 
 
 func _choose(dream: Node, accepted: bool) -> void:
-	if _choice_ui:
-		_choice_ui.hide()
-		_choice_ui.queue_free()
-		_choice_ui = null
-		Input.mouse_mode = _previous_choice_mouse
+	if not is_instance_valid(_choice_ui):
+		return
+	_choice_ui.hide()
+	_choice_ui.queue_free()
+	_choice_ui = null
+	Input.mouse_mode = _previous_choice_mouse
+	GameState.red_room_answer = GameState.RedRoomAnswer.TRUST_DEMON if accepted else GameState.RedRoomAnswer.TRUST_ANGEL
 	if accepted:
 		_demon.emotion = DemonGirl.Emotion.GRIN
 		GameState.temptation += 1

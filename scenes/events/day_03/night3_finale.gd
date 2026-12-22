@@ -66,7 +66,7 @@ func _ready() -> void:
 
 
 func _check_start() -> void:
-	if _stage != Stage.INACTIVE:
+	if _stage != Stage.INACTIVE or (GameState.day == 3 and GameState.day3_routine.get("route","old") == "gates"):
 		return
 	if debug_start_night3 or (GameState.day == 3 and GameState.phase == GameState.Phase.NIGHT):
 		_start_night3()

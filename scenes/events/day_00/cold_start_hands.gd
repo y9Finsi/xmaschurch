@@ -1,8 +1,7 @@
 extends Node3D
 
-## Первое лицо холодного старта: тело героя (Universal Base Characters —
-## Superhero_Male) + анимации Universal Animation Library (UAL1, Quaternius,
-## CC0), привязанные к камере катсцены.
+## Первое лицо холодного старта: корпус и ноги Superhero_Male, руки WRAD
+## и анимации Universal Animation Library (UAL1, Quaternius, CC0).
 ##
 ## Узел висит на ColdStartCamera. Внутри — корень тела (top_level, чтобы не
 ## наследовать наклон камеры) с моделью героя; каждый кадр тело ставится так,
@@ -31,6 +30,8 @@ const AIR_MESHES := preload("res://scenes/environment/atmosphere_reset/air_meshe
 
 const HERO_SCENE := "res://assets/models/hero/Superhero_Male_FullBody.gltf"
 const UalRigDriver := preload("res://scenes/characters/ual_rig_driver.gd")
+const WradScene := preload("res://scenes/characters/wrad/wrad_arms.tscn")
+const BodyCutout := preload("res://scenes/characters/wrad/intro_body_cutout.gd")
 
 const ANIM_PRONE := "Fixing_Kneeling"
 const ANIM_RISE := "Fixing_Kneeling"
@@ -74,6 +75,8 @@ var _body_root: Node3D
 var _hero: Node3D
 var _skel: Skeleton3D
 var _driver: Node
+var _wrad: Node3D
+var _wrad_ring: MeshInstance3D
 var _head_idx: int = -1
 var _breath: CPUParticles3D
 var _hand_light: OmniLight3D
@@ -116,6 +119,7 @@ func _build() -> void:
 			# вниз она перекрывала бы обзор — схлопываем кость Head
 			if _head_idx >= 0:
 				_skel.set_bone_pose_scale(_head_idx, Vector3(0.001, 0.001, 0.001))
+			_replace_arm_surfaces()
 			_attach_ring()
 
 	# тусклый холодный свет у камеры, чтобы руки/тело читались в темноте
@@ -134,14 +138,31 @@ func _build() -> void:
 	add_child(_breath)
 
 
-## Обручальное кольцо на безымянном пальце правой руки (кость ring_01_r).
+func _replace_arm_surfaces() -> void:
+	var replacement := WradScene.instantiate()
+	_body_root.add_child(replacement)
+	if not replacement.is_bound():
+		replacement.queue_free()
+		return
+	for node in _hero.find_children("*", "MeshInstance3D", true, false):
+		var body := node as MeshInstance3D
+		if body.skin and body.mesh and body.mesh.get_aabb().size.x > 1.0:
+			var trimmed := BodyCutout.without_arms(body, _skel)
+			if trimmed:
+				body.mesh = trimmed
+				_wrad = replacement
+				_wrad.set_sleeve_tint(Color("#44434b"))
+				_wrad.show_side(&"r", true)
+				_wrad.show_side(&"l", true)
+				return
+	replacement.queue_free()
+
+
+## Подлинное сюжетное кольцо; крепление приводится к метрам WRAD, чтобы
+## исходный торус не уменьшился вместе с масштабом импортной модели.
 func _attach_ring() -> void:
 	if _skel == null or _skel.find_bone("ring_01_r") < 0:
 		return
-	var ba := BoneAttachment3D.new()
-	ba.name = "RingAttachment"
-	ba.bone_name = "ring_01_r"
-	_skel.add_child(ba)
 	var torus := TorusMesh.new()
 	torus.inner_radius = 0.0105
 	torus.outer_radius = 0.0145
@@ -158,9 +179,29 @@ func _attach_ring() -> void:
 	var mi := MeshInstance3D.new()
 	mi.name = "WeddingRing"
 	mi.mesh = torus
-	mi.position = Vector3(0.0, 0.016, 0.0)
 	mi.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
-	ba.add_child(mi)
+	if is_instance_valid(_wrad):
+		_wrad_ring = mi
+		_wrad.add_child(mi)
+		mi.top_level = true
+		mi.hide()
+	else:
+		var ba := BoneAttachment3D.new()
+		ba.name = "RingAttachment"
+		ba.bone_name = "ring_01_r"
+		_skel.add_child(ba)
+		ba.add_child(mi)
+		mi.position = Vector3(0.0, 0.016, 0.0)
+
+
+func _follow_wrad() -> void:
+	if not is_instance_valid(_wrad):
+		return
+	_wrad.retarget_world(_skel)
+	if is_instance_valid(_wrad_ring):
+		var finger: Transform3D = _wrad.bone_world(&"finger_ring1.r")
+		_wrad_ring.global_transform = finger.translated_local(Vector3(-.004, .014, 0.))
+		_wrad_ring.show()
 
 
 func _build_breath() -> CPUParticles3D:
@@ -513,6 +554,7 @@ func _process(delta: float) -> void:
 		_update_body_third()
 	else:
 		_update_body()
+	_follow_wrad()
 
 
 ## Отладка: тело стоит перед камерой (вид со стороны), чтобы оценить позу.

@@ -9,12 +9,14 @@ const DREAM_SCENES: Dictionary = {
 	0: "res://scenes/dreams/dream_1.tscn",
 	1: "res://scenes/dreams/dream_2.tscn",
 	2: "res://scenes/dreams/dream_3.tscn",
+	3: "res://scenes/dreams/dream_4.tscn",
 }
 
 const SLEEP_PROMPTS: Dictionary = {
 	0: "[E] Лечь спать (Сон 0)",
 	1: "[E] Лечь спать (Сон 1)",
 	2: "[E] Лечь спать (Сон 2)",
+	3: "[E] Лечь спать (Сон 3)",
 }
 
 const PROMPT_DAY_EARLY := "Рано. Сначала дела"
@@ -41,8 +43,13 @@ func _sleep_blocker() -> String:
 		return PROMPT_DAY_EARLY
 	if GameState.phase == GameState.Phase.EVENING:
 		return PROMPT_EVENING_WAITING
+	if GameState.day == 3 and not GameState.day3_routine.get("praised", false):
+		return PROMPT_NO_DREAM
 	if not DREAM_SCENES.has(GameState.day):
 		return PROMPT_NO_DREAM
+	if GameState.day == 2 and GameState.day2_story_active and GameState.phase == GameState.Phase.NIGHT and not GameState.washed_night_two:
+		var next := GameState.day2_evening_goal()
+		if not next.is_empty(): return next
 	if GameState.day2_cemetery_pending():
 		return "Сначала нужно вернуться с кладбища"
 	if GameState.needs_wash():

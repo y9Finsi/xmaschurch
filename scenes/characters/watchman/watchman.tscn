@@ -3,6 +3,8 @@
 [ext_resource type="Texture2D" path="res://assets/textures/characters/watchman/watchman.png" id="coat"]
 [ext_resource type="Shader" path="res://scenes/characters/watchman/watchman.gdshader" id="breath"]
 
+[ext_resource type="Script" path="res://scenes/characters/watchman/watchman_live.gd" id="motion"]
+
 [sub_resource type="ShaderMaterial" id="paint"]
 resource_local_to_scene = true
 shader = ExtResource("breath")
@@ -25,6 +27,7 @@ shape = SubResource("body")
 
 [node name="Figure" type="MeshInstance3D" parent="."]
 position = Vector3(0, 0.92, 0)
+script = ExtResource("motion")
 mesh = SubResource("figure")
 material_override = SubResource("paint")
 cast_shadow = 0

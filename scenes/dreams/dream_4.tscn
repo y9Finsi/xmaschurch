@@ -1,0 +1,98 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scenes/dreams/dream_base.gd" id="base"]
+[ext_resource type="Script" path="res://scenes/dreams/dream_4_story.gd" id="story"]
+[ext_resource type="Script" path="res://scenes/dreams/snow_road/stage.gd" id="stage"]
+[ext_resource type="PackedScene" path="res://scenes/characters/player.tscn" id="body"]
+
+[ext_resource type="Shader" path="res://scenes/dreams/snow_road/winter_sky.gdshader" id="sky_shader"]
+
+[sub_resource type="ShaderMaterial" id="sky_material"]
+shader = ExtResource("sky_shader")
+
+[sub_resource type="Sky" id="winter_sky"]
+sky_material = SubResource("sky_material")
+radiance_size = 0
+
+[sub_resource type="Environment" id="winter"]
+background_mode = 2
+sky = SubResource("winter_sky")
+ambient_light_source = 2
+ambient_light_color = Color(0.34,0.43,0.57,1)
+ambient_light_energy = 0.18
+reflected_light_source = 2
+tonemap_mode = 2
+
+[node name="SnowRoad" type="Node3D"]
+script = ExtResource("base")
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="."]
+environment = SubResource("winter")
+
+[node name="WinterSky" type="DirectionalLight3D" parent="."]
+rotation = Vector3(-0.54,-0.70,0)
+light_color = Color(0.48,0.63,0.83,1)
+light_energy = 0.13
+shadow_enabled = true
+directional_shadow_max_distance = 36.0
+
+[node name="Player" parent="." instance=ExtResource("body")]
+position = Vector3(0,0.15,4)
+
+[node name="StoryStage" type="Node3D" parent="."]
+script = ExtResource("stage")
+
+[node name="Dream3Story" type="Node3D" parent="."]
+script = ExtResource("story")
+
+[node name="Entry" type="Marker3D" parent="Dream3Story"]
+position = Vector3(0, 0.15, 4)
+
+[node name="FirstApartment" type="Marker3D" parent="Dream3Story"]
+position = Vector3(0, 0, -14)
+
+[node name="Cube" type="Marker3D" parent="Dream3Story"]
+position = Vector3(0.21, 0.097, -13.53)
+
+[node name="Swing" type="Marker3D" parent="Dream3Story"]
+position = Vector3(0, 0, -46)
+
+[node name="BusStop" type="Marker3D" parent="Dream3Story"]
+position = Vector3(0, 0, -78)
+
+[node name="NewYear" type="Marker3D" parent="Dream3Story"]
+position = Vector3(0, 0, -111)
+
+[node name="PhoneRing" type="Marker3D" parent="Dream3Story"]
+position = Vector3(0, 0, -137)
+
+[node name="Phone" type="Marker3D" parent="Dream3Story"]
+position = Vector3(0.8, 0.95, -151)
+
+[node name="Cemetery" type="Marker3D" parent="Dream3Story"]
+position = Vector3(0, 0, -176)
+
+[node name="FirstDrink" type="Marker3D" parent="Dream3Story"]
+position = Vector3(0, 0, -203)
+
+[node name="Dinner" type="Marker3D" parent="Dream3Story"]
+position = Vector3(0, 0, -231)
+
+[node name="EmptyHall" type="Marker3D" parent="Dream3Story"]
+position = Vector3(0, 0, -253)
+
+[node name="Garages" type="Marker3D" parent="Dream3Story"]
+position = Vector3(0, 0, -274)
+
+[node name="GarageEnd" type="Marker3D" parent="Dream3Story"]
+position = Vector3(0, 0, -323)
+
+[node name="Glass" type="Marker3D" parent="Dream3Story"]
+position = Vector3(0, 1.1, -350)
+
+[node name="Demon" type="Marker3D" parent="Dream3Story"]
+position = Vector3(2.8, 0, -349)
+
+[node name="FatherEnd" type="Marker3D" parent="Dream3Story"]
+position = Vector3(7.2, 0, -349.8)
+

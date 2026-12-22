@@ -208,14 +208,53 @@ func _fill() -> void:
 		else:
 			_fill_day1()
 		return
-	if GameState.day == 2 and GameState.phase == GameState.Phase.NIGHT:
-		_add_line("▫  Отмыться в бане за храмом" if GameState.needs_wash() else "▪  Отмыться в бане. Пора спать.", 26)
+	if GameState.day == 3:
+		if GameState.day3_routine.get("white_read",false):
+			_add_section("Записка кухарки")
+			for id in GameState.current_tasks:
+				_add_line(("▪  " if GameState.current_tasks[id] else "▫  ")+str(GameState.DAY_TASKS[3].get(id,id)),26)
+		if GameState.day3_routine.get("red_read",false):
+			_add_section("Красная записка · по желанию")
+			for row in GameState.day3_requests(): _add_line(("▪  " if row[0] else "▫  ")+row[1],26)
+		if not GameState.day3_routine.get("white_read",false) and not GameState.day3_routine.get("red_read",false):
+			_add_line("Страницы пока пусты.",26)
+		return
 	if GameState.DAY_TASKS.has(GameState.day):
 		for task_id in GameState.DAY_TASKS[GameState.day].keys():
 			var done: bool = GameState.current_tasks.get(task_id, false)
 			_add_line(("▪  " if done else "▫  ") + str(GameState.DAY_TASKS[GameState.day][task_id]), 26)
-	if GameState.roof_work_open() and GameState.current_tasks.get("fix_cross", false):
-		_add_line("▫  Спуститься и вернуться в храм", 26)
+	if GameState.day == 2:
+		_fill_day2()
+
+
+func _fill_day2() -> void:
+	const Stage := GameState.Day2Stage
+	var step := GameState.day2_stage
+	var campaign := GameState.day2_story_active
+	if campaign:
+		_add_line(("▪  " if step >= Stage.PILGRIMAGE else "▫  ") + "Провести молебен", 26)
+		# The grave becomes an objective only after the parishioner asks.
+		if step != Stage.MORNING:
+			_add_line(("▪  " if step >= Stage.SEARCH else "▫  ") + "Отслужить литию у Самуила Игнатовича Надеждина", 26)
+	if GameState.phase != GameState.Phase.NIGHT:
+		return
+	var next := GameState.day2_evening_goal()
+	if GameState.washed_night_two:
+		_add_line("▪  Отмыться в бане", 26)
+		if next.is_empty():
+			next = "Вернуться в комнату и лечь спать"
+	elif next.is_empty():
+		# An unavailable bath is not a finished bath. The earlier campaign
+		# objectives still matter on the cemetery route.
+		match step:
+			Stage.SEARCH:
+				if campaign: next = "Найти выход с кладбища"
+			Stage.ESCAPED, Stage.CHASE:
+				if campaign: next = "Добраться до калитки храма"
+		if next.is_empty() and GameState.needs_wash():
+			next = "Отмыться в бане за храмом"
+	if not next.is_empty():
+		_add_line("▫  " + next, 26)
 
 
 func _fill_day1() -> void:

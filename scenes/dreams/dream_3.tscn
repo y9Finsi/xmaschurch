@@ -1,5 +1,6 @@
 [gd_scene format=3]
 
+[ext_resource type="Resource" path="res://scenes/characters/profiles/winter.tres" id="live_winter"]
 [ext_resource type="Shader" path="res://scenes/dreams/dream_opaque_finish.gdshader" id="dream_backing"]
 [ext_resource type="Texture2D" path="res://assets/textures/dream_opaque/Fabric036.png" id="dreampack_cloth"]
 [ext_resource type="Texture2D" path="res://assets/textures/dream_opaque/Fabric036_paired_gl.png" id="dreampack_n"]
@@ -160,6 +161,7 @@ omni_attenuation = 1.22
 
 [node name="AngelSprite" type="Sprite3D" parent="."]
 script = ExtResource("chsp_script")
+motion_profile = ExtResource("live_winter")
 animation = "float"
 animation_amount = 0.8
 visible = false

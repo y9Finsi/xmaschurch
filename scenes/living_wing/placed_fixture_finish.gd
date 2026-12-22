@@ -82,8 +82,12 @@ func _steam_side_detail() -> void:
 			continue
 		if part.name.begins_with("InsetPanel"):
 			DOOR_STYLE.coat(part,7)
-		elif part.name.begins_with("Hinge"):
-			part.material_override=DOOR_STYLE.iron()
+		elif part.name.begins_with("Hinge") and part.mesh:
+			# Use the same surface slots populated above. A second instance-wide
+			# override leaves both imported hinges with a stale render RID when
+			# the church unloads in Godot 4.8. The visible iron stays identical.
+			for surface in part.mesh.get_surface_count():
+				part.set_surface_override_material(surface, DOOR_STYLE.iron())
 		elif part.name==&"Handle":
 			part.hide()
 	var x := .889
