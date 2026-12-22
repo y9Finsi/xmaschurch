@@ -462,17 +462,16 @@ func _night_route() -> void:
 			await _flow_until(S.SEARCH,2400)
 			if GameState.day2_stage != S.SEARCH: return _fail_end("unseen statues did not catch capsule")
 			_check(GameState.day2_retry==attempt+1 and GameState.day2_ring_placed and story._memorial_ring.visible,"caught: appeared by grave; ring and prayer retained")
-			var old:Dictionary=cemetery.day2_breach_info(GameState.day2_old_breach)
-			_check(old.id==gate_info.id and not _physical_gap(old) and cemetery.day2_breach_info().id!=old.id,"old physical opening closes before new search")
-			# Revisit that specific former gap. One reminder, only nearby.
-			if not await _visit_old(old): return _fail_end("real closed former route inspection")
+			var retry_gap: Dictionary = cemetery.day2_breach_info()
+			_check(retry_gap.id == gate_info.id and _physical_gap(retry_gap) and not _physical_gap(cemetery.day2_breach_info(1-int(retry_gap.id))),"same physical opening remains on retry")
 			continue
 		for d in range(station,cement_junction()-1,-1):
 			if not await _walk(d,float(path_x.call(d))): return _fail_end("return lane blocked "+str(d))
 		for d in range(cement_junction()-1,cemetery.GATE-4,-1):
 			var sidefloat:=float(gate_info.side)
 			if not await _walk(d,sidefloat*maxf(0.,(d-cemetery.JUNCTION+3)*.78)): return _fail_end("join main trail "+str(d))
-	if retries>0: _check(arrivals.size()==3 and arrivals[0]!=arrivals[1] and arrivals[0]==arrivals[2],"two catches selected clearly distinct exits")
+	if retries > 0:
+		_check(arrivals.size() == retries + 1 and arrivals.count(arrivals[0]) == arrivals.size(),"consecutive catches preserve the real escape route")
 	if GameState.day2_stage!=S.YARD_SAFE: return _fail_end("actual crossing of yard gate")
 	_check(not story._mic.active and not GameState.churchyard_latched and story._angels.size()==3,"threshold immediately stops chase but keeps three observers")
 	await _evening_route()
@@ -491,19 +490,6 @@ func _exit_graves(desc:Dictionary) -> bool:
 	for x in range(1,21):
 		if not await _walk(float(desc.station),float(x)*float(desc.side)): return false
 	return GameState.day2_stage==S.ESCAPED
-
-
-func _visit_old(desc:Dictionary) -> bool:
-	if not await _walk(49,0.): return false
-	if not await _walk(desc.station,0.): return false
-	for x in range(1,17):
-		if not await _walk(desc.station,float(x)*desc.side): return false
-	_look(cemetery.to_global(desc.interior)+Vector3.UP*.8)
-	await _tick(18)
-	_check(GameState.day2_last_breach_line==GameState.day2_retry,"recognition only when visiting the former opening")
-	for x in range(15,0,-1):
-		if not await _walk(desc.station,float(x)*desc.side):return false
-	return await _walk(desc.station,0.)
 
 
 func cement_junction()->int: return int(cemetery.JUNCTION)
