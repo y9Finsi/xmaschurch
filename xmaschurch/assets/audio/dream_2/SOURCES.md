@@ -1,0 +1,6 @@
+# Dream 1 rotary phone audio
+
+- `rotary_ring.wav`, `rotary_busy.wav`, and `rotary_line.wav` are project-local deterministic foley, shaped from resonant bell partials, the 425 Hz busy tone, and filtered electrical noise. The ringing sample (including silence) is exactly 2.40 s; the bedroom and phone use the same file. Source: `tools/make_dream2_phone_foley.py`. No generative assets.
+- The same script performs the traditional public-domain “Jingle Bells” refrain (James Lord Pierpont, 1857) from a hand-entered score as a distant music-box/TV melody. The music-box source is mixed into `handset_apartment.ogg` alongside existing `assets/audio/story_a/old_tv.wav`, `assets/audio/day1_v2/spoon.ogg`, and two of the established `assets/audio/foley_b/step_wood_0*.ogg` recordings. Filtered to the handset band.
+- `handset_breath.ogg`, `handset_chuckle.ogg`, and `handset_laugh.ogg` are handset-band edits of existing project sources `assets/audio/story_a/intro_breath.ogg` and `assets/audio/sfx/it_laughs_at_you.wav`. The latter originates in the game's already-included Sound FX Starter Pack Vol. 1. No new third-party download.
+- The Russian script is presented as authored captions. The repository does not contain recorded takes for the wife, child, or Stranger, and no unapproved synthetic voice is used.

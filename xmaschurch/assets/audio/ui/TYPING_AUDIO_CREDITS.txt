@@ -1,0 +1,10 @@
+Typing key sound: "Sound Effect: Press and Click FREE" by Makoto Hiramatsu.
+Original file: press_click_free/KEY_PRESS_011.wav
+Source: https://makotohiramatsu.itch.io/press-click-free
+License: Creative Commons Attribution 4.0 International (CC BY 4.0)
+https://creativecommons.org/licenses/by/4.0/
+
+Changes in Xmaschurch: isolated and trimmed the key-down transient, downmixed to
+mono, filtered high and low frequencies, and applied short fades. The original
+was recorded from a physical keyboard; the author reports no generative AI.
+Include this notice or equivalent attribution when distributing the game.
