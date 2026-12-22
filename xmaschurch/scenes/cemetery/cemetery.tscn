@@ -1,0 +1,29 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scenes/cemetery/cemetery.gd" id="layout"]
+[ext_resource type="PackedScene" path="res://scenes/environment/snow_particles.tscn" id="snow"]
+
+[ext_resource type="Script" path="res://scenes/environment/atmosphere_pilot/descent_wind.gd" id="descent_wind"]
+[ext_resource type="AudioStream" path="res://assets/audio/foley_b/wind_gust.ogg" id="descent_gust"]
+
+[node name="Old cemetery" type="Node3D"]
+script = ExtResource("layout")
+
+[node name="Снег над кладбищем" parent="." instance=ExtResource("snow")]
+position = Vector3(-13, 5, -122)
+instance_shader_parameters/fall_region = 3
+
+[node name="Снег над спуском" parent="." instance=ExtResource("snow")]
+position = Vector3(-12, 6, -62)
+instance_shader_parameters/fall_region = 2
+
+[node name="DescentWind" type="AudioStreamPlayer3D" parent="."]
+position = Vector3(-8.1, -1.27, -70.0)
+stream = ExtResource("descent_gust")
+volume_db = -75.0
+max_db = -21.0
+unit_size = 10.0
+max_distance = 45.0
+panning_strength = 0.48
+area_mask = 0
+script = ExtResource("descent_wind")

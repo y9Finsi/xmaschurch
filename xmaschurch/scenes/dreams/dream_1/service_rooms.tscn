@@ -1,0 +1,1964 @@
+[gd_scene format=3]
+
+[ext_resource type="Shader" path="res://scenes/dreams/dream_1/kitchen_clear_pane.gdshader" id="kitchen_clear_pane"]
+
+[ext_resource type="Script" path="res://scenes/dreams/dream_1/service_door_finish.gd" id="door_fit"]
+
+[ext_resource type="PackedScene" path="res://assets/models/kitchen_props/fridge_door.glb" id="fridgeDoor"]
+
+[ext_resource type="Shader" path="res://scenes/dreams/dream_1/tiles.gdshader" id="tiles"]
+[ext_resource type="Script" path="res://scenes/dreams/dream_1/bath_finish.gd" id="bath_finish"]
+
+[ext_resource type="Texture2D" path="res://assets/dream1_apartment/entry_linoleum.png" id="lino"]
+
+[ext_resource type="PackedScene" path="res://assets/world_rework_art/final_rooms/pot.glb" id="pot"]
+
+[ext_resource type="PackedScene" path="res://assets/models/kitchen_props/microwave.glb" id="microwave"]
+
+[ext_resource type="PackedScene" path="res://assets/models/kitchen_props/fridge_close.glb" id="fridge_close"]
+
+[ext_resource type="PackedScene" path="res://assets/world_rework_art/final_rooms/dining_table.glb" id="dining_table"]
+[ext_resource type="Script" path="res://assets/materials/close_finishes/wood_finish.gd" id="table_finish"]
+
+[ext_resource type="PackedScene" path="res://scenes/props/wooden_chair.tscn" id="kitchen_chair"]
+
+[ext_resource type="PackedScene" path="res://assets/world_rework_art/final_rooms/mug.glb" id="mug"]
+
+[ext_resource type="PackedScene" path="res://assets/models/kitchen_props/clean_plate.glb" id="clean_plate"]
+
+[ext_resource type="PackedScene" path="res://assets/world_rework_art/final_rooms/pendant.glb" id="pendant"]
+
+[ext_resource type="PackedScene" path="res://assets/world_rework_art/final_rooms/laundry_sink.glb" id="laundry_sink"]
+
+[ext_resource type="PackedScene" path="res://assets/world_rework_art/final_rooms/wash_mirror.glb" id="wash_mirror"]
+
+[ext_resource type="Shader" path="res://scenes/dreams/dream_1/handcrafted_finish.gdshader" id="hand_finish"]
+[ext_resource type="Texture2D" path="res://assets/textures/finish_library/paper.png" id="finish_paper"]
+[ext_resource type="Texture2D" path="res://assets/textures/dream_opaque/Plaster001.png" id="finish_plaster"]
+[ext_resource type="Texture2D" path="res://assets/textures/dream_opaque/Plaster001_paired_gl.png" id="finish_n_rectory_plaster_n"]
+[ext_resource type="Texture2D" path="res://assets/textures/finish_library/wood.png" id="finish_wood"]
+[ext_resource type="Texture2D" path="res://assets/textures/final_world/dark_wood_n.png" id="finish_n_rectory_wood_n"]
+[ext_resource type="Texture2D" path="res://assets/textures/finish_library/tin.png" id="finish_tin"]
+[ext_resource type="Texture2D" path="res://assets/textures/final_world/tin_n.png" id="finish_n_tin_n"]
+[ext_resource type="Texture2D" path="res://assets/textures/refboard_world/shower_glaze_color_roughness.png" id="finish_ceramic"]
+[ext_resource type="Texture2D" path="res://assets/textures/refboard_world/shower_glaze_n.png" id="finish_n_rectory_tile_n"]
+[ext_resource type="Texture2D" path="res://assets/textures/finish_library/iron.png" id="finish_iron"]
+[ext_resource type="Texture2D" path="res://assets/textures/final_world/rusty_iron_n.png" id="finish_n_rusty_iron_n"]
+
+[sub_resource type="ShaderMaterial" id="tile"]
+shader = ExtResource("tiles")
+shader_parameter/glaze = ExtResource("finish_ceramic")
+shader_parameter/glaze_relief = ExtResource("finish_n_rectory_tile_n")
+
+[sub_resource type="ShaderMaterial" id="hall"]
+shader = ExtResource("hand_finish")
+shader_parameter/finish_tex = ExtResource("finish_plaster")
+shader_parameter/relief_tex = ExtResource("finish_n_rectory_plaster_n")
+shader_parameter/base_tone = Color(0.565, 0.549, 0.451, 1)
+shader_parameter/tiling = Vector2(3, 3)
+shader_parameter/grain = 0.84
+shader_parameter/relief = 0.12
+shader_parameter/matte = 0.94
+shader_parameter/metal = 0
+shader_parameter/spec = 0.23
+shader_parameter/long_grain = false
+shader_parameter/painted_wall = true
+
+[sub_resource type="ShaderMaterial" id="wood"]
+shader = ExtResource("hand_finish")
+shader_parameter/finish_tex = ExtResource("finish_wood")
+shader_parameter/relief_tex = ExtResource("finish_n_rectory_wood_n")
+shader_parameter/base_tone = Color(0.341, 0.239, 0.176, 1)
+shader_parameter/tiling = Vector2(1.4, 3.1)
+shader_parameter/grain = 1
+shader_parameter/relief = 0.17
+shader_parameter/matte = 0.87
+shader_parameter/metal = 0
+shader_parameter/spec = 0.23
+shader_parameter/long_grain = false
+
+[sub_resource type="ShaderMaterial" id="tin"]
+shader = ExtResource("hand_finish")
+shader_parameter/finish_tex = ExtResource("finish_tin")
+shader_parameter/relief_tex = ExtResource("finish_n_tin_n")
+shader_parameter/base_tone = Color(0.451, 0.471, 0.459, 1)
+shader_parameter/tiling = Vector2(3.25, 3.25)
+shader_parameter/grain = 0.9
+shader_parameter/relief = 0.15
+shader_parameter/matte = 0.76
+shader_parameter/metal = 0.19
+shader_parameter/spec = 0.34
+shader_parameter/long_grain = false
+
+[sub_resource type="ShaderMaterial" id="porcelain"]
+shader = ExtResource("hand_finish")
+shader_parameter/finish_tex = ExtResource("finish_ceramic")
+shader_parameter/relief_tex = ExtResource("finish_n_rectory_tile_n")
+shader_parameter/base_tone = Color(0.859, 0.847, 0.780, 1)
+shader_parameter/tiling = Vector2(2.1, 2.1)
+shader_parameter/grain = 0.55
+shader_parameter/relief = 0.055
+shader_parameter/matte = 0.72
+shader_parameter/metal = 0
+shader_parameter/spec = 0.37
+shader_parameter/long_grain = false
+
+[sub_resource type="ShaderMaterial" id="rim"]
+shader = ExtResource("hand_finish")
+shader_parameter/finish_tex = ExtResource("finish_ceramic")
+shader_parameter/relief_tex = ExtResource("finish_n_rectory_tile_n")
+shader_parameter/base_tone = Color(0.702, 0.714, 0.643, 1)
+shader_parameter/tiling = Vector2(2.7, 2.7)
+shader_parameter/grain = 0.64
+shader_parameter/relief = 0.062
+shader_parameter/matte = 0.73
+shader_parameter/metal = 0
+shader_parameter/spec = 0.36
+shader_parameter/long_grain = false
+
+[sub_resource type="ShaderMaterial" id="aqua"]
+shader = ExtResource("hand_finish")
+shader_parameter/finish_tex = ExtResource("finish_ceramic")
+shader_parameter/relief_tex = ExtResource("finish_n_rectory_tile_n")
+shader_parameter/base_tone = Color(0.420, 0.537, 0.514, 1)
+shader_parameter/tiling = Vector2(2.25, 2.25)
+shader_parameter/grain = 0.7
+shader_parameter/relief = 0.061
+shader_parameter/matte = 0.79
+shader_parameter/metal = 0
+shader_parameter/spec = 0.36
+shader_parameter/long_grain = false
+
+[sub_resource type="ShaderMaterial" id="dark"]
+shader = ExtResource("hand_finish")
+shader_parameter/finish_tex = ExtResource("finish_iron")
+shader_parameter/relief_tex = ExtResource("finish_n_rusty_iron_n")
+shader_parameter/base_tone = Color(0.141, 0.161, 0.173, 1)
+shader_parameter/tiling = Vector2(3.8, 3.8)
+shader_parameter/grain = 0.9
+shader_parameter/relief = 0.117
+shader_parameter/matte = 0.79
+shader_parameter/metal = 0.17
+shader_parameter/spec = 0.28
+shader_parameter/long_grain = false
+
+[sub_resource type="ShaderMaterial" id="aqua_case"]
+shader = ExtResource("hand_finish")
+shader_parameter/finish_tex = ExtResource("finish_ceramic")
+shader_parameter/relief_tex = ExtResource("finish_n_rectory_tile_n")
+shader_parameter/base_tone = Color(0.420, 0.537, 0.514, 1)
+shader_parameter/tiling = Vector2(2.25, 2.25)
+shader_parameter/grain = 0.7
+shader_parameter/relief = 0.061
+shader_parameter/matte = 0.79
+shader_parameter/metal = 0
+shader_parameter/spec = 0.36
+shader_parameter/long_grain = false
+shader_parameter/cabinet_grime = true
+
+[sub_resource type="ShaderMaterial" id="ivory_case"]
+shader = ExtResource("hand_finish")
+shader_parameter/finish_tex = ExtResource("finish_ceramic")
+shader_parameter/relief_tex = ExtResource("finish_n_rectory_tile_n")
+shader_parameter/base_tone = Color(0.859, 0.847, 0.780, 1)
+shader_parameter/tiling = Vector2(2.1, 2.1)
+shader_parameter/grain = 0.55
+shader_parameter/relief = 0.055
+shader_parameter/matte = 0.72
+shader_parameter/metal = 0
+shader_parameter/spec = 0.37
+shader_parameter/long_grain = false
+shader_parameter/cabinet_grime = true
+
+[sub_resource type="ShaderMaterial" id="chalk_case"]
+shader = ExtResource("hand_finish")
+shader_parameter/finish_tex = ExtResource("finish_plaster")
+shader_parameter/relief_tex = ExtResource("finish_n_rectory_plaster_n")
+shader_parameter/base_tone = Color(0.796, 0.757, 0.659, 1)
+shader_parameter/tiling = Vector2(3.2, 3.2)
+shader_parameter/grain = 0.7
+shader_parameter/relief = 0.12
+shader_parameter/matte = 0.95
+shader_parameter/metal = 0
+shader_parameter/spec = 0.23
+shader_parameter/long_grain = false
+shader_parameter/painted_wall = true
+shader_parameter/cabinet_grime = true
+
+[sub_resource type="ShaderMaterial" id="KitchenClearPane"]
+render_priority = 1
+shader = ExtResource("kitchen_clear_pane")
+
+[sub_resource type="ShaderMaterial" id="plaster"]
+shader = ExtResource("hand_finish")
+shader_parameter/finish_tex = ExtResource("finish_plaster")
+shader_parameter/relief_tex = ExtResource("finish_n_rectory_plaster_n")
+shader_parameter/base_tone = Color(0.796, 0.757, 0.659, 1)
+shader_parameter/tiling = Vector2(3.2, 3.2)
+shader_parameter/grain = 0.7
+shader_parameter/relief = 0.12
+shader_parameter/matte = 0.95
+shader_parameter/metal = 0
+shader_parameter/spec = 0.23
+shader_parameter/long_grain = false
+shader_parameter/painted_wall = true
+
+[sub_resource type="ShaderMaterial" id="door"]
+shader = ExtResource("hand_finish")
+shader_parameter/finish_tex = ExtResource("finish_wood")
+shader_parameter/relief_tex = ExtResource("finish_n_rectory_wood_n")
+shader_parameter/base_tone = Color(0.576, 0.408, 0.275, 1)
+shader_parameter/tiling = Vector2(0.82, 2.7)
+shader_parameter/grain = 0.87
+shader_parameter/relief = 0.19
+shader_parameter/matte = 0.84
+shader_parameter/metal = 0
+shader_parameter/spec = 0.24
+shader_parameter/long_grain = true
+
+[sub_resource type="ShaderMaterial" id="red"]
+shader = ExtResource("hand_finish")
+shader_parameter/finish_tex = ExtResource("finish_ceramic")
+shader_parameter/relief_tex = ExtResource("finish_n_rectory_tile_n")
+shader_parameter/base_tone = Color(0.655, 0.373, 0.275, 1)
+shader_parameter/tiling = Vector2(2.5, 2.5)
+shader_parameter/grain = 0.6
+shader_parameter/relief = 0.06
+shader_parameter/matte = 0.8
+shader_parameter/metal = 0
+shader_parameter/spec = 0.23
+shader_parameter/long_grain = false
+
+[sub_resource type="StandardMaterial3D" id="linoleum"]
+albedo_color = Color(1.000, 1.000, 1.000, 1)
+roughness = 0.84
+albedo_texture = ExtResource("lino")
+uv1_triplanar = true
+
+[sub_resource type="StandardMaterial3D" id="light"]
+albedo_color = Color(0.922, 0.859, 0.643, 1)
+roughness = 0.84
+emission_enabled = true
+emission = Color(0.94,0.74,0.46,1)
+
+[sub_resource type="StandardMaterial3D" id="BathFrostedLens"]
+albedo_color = Color(0.69, 0.77, 0.73, 1)
+roughness = 0.9
+emission_enabled = true
+emission = Color(0.63, 0.73, 0.67, 1)
+emission_energy_multiplier = 0.52
+
+[sub_resource type="StandardMaterial3D" id="WCFrostedLens"]
+albedo_color = Color(0.78, 0.68, 0.52, 1)
+roughness = 0.93
+emission_enabled = true
+emission = Color(0.75, 0.56, 0.34, 1)
+emission_energy_multiplier = 0.44
+
+[sub_resource type="BoxMesh" id="Floor"]
+material = SubResource("linoleum")
+size = Vector3(6.8, 0.18, 3.69)
+
+[sub_resource type="BoxShape3D" id="ColFloor"]
+size = Vector3(6.8, 0.18, 3.69)
+
+[sub_resource type="BoxMesh" id="Ceiling"]
+material = SubResource("plaster")
+size = Vector3(6.96, 0.13, 3.64)
+
+[sub_resource type="BoxMesh" id="North"]
+material = SubResource("plaster")
+size = Vector3(6.96, 2.66, 0.18)
+
+[sub_resource type="BoxShape3D" id="ColNorth"]
+size = Vector3(6.96, 2.66, 0.18)
+
+[sub_resource type="BoxMesh" id="East"]
+material = SubResource("hall")
+size = Vector3(0.16, 2.66, 3.765)
+
+[sub_resource type="BoxShape3D" id="ColEast"]
+size = Vector3(0.16, 2.66, 3.765)
+
+[sub_resource type="BoxMesh" id="KitchenRevealLeft"]
+material = SubResource("plaster")
+size = Vector3(0.18, 2.66, 1.475)
+
+[sub_resource type="BoxMesh" id="KitchenRevealRight"]
+material = SubResource("plaster")
+size = Vector3(0.18, 2.66, 0.445)
+
+[sub_resource type="BoxMesh" id="KitchenRevealBelow"]
+material = SubResource("plaster")
+size = Vector3(0.18, 0.865, 1.85)
+
+[sub_resource type="BoxMesh" id="KitchenRevealAbove"]
+material = SubResource("plaster")
+size = Vector3(0.18, 0.345, 1.85)
+
+[sub_resource type="BoxMesh" id="KitchenRevealHeaderTrim"]
+material = SubResource("porcelain")
+size = Vector3(0.1, 0.057, 1.94)
+
+[sub_resource type="BoxShape3D" id="ColWest"]
+size = Vector3(0.18, 2.66, 3.77)
+
+[sub_resource type="BoxMesh" id="HallStub"]
+material = SubResource("hall")
+size = Vector3(0.18, 2.66, 0.13)
+
+[sub_resource type="BoxShape3D" id="ColHallStub"]
+size = Vector3(0.18, 2.66, 0.13)
+
+[sub_resource type="BoxMesh" id="HallReturn"]
+material = SubResource("hall")
+size = Vector3(0.15, 2.66, 0.13)
+
+[sub_resource type="BoxShape3D" id="ColHallReturn"]
+size = Vector3(0.15, 2.66, 0.13)
+
+[sub_resource type="BoxMesh" id="HallHeader"]
+material = SubResource("hall")
+size = Vector3(1.12, 0.55, 0.13)
+
+[sub_resource type="BoxShape3D" id="ColHallHeader"]
+size = Vector3(1.12, 0.55, 0.13)
+
+[sub_resource type="BoxMesh" id="HallTrim"]
+material = SubResource("wood")
+size = Vector3(1.21, 0.073, 0.18)
+
+[sub_resource type="BoxMesh" id="HallEdgeLeft"]
+material = SubResource("wood")
+size = Vector3(0.054, 2.11, 0.18)
+
+[sub_resource type="BoxMesh" id="HallEdge1"]
+material = SubResource("wood")
+size = Vector3(0.054, 2.11, 0.18)
+
+[sub_resource type="BoxMesh" id="LeftReturn"]
+material = SubResource("hall")
+size = Vector3(0.77, 2.66, 0.13)
+
+[sub_resource type="BoxShape3D" id="ColLeftReturn"]
+size = Vector3(0.77, 2.66, 0.13)
+
+[sub_resource type="BoxMesh" id="Plumbing"]
+material = SubResource("hall")
+size = Vector3(0.59, 2.66, 0.13)
+
+[sub_resource type="BoxShape3D" id="ColPlumbing"]
+size = Vector3(0.59, 2.66, 0.13)
+
+[sub_resource type="BoxMesh" id="RightReturn"]
+material = SubResource("hall")
+size = Vector3(0.22, 2.66, 0.13)
+
+[sub_resource type="BoxShape3D" id="ColRightReturn"]
+size = Vector3(0.22, 2.66, 0.13)
+
+[sub_resource type="BoxMesh" id="BathHeader"]
+material = SubResource("hall")
+size = Vector3(0.94, 0.55, 0.13)
+
+[sub_resource type="BoxShape3D" id="ColBathHeader"]
+size = Vector3(0.94, 0.55, 0.13)
+
+[sub_resource type="BoxMesh" id="BathTrim"]
+material = SubResource("wood")
+size = Vector3(1.03, 0.073, 0.18)
+
+[sub_resource type="BoxMesh" id="BathEdgeLeft"]
+material = SubResource("wood")
+size = Vector3(0.054, 2.11, 0.18)
+
+[sub_resource type="BoxMesh" id="BathEdge1"]
+material = SubResource("wood")
+size = Vector3(0.054, 2.11, 0.18)
+
+[sub_resource type="BoxMesh" id="WCHeader"]
+material = SubResource("hall")
+size = Vector3(0.96, 0.55, 0.13)
+
+[sub_resource type="BoxShape3D" id="ColWCHeader"]
+size = Vector3(0.96, 0.55, 0.13)
+
+[sub_resource type="BoxMesh" id="WCTrim"]
+material = SubResource("wood")
+size = Vector3(1.05, 0.073, 0.18)
+
+[sub_resource type="BoxMesh" id="WCEdgeLeft"]
+material = SubResource("wood")
+size = Vector3(0.054, 2.11, 0.18)
+
+[sub_resource type="BoxMesh" id="WCEdge1"]
+material = SubResource("wood")
+size = Vector3(0.054, 2.11, 0.18)
+
+[sub_resource type="BoxMesh" id="WetWall"]
+material = SubResource("tile")
+size = Vector3(0.14, 2.66, 2.12)
+
+[sub_resource type="BoxShape3D" id="ColWetWall"]
+size = Vector3(0.14, 2.66, 2.12)
+
+[sub_resource type="BoxMesh" id="Divider"]
+material = SubResource("tile")
+size = Vector3(0.13, 2.66, 2.12)
+
+[sub_resource type="BoxShape3D" id="ColDivider"]
+size = Vector3(0.13, 2.66, 2.12)
+
+[sub_resource type="BoxMesh" id="KitchenPost"]
+material = SubResource("hall")
+size = Vector3(0.14, 2.66, 0.21)
+
+[sub_resource type="BoxShape3D" id="ColKitchenPost"]
+size = Vector3(0.14, 2.66, 0.21)
+
+[sub_resource type="BoxMesh" id="KitchenHeader"]
+material = SubResource("hall")
+size = Vector3(0.14, 0.55, 1.11)
+
+[sub_resource type="BoxShape3D" id="ColKitchenHeader"]
+size = Vector3(0.14, 0.55, 1.11)
+
+[sub_resource type="BoxMesh" id="KitchenTrim0"]
+material = SubResource("wood")
+size = Vector3(0.18, 2.118, 0.05)
+
+[sub_resource type="BoxMesh" id="KitchenTrim1"]
+material = SubResource("wood")
+size = Vector3(0.18, 2.118, 0.05)
+
+[sub_resource type="BoxMesh" id="KitchenLintel"]
+material = SubResource("wood")
+size = Vector3(0.18, 0.055, 1.16)
+
+[sub_resource type="BoxMesh" id="OpenDoor0"]
+material = SubResource("door")
+size = Vector3(0.048, 2.07, 0.91)
+
+[sub_resource type="BoxShape3D" id="ColOpenDoor0"]
+size = Vector3(0.048, 2.07, 0.91)
+
+[sub_resource type="BoxMesh" id="Grip0"]
+material = SubResource("tin")
+size = Vector3(0.085, 0.045, 0.13)
+
+[sub_resource type="BoxMesh" id="OpenDoor1"]
+material = SubResource("door")
+size = Vector3(0.048, 2.07, 0.91)
+
+[sub_resource type="BoxShape3D" id="ColOpenDoor1"]
+size = Vector3(0.048, 2.07, 0.91)
+
+[sub_resource type="BoxMesh" id="Grip1"]
+material = SubResource("tin")
+size = Vector3(0.085, 0.045, 0.13)
+
+[sub_resource type="BoxMesh" id="Window"]
+material = SubResource("KitchenClearPane")
+size = Vector3(0.045, 1.45, 1.85)
+
+[sub_resource type="BoxMesh" id="SillKitchen"]
+material = SubResource("porcelain")
+size = Vector3(0.29, 0.065, 1.96)
+
+[sub_resource type="BoxMesh" id="Mullion0"]
+material = SubResource("porcelain")
+size = Vector3(0.085, 1.51, 0.055)
+
+[sub_resource type="BoxMesh" id="Mullion1"]
+material = SubResource("porcelain")
+size = Vector3(0.085, 1.51, 0.055)
+
+[sub_resource type="BoxMesh" id="Mullion2"]
+material = SubResource("porcelain")
+size = Vector3(0.085, 1.51, 0.055)
+
+[sub_resource type="BoxMesh" id="Transom"]
+material = SubResource("porcelain")
+size = Vector3(0.082, 0.061, 1.9)
+
+[sub_resource type="BoxMesh" id="Radiator0"]
+material = SubResource("rim")
+size = Vector3(0.14, 0.58, 0.087)
+
+[sub_resource type="BoxMesh" id="Radiator1"]
+material = SubResource("rim")
+size = Vector3(0.14, 0.58, 0.087)
+
+[sub_resource type="BoxMesh" id="Radiator2"]
+material = SubResource("rim")
+size = Vector3(0.14, 0.58, 0.087)
+
+[sub_resource type="BoxMesh" id="Radiator3"]
+material = SubResource("rim")
+size = Vector3(0.14, 0.58, 0.087)
+
+[sub_resource type="BoxMesh" id="Radiator4"]
+material = SubResource("rim")
+size = Vector3(0.14, 0.58, 0.087)
+
+[sub_resource type="BoxMesh" id="Radiator5"]
+material = SubResource("rim")
+size = Vector3(0.14, 0.58, 0.087)
+
+[sub_resource type="BoxMesh" id="Radiator6"]
+material = SubResource("rim")
+size = Vector3(0.14, 0.58, 0.087)
+
+[sub_resource type="BoxMesh" id="Radiator7"]
+material = SubResource("rim")
+size = Vector3(0.14, 0.58, 0.087)
+
+[sub_resource type="BoxMesh" id="Backsplash"]
+material = SubResource("tile")
+size = Vector3(2.34, 0.81, 0.035)
+
+[sub_resource type="BoxMesh" id="Counter"]
+material = SubResource("aqua")
+size = Vector3(2.32, 0.86, 0.61)
+
+[sub_resource type="BoxShape3D" id="ColCounter"]
+size = Vector3(2.32, 0.86, 0.61)
+
+[sub_resource type="BoxMesh" id="Worktop"]
+material = SubResource("rim")
+size = Vector3(2.34, 0.046, 0.65)
+
+[sub_resource type="BoxMesh" id="Cabinet0"]
+material = SubResource("aqua_case")
+size = Vector3(0.55, 0.74, 0.032)
+
+[sub_resource type="BoxMesh" id="Pull0"]
+material = SubResource("dark")
+size = Vector3(0.21, 0.026, 0.036)
+
+[sub_resource type="BoxMesh" id="Cupboard0"]
+material = SubResource("chalk_case")
+size = Vector3(0.56, 0.74, 0.34)
+
+[sub_resource type="BoxMesh" id="Knob0"]
+material = SubResource("wood")
+size = Vector3(0.036, 0.09, 0.041)
+
+[sub_resource type="BoxMesh" id="Cabinet1"]
+material = SubResource("ivory_case")
+size = Vector3(0.55, 0.74, 0.032)
+
+[sub_resource type="BoxMesh" id="Pull1"]
+material = SubResource("dark")
+size = Vector3(0.21, 0.026, 0.036)
+
+[sub_resource type="BoxMesh" id="Cupboard1"]
+material = SubResource("chalk_case")
+size = Vector3(0.56, 0.74, 0.34)
+
+[sub_resource type="BoxMesh" id="Knob1"]
+material = SubResource("wood")
+size = Vector3(0.036, 0.09, 0.041)
+
+[sub_resource type="BoxMesh" id="Cabinet2"]
+material = SubResource("aqua_case")
+size = Vector3(0.55, 0.74, 0.032)
+
+[sub_resource type="BoxMesh" id="Pull2"]
+material = SubResource("dark")
+size = Vector3(0.21, 0.026, 0.036)
+
+[sub_resource type="BoxMesh" id="Cupboard2"]
+material = SubResource("chalk_case")
+size = Vector3(0.56, 0.74, 0.34)
+
+[sub_resource type="BoxMesh" id="Knob2"]
+material = SubResource("wood")
+size = Vector3(0.036, 0.09, 0.041)
+
+[sub_resource type="BoxMesh" id="Cabinet3"]
+material = SubResource("aqua_case")
+size = Vector3(0.55, 0.74, 0.032)
+
+[sub_resource type="BoxMesh" id="Pull3"]
+material = SubResource("dark")
+size = Vector3(0.21, 0.026, 0.036)
+
+[sub_resource type="BoxMesh" id="Cupboard3"]
+material = SubResource("chalk_case")
+size = Vector3(0.56, 0.74, 0.34)
+
+[sub_resource type="BoxMesh" id="Knob3"]
+material = SubResource("wood")
+size = Vector3(0.036, 0.09, 0.041)
+
+[sub_resource type="BoxMesh" id="Oven"]
+material = SubResource("dark")
+size = Vector3(0.45, 0.36, 0.028)
+
+[sub_resource type="CylinderMesh" id="Burner0"]
+material = SubResource("dark")
+top_radius = 0.5
+bottom_radius = 0.5
+height = 1.0
+radial_segments = 16
+
+[sub_resource type="CylinderMesh" id="Burner1"]
+material = SubResource("dark")
+top_radius = 0.5
+bottom_radius = 0.5
+height = 1.0
+radial_segments = 16
+
+[sub_resource type="CylinderMesh" id="Burner2"]
+material = SubResource("dark")
+top_radius = 0.5
+bottom_radius = 0.5
+height = 1.0
+radial_segments = 16
+
+[sub_resource type="CylinderMesh" id="Burner3"]
+material = SubResource("dark")
+top_radius = 0.5
+bottom_radius = 0.5
+height = 1.0
+radial_segments = 16
+
+[sub_resource type="BoxMesh" id="Basin"]
+material = SubResource("tin")
+size = Vector3(0.49, 0.014, 0.38)
+
+[sub_resource type="CylinderMesh" id="Drain"]
+material = SubResource("dark")
+top_radius = 0.5
+bottom_radius = 0.5
+height = 1.0
+radial_segments = 16
+
+[sub_resource type="BoxMesh" id="Mixer"]
+material = SubResource("tin")
+size = Vector3(0.046, 0.28, 0.046)
+
+[sub_resource type="BoxMesh" id="Tap"]
+material = SubResource("tin")
+size = Vector3(0.048, 0.04, 0.25)
+
+[sub_resource type="BoxShape3D" id="ColFridge"]
+size = Vector3(0.75, 1.68, 0.72)
+
+[sub_resource type="BoxShape3D" id="ColTable"]
+size = Vector3(0.67, 0.76, 1.18)
+
+[sub_resource type="BoxShape3D" id="ColChair"]
+size = Vector3(0.47, 0.91, 0.44)
+
+[sub_resource type="BoxMesh" id="TiledWall"]
+material = SubResource("tile")
+size = Vector3(3.37, 2.61, 0.04)
+
+[sub_resource type="BoxMesh" id="BathFloor"]
+material = SubResource("tile")
+size = Vector3(3.4, 0.012, 1.98)
+
+[sub_resource type="BoxMesh" id="TubFront"]
+material = SubResource("porcelain")
+size = Vector3(1.76, 0.56, 0.105)
+
+[sub_resource type="BoxMesh" id="TubBottom"]
+material = SubResource("rim")
+size = Vector3(1.76, 0.18, 0.66)
+
+[sub_resource type="BoxMesh" id="TubBack"]
+material = SubResource("porcelain")
+size = Vector3(1.76, 0.56, 0.096)
+
+[sub_resource type="BoxMesh" id="TubEnd0"]
+material = SubResource("porcelain")
+size = Vector3(0.11, 0.56, 0.66)
+
+[sub_resource type="BoxMesh" id="TubEnd1"]
+material = SubResource("porcelain")
+size = Vector3(0.11, 0.56, 0.66)
+
+[sub_resource type="BoxShape3D" id="ColTub"]
+size = Vector3(1.76, 0.56, 0.76)
+
+[sub_resource type="BoxMesh" id="Riser"]
+material = SubResource("tin")
+size = Vector3(0.046, 1.63, 0.04)
+
+[sub_resource type="BoxMesh" id="ShowerHead"]
+material = SubResource("tin")
+size = Vector3(0.14, 0.062, 0.32)
+
+[sub_resource type="BoxMesh" id="Rail"]
+material = SubResource("tin")
+size = Vector3(1.84, 0.036, 0.039)
+
+[sub_resource type="BoxMesh" id="Curtain0"]
+material = SubResource("rim")
+size = Vector3(0.085, 1.77, 0.054)
+
+[sub_resource type="BoxMesh" id="Curtain1"]
+material = SubResource("aqua")
+size = Vector3(0.085, 1.77, 0.054)
+
+[sub_resource type="BoxMesh" id="Curtain2"]
+material = SubResource("rim")
+size = Vector3(0.085, 1.77, 0.054)
+
+[sub_resource type="BoxMesh" id="Curtain3"]
+material = SubResource("aqua")
+size = Vector3(0.085, 1.77, 0.054)
+
+[sub_resource type="BoxMesh" id="Curtain4"]
+material = SubResource("rim")
+size = Vector3(0.085, 1.77, 0.054)
+
+[sub_resource type="BoxMesh" id="Curtain5"]
+material = SubResource("aqua")
+size = Vector3(0.085, 1.77, 0.054)
+
+[sub_resource type="BoxMesh" id="Curtain6"]
+material = SubResource("rim")
+size = Vector3(0.085, 1.77, 0.054)
+
+[sub_resource type="BoxMesh" id="Curtain7"]
+material = SubResource("aqua")
+size = Vector3(0.085, 1.77, 0.054)
+
+[sub_resource type="BoxMesh" id="SinkBase"]
+material = SubResource("porcelain")
+size = Vector3(0.29, 0.68, 0.39)
+
+[sub_resource type="BoxShape3D" id="ColSinkBase"]
+size = Vector3(0.29, 0.68, 0.39)
+
+[sub_resource type="BoxMesh" id="BathLamp"]
+material = SubResource("BathFrostedLens")
+size = Vector3(0.44, 0.084, 0.14)
+
+[sub_resource type="BoxMesh" id="Cistern"]
+material = SubResource("porcelain")
+size = Vector3(0.476, 0.49, 0.225)
+
+[sub_resource type="BoxMesh" id="Lid"]
+material = SubResource("rim")
+size = Vector3(0.5, 0.052, 0.24)
+
+[sub_resource type="CylinderMesh" id="Button"]
+material = SubResource("tin")
+top_radius = 0.5
+bottom_radius = 0.5
+height = 1.0
+radial_segments = 16
+
+[sub_resource type="CylinderMesh" id="Foot"]
+material = SubResource("porcelain")
+top_radius = 0.5
+bottom_radius = 0.5
+height = 1.0
+radial_segments = 16
+
+[sub_resource type="SphereMesh" id="Bowl"]
+material = SubResource("porcelain")
+radial_segments = 16
+rings = 8
+
+[sub_resource type="SphereMesh" id="Water"]
+material = SubResource("dark")
+radial_segments = 16
+rings = 8
+
+[sub_resource type="TorusMesh" id="Seat"]
+material = SubResource("rim")
+inner_radius = 0.34
+outer_radius = 0.5
+rings = 20
+ring_segments = 8
+
+[sub_resource type="BoxShape3D" id="ColToilet"]
+size = Vector3(0.48, 0.62, 0.78)
+
+[sub_resource type="CylinderMesh" id="Pipe0"]
+material = SubResource("rim")
+top_radius = 0.5
+bottom_radius = 0.5
+height = 1.0
+radial_segments = 16
+
+[sub_resource type="CylinderMesh" id="Pipe1"]
+material = SubResource("rim")
+top_radius = 0.5
+bottom_radius = 0.5
+height = 1.0
+radial_segments = 16
+
+[sub_resource type="BoxMesh" id="Vent"]
+material = SubResource("rim")
+size = Vector3(0.32, 0.24, 0.05)
+
+[sub_resource type="BoxMesh" id="VentSlat0"]
+material = SubResource("dark")
+size = Vector3(0.27, 0.015, 0.013)
+
+[sub_resource type="BoxMesh" id="VentSlat1"]
+material = SubResource("dark")
+size = Vector3(0.27, 0.015, 0.013)
+
+[sub_resource type="BoxMesh" id="VentSlat2"]
+material = SubResource("dark")
+size = Vector3(0.27, 0.015, 0.013)
+
+[sub_resource type="BoxMesh" id="VentSlat3"]
+material = SubResource("dark")
+size = Vector3(0.27, 0.015, 0.013)
+
+[sub_resource type="BoxMesh" id="VentSlat4"]
+material = SubResource("dark")
+size = Vector3(0.27, 0.015, 0.013)
+
+[sub_resource type="CylinderMesh" id="WCLamp"]
+material = SubResource("WCFrostedLens")
+top_radius = 0.5
+bottom_radius = 0.5
+height = 1.0
+radial_segments = 16
+
+[sub_resource type="BoxMesh" id="TowelRod"]
+material = SubResource("tin")
+size = Vector3(0.547, 0.026, 0.036)
+
+[sub_resource type="BoxMesh" id="HandTowel"]
+material = SubResource("red")
+size = Vector3(0.314, 0.464, 0.028)
+
+[sub_resource type="BoxMesh" id="Hem"]
+material = SubResource("rim")
+size = Vector3(0.316, 0.023, 0.017)
+
+[sub_resource type="BoxMesh" id="WindowRail"]
+material = SubResource("wood")
+size = Vector3(0.045, 0.045, 2.11)
+
+[sub_resource type="BoxMesh" id="Drape00"]
+material = SubResource("rim")
+size = Vector3(0.048, 1.174, 0.074)
+
+[sub_resource type="BoxMesh" id="Drape01"]
+material = SubResource("plaster")
+size = Vector3(0.048, 1.174, 0.074)
+
+[sub_resource type="BoxMesh" id="Drape02"]
+material = SubResource("rim")
+size = Vector3(0.048, 1.174, 0.074)
+
+[sub_resource type="BoxMesh" id="Drape03"]
+material = SubResource("plaster")
+size = Vector3(0.048, 1.174, 0.074)
+
+[sub_resource type="BoxMesh" id="Drape04"]
+material = SubResource("rim")
+size = Vector3(0.048, 1.174, 0.074)
+
+[sub_resource type="BoxMesh" id="Drape05"]
+material = SubResource("plaster")
+size = Vector3(0.048, 1.174, 0.074)
+
+[sub_resource type="BoxMesh" id="Drape10"]
+material = SubResource("rim")
+size = Vector3(0.048, 1.174, 0.074)
+
+[sub_resource type="BoxMesh" id="Drape11"]
+material = SubResource("plaster")
+size = Vector3(0.048, 1.174, 0.074)
+
+[sub_resource type="BoxMesh" id="Drape12"]
+material = SubResource("rim")
+size = Vector3(0.048, 1.174, 0.074)
+
+[sub_resource type="BoxMesh" id="Drape13"]
+material = SubResource("plaster")
+size = Vector3(0.048, 1.174, 0.074)
+
+[sub_resource type="BoxMesh" id="Drape14"]
+material = SubResource("rim")
+size = Vector3(0.048, 1.174, 0.074)
+
+[sub_resource type="BoxMesh" id="Drape15"]
+material = SubResource("plaster")
+size = Vector3(0.048, 1.174, 0.074)
+
+[sub_resource type="BoxMesh" id="DishCloth"]
+material = SubResource("red")
+size = Vector3(0.26, 0.429, 0.02)
+
+[sub_resource type="BoxMesh" id="DishClothTop"]
+material = SubResource("red")
+size = Vector3(0.26, 0.015, 0.22)
+
+[sub_resource type="CylinderMesh" id="Roll"]
+material = SubResource("porcelain")
+height = 0.11
+top_radius = 0.06
+bottom_radius = 0.06
+radial_segments = 16
+
+[sub_resource type="BoxMesh" id="PaperHolder"]
+material = SubResource("tin")
+size = Vector3(0.169, 0.023, 0.022)
+
+[sub_resource type="BoxMesh" id="Paper"]
+material = SubResource("porcelain")
+size = Vector3(0.103, 0.148, 0.004)
+
+[node name="ServiceRooms" type="Node3D"]
+
+[node name="Passage" type="Node3D" parent="."]
+script = ExtResource("door_fit")
+
+[node name="Floor" type="MeshInstance3D" parent="Passage"]
+position = Vector3(0.8, -0.09, -3.945)
+scale = Vector3(1, 1, 1)
+rotation = Vector3(0, 0, 0)
+mesh = SubResource("Floor")
+
+[node name="ColFloor" type="StaticBody3D" parent="Passage"]
+position = Vector3(0.8, -0.09, -3.945)
+
+[node name="Shape" type="CollisionShape3D" parent="Passage/ColFloor"]
+shape = SubResource("ColFloor")
+
+[node name="Ceiling" type="MeshInstance3D" parent="Passage"]
+position = Vector3(0.8, 2.705, -4.02)
+scale = Vector3(1, 1, 1)
+rotation = Vector3(0, 0, 0)
+mesh = SubResource("Ceiling")
+
+[node name="North" type="MeshInstance3D" parent="Passage"]
+position = Vector3(0.8, 1.33, -5.84)
+scale = Vector3(1, 1, 1)
+rotation = Vector3(0, 0, 0)
+mesh = SubResource("North")
+
+[node name="ColNorth" type="StaticBody3D" parent="Passage"]
+position = Vector3(0.8, 1.33, -5.84)
+
+[node name="Shape" type="CollisionShape3D" parent="Passage/ColNorth"]
+shape = SubResource("ColNorth")
+
+[node name="East" type="MeshInstance3D" parent="Passage"]
+position = Vector3(4.21, 1.33, -3.9675)
+scale = Vector3(1, 1, 1)
+rotation = Vector3(0, 0, 0)
+mesh = SubResource("East")
+
+[node name="ColEast" type="StaticBody3D" parent="Passage"]
+position = Vector3(4.21, 1.33, -3.9675)
+
+[node name="Shape" type="CollisionShape3D" parent="Passage/ColEast"]
+shape = SubResource("ColEast")
+
+[node name="KitchenRevealLeft" type="MeshInstance3D" parent="Passage"]
+position = Vector3(-2.69, 1.33, -5.1925)
+mesh = SubResource("KitchenRevealLeft")
+
+[node name="KitchenRevealRight" type="MeshInstance3D" parent="Passage"]
+position = Vector3(-2.69, 1.33, -2.3825)
+mesh = SubResource("KitchenRevealRight")
+
+[node name="KitchenRevealBelow" type="MeshInstance3D" parent="Passage"]
+position = Vector3(-2.69, 0.4325, -3.53)
+mesh = SubResource("KitchenRevealBelow")
+
+[node name="KitchenRevealAbove" type="MeshInstance3D" parent="Passage"]
+position = Vector3(-2.69, 2.4875, -3.53)
+mesh = SubResource("KitchenRevealAbove")
+
+[node name="ColWest" type="StaticBody3D" parent="Passage"]
+position = Vector3(-2.69, 1.33, -4.045)
+
+[node name="Shape" type="CollisionShape3D" parent="Passage/ColWest"]
+shape = SubResource("ColWest")
+
+[node name="HallStub" type="MeshInstance3D" parent="Passage"]
+position = Vector3(2.77, 1.33, -2.19)
+scale = Vector3(1, 1, 1)
+rotation = Vector3(0, 0, 0)
+mesh = SubResource("HallStub")
+
+[node name="ColHallStub" type="StaticBody3D" parent="Passage"]
+position = Vector3(2.77, 1.33, -2.19)
+
+[node name="Shape" type="CollisionShape3D" parent="Passage/ColHallStub"]
+shape = SubResource("ColHallStub")
+
+[node name="HallReturn" type="MeshInstance3D" parent="Passage"]
+position = Vector3(4.055, 1.33, -2.19)
+scale = Vector3(1, 1, 1)
+rotation = Vector3(0, 0, 0)
+mesh = SubResource("HallReturn")
+
+[node name="ColHallReturn" type="StaticBody3D" parent="Passage"]
+position = Vector3(4.055, 1.33, -2.19)
+
+[node name="Shape" type="CollisionShape3D" parent="Passage/ColHallReturn"]
+shape = SubResource("ColHallReturn")
+
+[node name="HallHeader" type="MeshInstance3D" parent="Passage"]
+position = Vector3(3.42, 2.385, -2.19)
+scale = Vector3(1, 1, 1)
+rotation = Vector3(0, 0, 0)
+mesh = SubResource("HallHeader")
+
+[node name="ColHallHeader" type="StaticBody3D" parent="Passage"]
+position = Vector3(3.42, 2.385, -2.19)
+
+[node name="Shape" type="CollisionShape3D" parent="Passage/ColHallHeader"]
+shape = SubResource("ColHallHeader")
+
+[node name="HallTrim" type="MeshInstance3D" parent="Passage"]
+position = Vector3(3.42, 2.11, -2.19)
+scale = Vector3(1, 1, 1)
+rotation = Vector3(0, 0, 0)
+mesh = SubResource("HallTrim")
+
+[node name="HallEdgeLeft" type="MeshInstance3D" parent="Passage"]
+position = Vector3(2.86, 1.055, -2.19)
+scale = Vector3(1, 1, 1)
+rotation = Vector3(0, 0, 0)
+mesh = SubResource("HallEdgeLeft")
+
+[node name="HallEdge1" type="MeshInstance3D" parent="Passage"]
+position = Vector3(3.98, 1.055, -2.19)
+scale = Vector3(1, 1, 1)
+rotation = Vector3(0, 0, 0)
+mesh = SubResource("HallEdge1")
+
+[node name="LeftReturn" type="MeshInstance3D" parent="Passage"]
+position = Vector3(1.035, 1.33, -3.66)
+scale = Vector3(1, 1, 1)
+rotation = Vector3(0, 0, 0)
+mesh = SubResource("LeftReturn")
+
+[node name="ColLeftReturn" type="StaticBody3D" parent="Passage"]
+position = Vector3(1.035, 1.33, -3.66)
+
+[node name="Shape" type="CollisionShape3D" parent="Passage/ColLeftReturn"]
+shape = SubResource("ColLeftReturn")
+
+[node name="Plumbing" type="MeshInstance3D" parent="Passage"]
+position = Vector3(2.655, 1.33, -3.66)
+scale = Vector3(1, 1, 1)
+rotation = Vector3(0, 0, 0)
+mesh = SubResource("Plumbing")
+
+[node name="ColPlumbing" type="StaticBody3D" parent="Passage"]
+position = Vector3(2.655, 1.33, -3.66)
+
+[node name="Shape" type="CollisionShape3D" parent="Passage/ColPlumbing"]
+shape = SubResource("ColPlumbing")
+
+[node name="RightReturn" type="MeshInstance3D" parent="Passage"]
+position = Vector3(4.02, 1.33, -3.66)
+scale = Vector3(1, 1, 1)
+rotation = Vector3(0, 0, 0)
+mesh = SubResource("RightReturn")
+
+[node name="ColRightReturn" type="StaticBody3D" parent="Passage"]
+position = Vector3(4.02, 1.33, -3.66)
+
+[node name="Shape" type="CollisionShape3D" parent="Passage/ColRightReturn"]
+shape = SubResource("ColRightReturn")
+
+[node name="BathHeader" type="MeshInstance3D" parent="Passage"]
+position = Vector3(1.89, 2.385, -3.66)
+scale = Vector3(1, 1, 1)
+rotation = Vector3(0, 0, 0)
+mesh = SubResource("BathHeader")
+
+[node name="ColBathHeader" type="StaticBody3D" parent="Passage"]
+position = Vector3(1.89, 2.385, -3.66)
+
+[node name="Shape" type="CollisionShape3D" parent="Passage/ColBathHeader"]
+shape = SubResource("ColBathHeader")
+
+[node name="BathTrim" type="MeshInstance3D" parent="Passage"]
+position = Vector3(1.89, 2.11, -3.66)
+scale = Vector3(1, 1, 1)
+rotation = Vector3(0, 0, 0)
+mesh = SubResource("BathTrim")
+
+[node name="BathEdgeLeft" type="MeshInstance3D" parent="Passage"]
+position = Vector3(1.42, 1.055, -3.66)
+scale = Vector3(1, 1, 1)
+rotation = Vector3(0, 0, 0)
+mesh = SubResource("BathEdgeLeft")
+
+[node name="BathEdge1" type="MeshInstance3D" parent="Passage"]
+position = Vector3(2.36, 1.055, -3.66)
+scale = Vector3(1, 1, 1)
+rotation = Vector3(0, 0, 0)
+mesh = SubResource("BathEdge1")
+
+[node name="WCHeader" type="MeshInstance3D" parent="Passage"]
+position = Vector3(3.43, 2.385, -3.66)
+scale = Vector3(1, 1, 1)
+rotation = Vector3(0, 0, 0)
+mesh = SubResource("WCHeader")
+
+[node name="ColWCHeader" type="StaticBody3D" parent="Passage"]
+position = Vector3(3.43, 2.385, -3.66)
+
+[node name="Shape" type="CollisionShape3D" parent="Passage/ColWCHeader"]
+shape = SubResource("ColWCHeader")
+
+[node name="WCTrim" type="MeshInstance3D" parent="Passage"]
+position = Vector3(3.43, 2.11, -3.66)
+scale = Vector3(1, 1, 1)
+rotation = Vector3(0, 0, 0)
+mesh = SubResource("WCTrim")
+
+[node name="WCEdgeLeft" type="MeshInstance3D" parent="Passage"]
+position = Vector3(2.95, 1.055, -3.66)
+scale = Vector3(1, 1, 1)
+rotation = Vector3(0, 0, 0)
+mesh = SubResource("WCEdgeLeft")
+
+[node name="WCEdge1" type="MeshInstance3D" parent="Passage"]
+position = Vector3(3.91, 1.055, -3.66)
+scale = Vector3(1, 1, 1)
+rotation = Vector3(0, 0, 0)
+mesh = SubResource("WCEdge1")
+
+[node name="WetWall" type="MeshInstance3D" parent="Passage"]
+position = Vector3(0.65, 1.33, -4.69)
+scale = Vector3(1, 1, 1)
+rotation = Vector3(0, 0, 0)
+mesh = SubResource("WetWall")
+
+[node name="ColWetWall" type="StaticBody3D" parent="Passage"]
+position = Vector3(0.65, 1.33, -4.69)
+
+[node name="Shape" type="CollisionShape3D" parent="Passage/ColWetWall"]
+shape = SubResource("ColWetWall")
+
+[node name="Divider" type="MeshInstance3D" parent="Passage"]
+position = Vector3(2.65, 1.33, -4.69)
+scale = Vector3(1, 1, 1)
+rotation = Vector3(0, 0, 0)
+mesh = SubResource("Divider")
+
+[node name="ColDivider" type="StaticBody3D" parent="Passage"]
+position = Vector3(2.65, 1.33, -4.69)
+
+[node name="Shape" type="CollisionShape3D" parent="Passage/ColDivider"]
+shape = SubResource("ColDivider")
+
+[node name="KitchenPost" type="MeshInstance3D" parent="Passage"]
+position = Vector3(0.65, 1.33, -2.375)
+scale = Vector3(1, 1, 1)
+rotation = Vector3(0, 0, 0)
+mesh = SubResource("KitchenPost")
+
+[node name="ColKitchenPost" type="StaticBody3D" parent="Passage"]
+position = Vector3(0.65, 1.33, -2.375)
+
+[node name="Shape" type="CollisionShape3D" parent="Passage/ColKitchenPost"]
+shape = SubResource("ColKitchenPost")
+
+[node name="KitchenHeader" type="MeshInstance3D" parent="Passage"]
+position = Vector3(0.65, 2.385, -3.035)
+scale = Vector3(1, 1, 1)
+rotation = Vector3(0, 0, 0)
+mesh = SubResource("KitchenHeader")
+
+[node name="ColKitchenHeader" type="StaticBody3D" parent="Passage"]
+position = Vector3(0.65, 2.385, -3.035)
+
+[node name="Shape" type="CollisionShape3D" parent="Passage/ColKitchenHeader"]
+shape = SubResource("ColKitchenHeader")
+
+[node name="KitchenTrim0" type="MeshInstance3D" parent="Passage"]
+position = Vector3(0.65, 1.059, -2.48)
+scale = Vector3(1, 1, 1)
+rotation = Vector3(0, 0, 0)
+mesh = SubResource("KitchenTrim0")
+
+[node name="KitchenTrim1" type="MeshInstance3D" parent="Passage"]
+position = Vector3(0.65, 1.059, -3.59)
+scale = Vector3(1, 1, 1)
+rotation = Vector3(0, 0, 0)
+mesh = SubResource("KitchenTrim1")
+
+[node name="KitchenLintel" type="MeshInstance3D" parent="Passage"]
+position = Vector3(0.65, 2.11, -3.035)
+scale = Vector3(1, 1, 1)
+rotation = Vector3(0, 0, 0)
+mesh = SubResource("KitchenLintel")
+
+[node name="OpenDoor0" type="MeshInstance3D" parent="Passage"]
+position = Vector3(1.38, 1.035, -4.16)
+scale = Vector3(1, 1, 1)
+rotation = Vector3(0, 0, 0)
+mesh = SubResource("OpenDoor0")
+
+[node name="ColOpenDoor0" type="StaticBody3D" parent="Passage"]
+position = Vector3(1.38, 1.035, -4.16)
+
+[node name="Shape" type="CollisionShape3D" parent="Passage/ColOpenDoor0"]
+shape = SubResource("ColOpenDoor0")
+
+[node name="Grip0" type="MeshInstance3D" parent="Passage"]
+position = Vector3(1.435, 0.98, -4.52)
+scale = Vector3(1, 1, 1)
+rotation = Vector3(0, 0, 0)
+mesh = SubResource("Grip0")
+
+[node name="OpenDoor1" type="MeshInstance3D" parent="Passage"]
+position = Vector3(3.904, 1.035, -4.16)
+scale = Vector3(1, 1, 1)
+rotation = Vector3(0, 0, 0)
+mesh = SubResource("OpenDoor1")
+
+[node name="ColOpenDoor1" type="StaticBody3D" parent="Passage"]
+position = Vector3(3.904, 1.035, -4.16)
+
+[node name="Shape" type="CollisionShape3D" parent="Passage/ColOpenDoor1"]
+shape = SubResource("ColOpenDoor1")
+
+[node name="Grip1" type="MeshInstance3D" parent="Passage"]
+position = Vector3(3.849, 0.98, -4.52)
+scale = Vector3(1, 1, 1)
+rotation = Vector3(0, 0, 0)
+mesh = SubResource("Grip1")
+
+[node name="Kitchen" type="Node3D" parent="."]
+
+[node name="Window" type="MeshInstance3D" parent="Kitchen"]
+position = Vector3(-2.58, 1.59, -3.53)
+scale = Vector3(1, 1, 1)
+rotation = Vector3(0, 0, 0)
+cast_shadow = 0
+mesh = SubResource("Window")
+
+[node name="WindowTopRail" type="MeshInstance3D" parent="Kitchen"]
+position = Vector3(-2.55, 2.32, -3.53)
+mesh = SubResource("KitchenRevealHeaderTrim")
+
+[node name="SillKitchen" type="MeshInstance3D" parent="Kitchen"]
+position = Vector3(-2.48, 0.85, -3.53)
+scale = Vector3(1, 1, 1)
+rotation = Vector3(0, 0, 0)
+mesh = SubResource("SillKitchen")
+
+[node name="Mullion0" type="MeshInstance3D" parent="Kitchen"]
+position = Vector3(-2.54, 1.6, -4.44)
+scale = Vector3(1, 1, 1)
+rotation = Vector3(0, 0, 0)
+mesh = SubResource("Mullion0")
+
+[node name="Mullion1" type="MeshInstance3D" parent="Kitchen"]
+position = Vector3(-2.54, 1.6, -3.42)
+scale = Vector3(1, 1, 1)
+rotation = Vector3(0, 0, 0)
+mesh = SubResource("Mullion1")
+
+[node name="Mullion2" type="MeshInstance3D" parent="Kitchen"]
+position = Vector3(-2.54, 1.6, -2.62)
+scale = Vector3(1, 1, 1)
+rotation = Vector3(0, 0, 0)
+mesh = SubResource("Mullion2")
+
+[node name="Transom" type="MeshInstance3D" parent="Kitchen"]
+position = Vector3(-2.545, 1.99, -3.53)
+scale = Vector3(1, 1, 1)
+rotation = Vector3(0, 0, 0)
+mesh = SubResource("Transom")
+
+[node name="Radiator0" type="MeshInstance3D" parent="Kitchen"]
+position = Vector3(-2.48, 0.44, -3.91)
+scale = Vector3(1, 1, 1)
+rotation = Vector3(0, 0, 0)
+mesh = SubResource("Radiator0")
+
+[node name="Radiator1" type="MeshInstance3D" parent="Kitchen"]
+position = Vector3(-2.48, 0.44, -3.8)
+scale = Vector3(1, 1, 1)
+rotation = Vector3(0, 0, 0)
+mesh = SubResource("Radiator1")
+
+[node name="Radiator2" type="MeshInstance3D" parent="Kitchen"]
+position = Vector3(-2.48, 0.44, -3.69)
+scale = Vector3(1, 1, 1)
+rotation = Vector3(0, 0, 0)
+mesh = SubResource("Radiator2")
+
+[node name="Radiator3" type="MeshInstance3D" parent="Kitchen"]
+position = Vector3(-2.48, 0.44, -3.58)
+scale = Vector3(1, 1, 1)
+rotation = Vector3(0, 0, 0)
+mesh = SubResource("Radiator3")
+
+[node name="Radiator4" type="MeshInstance3D" parent="Kitchen"]
+position = Vector3(-2.48, 0.44, -3.47)
+scale = Vector3(1, 1, 1)
+rotation = Vector3(0, 0, 0)
+mesh = SubResource("Radiator4")
+
+[node name="Radiator5" type="MeshInstance3D" parent="Kitchen"]
+position = Vector3(-2.48, 0.44, -3.36)
+scale = Vector3(1, 1, 1)
+rotation = Vector3(0, 0, 0)
+mesh = SubResource("Radiator5")
+
+[node name="Radiator6" type="MeshInstance3D" parent="Kitchen"]
+position = Vector3(-2.48, 0.44, -3.25)
+scale = Vector3(1, 1, 1)
+rotation = Vector3(0, 0, 0)
+mesh = SubResource("Radiator6")
+
+[node name="Radiator7" type="MeshInstance3D" parent="Kitchen"]
+position = Vector3(-2.48, 0.44, -3.14)
+scale = Vector3(1, 1, 1)
+rotation = Vector3(0, 0, 0)
+mesh = SubResource("Radiator7")
+
+[node name="Backsplash" type="MeshInstance3D" parent="Kitchen"]
+position = Vector3(-1.42, 1.22, -5.735)
+scale = Vector3(1, 1, 1)
+rotation = Vector3(0, 0, 0)
+mesh = SubResource("Backsplash")
+
+[node name="Counter" type="MeshInstance3D" parent="Kitchen"]
+position = Vector3(-1.42, 0.43, -5.416)
+scale = Vector3(1, 1, 1)
+rotation = Vector3(0, 0, 0)
+mesh = SubResource("Counter")
+
+[node name="ColCounter" type="StaticBody3D" parent="Kitchen"]
+position = Vector3(-1.42, 0.43, -5.416)
+
+[node name="Shape" type="CollisionShape3D" parent="Kitchen/ColCounter"]
+shape = SubResource("ColCounter")
+
+[node name="Worktop" type="MeshInstance3D" parent="Kitchen"]
+position = Vector3(-1.42, 0.884, -5.4)
+scale = Vector3(1, 1, 1)
+rotation = Vector3(0, 0, 0)
+mesh = SubResource("Worktop")
+
+[node name="Cabinet0" type="MeshInstance3D" parent="Kitchen"]
+position = Vector3(-2.29, 0.44, -5.095)
+scale = Vector3(1, 1, 1)
+rotation = Vector3(0, 0, 0)
+mesh = SubResource("Cabinet0")
+
+[node name="Pull0" type="MeshInstance3D" parent="Kitchen"]
+position = Vector3(-2.29, 0.74, -5.059)
+scale = Vector3(1, 1, 1)
+rotation = Vector3(0, 0, 0)
+mesh = SubResource("Pull0")
+
+[node name="Cupboard0" type="MeshInstance3D" parent="Kitchen"]
+position = Vector3(-2.29, 1.96, -5.56)
+scale = Vector3(1, 1, 1)
+rotation = Vector3(0, 0, 0)
+mesh = SubResource("Cupboard0")
+
+[node name="Knob0" type="MeshInstance3D" parent="Kitchen"]
+position = Vector3(-2.09, 1.68, -5.37)
+scale = Vector3(1, 1, 1)
+rotation = Vector3(0, 0, 0)
+mesh = SubResource("Knob0")
+
+[node name="Cabinet1" type="MeshInstance3D" parent="Kitchen"]
+position = Vector3(-1.71, 0.44, -5.095)
+scale = Vector3(1, 1, 1)
+rotation = Vector3(0, 0, 0)
+mesh = SubResource("Cabinet1")
+
+[node name="Pull1" type="MeshInstance3D" parent="Kitchen"]
+position = Vector3(-1.71, 0.74, -5.059)
+scale = Vector3(1, 1, 1)
+rotation = Vector3(0, 0, 0)
+mesh = SubResource("Pull1")
+
+[node name="Cupboard1" type="MeshInstance3D" parent="Kitchen"]
+position = Vector3(-1.71, 1.96, -5.56)
+scale = Vector3(1, 1, 1)
+rotation = Vector3(0, 0, 0)
+mesh = SubResource("Cupboard1")
+
+[node name="Knob1" type="MeshInstance3D" parent="Kitchen"]
+position = Vector3(-1.51, 1.68, -5.37)
+scale = Vector3(1, 1, 1)
+rotation = Vector3(0, 0, 0)
+mesh = SubResource("Knob1")
+
+[node name="Cabinet2" type="MeshInstance3D" parent="Kitchen"]
+position = Vector3(-1.13, 0.44, -5.095)
+scale = Vector3(1, 1, 1)
+rotation = Vector3(0, 0, 0)
+mesh = SubResource("Cabinet2")
+
+[node name="Pull2" type="MeshInstance3D" parent="Kitchen"]
+position = Vector3(-1.13, 0.74, -5.059)
+scale = Vector3(1, 1, 1)
+rotation = Vector3(0, 0, 0)
+mesh = SubResource("Pull2")
+
+[node name="Cupboard2" type="MeshInstance3D" parent="Kitchen"]
+position = Vector3(-1.13, 1.96, -5.56)
+scale = Vector3(1, 1, 1)
+rotation = Vector3(0, 0, 0)
+mesh = SubResource("Cupboard2")
+
+[node name="Knob2" type="MeshInstance3D" parent="Kitchen"]
+position = Vector3(-0.93, 1.68, -5.37)
+scale = Vector3(1, 1, 1)
+rotation = Vector3(0, 0, 0)
+mesh = SubResource("Knob2")
+
+[node name="Cabinet3" type="MeshInstance3D" parent="Kitchen"]
+position = Vector3(-0.55, 0.44, -5.095)
+scale = Vector3(1, 1, 1)
+rotation = Vector3(0, 0, 0)
+mesh = SubResource("Cabinet3")
+
+[node name="Pull3" type="MeshInstance3D" parent="Kitchen"]
+position = Vector3(-0.55, 0.74, -5.059)
+scale = Vector3(1, 1, 1)
+rotation = Vector3(0, 0, 0)
+mesh = SubResource("Pull3")
+
+[node name="Cupboard3" type="MeshInstance3D" parent="Kitchen"]
+position = Vector3(-0.55, 1.96, -5.56)
+scale = Vector3(1, 1, 1)
+rotation = Vector3(0, 0, 0)
+mesh = SubResource("Cupboard3")
+
+[node name="Knob3" type="MeshInstance3D" parent="Kitchen"]
+position = Vector3(-0.35, 1.68, -5.37)
+scale = Vector3(1, 1, 1)
+rotation = Vector3(0, 0, 0)
+mesh = SubResource("Knob3")
+
+[node name="Oven" type="MeshInstance3D" parent="Kitchen"]
+position = Vector3(-1.71, 0.435, -5.069)
+scale = Vector3(1, 1, 1)
+rotation = Vector3(0, 0, 0)
+mesh = SubResource("Oven")
+
+[node name="Burner0" type="MeshInstance3D" parent="Kitchen"]
+position = Vector3(-1.85, 0.913, -5.54)
+scale = Vector3(0.21, 0.017, 0.21)
+rotation = Vector3(0, 0, 0)
+mesh = SubResource("Burner0")
+
+[node name="Burner1" type="MeshInstance3D" parent="Kitchen"]
+position = Vector3(-1.57, 0.913, -5.54)
+scale = Vector3(0.21, 0.017, 0.21)
+rotation = Vector3(0, 0, 0)
+mesh = SubResource("Burner1")
+
+[node name="Burner2" type="MeshInstance3D" parent="Kitchen"]
+position = Vector3(-1.85, 0.913, -5.265)
+scale = Vector3(0.21, 0.017, 0.21)
+rotation = Vector3(0, 0, 0)
+mesh = SubResource("Burner2")
+
+[node name="Burner3" type="MeshInstance3D" parent="Kitchen"]
+position = Vector3(-1.57, 0.913, -5.265)
+scale = Vector3(0.21, 0.017, 0.21)
+rotation = Vector3(0, 0, 0)
+mesh = SubResource("Burner3")
+
+[node name="Saucepan" parent="Kitchen" instance=ExtResource("pot")]
+position = Vector3(-1.86, 0.924, -5.38)
+scale = Vector3(0.76, 0.76, 0.76)
+rotation = Vector3(0, 0, 0)
+
+[node name="Basin" type="MeshInstance3D" parent="Kitchen"]
+position = Vector3(-0.59, 0.91, -5.39)
+scale = Vector3(1, 1, 1)
+rotation = Vector3(0, 0, 0)
+mesh = SubResource("Basin")
+
+[node name="Drain" type="MeshInstance3D" parent="Kitchen"]
+position = Vector3(-0.59, 0.921, -5.39)
+scale = Vector3(0.065, 0.012, 0.065)
+rotation = Vector3(0, 0, 0)
+mesh = SubResource("Drain")
+
+[node name="Mixer" type="MeshInstance3D" parent="Kitchen"]
+position = Vector3(-0.59, 1.045, -5.63)
+scale = Vector3(1, 1, 1)
+rotation = Vector3(0, 0, 0)
+mesh = SubResource("Mixer")
+
+[node name="Tap" type="MeshInstance3D" parent="Kitchen"]
+position = Vector3(-0.59, 1.17, -5.515)
+scale = Vector3(1, 1, 1)
+rotation = Vector3(0, 0, 0)
+mesh = SubResource("Tap")
+
+[node name="Microwave" parent="Kitchen" instance=ExtResource("microwave")]
+position = Vector3(-1.13, 1.051, -5.47)
+scale = Vector3(0.79, 0.79, 0.79)
+rotation = Vector3(0, 0, 0)
+
+[node name="Fridge" parent="Kitchen" instance=ExtResource("fridge_close")]
+position = Vector3(0.17, 0.84, -5.345)
+scale = Vector3(0.82, 0.9, 0.89)
+rotation = Vector3(0, 0, 0)
+
+[node name="ColFridge" type="StaticBody3D" parent="Kitchen"]
+position = Vector3(0.17, 0.84, -5.345)
+
+[node name="Shape" type="CollisionShape3D" parent="Kitchen/ColFridge"]
+shape = SubResource("ColFridge")
+
+[node name="BreakfastTable" parent="Kitchen" instance=ExtResource("dining_table")]
+position = Vector3(-1.94, 0, -3.41)
+scale = Vector3(0.81, 0.97, 0.78)
+rotation = Vector3(0, 1.57, 0)
+script = ExtResource("table_finish")
+source_material = &"psx_house_old_wood_01"
+vertex_tint = false
+
+[node name="ColTable" type="StaticBody3D" parent="Kitchen"]
+position = Vector3(-1.94, 0.38, -3.41)
+
+[node name="Shape" type="CollisionShape3D" parent="Kitchen/ColTable"]
+shape = SubResource("ColTable")
+
+[node name="Chair" parent="Kitchen" instance=ExtResource("kitchen_chair")]
+position = Vector3(-1.24, 0, -3.19)
+rotation = Vector3(0, 1.70, 0)
+
+[node name="ColChair" type="StaticBody3D" parent="Kitchen"]
+position = Vector3(-1.24, 0.455, -3.19)
+
+[node name="Shape" type="CollisionShape3D" parent="Kitchen/ColChair"]
+shape = SubResource("ColChair")
+
+[node name="Mug" parent="Kitchen" instance=ExtResource("mug")]
+position = Vector3(-1.84, 0.76, -3.56)
+scale = Vector3(0.86, 0.86, 0.86)
+rotation = Vector3(0, 0, 0)
+
+[node name="Plate" parent="Kitchen" instance=ExtResource("clean_plate")]
+position = Vector3(-1.89, 0.77, -3.22)
+scale = Vector3(0.72, 0.72, 0.72)
+rotation = Vector3(0, 0, 0)
+
+[node name="Pendant" parent="Kitchen" instance=ExtResource("pendant")]
+position = Vector3(-0.79, 1.98, -3.97)
+scale = Vector3(1, 1, 1)
+rotation = Vector3(0, 0, 0)
+
+[node name="KitchenBulb" type="OmniLight3D" parent="Kitchen"]
+position = Vector3(-0.79, 1.855, -3.97)
+light_color = Color(1, 0.81, 0.60, 1)
+light_energy = 0.82
+light_specular = 0.3
+light_size = 0.17
+omni_range = 3.69
+omni_attenuation = 1.52
+shadow_enabled = true
+shadow_bias = 0.045
+shadow_blur = 1.6
+
+[node name="KitchenDusk" type="SpotLight3D" parent="Kitchen"]
+position = Vector3(-2.43, 1.64, -3.60)
+rotation = Vector3(-0.242958, -0.918748, 0)
+light_color = Color(0.69, 0.80, 0.95, 1)
+light_energy = 0.73
+light_specular = 0.49
+shadow_enabled = true
+shadow_bias = 0.055
+spot_range = 3.35
+spot_angle = 40.0
+spot_angle_attenuation = 0.72
+spot_attenuation = 1.48
+light_size = 0.21
+shadow_blur = 1.15
+
+
+[node name="Bathroom" type="Node3D" parent="."]
+script = ExtResource("bath_finish")
+
+[node name="TiledWall" type="MeshInstance3D" parent="Bathroom"]
+instance_shader_parameters/water_track = 0.70
+position = Vector3(2.41, 1.305, -5.728)
+scale = Vector3(1, 1, 1)
+rotation = Vector3(0, 0, 0)
+mesh = SubResource("TiledWall")
+
+[node name="BathFloor" type="MeshInstance3D" parent="Bathroom"]
+instance_shader_parameters/water_track = 0.44
+position = Vector3(2.41, 0.004, -4.716)
+scale = Vector3(1, 1, 1)
+rotation = Vector3(0, 0, 0)
+mesh = SubResource("BathFloor")
+
+[node name="TubFront" type="MeshInstance3D" parent="Bathroom"]
+position = Vector3(1.66, 0.284, -4.99)
+scale = Vector3(1, 1, 1)
+rotation = Vector3(0, 0, 0)
+mesh = SubResource("TubFront")
+
+[node name="TubBottom" type="MeshInstance3D" parent="Bathroom"]
+position = Vector3(1.66, 0.155, -5.335)
+scale = Vector3(1, 1, 1)
+rotation = Vector3(0, 0, 0)
+mesh = SubResource("TubBottom")
+
+[node name="TubBack" type="MeshInstance3D" parent="Bathroom"]
+position = Vector3(1.66, 0.284, -5.648)
+scale = Vector3(1, 1, 1)
+rotation = Vector3(0, 0, 0)
+mesh = SubResource("TubBack")
+
+[node name="TubEnd0" type="MeshInstance3D" parent="Bathroom"]
+position = Vector3(0.83, 0.284, -5.32)
+scale = Vector3(1, 1, 1)
+rotation = Vector3(0, 0, 0)
+mesh = SubResource("TubEnd0")
+
+[node name="TubEnd1" type="MeshInstance3D" parent="Bathroom"]
+position = Vector3(2.49, 0.284, -5.32)
+scale = Vector3(1, 1, 1)
+rotation = Vector3(0, 0, 0)
+mesh = SubResource("TubEnd1")
+
+[node name="ColTub" type="StaticBody3D" parent="Bathroom"]
+position = Vector3(1.66, 0.28, -5.32)
+
+[node name="Shape" type="CollisionShape3D" parent="Bathroom/ColTub"]
+shape = SubResource("ColTub")
+
+[node name="Riser" type="MeshInstance3D" parent="Bathroom"]
+position = Vector3(2.39, 1.38, -5.624)
+scale = Vector3(1, 1, 1)
+rotation = Vector3(0, 0, 0)
+mesh = SubResource("Riser")
+
+[node name="ShowerHead" type="MeshInstance3D" parent="Bathroom"]
+position = Vector3(2.39, 2.15, -5.48)
+scale = Vector3(1, 1, 1)
+rotation = Vector3(0, 0, 0)
+mesh = SubResource("ShowerHead")
+
+[node name="Rail" type="MeshInstance3D" parent="Bathroom"]
+position = Vector3(1.66, 2.17, -4.96)
+scale = Vector3(1, 1, 1)
+rotation = Vector3(0, 0, 0)
+mesh = SubResource("Rail")
+
+[node name="Curtain0" type="MeshInstance3D" parent="Bathroom"]
+position = Vector3(0.81, 1.29, -4.98)
+scale = Vector3(1, 1, 1)
+rotation = Vector3(0, 0, 0)
+mesh = SubResource("Curtain0")
+
+[node name="Curtain1" type="MeshInstance3D" parent="Bathroom"]
+position = Vector3(0.879, 1.29, -4.937)
+scale = Vector3(1, 1, 1)
+rotation = Vector3(0, 0, 0)
+mesh = SubResource("Curtain1")
+
+[node name="Curtain2" type="MeshInstance3D" parent="Bathroom"]
+position = Vector3(0.948, 1.29, -4.98)
+scale = Vector3(1, 1, 1)
+rotation = Vector3(0, 0, 0)
+mesh = SubResource("Curtain2")
+
+[node name="Curtain3" type="MeshInstance3D" parent="Bathroom"]
+position = Vector3(1.017, 1.29, -4.937)
+scale = Vector3(1, 1, 1)
+rotation = Vector3(0, 0, 0)
+mesh = SubResource("Curtain3")
+
+[node name="Curtain4" type="MeshInstance3D" parent="Bathroom"]
+position = Vector3(1.086, 1.29, -4.98)
+scale = Vector3(1, 1, 1)
+rotation = Vector3(0, 0, 0)
+mesh = SubResource("Curtain4")
+
+[node name="Curtain5" type="MeshInstance3D" parent="Bathroom"]
+position = Vector3(1.155, 1.29, -4.937)
+scale = Vector3(1, 1, 1)
+rotation = Vector3(0, 0, 0)
+mesh = SubResource("Curtain5")
+
+[node name="Curtain6" type="MeshInstance3D" parent="Bathroom"]
+position = Vector3(1.224, 1.29, -4.98)
+scale = Vector3(1, 1, 1)
+rotation = Vector3(0, 0, 0)
+mesh = SubResource("Curtain6")
+
+[node name="Curtain7" type="MeshInstance3D" parent="Bathroom"]
+position = Vector3(1.293, 1.29, -4.937)
+scale = Vector3(1, 1, 1)
+rotation = Vector3(0, 0, 0)
+mesh = SubResource("Curtain7")
+
+[node name="Sink" parent="Bathroom" instance=ExtResource("laundry_sink")]
+position = Vector3(2.36, 0.55, -4.32)
+scale = Vector3(0.9, 0.9, 0.9)
+rotation = Vector3(0, -1.57, 0)
+
+[node name="SinkBase" type="MeshInstance3D" parent="Bathroom"]
+position = Vector3(2.4, 0.34, -4.32)
+scale = Vector3(1, 1, 1)
+rotation = Vector3(0, 0, 0)
+mesh = SubResource("SinkBase")
+
+[node name="ColSinkBase" type="StaticBody3D" parent="Bathroom"]
+position = Vector3(2.4, 0.34, -4.32)
+
+[node name="Shape" type="CollisionShape3D" parent="Bathroom/ColSinkBase"]
+shape = SubResource("ColSinkBase")
+
+[node name="Mirror" parent="Bathroom" instance=ExtResource("wash_mirror")]
+position = Vector3(2.548, 1.13, -4.32)
+scale = Vector3(0.39, 0.78, 0.81)
+rotation = Vector3(0, -1.57, 0)
+
+[node name="BathLamp" type="MeshInstance3D" parent="Bathroom"]
+position = Vector3(1.7, 2.53, -4.38)
+scale = Vector3(1, 1, 1)
+rotation = Vector3(0, 0, 0)
+mesh = SubResource("BathLamp")
+
+[node name="BathBulb" type="OmniLight3D" parent="Bathroom"]
+position = Vector3(1.71, 2.43, -4.40)
+light_color = Color(0.81, 0.89, 0.86, 1)
+light_energy = 0.71
+light_specular = 0.23
+light_size = 0.13
+omni_range = 2.58
+omni_attenuation = 1.54
+shadow_enabled = true
+shadow_bias = 0.045
+shadow_blur = 1.48
+
+[node name="BathTubRake" type="SpotLight3D" parent="Bathroom"]
+position = Vector3(1.94, 2.42, -4.49)
+rotation = Vector3(-1.145, 0.329, 0)
+light_color = Color(0.74, 0.81, 0.87, 1)
+light_energy = 0.33
+light_specular = 0.15
+spot_range = 2.75
+spot_angle = 27.0
+spot_angle_attenuation = 0.69
+spot_attenuation = 1.35
+shadow_enabled = true
+shadow_bias = 0.05
+
+[node name="Toilet" type="Node3D" parent="."]
+
+[node name="Cistern" type="MeshInstance3D" parent="Toilet"]
+position = Vector3(3.39, 0.735, -5.52)
+scale = Vector3(1, 1, 1)
+rotation = Vector3(0, 0, 0)
+mesh = SubResource("Cistern")
+
+[node name="Lid" type="MeshInstance3D" parent="Toilet"]
+position = Vector3(3.39, 0.996, -5.52)
+scale = Vector3(1, 1, 1)
+rotation = Vector3(0, 0, 0)
+mesh = SubResource("Lid")
+
+[node name="Button" type="MeshInstance3D" parent="Toilet"]
+position = Vector3(3.39, 1.03, -5.52)
+scale = Vector3(0.057, 0.025, 0.057)
+rotation = Vector3(0, 0, 0)
+mesh = SubResource("Button")
+
+[node name="Foot" type="MeshInstance3D" parent="Toilet"]
+position = Vector3(3.39, 0.165, -5.24)
+scale = Vector3(0.26, 0.33, 0.37)
+rotation = Vector3(0, 0, 0)
+mesh = SubResource("Foot")
+
+[node name="Bowl" type="MeshInstance3D" parent="Toilet"]
+position = Vector3(3.39, 0.343, -5.19)
+scale = Vector3(0.41, 0.261, 0.596)
+rotation = Vector3(0, 0, 0)
+mesh = SubResource("Bowl")
+
+[node name="Water" type="MeshInstance3D" parent="Toilet"]
+position = Vector3(3.39, 0.453, -5.18)
+scale = Vector3(0.308, 0.046, 0.491)
+rotation = Vector3(0, 0, 0)
+mesh = SubResource("Water")
+
+[node name="Seat" type="MeshInstance3D" parent="Toilet"]
+position = Vector3(3.39, 0.478, -5.18)
+scale = Vector3(0.43, 0.28, 0.592)
+rotation = Vector3(0, 0, 0)
+mesh = SubResource("Seat")
+
+[node name="ColToilet" type="StaticBody3D" parent="Toilet"]
+position = Vector3(3.39, 0.31, -5.284)
+
+[node name="Shape" type="CollisionShape3D" parent="Toilet/ColToilet"]
+shape = SubResource("ColToilet")
+
+[node name="Pipe0" type="MeshInstance3D" parent="Toilet"]
+position = Vector3(2.84, 1.32, -5.6)
+scale = Vector3(0.055, 2.64, 0.055)
+rotation = Vector3(0, 0, 0)
+mesh = SubResource("Pipe0")
+
+[node name="Pipe1" type="MeshInstance3D" parent="Toilet"]
+position = Vector3(2.927, 1.32, -5.6)
+scale = Vector3(0.055, 2.64, 0.055)
+rotation = Vector3(0, 0, 0)
+mesh = SubResource("Pipe1")
+
+[node name="Vent" type="MeshInstance3D" parent="Toilet"]
+position = Vector3(3.38, 2.18, -5.68)
+scale = Vector3(1, 1, 1)
+rotation = Vector3(0, 0, 0)
+mesh = SubResource("Vent")
+
+[node name="VentSlat0" type="MeshInstance3D" parent="Toilet"]
+position = Vector3(3.38, 2.106, -5.65)
+scale = Vector3(1, 1, 1)
+rotation = Vector3(0, 0, 0)
+mesh = SubResource("VentSlat0")
+
+[node name="VentSlat1" type="MeshInstance3D" parent="Toilet"]
+position = Vector3(3.38, 2.142, -5.65)
+scale = Vector3(1, 1, 1)
+rotation = Vector3(0, 0, 0)
+mesh = SubResource("VentSlat1")
+
+[node name="VentSlat2" type="MeshInstance3D" parent="Toilet"]
+position = Vector3(3.38, 2.178, -5.65)
+scale = Vector3(1, 1, 1)
+rotation = Vector3(0, 0, 0)
+mesh = SubResource("VentSlat2")
+
+[node name="VentSlat3" type="MeshInstance3D" parent="Toilet"]
+position = Vector3(3.38, 2.214, -5.65)
+scale = Vector3(1, 1, 1)
+rotation = Vector3(0, 0, 0)
+mesh = SubResource("VentSlat3")
+
+[node name="VentSlat4" type="MeshInstance3D" parent="Toilet"]
+position = Vector3(3.38, 2.25, -5.65)
+scale = Vector3(1, 1, 1)
+rotation = Vector3(0, 0, 0)
+mesh = SubResource("VentSlat4")
+
+[node name="WCLamp" type="MeshInstance3D" parent="Toilet"]
+position = Vector3(3.42, 2.53, -4.68)
+scale = Vector3(0.26, 0.082, 0.26)
+rotation = Vector3(0, 0, 0)
+mesh = SubResource("WCLamp")
+
+[node name="WCBulb" type="OmniLight3D" parent="Toilet"]
+position = Vector3(3.42, 2.43, -4.68)
+light_color = Color(1, 0.78, 0.52, 1)
+light_energy = 0.51
+light_specular = 0.24
+light_size = 0.10
+omni_range = 2.42
+omni_attenuation = 1.42
+shadow_enabled = true
+shadow_bias = 0.045
+shadow_blur = 1.4
+
+[node name="FridgeDoor" parent="Kitchen" instance=ExtResource("fridgeDoor")]
+position = Vector3(0.545, 0.0, -4.997)
+scale = Vector3(0.82, 0.90, 0.89)
+
+[node name="TowelRod" type="MeshInstance3D" parent="Bathroom"]
+position = Vector3(1.13, 1.5, -3.786)
+mesh = SubResource("TowelRod")
+
+[node name="HandTowel" type="MeshInstance3D" parent="Bathroom"]
+position = Vector3(1.11, 1.283, -3.798)
+mesh = SubResource("HandTowel")
+
+[node name="Hem" type="MeshInstance3D" parent="Bathroom"]
+position = Vector3(1.11, 1.096, -3.818)
+mesh = SubResource("Hem")
+
+[node name="WindowRail" type="MeshInstance3D" parent="Kitchen"]
+position = Vector3(-2.443, 2.402, -3.56)
+mesh = SubResource("WindowRail")
+
+[node name="Drape00" type="MeshInstance3D" parent="Kitchen"]
+position = Vector3(-2.44, 1.794, -2.591)
+mesh = SubResource("Drape00")
+
+[node name="Drape01" type="MeshInstance3D" parent="Kitchen"]
+position = Vector3(-2.412, 1.794, -2.656)
+mesh = SubResource("Drape01")
+
+[node name="Drape02" type="MeshInstance3D" parent="Kitchen"]
+position = Vector3(-2.44, 1.794, -2.721)
+mesh = SubResource("Drape02")
+
+[node name="Drape03" type="MeshInstance3D" parent="Kitchen"]
+position = Vector3(-2.412, 1.794, -2.786)
+mesh = SubResource("Drape03")
+
+[node name="Drape04" type="MeshInstance3D" parent="Kitchen"]
+position = Vector3(-2.44, 1.794, -2.851)
+mesh = SubResource("Drape04")
+
+[node name="Drape05" type="MeshInstance3D" parent="Kitchen"]
+position = Vector3(-2.412, 1.794, -2.916)
+mesh = SubResource("Drape05")
+
+[node name="Drape10" type="MeshInstance3D" parent="Kitchen"]
+position = Vector3(-2.44, 1.794, -4.131)
+mesh = SubResource("Drape10")
+
+[node name="Drape11" type="MeshInstance3D" parent="Kitchen"]
+position = Vector3(-2.412, 1.794, -4.196)
+mesh = SubResource("Drape11")
+
+[node name="Drape12" type="MeshInstance3D" parent="Kitchen"]
+position = Vector3(-2.44, 1.794, -4.261)
+mesh = SubResource("Drape12")
+
+[node name="Drape13" type="MeshInstance3D" parent="Kitchen"]
+position = Vector3(-2.412, 1.794, -4.326)
+mesh = SubResource("Drape13")
+
+[node name="Drape14" type="MeshInstance3D" parent="Kitchen"]
+position = Vector3(-2.44, 1.794, -4.391)
+mesh = SubResource("Drape14")
+
+[node name="Drape15" type="MeshInstance3D" parent="Kitchen"]
+position = Vector3(-2.412, 1.794, -4.456)
+mesh = SubResource("Drape15")
+
+[node name="DishCloth" type="MeshInstance3D" parent="Kitchen"]
+position = Vector3(-1.146, 0.693, -5.037)
+mesh = SubResource("DishCloth")
+
+[node name="DishClothTop" type="MeshInstance3D" parent="Kitchen"]
+position = Vector3(-1.146, 0.913, -5.14)
+mesh = SubResource("DishClothTop")
+
+[node name="PaperRoll" type="MeshInstance3D" parent="Toilet"]
+position = Vector3(2.809, 0.798, -4.92)
+rotation = Vector3(0,0,1.570796)
+mesh = SubResource("Roll")
+
+[node name="PaperHolder" type="MeshInstance3D" parent="Toilet"]
+position = Vector3(2.797, 0.798, -4.92)
+mesh = SubResource("PaperHolder")
+
+[node name="Paper" type="MeshInstance3D" parent="Toilet"]
+position = Vector3(2.81, 0.73, -4.866)
+mesh = SubResource("Paper")

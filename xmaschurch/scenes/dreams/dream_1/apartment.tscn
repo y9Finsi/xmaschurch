@@ -1,0 +1,944 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" path="res://scenes/dreams/dream_1/service_rooms.tscn" id="rooms"]
+
+[ext_resource type="PackedScene" path="res://assets/models/psx_furniture_clean/PSX_Furniture_1_Clean_GLB/GLB_Photo/sofa_floral_2seat.glb" id="sofa"]
+
+[ext_resource type="PackedScene" path="res://assets/models/psx_furniture_clean/PSX_Furniture_1_Clean_GLB/GLB_Photo/tv_cabinet_crt.glb" id="tv"]
+
+[ext_resource type="PackedScene" path="res://assets/models/psx_furniture_clean/PSX_Furniture_1_Clean_GLB/GLB_Photo/rug_rect.glb" id="rug"]
+
+[ext_resource type="PackedScene" path="res://assets/models/psx_furniture_clean/PSX_Furniture_1_Clean_GLB/GLB_Photo/chest_of_drawers.glb" id="chest"]
+
+[ext_resource type="PackedScene" path="res://assets/models/psx_furniture_clean/PSX_Furniture_1_Clean_GLB/GLB_Photo/coat_stand.glb" id="coat"]
+
+[ext_resource type="PackedScene" path="res://assets/dream1_apartment/hall_door_padded.glb" id="door"]
+
+[ext_resource type="PackedScene" path="res://assets/world_rework_art/final_rooms/pendant.glb" id="pendant"]
+[ext_resource type="PackedScene" path="res://assets/world_rework_art/final_rooms/desk_lamp.glb" id="apt_practical"]
+[ext_resource type="Material" path="res://assets/materials/refboard_pilot/dream_apartment_window_trim.tres" id="frosted_frame"]
+
+[ext_resource type="Texture2D" path="res://assets/models/psx_furniture_clean/PSX_Furniture_1_Clean_GLB/GLB_Photo/wall_lounge_2m_T_wallpaper_regency_ps1.png" id="walltex"]
+
+[ext_resource type="Texture2D" path="res://assets/dream1_apartment/parquet_worn.png" id="wood_floor"]
+[ext_resource type="Texture2D" path="res://assets/dream1_apartment/entry_linoleum.png" id="lino_floor"]
+[ext_resource type="PackedScene" path="res://assets/dream1_apartment/hall_caged_lamp.glb" id="hall_cage"]
+[ext_resource type="Script" path="res://scenes/dreams/dream_1/apartment.gd" id="logic"]
+[ext_resource type="PackedScene" path="res://scenes/dreams/dream_1/window_view.tscn" id="window_view"]
+
+[ext_resource type="Shader" path="res://scenes/dreams/dream_1/handcrafted_finish.gdshader" id="hand_finish"]
+[ext_resource type="Texture2D" path="res://assets/textures/finish_library/paper.png" id="finish_paper"]
+[ext_resource type="Texture2D" path="res://assets/textures/dream_opaque/Plaster001.png" id="finish_plaster"]
+[ext_resource type="Texture2D" path="res://assets/textures/dream_opaque/Plaster001_paired_gl.png" id="finish_n_rectory_plaster_n"]
+[ext_resource type="Texture2D" path="res://assets/textures/finish_library/wood.png" id="finish_wood"]
+[ext_resource type="Texture2D" path="res://assets/textures/final_world/dark_wood_n.png" id="finish_n_rectory_wood_n"]
+[ext_resource type="Texture2D" path="res://assets/textures/finish_library/tin.png" id="finish_tin"]
+[ext_resource type="Texture2D" path="res://assets/textures/final_world/tin_n.png" id="finish_n_tin_n"]
+
+
+[ext_resource type="PackedScene" path="res://scenes/environment/atmosphere_pilot/apartment_window.tscn" id="pilot_window_atmosphere"]
+
+[ext_resource type="Material" path="res://assets/materials/panelka_pack/window_timber.tres" id="timber9"]
+
+[sub_resource type="StandardMaterial3D" id="Paper"]
+albedo_color = Color(0.69, 0.61, 0.49, 1)
+roughness = 0.92
+albedo_texture = ExtResource("walltex")
+texture_filter = 2
+uv1_triplanar = true
+uv1_scale = Vector3(0.85, 0.85, 0.85)
+
+[sub_resource type="ShaderMaterial" id="Hall"]
+shader = ExtResource("hand_finish")
+shader_parameter/finish_tex = ExtResource("finish_plaster")
+shader_parameter/relief_tex = ExtResource("finish_n_rectory_plaster_n")
+shader_parameter/base_tone = Color(0.56, 0.55, 0.44, 1)
+shader_parameter/tiling = Vector2(3, 3)
+shader_parameter/grain = 0.84
+shader_parameter/relief = 0.12
+shader_parameter/matte = 0.94
+shader_parameter/metal = 0
+shader_parameter/spec = 0.23
+shader_parameter/long_grain = false
+shader_parameter/painted_wall = true
+
+[sub_resource type="StandardMaterial3D" id="Parquet"]
+albedo_texture = ExtResource("wood_floor")
+texture_filter = 2
+uv1_triplanar = true
+uv1_scale = Vector3(1.03,1.03,1.03)
+roughness = 0.92
+
+
+[sub_resource type="StandardMaterial3D" id="Linoleum"]
+albedo_texture = ExtResource("lino_floor")
+texture_filter = 2
+uv1_triplanar = true
+uv1_scale = Vector3(1.06,1.06,1.06)
+roughness = 0.92
+
+
+[sub_resource type="ShaderMaterial" id="Plaster"]
+shader = ExtResource("hand_finish")
+shader_parameter/finish_tex = ExtResource("finish_plaster")
+shader_parameter/relief_tex = ExtResource("finish_n_rectory_plaster_n")
+shader_parameter/base_tone = Color(0.71, 0.67, 0.59, 1)
+shader_parameter/tiling = Vector2(3.2, 3.2)
+shader_parameter/grain = 0.7
+shader_parameter/relief = 0.11
+shader_parameter/matte = 0.95
+shader_parameter/metal = 0
+shader_parameter/spec = 0.23
+shader_parameter/long_grain = false
+
+[sub_resource type="ShaderMaterial" id="Wood"]
+shader = ExtResource("hand_finish")
+shader_parameter/finish_tex = ExtResource("finish_wood")
+shader_parameter/relief_tex = ExtResource("finish_n_rectory_wood_n")
+shader_parameter/base_tone = Color(0.24, 0.16, 0.1, 1)
+shader_parameter/tiling = Vector2(1.3, 3.0)
+shader_parameter/grain = 1
+shader_parameter/relief = 0.21
+shader_parameter/matte = 0.88
+shader_parameter/metal = 0
+shader_parameter/spec = 0.23
+shader_parameter/long_grain = false
+
+[sub_resource type="ShaderMaterial" id="Cabinet"]
+shader = ExtResource("hand_finish")
+shader_parameter/finish_tex = ExtResource("finish_wood")
+shader_parameter/relief_tex = ExtResource("finish_n_rectory_wood_n")
+shader_parameter/base_tone = Color(0.34, 0.24, 0.16, 1)
+shader_parameter/tiling = Vector2(1.4, 2.6)
+shader_parameter/grain = 1
+shader_parameter/relief = 0.21
+shader_parameter/matte = 0.82
+shader_parameter/metal = 0
+shader_parameter/spec = 0.23
+shader_parameter/long_grain = false
+
+[sub_resource type="ShaderMaterial" id="Trim"]
+shader = ExtResource("hand_finish")
+shader_parameter/finish_tex = ExtResource("finish_wood")
+shader_parameter/relief_tex = ExtResource("finish_n_rectory_wood_n")
+shader_parameter/base_tone = Color(0.28, 0.18, 0.115, 1)
+shader_parameter/tiling = Vector2(1.7, 3.2)
+shader_parameter/grain = 0.9
+shader_parameter/relief = 0.17
+shader_parameter/matte = 0.84
+shader_parameter/metal = 0
+shader_parameter/spec = 0.23
+shader_parameter/long_grain = false
+
+[sub_resource type="StandardMaterial3D" id="Pane"]
+transparency = 1
+albedo_color = Color(0.74, 0.77, 0.79, 0.092)
+metallic = 0.0
+metallic_specular = 0.50
+roughness = 0.27
+
+[sub_resource type="ShaderMaterial" id="Radiator"]
+shader = ExtResource("hand_finish")
+shader_parameter/finish_tex = ExtResource("finish_tin")
+shader_parameter/relief_tex = ExtResource("finish_n_tin_n")
+shader_parameter/base_tone = Color(0.59, 0.55, 0.43, 1)
+shader_parameter/tiling = Vector2(3.4, 3.4)
+shader_parameter/grain = 0.75
+shader_parameter/relief = 0.115
+shader_parameter/matte = 0.75
+shader_parameter/metal = 0.08
+shader_parameter/spec = 0.38
+shader_parameter/long_grain = false
+
+[sub_resource type="ShaderMaterial" id="Bill"]
+shader = ExtResource("hand_finish")
+shader_parameter/finish_tex = ExtResource("finish_paper")
+shader_parameter/base_tone = Color(0.69, 0.65, 0.52, 1)
+shader_parameter/tiling = Vector2(9, 9)
+shader_parameter/grain = 0.88
+shader_parameter/relief = 0.0
+shader_parameter/matte = 0.98
+shader_parameter/metal = 0
+shader_parameter/spec = 0.23
+shader_parameter/long_grain = false
+
+[sub_resource type="ShaderMaterial" id="BillBand"]
+shader = ExtResource("hand_finish")
+shader_parameter/finish_tex = ExtResource("finish_paper")
+shader_parameter/base_tone = Color(0.33, 0.45, 0.29, 1)
+shader_parameter/tiling = Vector2(7, 7)
+shader_parameter/grain = 0.85
+shader_parameter/relief = 0.0
+shader_parameter/matte = 0.98
+shader_parameter/metal = 0
+shader_parameter/spec = 0.23
+shader_parameter/long_grain = false
+
+[sub_resource type="Curve3D" id="WifeRoute"]
+_data = {
+"points": PackedVector3Array(0,0,0,0,0,0,3.34,0,-1.15, 0,0,0,0,0,0,2.45,0,-1.15, 0,0,0,-0.24,0,0.2,1.84,0,-1.02, 0.18,0,-0.22,0,0,0,1.59,0,0.12),
+"tilts": PackedFloat32Array(0,0,0,0)
+}
+point_count = 4
+
+[sub_resource type="BoxShape3D" id="FloorMainColShape"]
+size = Vector3(5.2, 0.18, 4.2)
+
+[sub_resource type="BoxMesh" id="Mesh14"]
+material = SubResource("Parquet")
+size = Vector3(5.2, 0.18, 4.2)
+
+[sub_resource type="BoxShape3D" id="FloorHallColShape"]
+size = Vector3(1.6, 0.18, 4)
+
+[sub_resource type="BoxMesh" id="Mesh16"]
+material = SubResource("Linoleum")
+size = Vector3(1.6, 0.18, 4)
+
+[sub_resource type="BoxMesh" id="Mesh17"]
+material = SubResource("Plaster")
+size = Vector3(5.44, 0.13, 4.42)
+
+[sub_resource type="BoxMesh" id="Mesh18"]
+material = SubResource("Plaster")
+size = Vector3(1.72, 0.13, 4.2)
+
+[sub_resource type="BoxShape3D" id="WallSouthColShape"]
+size = Vector3(5.42, 2.66, 0.18)
+
+[sub_resource type="BoxMesh" id="Mesh20"]
+material = SubResource("Paper")
+size = Vector3(5.42, 2.66, 0.18)
+
+[sub_resource type="BoxShape3D" id="WallNorthColShape"]
+size = Vector3(5.42, 2.66, 0.18)
+
+[sub_resource type="BoxMesh" id="Mesh22"]
+material = SubResource("Paper")
+size = Vector3(5.42, 2.66, 0.18)
+
+[sub_resource type="BoxShape3D" id="PartitionSouthColShape"]
+size = Vector3(0.16, 2.66, 2.45)
+
+[sub_resource type="BoxMesh" id="Mesh24"]
+material = SubResource("Paper")
+size = Vector3(0.16, 2.66, 2.45)
+
+[sub_resource type="BoxShape3D" id="PartitionNorthColShape"]
+size = Vector3(0.16, 2.66, 0.53)
+
+[sub_resource type="BoxMesh" id="Mesh26"]
+material = SubResource("Paper")
+size = Vector3(0.16, 2.66, 0.53)
+
+[sub_resource type="BoxShape3D" id="PartitionLintelColShape"]
+size = Vector3(0.16, 0.48, 1.4)
+
+[sub_resource type="BoxMesh" id="Mesh28"]
+material = SubResource("Paper")
+size = Vector3(0.16, 0.48, 1.4)
+
+[sub_resource type="BoxShape3D" id="HallEastColShape"]
+size = Vector3(0.16, 2.66, 4.17)
+
+[sub_resource type="BoxMesh" id="Mesh30"]
+material = SubResource("Hall")
+size = Vector3(0.16, 2.66, 4.17)
+
+[sub_resource type="BoxShape3D" id="HallEndLColShape"]
+size = Vector3(0.31, 2.66, 0.14)
+
+[sub_resource type="BoxMesh" id="Mesh34"]
+material = SubResource("Hall")
+size = Vector3(0.31, 2.66, 0.14)
+
+[sub_resource type="BoxShape3D" id="HallEndRColShape"]
+size = Vector3(0.31, 2.66, 0.14)
+
+[sub_resource type="BoxMesh" id="Mesh36"]
+material = SubResource("Hall")
+size = Vector3(0.31, 2.66, 0.14)
+
+[sub_resource type="BoxShape3D" id="HallEndLintelColShape"]
+size = Vector3(1.05, 0.52, 0.15)
+
+[sub_resource type="BoxMesh" id="Mesh38"]
+material = SubResource("Hall")
+size = Vector3(1.05, 0.52, 0.15)
+
+[sub_resource type="BoxShape3D" id="WindowSouthWallColShape"]
+size = Vector3(0.18, 2.66, 1.47)
+
+[sub_resource type="BoxMesh" id="Mesh40"]
+material = SubResource("Paper")
+size = Vector3(0.18, 2.66, 1.47)
+
+[sub_resource type="BoxShape3D" id="WindowNorthWallColShape"]
+size = Vector3(0.18, 2.66, 1.08)
+
+[sub_resource type="BoxMesh" id="Mesh42"]
+material = SubResource("Paper")
+size = Vector3(0.18, 2.66, 1.08)
+
+[sub_resource type="BoxShape3D" id="WindowBaseColShape"]
+size = Vector3(0.18, 1.03, 1.79)
+
+[sub_resource type="BoxMesh" id="Mesh44"]
+material = SubResource("Paper")
+size = Vector3(0.18, 1.03, 1.79)
+
+[sub_resource type="BoxShape3D" id="WindowTopColShape"]
+size = Vector3(0.18, 0.38, 1.79)
+
+[sub_resource type="BoxMesh" id="Mesh46"]
+material = SubResource("Paper")
+size = Vector3(0.18, 0.38, 1.79)
+
+[sub_resource type="BoxShape3D" id="WindowPaneColShape"]
+size = Vector3(0.045, 1.25, 1.78)
+
+[sub_resource type="BoxMesh" id="Mesh48"]
+material = SubResource("Pane")
+size = Vector3(0.045, 1.25, 1.78)
+
+[sub_resource type="BoxMesh" id="Mesh49"]
+material = ExtResource("frosted_frame")
+size = Vector3(0.4, 0.09, 1.96)
+
+[sub_resource type="BoxMesh" id="Mesh50"]
+material = ExtResource("frosted_frame")
+size = Vector3(0.17, 1.25, 0.075)
+
+[sub_resource type="BoxMesh" id="Mesh51"]
+material = ExtResource("frosted_frame")
+size = Vector3(0.21, 1.29, 0.08)
+
+[sub_resource type="BoxMesh" id="Mesh52"]
+material = ExtResource("frosted_frame")
+size = Vector3(0.21, 1.29, 0.08)
+
+[sub_resource type="BoxMesh" id="Mesh53"]
+material = SubResource("Trim")
+size = Vector3(5.22, 0.1, 0.05)
+
+[sub_resource type="BoxMesh" id="Mesh54"]
+material = SubResource("Trim")
+size = Vector3(5.22, 0.1, 0.05)
+
+[sub_resource type="BoxMesh" id="Mesh55"]
+material = SubResource("Trim")
+size = Vector3(0.05, 0.1, 4.2)
+
+[sub_resource type="BoxMesh" id="Mesh56"]
+material = SubResource("Trim")
+size = Vector3(0.05, 0.1, 2.24)
+
+[sub_resource type="BoxMesh" id="Mesh57"]
+material = SubResource("Trim")
+size = Vector3(0.05, 0.1, 4.05)
+
+[sub_resource type="BoxMesh" id="Mesh58"]
+material = SubResource("Trim")
+size = Vector3(0.23, 2.22, 0.072)
+
+[sub_resource type="BoxMesh" id="Mesh59"]
+material = SubResource("Trim")
+size = Vector3(0.23, 2.22, 0.072)
+
+[sub_resource type="BoxMesh" id="Mesh60"]
+material = SubResource("Trim")
+size = Vector3(0.23, 0.09, 1.47)
+
+[sub_resource type="BoxMesh" id="Mesh61"]
+material = SubResource("Radiator")
+size = Vector3(0.152, 0.49, 0.12)
+
+[sub_resource type="BoxMesh" id="Mesh62"]
+material = SubResource("Radiator")
+size = Vector3(0.152, 0.49, 0.12)
+
+[sub_resource type="BoxMesh" id="Mesh63"]
+material = SubResource("Radiator")
+size = Vector3(0.152, 0.49, 0.12)
+
+[sub_resource type="BoxMesh" id="Mesh64"]
+material = SubResource("Radiator")
+size = Vector3(0.152, 0.49, 0.12)
+
+[sub_resource type="BoxMesh" id="Mesh65"]
+material = SubResource("Radiator")
+size = Vector3(0.152, 0.49, 0.12)
+
+[sub_resource type="BoxMesh" id="Mesh66"]
+material = SubResource("Radiator")
+size = Vector3(0.152, 0.49, 0.12)
+
+[sub_resource type="BoxMesh" id="Mesh67"]
+material = SubResource("Radiator")
+size = Vector3(0.152, 0.49, 0.12)
+
+[sub_resource type="BoxShape3D" id="SofaSolidShape"]
+size = Vector3(1.77, 0.88, 0.61)
+
+[sub_resource type="BoxShape3D" id="TVSolidShape"]
+size = Vector3(1.01, 1.08, 0.59)
+
+[sub_resource type="BoxShape3D" id="TableBlockShape"]
+size = Vector3(0.34, 0.81, 0.71)
+
+[sub_resource type="BoxMesh" id="Mesh71"]
+material = SubResource("Wood")
+size = Vector3(0.35, 0.045, 0.77)
+
+[sub_resource type="BoxMesh" id="Mesh72"]
+material = SubResource("Cabinet")
+size = Vector3(0.35, 0.05, 0.74)
+
+[sub_resource type="BoxMesh" id="Mesh73"]
+material = SubResource("Cabinet")
+size = Vector3(0.35, 0.825, 0.058)
+
+[sub_resource type="BoxMesh" id="Mesh74"]
+material = SubResource("Cabinet")
+size = Vector3(0.35, 0.825, 0.058)
+
+[sub_resource type="BoxMesh" id="Mesh75"]
+material = SubResource("Cabinet")
+size = Vector3(0.046, 0.811, 0.69)
+
+[sub_resource type="CapsuleShape3D" id="ChildTalkShape"]
+radius = 0.31
+height = 1.06
+
+[sub_resource type="BoxShape3D" id="CashTargetShape"]
+size = Vector3(0.25, 0.076, 0.29)
+
+[sub_resource type="BoxMesh" id="Mesh77"]
+material = SubResource("Bill")
+size = Vector3(0.118, 0.01, 0.185)
+
+[sub_resource type="BoxMesh" id="Mesh78"]
+material = SubResource("Bill")
+size = Vector3(0.109, 0.004, 0.173)
+
+[sub_resource type="BoxMesh" id="Mesh79"]
+material = SubResource("BillBand")
+size = Vector3(0.11, 0.005, 0.028)
+
+[sub_resource type="BoxShape3D" id="DoorSolidShape"]
+size = Vector3(1.01, 2.14, 0.11)
+
+[node name="Apartment" type="Node3D"]
+script = ExtResource("logic")
+
+[node name="SofaView" type="Marker3D" parent="."]
+position = Vector3(-0.31, 1.1, 1.26)
+rotation = Vector3(-0.185,-0.355,0)
+
+[node name="StandPoint" type="Marker3D" parent="."]
+rotation = Vector3(-0.16,-1.165,0)
+position = Vector3(-0.18, 0.035, 0.53)
+
+[node name="WifeLook" type="Marker3D" parent="."]
+position = Vector3(0.87, 0.955, -1.41)
+
+[node name="WifePath" type="Path3D" parent="."]
+curve = SubResource("WifeRoute")
+
+[node name="Family" type="Node3D" parent="."]
+
+
+[node name="Wife" type="Node3D" parent="Family"]
+position = Vector3(3.34, 0, -1.15)
+visible = false
+
+[node name="Child" type="Node3D" parent="Family"]
+position = Vector3(0.54, 0.016, -0.57)
+rotation = Vector3(0,-0.86,0)
+
+[node name="Talk" type="StaticBody3D" parent="Family/Child"]
+collision_layer = 2
+collision_mask = 0
+
+[node name="Shape" type="CollisionShape3D" parent="Family/Child/Talk"]
+position = Vector3(0, 0.54, 0)
+shape = SubResource("ChildTalkShape")
+
+[node name="FloorMain" type="StaticBody3D" parent="."]
+position = Vector3(0, -0.09, 0)
+
+[node name="FloorMainCol" type="CollisionShape3D" parent="FloorMain"]
+position = Vector3(0, 0, 0)
+shape = SubResource("FloorMainColShape")
+
+[node name="Mesh" type="MeshInstance3D" parent="FloorMain"]
+position = Vector3(0, 0, 0)
+mesh = SubResource("Mesh14")
+
+[node name="FloorHall" type="StaticBody3D" parent="."]
+position = Vector3(3.4, -0.09, -0.1)
+
+[node name="FloorHallCol" type="CollisionShape3D" parent="FloorHall"]
+position = Vector3(0, 0, 0)
+shape = SubResource("FloorHallColShape")
+
+[node name="Mesh" type="MeshInstance3D" parent="FloorHall"]
+position = Vector3(0, 0, 0)
+mesh = SubResource("Mesh16")
+
+[node name="CeilingMain" type="MeshInstance3D" parent="."]
+position = Vector3(0, 2.705, 0)
+mesh = SubResource("Mesh17")
+
+[node name="CeilingHall" type="MeshInstance3D" parent="."]
+position = Vector3(3.4, 2.705, -0.1)
+mesh = SubResource("Mesh18")
+
+[node name="WallSouth" type="StaticBody3D" parent="."]
+position = Vector3(0, 1.33, 2.18)
+
+[node name="WallSouthCol" type="CollisionShape3D" parent="WallSouth"]
+position = Vector3(0, 0, 0)
+shape = SubResource("WallSouthColShape")
+
+[node name="Mesh" type="MeshInstance3D" parent="WallSouth"]
+position = Vector3(0, 0, 0)
+mesh = SubResource("Mesh20")
+
+[node name="WallNorth" type="StaticBody3D" parent="."]
+position = Vector3(0, 1.33, -2.18)
+
+[node name="WallNorthCol" type="CollisionShape3D" parent="WallNorth"]
+position = Vector3(0, 0, 0)
+shape = SubResource("WallNorthColShape")
+
+[node name="Mesh" type="MeshInstance3D" parent="WallNorth"]
+position = Vector3(0, 0, 0)
+mesh = SubResource("Mesh22")
+
+[node name="PartitionSouth" type="StaticBody3D" parent="."]
+position = Vector3(2.6, 1.33, 0.975)
+
+[node name="PartitionSouthCol" type="CollisionShape3D" parent="PartitionSouth"]
+position = Vector3(0, 0, 0)
+shape = SubResource("PartitionSouthColShape")
+
+[node name="Mesh" type="MeshInstance3D" parent="PartitionSouth"]
+position = Vector3(0, 0, 0)
+mesh = SubResource("Mesh24")
+
+[node name="PartitionNorth" type="StaticBody3D" parent="."]
+position = Vector3(2.6, 1.33, -1.965)
+
+[node name="PartitionNorthCol" type="CollisionShape3D" parent="PartitionNorth"]
+position = Vector3(0, 0, 0)
+shape = SubResource("PartitionNorthColShape")
+
+[node name="Mesh" type="MeshInstance3D" parent="PartitionNorth"]
+position = Vector3(0, 0, 0)
+mesh = SubResource("Mesh26")
+
+[node name="PartitionLintel" type="StaticBody3D" parent="."]
+position = Vector3(2.6, 2.42, -0.95)
+
+[node name="PartitionLintelCol" type="CollisionShape3D" parent="PartitionLintel"]
+position = Vector3(0, 0, 0)
+shape = SubResource("PartitionLintelColShape")
+
+[node name="Mesh" type="MeshInstance3D" parent="PartitionLintel"]
+position = Vector3(0, 0, 0)
+mesh = SubResource("Mesh28")
+
+[node name="HallEast" type="StaticBody3D" parent="."]
+position = Vector3(4.21, 1.33, -0.1)
+
+[node name="HallEastCol" type="CollisionShape3D" parent="HallEast"]
+position = Vector3(0, 0, 0)
+shape = SubResource("HallEastColShape")
+
+[node name="Mesh" type="MeshInstance3D" parent="HallEast"]
+position = Vector3(0, 0, 0)
+mesh = SubResource("Mesh30")
+
+[node name="ServiceRooms" parent="." instance=ExtResource("rooms")]
+
+[node name="HallEndL" type="StaticBody3D" parent="."]
+position = Vector3(2.75, 1.33, 1.97)
+
+[node name="HallEndLCol" type="CollisionShape3D" parent="HallEndL"]
+position = Vector3(0, 0, 0)
+shape = SubResource("HallEndLColShape")
+
+[node name="Mesh" type="MeshInstance3D" parent="HallEndL"]
+position = Vector3(0, 0, 0)
+mesh = SubResource("Mesh34")
+
+[node name="HallEndR" type="StaticBody3D" parent="."]
+position = Vector3(4.05, 1.33, 1.97)
+
+[node name="HallEndRCol" type="CollisionShape3D" parent="HallEndR"]
+position = Vector3(0, 0, 0)
+shape = SubResource("HallEndRColShape")
+
+[node name="Mesh" type="MeshInstance3D" parent="HallEndR"]
+position = Vector3(0, 0, 0)
+mesh = SubResource("Mesh36")
+
+[node name="HallEndLintel" type="StaticBody3D" parent="."]
+position = Vector3(3.4, 2.4, 1.97)
+
+[node name="HallEndLintelCol" type="CollisionShape3D" parent="HallEndLintel"]
+position = Vector3(0, 0, 0)
+shape = SubResource("HallEndLintelColShape")
+
+[node name="Mesh" type="MeshInstance3D" parent="HallEndLintel"]
+position = Vector3(0, 0, 0)
+mesh = SubResource("Mesh38")
+
+[node name="WindowSouthWall" type="StaticBody3D" parent="."]
+position = Vector3(-2.69, 1.33, 1.47)
+
+[node name="WindowSouthWallCol" type="CollisionShape3D" parent="WindowSouthWall"]
+position = Vector3(0, 0, 0)
+shape = SubResource("WindowSouthWallColShape")
+
+[node name="Mesh" type="MeshInstance3D" parent="WindowSouthWall"]
+position = Vector3(0, 0, 0)
+mesh = SubResource("Mesh40")
+
+[node name="WindowNorthWall" type="StaticBody3D" parent="."]
+position = Vector3(-2.69, 1.33, -1.6)
+
+[node name="WindowNorthWallCol" type="CollisionShape3D" parent="WindowNorthWall"]
+position = Vector3(0, 0, 0)
+shape = SubResource("WindowNorthWallColShape")
+
+[node name="Mesh" type="MeshInstance3D" parent="WindowNorthWall"]
+position = Vector3(0, 0, 0)
+mesh = SubResource("Mesh42")
+
+[node name="WindowBase" type="StaticBody3D" parent="."]
+position = Vector3(-2.69, 0.515, -0.18)
+
+[node name="WindowBaseCol" type="CollisionShape3D" parent="WindowBase"]
+position = Vector3(0, 0, 0)
+shape = SubResource("WindowBaseColShape")
+
+[node name="Mesh" type="MeshInstance3D" parent="WindowBase"]
+position = Vector3(0, 0, 0)
+mesh = SubResource("Mesh44")
+
+[node name="WindowTop" type="StaticBody3D" parent="."]
+position = Vector3(-2.69, 2.47, -0.18)
+
+[node name="WindowTopCol" type="CollisionShape3D" parent="WindowTop"]
+position = Vector3(0, 0, 0)
+shape = SubResource("WindowTopColShape")
+
+[node name="Mesh" type="MeshInstance3D" parent="WindowTop"]
+position = Vector3(0, 0, 0)
+mesh = SubResource("Mesh46")
+
+[node name="WindowPane" type="StaticBody3D" parent="."]
+position = Vector3(-2.68, 1.655, -0.18)
+
+[node name="WindowPaneCol" type="CollisionShape3D" parent="WindowPane"]
+position = Vector3(0, 0, 0)
+shape = SubResource("WindowPaneColShape")
+
+[node name="Mesh" type="MeshInstance3D" parent="WindowPane"]
+position = Vector3(0, 0, 0)
+cast_shadow = 0
+mesh = SubResource("Mesh48")
+
+[node name="WindowView" parent="." instance=ExtResource("window_view")]
+
+[node name="WindowAtmosphere" parent="." instance=ExtResource("pilot_window_atmosphere")]
+
+[node name="WindowSill" type="MeshInstance3D" parent="."]
+material_override = ExtResource("timber9")
+position = Vector3(-2.53, 1.04, -0.18)
+mesh = SubResource("Mesh49")
+
+[node name="WindowMullion" type="MeshInstance3D" parent="."]
+material_override = ExtResource("timber9")
+position = Vector3(-2.61, 1.655, -0.18)
+mesh = SubResource("Mesh50")
+
+[node name="WindowTrimA" type="MeshInstance3D" parent="."]
+material_override = ExtResource("timber9")
+position = Vector3(-2.59, 1.655, -0.99)
+mesh = SubResource("Mesh51")
+
+[node name="WindowTrimB" type="MeshInstance3D" parent="."]
+material_override = ExtResource("timber9")
+position = Vector3(-2.59, 1.655, 0.65)
+mesh = SubResource("Mesh52")
+
+[node name="SkirtN" type="MeshInstance3D" parent="."]
+position = Vector3(0, 0.053, -2.073)
+mesh = SubResource("Mesh53")
+
+[node name="SkirtS" type="MeshInstance3D" parent="."]
+position = Vector3(0, 0.053, 2.073)
+mesh = SubResource("Mesh54")
+
+[node name="SkirtW" type="MeshInstance3D" parent="."]
+position = Vector3(-2.574, 0.053, 0)
+mesh = SubResource("Mesh55")
+
+[node name="SkirtE" type="MeshInstance3D" parent="."]
+position = Vector3(2.51, 0.053, 1.0)
+mesh = SubResource("Mesh56")
+
+[node name="SkirtH" type="MeshInstance3D" parent="."]
+position = Vector3(4.11, 0.053, -0.1)
+mesh = SubResource("Mesh57")
+
+[node name="CasingLeft" type="MeshInstance3D" parent="."]
+position = Vector3(2.6, 1.11, -1.67)
+mesh = SubResource("Mesh58")
+
+[node name="CasingRight" type="MeshInstance3D" parent="."]
+position = Vector3(2.6, 1.11, -0.255)
+mesh = SubResource("Mesh59")
+
+[node name="CasingTop" type="MeshInstance3D" parent="."]
+position = Vector3(2.6, 2.159, -0.96)
+mesh = SubResource("Mesh60")
+
+[node name="BatteryFin0" type="MeshInstance3D" parent="."]
+position = Vector3(-2.477, 0.62, -0.72)
+mesh = SubResource("Mesh61")
+
+[node name="BatteryFin1" type="MeshInstance3D" parent="."]
+position = Vector3(-2.477, 0.62, -0.5599999999999999)
+mesh = SubResource("Mesh62")
+
+[node name="BatteryFin2" type="MeshInstance3D" parent="."]
+position = Vector3(-2.477, 0.62, -0.39999999999999997)
+mesh = SubResource("Mesh63")
+
+[node name="BatteryFin3" type="MeshInstance3D" parent="."]
+position = Vector3(-2.477, 0.62, -0.24)
+mesh = SubResource("Mesh64")
+
+[node name="BatteryFin4" type="MeshInstance3D" parent="."]
+position = Vector3(-2.477, 0.62, -0.07999999999999996)
+mesh = SubResource("Mesh65")
+
+[node name="BatteryFin5" type="MeshInstance3D" parent="."]
+position = Vector3(-2.477, 0.62, 0.08000000000000007)
+mesh = SubResource("Mesh66")
+
+[node name="BatteryFin6" type="MeshInstance3D" parent="."]
+position = Vector3(-2.477, 0.62, 0.24)
+mesh = SubResource("Mesh67")
+
+[node name="Sofa" parent="." instance=ExtResource("sofa")]
+position = Vector3(0, 0, 1.51)
+scale = Vector3(1.17, 1, 1)
+rotation = Vector3(0, 3.141592653589793, 0)
+
+[node name="SofaBlock" type="StaticBody3D" parent="."]
+position = Vector3(0, 0.44, 1.56)
+
+[node name="SofaSolid" type="CollisionShape3D" parent="SofaBlock"]
+position = Vector3(0, 0, 0)
+shape = SubResource("SofaSolidShape")
+
+[node name="TV" type="Node3D" parent="."]
+position = Vector3(-0.62, 0, -1.745)
+
+[node name="CabinetModel" parent="TV" instance=ExtResource("tv")]
+position = Vector3(0, 0, 0)
+scale = Vector3(1.12, 1.04, 1.06)
+
+[node name="TVBlock" type="StaticBody3D" parent="TV"]
+
+
+[node name="TVSolid" type="CollisionShape3D" parent="TV/TVBlock"]
+position = Vector3(0, 0.54, 0)
+shape = SubResource("TVSolidShape")
+
+[node name="Rug" parent="." instance=ExtResource("rug")]
+position = Vector3(0.25, 0.004, -0.25)
+scale = Vector3(1.27, 1, 1.15)
+rotation = Vector3(0, 0.06, 0)
+
+[node name="WestDresser" parent="." instance=ExtResource("chest")]
+position = Vector3(-2.29, 0, 1.44)
+scale = Vector3(0.89, 0.78, 1)
+rotation = Vector3(0, 1.5707963267948966, 0)
+
+[node name="DresserReadingLamp" parent="." instance=ExtResource("apt_practical")]
+position = Vector3(-2.31, 0.776, 1.45)
+scale = Vector3(0.31, 0.31, 0.31)
+
+[node name="ReadingLight" type="OmniLight3D" parent="."]
+position = Vector3(-2.30, 1.038, 1.45)
+light_color = Color(1, 0.78, 0.57, 1)
+light_energy = 1.66
+light_specular = 0.42
+omni_range = 3.35
+omni_attenuation = 1.32
+light_size = 0.10
+
+
+[node name="CoatStand" parent="." instance=ExtResource("coat")]
+position = Vector3(3.96, 0, 1.27)
+scale = Vector3(0.86, 0.93, 0.86)
+
+[node name="CeilingLamp" parent="." instance=ExtResource("pendant")]
+position = Vector3(-0.24, 1.98, 0.08)
+
+[node name="CashTable" type="StaticBody3D" parent="."]
+position = Vector3(3.94, 0, -0.92)
+
+[node name="TableBlock" type="CollisionShape3D" parent="CashTable"]
+position = Vector3(0.015, 0.405, 0)
+shape = SubResource("TableBlockShape")
+
+[node name="Tabletop" type="MeshInstance3D" parent="CashTable"]
+position = Vector3(0, 0.824, 0)
+mesh = SubResource("Mesh71")
+
+[node name="ShelfLower" type="MeshInstance3D" parent="CashTable"]
+position = Vector3(0, 0.28, 0)
+mesh = SubResource("Mesh72")
+
+[node name="TableSide0" type="MeshInstance3D" parent="CashTable"]
+position = Vector3(0, 0.417, -0.351)
+mesh = SubResource("Mesh73")
+
+[node name="TableSide1" type="MeshInstance3D" parent="CashTable"]
+position = Vector3(0, 0.417, 0.351)
+mesh = SubResource("Mesh74")
+
+[node name="TableBack" type="MeshInstance3D" parent="CashTable"]
+position = Vector3(0.156, 0.416, 0)
+mesh = SubResource("Mesh75")
+
+[node name="Cash" type="StaticBody3D" parent="."]
+position = Vector3(3.88, 0.878, -0.92)
+collision_layer = 2
+collision_mask = 0
+
+[node name="CashTarget" type="CollisionShape3D" parent="Cash"]
+position = Vector3(0, 0.027, 0)
+shape = SubResource("CashTargetShape")
+
+[node name="StackBottom" type="MeshInstance3D" parent="Cash"]
+position = Vector3(0, -0.024, 0)
+mesh = SubResource("Mesh77")
+
+[node name="StackTop" type="MeshInstance3D" parent="Cash"]
+position = Vector3(0.003, -0.015, 0)
+mesh = SubResource("Mesh78")
+
+[node name="CashBand" type="MeshInstance3D" parent="Cash"]
+position = Vector3(0.003, -0.01, 0)
+mesh = SubResource("Mesh79")
+
+[node name="ExitDoor" type="StaticBody3D" parent="."]
+position = Vector3(3.4, 1.065, 1.88)
+collision_layer = 1
+collision_mask = 0
+
+[node name="DoorSolid" type="CollisionShape3D" parent="ExitDoor"]
+position = Vector3(0, 0, 0)
+shape = SubResource("DoorSolidShape")
+
+[node name="DoorModel" parent="ExitDoor" instance=ExtResource("door")]
+position = Vector3(0, -1.065, 0)
+scale = Vector3(1.017, 1.011, 1)
+rotation = Vector3(0, 3.141592653589793, 0)
+
+[node name="LampWarm" type="OmniLight3D" parent="."]
+shadow_enabled = true
+position = Vector3(-0.24, 2.09, 0.08)
+light_color = Color(1, 0.73, 0.49, 1)
+light_energy = 0.0
+omni_range = 7
+omni_attenuation = 1.5
+
+[node name="TVFill" type="SpotLight3D" parent="TV"]
+rotation = Vector3(-0.17, 3.49, 0)
+position = Vector3(0, 0.96, 0.39)
+light_color = Color(0.55, 0.77, 1, 1)
+light_energy = 1.32
+light_specular = 0.43
+light_size = 0.21
+shadow_enabled = true
+shadow_bias = 0.065
+shadow_blur = 1.55
+spot_range = 4.0
+spot_angle = 65.0
+spot_angle_attenuation = 0.57
+spot_attenuation = 1.17
+
+[node name="HallLamp" type="OmniLight3D" parent="."]
+position = Vector3(3.93, 2.07, -0.68)
+light_color = Color(1, 0.76, 0.52, 1)
+light_energy = 1.39
+light_specular = 0.58
+shadow_enabled = true
+shadow_bias = 0.045
+shadow_blur = 1.4
+light_size = 0.16
+omni_range = 3.20
+omni_attenuation = 1.57
+
+[node name="WinterSky" type="SpotLight3D" parent="."]
+position = Vector3(-2.98, 2.04, -0.26)
+rotation = Vector3(-0.69, -1.54, 0)
+light_color = Color(0.72, 0.81, 0.91, 1)
+light_energy = 2.35
+light_specular = 0.47
+light_size = 0.30
+shadow_enabled = true
+shadow_bias = 0.045
+shadow_blur = 1.55
+spot_range = 4.15
+spot_angle = 40.0
+spot_angle_attenuation = 0.61
+spot_attenuation = 1.43
+
+[node name="CageLamp" parent="." instance=ExtResource("hall_cage")]
+position = Vector3(4.112, 2.13, -0.68)
+rotation = Vector3(0, -1.570796, 0)
+
+[node name="RoomBounce" type="OmniLight3D" parent="."]
+position = Vector3(0.22, 0.49, -0.74)
+light_color = Color(0.63, 0.75, 0.94, 1)
+light_energy = 0.12
+light_specular = 0.0
+omni_range = 2.08
+omni_attenuation = 1.72
+
+[node name="ScreenEdge" type="OmniLight3D" parent="TV"]
+position = Vector3(0, 0.78, 0.37)
+light_color = Color(0.47, 0.71, 1, 1)
+light_energy = 0.29
+light_specular = 0.05
+omni_range = 1.38
+omni_attenuation = 1.5
+
+[node name="HallWallBounce" type="OmniLight3D" parent="."]
+position = Vector3(3.57, 1.13, 0.91)
+light_color = Color(1, 0.80, 0.63, 1)
+light_energy = 0.32
+light_specular = 0.0
+omni_range = 1.77
+omni_attenuation = 1.7
+
+[node name="CashWallBounce" type="SpotLight3D" parent="."]
+position = Vector3(3.76, 1.55, -1.00)
+rotation = Vector3(-1.30, -2.15, 0)
+light_color = Color(1, 0.86, 0.70, 1)
+light_energy = 0.39
+light_specular = 0.05
+spot_range = 1.22
+spot_angle = 39.0
+spot_angle_attenuation = 0.82
+spot_attenuation = 1.44

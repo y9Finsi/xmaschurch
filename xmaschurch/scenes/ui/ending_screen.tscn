@@ -1,0 +1,44 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scenes/ui/ending_screen.gd" id="1_script"]
+
+[node name="EndingScreen" type="CanvasLayer"]
+layer = 20
+script = ExtResource("1_script")
+
+[node name="Background" type="ColorRect" parent="."]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0, 0, 0, 1)
+
+[node name="Center" type="MarginContainer" parent="."]
+anchor_left = 0.19
+anchor_right = 0.79
+anchor_top = 0.26
+anchor_bottom = 0.84
+
+[node name="VBox" type="VBoxContainer" parent="Center"]
+layout_mode = 2
+theme_override_constants/separation = 22
+
+[node name="Chapter" type="Label" parent="Center/VBox"]
+layout_mode = 2
+text = "КОНЦОВКА"
+
+[node name="TitleLabel" type="Label" parent="Center/VBox"]
+layout_mode = 2
+autowrap_mode = 3
+text = "Конец"
+
+[node name="DescLabel" type="Label" parent="Center/VBox"]
+layout_mode = 2
+autowrap_mode = 3
+text = "..."
+
+[node name="RetryButton" type="Button" parent="Center/VBox"]
+layout_mode = 2
+size_flags_horizontal = 0
+text = "Начать заново"

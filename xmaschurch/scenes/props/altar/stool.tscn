@@ -1,0 +1,18 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scenes/props/altar/altar_stool.gd" id="1_m4tvg"]
+[ext_resource type="PackedScene" path="res://scenes/props/wooden_chair.tscn" id="chair"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_bkhoj"]
+size = Vector3(0.45, 0.91, 0.48)
+
+[node name="Stool" type="StaticBody3D" unique_id=118619595]
+collision_layer = 2
+collision_mask = 0
+script = ExtResource("1_m4tvg")
+
+[node name="Col" type="CollisionShape3D" parent="." unique_id=1553812809]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.455, 0)
+shape = SubResource("BoxShape3D_bkhoj")
+
+[node name="WoodenChair" parent="." instance=ExtResource("chair")]

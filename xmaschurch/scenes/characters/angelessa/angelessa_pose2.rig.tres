@@ -1,0 +1,37 @@
+[gd_resource type="Resource" script_class="SpriteRigDef" load_steps=6 format=3]
+
+[ext_resource type="Script" path="res://addons/sprite_rig/rig/sprite_rig_def.gd" id="1"]
+[ext_resource type="Script" path="res://addons/sprite_rig/rig/sprite_rig_layer.gd" id="2"]
+
+[sub_resource type="Resource" id="Core"]
+script = ExtResource("2")
+key = "core"
+pivot = Vector2(380, 1016)
+z_index = 4
+texture_path = "res://assets/textures/characters/angelessa/pose2/core.png"
+
+[sub_resource type="Resource" id="WingL"]
+script = ExtResource("2")
+key = "wing_l"
+parent = "core"
+pivot = Vector2(224, 212)
+z_index = 1
+texture_path = "res://assets/textures/characters/angelessa/pose2/wing_l.png"
+
+[sub_resource type="Resource" id="WingR"]
+script = ExtResource("2")
+key = "wing_r"
+parent = "core"
+pivot = Vector2(456, 212)
+z_index = 2
+texture_path = "res://assets/textures/characters/angelessa/pose2/wing_r.png"
+
+[resource]
+script = ExtResource("1")
+id = "angelessa_opening_seated"
+display_name = "Ангелесса — руки на колене"
+canvas_size = Vector2i(592, 1032)
+feet_pivot = Vector2(380, 1016)
+ground_pivot = Vector2(380, 1016)
+composite_normal = "res://assets/textures/characters/angelessa/pose2/relief_n.png"
+layers = Array[ExtResource("2")]([SubResource("Core"), SubResource("WingL"), SubResource("WingR")])

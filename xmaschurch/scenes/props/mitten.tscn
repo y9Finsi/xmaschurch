@@ -1,0 +1,20 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" path="res://assets/world_rework_art/final_rooms/mitten.glb" id="1"]
+[ext_resource type="Script" path="res://scenes/living_wing/placed_fixture_finish.gd" id="2"]
+
+[ext_resource type="Script" path="res://scenes/props/local_uv_repair.gd" id="woven_corner_uv"]
+
+[node name="Mitten" type="Node3D"]
+rotation = Vector3(0, -0.35, 0)
+
+[node name="Knit" parent="." instance=ExtResource("1")]
+position = Vector3(0, -0.0065, 0)
+scale = Vector3(0.141, 0.098, 0.141)
+script = ExtResource("2")
+shade = Color(0.62, 0.62, 0.59, 1)
+
+[node name="UV corner" type="Node" parent="."]
+script = ExtResource("woven_corner_uv")
+surface_slot = 0
+target_path = NodePath("../Knit")

@@ -1,0 +1,14 @@
+[gd_resource type="Resource" format=3]
+
+[ext_resource type="Script" path="res://addons/sprite_rig/live/profile.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+center = Vector2(0.5, 0.43)
+radius = Vector2(0.32, 0.15)
+inertia = 0.26
+line = 0.027
+relief = 0.07
+highlights = 0.016
+rim = 0.017
+cel = 0.27

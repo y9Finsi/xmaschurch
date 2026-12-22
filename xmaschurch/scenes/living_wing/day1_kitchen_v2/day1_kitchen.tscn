@@ -1,0 +1,73 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scenes/living_wing/day1_kitchen_v2/day1_kitchen.gd" id="1"]
+
+[ext_resource type="PackedScene" path="res://assets/world_rework_art/final_rooms/stove.glb" id="3"]
+[sub_resource type="BoxShape3D" id="stove_collision"]
+size = Vector3(0.59, 0.94, 0.59)
+
+[sub_resource type="BoxShape3D" id="sink"]
+size = Vector3(1.04, 0.8, 0.8)
+
+[node name="KitchenFittings" type="Node3D"]
+script = ExtResource("1")
+
+[node name="DiningTable" type="Node3D" parent="."]
+position = Vector3(12.17, 0, 1.81)
+
+[node name="Worktop" type="Node3D" parent="."]
+position = Vector3(12.15, 0, -2.39)
+
+[node name="Sink" type="StaticBody3D" parent="."]
+position = Vector3(10.67, 0, -2.49)
+
+[node name="Solid" type="CollisionShape3D" parent="Sink"]
+position = Vector3(0, 0.42, 0)
+shape = SubResource("sink")
+
+[node name="Canopy" type="Node3D" parent="."]
+position = Vector3(13.755, 0, -2.46)
+
+[node name="StoveLight" type="SpotLight3D" parent="Canopy"]
+position = Vector3(0, 1.98, 0.22)
+rotation_degrees = Vector3(-98, 0, 0)
+light_color = Color(1, 0.78, 0.50, 1)
+light_energy = 3.55
+spot_range = 2.48
+spot_angle = 46.0
+light_volumetric_fog_energy = 0.0
+spot_attenuation = 1.34
+light_specular = 0.69
+
+[node name="Window" type="Node3D" parent="."]
+position = Vector3(14.72, 0, 0)
+
+[node name="SkyBounce" type="SpotLight3D" parent="Window"]
+position = Vector3(-0.38, 1.86, 0)
+light_energy = 2.12
+light_color = Color(0.58, 0.73, 0.94, 1)
+light_volumetric_fog_energy = 0.0
+rotation = Vector3(-0.305424, 1.010231, 0)
+spot_angle = 36.0
+spot_range = 5.9
+spot_attenuation = 1.42
+light_specular = 0.61
+light_size = 0.22
+shadow_enabled = true
+shadow_blur = 1.12
+shadow_bias = 0.046
+
+
+[node name="Stove" parent="." instance=ExtResource("3")]
+position = Vector3(13.79, 0.02, -2.425)
+scale = Vector3(0.86, 0.89, 0.86)
+rotation = Vector3(0, -0.25, 0)
+
+[node name="StoveBody" type="StaticBody3D" parent="."]
+position = Vector3(13.79, 0.02, -2.425)
+collision_layer = 1
+collision_mask = 0
+
+[node name="Solid" type="CollisionShape3D" parent="StoveBody"]
+position = Vector3(0, 0.47, 0)
+shape = SubResource("stove_collision")

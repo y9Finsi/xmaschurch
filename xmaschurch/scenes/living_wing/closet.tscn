@@ -1,0 +1,39 @@
+[gd_scene format=3 uid="uid://c8sv341ab1h0a"]
+
+[ext_resource type="Script" uid="uid://6mqlnvn11pnt" path="res://scenes/living_wing/closet.gd" id="1_closet"]
+[ext_resource type="Script" uid="uid://csjccrhj5wnx7" path="res://addons/phantom_camera/scripts/phantom_camera/phantom_camera_3d.gd" id="3_pcam3d"]
+[ext_resource type="Script" uid="uid://8umksf8e80fw" path="res://addons/phantom_camera/scripts/resources/tween_resource.gd" id="4_jba0v"]
+[ext_resource type="Script" uid="uid://b8hhnqsugykly" path="res://addons/phantom_camera/scripts/resources/camera_3d_resource.gd" id="5_bx4mq"]
+
+[ext_resource type="PackedScene" path="res://assets/world_rework_art/final_rooms/wardrobe.glb" id="room_wardrobe"]
+
+[ext_resource type="Script" path="res://scenes/living_wing/placed_fixture_finish.gd" id="fixture_finish"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_closet"]
+size = Vector3(1.2, 2.2, 0.9)
+
+[sub_resource type="Resource" id="Resource_xlxer"]
+script = ExtResource("4_jba0v")
+
+[sub_resource type="Resource" id="Resource_gs1us"]
+script = ExtResource("5_bx4mq")
+
+[node name="Closet" type="StaticBody3D" unique_id=707712005]
+script = ExtResource("1_closet")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=1500352979]
+shape = SubResource("BoxShape3D_closet")
+
+[node name="PhantomCamera3D" type="Node3D" parent="." unique_id=831001546]
+transform = Transform3D(-1, 0, -8.74228e-08, 0, 1, 0, 8.74228e-08, 0, -1, 0, 0.45, 0.25)
+script = ExtResource("3_pcam3d")
+tween_resource = SubResource("Resource_xlxer")
+camera_3d_resource = SubResource("Resource_gs1us")
+[node name="WardrobeModel" parent="." instance=ExtResource("room_wardrobe")]
+position = Vector3(0, -1.11, 0.018)
+rotation = Vector3(0, 0, 0)
+scale = Vector3(0.985, 1.083, 1.24)
+script = ExtResource("fixture_finish")
+shade = Color(0.99, 0.94, 0.86, 1)
+timber_skin = true
+psx_door_detail = 3

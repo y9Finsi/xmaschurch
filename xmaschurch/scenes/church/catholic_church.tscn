@@ -1,0 +1,1232 @@
+[gd_scene format=4 uid="uid://dffnyomwrfs2q"]
+
+[ext_resource type="PackedScene" uid="uid://d3w0vxhyn6ixd" path="res://assets/LoafbrrAssets/GothicLikeStructures/Scenes/ModularParts/Floors/floor_6x_6_a.scn" id="1_fl6x6"]
+[ext_resource type="PackedScene" uid="uid://c8naw8a8hb3du" path="res://assets/LoafbrrAssets/GothicLikeStructures/Scenes/ModularParts/Doors/wall_door_i.scn" id="8_wdoor_i"]
+[ext_resource type="PackedScene" uid="uid://b7futh1ggmupt" path="res://assets/LoafbrrAssets/GothicLikeStructures/Scenes/ModularParts/Doors/door_i_frame.scn" id="9_door_i"]
+[ext_resource type="PackedScene" uid="uid://drpjj1k2tnm4c" path="res://assets/LoafbrrAssets/GothicLikeStructures/Scenes/ModularParts/Doors/wall_door_b.scn" id="10_wdoor_b"]
+[ext_resource type="PackedScene" uid="uid://ch4ht0mxxg7ii" path="res://assets/LoafbrrAssets/GothicLikeStructures/Scenes/ModularParts/Doors/door_b_frame.scn" id="11_door_b"]
+[ext_resource type="PackedScene" uid="uid://d1qne8n5uy03j" path="res://assets/LoafbrrAssets/GothicLikeStructures/Scenes/ModularParts/Doors/wall_door_a.scn" id="12_wdoor_a"]
+[ext_resource type="PackedScene" uid="uid://b4fqarqnjxv1h" path="res://assets/LoafbrrAssets/GothicLikeStructures/Scenes/ModularParts/Doors/door_a_frame.scn" id="13_door_a"]
+[ext_resource type="PackedScene" uid="uid://4b00wvbvfgvu" path="res://assets/LoafbrrAssets/GothicLikeStructures/Scenes/ModularParts/Window/wall_window_m.scn" id="14_win_m"]
+[ext_resource type="PackedScene" uid="uid://jneavwunt3u7" path="res://assets/LoafbrrAssets/GothicLikeStructures/Scenes/ModularParts/Window/wall_window_n.scn" id="15_win_n"]
+[ext_resource type="PackedScene" uid="uid://mdy8gv8jximo" path="res://assets/LoafbrrAssets/GothicLikeStructures/Scenes/ModularParts/Window/wall_window_o.scn" id="16_win_o"]
+[ext_resource type="PackedScene" uid="uid://bmd618q0f0lcx" path="res://assets/LoafbrrAssets/GothicLikeStructures/Scenes/ModularParts/Window/wall_window_p.scn" id="17_win_p"]
+[ext_resource type="PackedScene" uid="uid://b5blei1ex5crs" path="res://assets/LoafbrrAssets/GothicLikeStructures/Scenes/ModularParts/Window/wall_window_rose.scn" id="18_win_rose"]
+[ext_resource type="PackedScene" uid="uid://2ix4wf145mwl" path="res://assets/LoafbrrAssets/GothicLikeStructures/Scenes/ModularParts/Wall/wall_b_6m.scn" id="19_wall_e"]
+[ext_resource type="PackedScene" uid="uid://cyd3a0t1l11me" path="res://assets/LoafbrrAssets/GothicLikeStructures/Scenes/ModularParts/ChurchParts/ceiling_vaulted_c.scn" id="21_vault_c"]
+[ext_resource type="PackedScene" uid="uid://3g4uhn1d065c" path="res://assets/LoafbrrAssets/GothicLikeStructures/Scenes/ModularParts/ChurchParts/roof_church_a.scn" id="22_roof_ch_a"]
+[ext_resource type="PackedScene" uid="uid://beaijeqf2g4wb" path="res://assets/LoafbrrAssets/GothicLikeStructures/Scenes/ModularParts/ChurchParts/roof_tower.scn" id="24_roof_tower"]
+[ext_resource type="PackedScene" uid="uid://dy2mffar5m4db" path="res://assets/LoafbrrAssets/GothicLikeStructures/Scenes/ModularParts/Roof/roof_2m_h_a.scn" id="25_roof_2a"]
+[ext_resource type="PackedScene" uid="uid://ci60b6hpd1ed1" path="res://assets/LoafbrrAssets/GothicLikeStructures/Scenes/ModularParts/Roof/roof_3m_h_a.scn" id="29_roof_3a"]
+[ext_resource type="PackedScene" uid="uid://ntdo7fl7gn7" path="res://assets/LoafbrrAssets/GothicLikeStructures/Scenes/ModularParts/Posts/post_b_6m.scn" id="32_post_b6"]
+[ext_resource type="Material" path="res://assets/materials/temple_structure/brick_infill.tres" id="38_brick"]
+[ext_resource type="Material" path="res://assets/materials/gls_wood_planks_tri.tres" id="39_wood"]
+[ext_resource type="Material" path="res://assets/materials/temple_structure/flags.tres" id="church_flags_v2"]
+[ext_resource type="Material" path="res://assets/materials/temple_structure/trim.tres" id="church_trim_v2"]
+[ext_resource type="Material" path="res://assets/materials/temple_flags.tres" id="42_flags"]
+[ext_resource type="Script" uid="uid://cu2gbsm0ckdnp" path="res://scenes/church/gls_door.gd" id="43_gls_door"]
+[ext_resource type="Script" uid="uid://cm2ghp5mh5isb" path="res://scenes/church/cross_repair.gd" id="44_cross_repair"]
+[ext_resource type="PackedScene" uid="uid://d2lis2qrv2l05" path="res://assets/models/psx_props/SM_Motel_ShampooBottle.glb" id="48_shampoo"]
+[ext_resource type="PackedScene" uid="uid://q4bqdpywlugs" path="res://assets/models/psx_props/SM_Motel_SoapBar.glb" id="49_soap"]
+[ext_resource type="PackedScene" uid="uid://bud5vjthtkedg" path="res://assets/models/psx_props/SM_Motel_TowelStack.glb" id="50_towels"]
+[ext_resource type="PackedScene" uid="uid://ggaf4y30n54h" path="res://assets/models/psx_props/SM_Motel_ToothbrushCup.glb" id="51_brush"]
+[ext_resource type="PackedScene" uid="uid://dpndfrww2tptx" path="res://assets/models/psx_props/SM_Motel_ToiletPaper.glb" id="52_tp"]
+[ext_resource type="PackedScene" uid="uid://xhtoewmlam8i" path="res://assets/models/psx_props/SM_Motel_DisposableRazor.glb" id="53_razor"]
+[ext_resource type="PackedScene" uid="uid://og3xi0ys3vyv" path="res://assets/models/psx_props/linen_cupboard.glb" id="54_cupboard"]
+[ext_resource type="PackedScene" uid="uid://c8fm5s625l71t" path="res://assets/models/psx_props/cheval_mirror.glb" id="55_mirror"]
+[ext_resource type="PackedScene" uid="uid://biwi82ivkohor" path="res://assets/models/psx_props/wall_shelf_1m.glb" id="57_wall_shelf"]
+[ext_resource type="Script" uid="uid://c6o22yxgds1le" path="res://scenes/church/stonework.gd" id="detail"]
+[ext_resource type="Material" path="res://assets/materials/chapel_glass.tres" id="glass"]
+[ext_resource type="Material" path="res://assets/materials/temple_structure/slate.tres" id="slate"]
+[ext_resource type="Material" path="res://assets/materials/temple_structure/masonry.tres" id="stone"]
+
+
+[ext_resource type="PackedScene" path="res://assets/final_church_assets/wooden_wall_cross.glb" id="church_cross"]
+
+[ext_resource type="Material" path="res://assets/materials/finish_library/patinated_bronze.tres" id="patina_trim"]
+
+[ext_resource type="Script" path="res://scenes/props/local_uv_repair.gd" id="rose_uv_corner"]
+
+[sub_resource type="BoxShape3D" id="RoofCrossUpright"]
+size = Vector3(0.24, 2.4, 0.24)
+
+[sub_resource type="BoxShape3D" id="RoofCrossArm"]
+size = Vector3(1.35, 0.24, 0.24)
+
+[sub_resource type="BoxMesh" id="door_handle"]
+material = ExtResource("patina_trim")
+size = Vector3(0.045, 0.28, 0.08)
+
+[sub_resource type="BoxMesh" id="door_latch"]
+material = ExtResource("patina_trim")
+size = Vector3(0.34, 0.05, 0.065)
+
+[sub_resource type="StandardMaterial3D" id="threshold_light"]
+emission_enabled = true
+emission = Color(0.471, 0.624, 0.776, 1)
+
+[sub_resource type="BoxMesh" id="threshold"]
+material = SubResource("threshold_light")
+size = Vector3(3.78, 0.012, 0.09)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_cross_interact"]
+size = Vector3(1.8, 2.6, 1.8)
+
+[sub_resource type="BoxMesh" id="WingPane"]
+material = ExtResource("glass")
+size = Vector3(2, 1.5, 0.055)
+
+[sub_resource type="BoxShape3D" id="WingPaneShape"]
+size = Vector3(2, 1.5, 0.055)
+
+[sub_resource type="BoxMesh" id="OrganPane"]
+material = ExtResource("glass")
+size = Vector3(1.8, 3.4, 0.055)
+
+[sub_resource type="BoxShape3D" id="OrganPaneShape"]
+size = Vector3(1.8, 3.4, 0.055)
+
+[sub_resource type="StandardMaterial3D" id="GlassNorth"]
+transparency = 1
+albedo_color = Color(0.6, 0.77, 0.82, 0.055)
+metallic_specular = 0.05
+roughness = 0.84
+
+[sub_resource type="BoxMesh" id="Pane"]
+size = Vector3(2.08, 1.72, 0.025)
+material = SubResource("GlassNorth")
+
+[node name="CatholicChurch" type="Node3D" unique_id=24976649]
+
+[node name="Structure" type="Node3D" parent="." unique_id=434885203]
+
+[node name="Floors" type="Node3D" parent="Structure" unique_id=124938928]
+
+[node name="Plinth_Main" type="CSGBox3D" parent="Structure/Floors" unique_id=373964863]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.191, 0)
+use_collision = true
+size = Vector3(12.5, 0.378, 24.5)
+material = ExtResource("38_brick")
+
+[node name="Plinth_OrganChapel" type="CSGBox3D" parent="Structure/Floors" unique_id=289942635]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -8, -0.2, 0)
+use_collision = true
+size = Vector3(4.3, 0.36, 6.4)
+material = ExtResource("38_brick")
+
+[node name="Plinth_EastWing" type="CSGBox3D" parent="Structure/Floors" unique_id=945573487]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 10.5, -0.2, -3)
+use_collision = true
+size = Vector3(9.4, 0.36, 12.4)
+material = ExtResource("38_brick")
+
+[node name="Floor_Main_-3_9" parent="Structure/Floors" unique_id=1614503697 instance=ExtResource("1_fl6x6")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3, 0, 9)
+surface_material_override/0 = ExtResource("church_flags_v2")
+
+[node name="Floor_Main_-3_3" parent="Structure/Floors" unique_id=1267669512 instance=ExtResource("1_fl6x6")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3, 0, 3)
+surface_material_override/0 = ExtResource("church_flags_v2")
+
+[node name="Floor_Main_-3_-3" parent="Structure/Floors" unique_id=1624648915 instance=ExtResource("1_fl6x6")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3, 0, -3)
+surface_material_override/0 = ExtResource("church_flags_v2")
+
+[node name="Floor_Main_-3_-9" parent="Structure/Floors" unique_id=2141507573 instance=ExtResource("1_fl6x6")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3, 0, -9)
+surface_material_override/0 = ExtResource("church_flags_v2")
+
+[node name="Floor_Main_3_9" parent="Structure/Floors" unique_id=1559129825 instance=ExtResource("1_fl6x6")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3, 0, 9)
+surface_material_override/0 = ExtResource("church_flags_v2")
+
+[node name="Floor_Main_3_3" parent="Structure/Floors" unique_id=917542096 instance=ExtResource("1_fl6x6")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3, 0, 3)
+surface_material_override/0 = ExtResource("church_flags_v2")
+
+[node name="Floor_Main_3_-3" parent="Structure/Floors" unique_id=1319281074 instance=ExtResource("1_fl6x6")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3, 0, -3)
+surface_material_override/0 = ExtResource("church_flags_v2")
+
+[node name="Floor_Main_3_-9" parent="Structure/Floors" unique_id=1645301011 instance=ExtResource("1_fl6x6")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3, 0, -9)
+surface_material_override/0 = ExtResource("church_flags_v2")
+
+[node name="Floor_OrganChapel" type="CSGBox3D" parent="Structure/Floors" unique_id=1384309219]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -8, -0.02, 0)
+use_collision = true
+size = Vector3(4, 0.06, 6)
+material = ExtResource("42_flags")
+
+[node name="Floor_WingHall" type="CSGBox3D" parent="Structure/Floors" unique_id=1408227497]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 7.5, -0.02, -3)
+use_collision = true
+size = Vector3(3, 0.06, 12)
+material = ExtResource("42_flags")
+
+[node name="Floor_Kitchen" type="CSGBox3D" parent="Structure/Floors" unique_id=939678275]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 12, -0.01, 0)
+use_collision = true
+size = Vector3(6, 0.06, 6)
+material = ExtResource("39_wood")
+
+[node name="Floor_Cell" type="CSGBox3D" parent="Structure/Floors" unique_id=421839098]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 12, -0.01, -6)
+use_collision = true
+size = Vector3(6, 0.06, 6)
+material = ExtResource("39_wood")
+
+[node name="Sanctuary_Dais" type="CSGBox3D" parent="Structure/Floors" unique_id=2061627407]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.11, -9.8)
+use_collision = true
+size = Vector3(11.4, 0.22, 4.4)
+material = ExtResource("42_flags")
+
+[node name="Sanctuary_Step" type="CSGPolygon3D" parent="Structure/Floors" unique_id=683799455]
+editor_description = "Two worn stone rises with a small flat tread. The visible profile is also the walking surface, from the nave flush to the unmodified .22 m dais."
+position = Vector3(5.7, 0, -7.606)
+rotation = Vector3(0, 1.5707963, 0)
+use_collision = true
+polygon = PackedVector2Array(0, 0.22, -0.184, 0.11, -0.310, 0.11, -0.546, -0.004, -0.546, -0.065, 0, -0.065)
+depth = 11.4
+material = ExtResource("42_flags")
+
+[node name="Porch_Landing" type="CSGBox3D" parent="Structure/Floors" unique_id=548687019]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.12, 12.4)
+use_collision = true
+size = Vector3(5, 0.24, 0.8)
+material = ExtResource("42_flags")
+
+[node name="Porch_Step1" type="CSGPolygon3D" parent="Structure/Floors" unique_id=2014723961]
+position = Vector3(2.5, 0, 12.78)
+rotation = Vector3(0, 1.5707963, 0)
+use_collision = true
+polygon = PackedVector2Array(0, -0.003, -1.0, -0.205, -1.0, -0.27, 0, -0.27)
+depth = 5
+material = ExtResource("42_flags")
+
+[node name="EastPorch_Landing" type="CSGBox3D" parent="Structure/Floors" unique_id=484673458]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 7.5, -0.12, 3.35)
+use_collision = true
+size = Vector3(2.4, 0.24, 0.7)
+material = ExtResource("42_flags")
+
+[node name="EastPorch_Step" type="CSGPolygon3D" parent="Structure/Floors" unique_id=95724471]
+position = Vector3(8.7, 0, 3.68)
+rotation = Vector3(0, 1.5707963, 0)
+use_collision = true
+polygon = PackedVector2Array(0, -0.003, -0.9, -0.205, -0.9, -0.27, 0, -0.27)
+depth = 2.4
+material = ExtResource("42_flags")
+
+[node name="NaveAndApse" type="Node3D" parent="Structure" unique_id=35946603]
+
+[node name="Apse_1_W" parent="Structure/NaveAndApse" unique_id=1701782186 instance=ExtResource("15_win_n")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4.5, 0, -12)
+surface_material_override/0 = ExtResource("stone")
+surface_material_override/1 = ExtResource("glass")
+
+[node name="Apse_1_Center" parent="Structure/NaveAndApse" unique_id=1650343307 instance=ExtResource("14_win_m")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -12)
+surface_material_override/0 = ExtResource("stone")
+surface_material_override/1 = ExtResource("glass")
+
+[node name="Apse_1_E" parent="Structure/NaveAndApse" unique_id=2004364233 instance=ExtResource("15_win_n")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4.5, 0, -12)
+surface_material_override/0 = ExtResource("stone")
+surface_material_override/1 = ExtResource("glass")
+
+[node name="Apse_2_W" parent="Structure/NaveAndApse" unique_id=372757797 instance=ExtResource("19_wall_e")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4.5, 6, -12)
+surface_material_override/0 = ExtResource("stone")
+
+[node name="Apse_2_Rose" parent="Structure/NaveAndApse" unique_id=1809682291 instance=ExtResource("18_win_rose")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 6, -12)
+surface_material_override/0 = ExtResource("stone")
+surface_material_override/1 = ExtResource("glass")
+
+[node name="UV corners" type="Node" parent="Structure/NaveAndApse/Apse_2_Rose"]
+script = ExtResource("rose_uv_corner")
+
+[node name="Apse_2_E" parent="Structure/NaveAndApse" unique_id=1520399651 instance=ExtResource("19_wall_e")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4.5, 6, -12)
+surface_material_override/0 = ExtResource("stone")
+
+[node name="Nave_W1_p45" parent="Structure/NaveAndApse" unique_id=1579330184 instance=ExtResource("15_win_n")]
+transform = Transform3D(6.12323e-17, 0, 1, 0, 1, 0, -1, 0, 6.12323e-17, -6, 0, 4.5)
+surface_material_override/0 = ExtResource("stone")
+surface_material_override/1 = ExtResource("glass")
+
+[node name="Nave_W1_ArchOrgan" parent="Structure/NaveAndApse" unique_id=1249235226 instance=ExtResource("8_wdoor_i")]
+transform = Transform3D(6.12323e-17, 0, 1, 0, 1, 0, -1, 0, 6.12323e-17, -6, 0, 0)
+surface_material_override/0 = ExtResource("stone")
+
+[node name="Nave_W1_m45" parent="Structure/NaveAndApse" unique_id=79409453 instance=ExtResource("16_win_o")]
+transform = Transform3D(6.12323e-17, 0, 1, 0, 1, 0, -1, 0, 6.12323e-17, -6, 0, -4.5)
+surface_material_override/0 = ExtResource("stone")
+surface_material_override/1 = ExtResource("glass")
+
+[node name="Nave_W1_m75" parent="Structure/NaveAndApse" unique_id=137674510 instance=ExtResource("15_win_n")]
+transform = Transform3D(6.12323e-17, 0, 1, 0, 1, 0, -1, 0, 6.12323e-17, -6, 0, -7.5)
+surface_material_override/0 = ExtResource("stone")
+surface_material_override/1 = ExtResource("glass")
+
+[node name="Nave_W1_m105" parent="Structure/NaveAndApse" unique_id=1845198149 instance=ExtResource("16_win_o")]
+transform = Transform3D(6.12323e-17, 0, 1, 0, 1, 0, -1, 0, 6.12323e-17, -6, 0, -10.5)
+surface_material_override/0 = ExtResource("stone")
+surface_material_override/1 = ExtResource("glass")
+
+[node name="Nave_W2_3" parent="Structure/NaveAndApse" unique_id=1434983242 instance=ExtResource("17_win_p")]
+transform = Transform3D(6.12323e-17, 0, 1, 0, 1, 0, -1, 0, 6.12323e-17, -6, 6, 3)
+surface_material_override/0 = ExtResource("stone")
+surface_material_override/1 = ExtResource("glass")
+
+[node name="Nave_W2_-3" parent="Structure/NaveAndApse" unique_id=1233899284 instance=ExtResource("17_win_p")]
+transform = Transform3D(6.12323e-17, 0, 1, 0, 1, 0, -1, 0, 6.12323e-17, -6, 6, -3)
+surface_material_override/0 = ExtResource("stone")
+surface_material_override/1 = ExtResource("glass")
+
+[node name="Nave_W2_-9" parent="Structure/NaveAndApse" unique_id=1342869548 instance=ExtResource("14_win_m")]
+transform = Transform3D(6.12323e-17, 0, 1, 0, 1, 0, -1, 0, 6.12323e-17, -6, 6, -9)
+surface_material_override/0 = ExtResource("stone")
+surface_material_override/1 = ExtResource("glass")
+
+[node name="Nave_E1_DoorWing" parent="Structure/NaveAndApse" unique_id=1313408752 instance=ExtResource("10_wdoor_b")]
+transform = Transform3D(6.12323e-17, 0, -1, 0, 1, 0, 1, 0, 6.12323e-17, 6, 0, 1.5)
+surface_material_override/0 = ExtResource("stone")
+
+[node name="Nave_E1_m75" parent="Structure/NaveAndApse" unique_id=455346705 instance=ExtResource("16_win_o")]
+transform = Transform3D(6.12323e-17, 0, -1, 0, 1, 0, 1, 0, 6.12323e-17, 6, 0, -7.5)
+surface_material_override/0 = ExtResource("stone")
+surface_material_override/1 = ExtResource("glass")
+
+[node name="Nave_E1_m76" parent="Structure/NaveAndApse" unique_id=466270320 instance=ExtResource("16_win_o")]
+transform = Transform3D(6.12323e-17, 0, -1, 0, 1, 0, 1, 0, 6.12323e-17, 6, 0, 4.5)
+surface_material_override/0 = ExtResource("stone")
+surface_material_override/1 = ExtResource("glass")
+
+[node name="Nave_E1_m105" parent="Structure/NaveAndApse" unique_id=66869179 instance=ExtResource("16_win_o")]
+transform = Transform3D(6.12323e-17, 0, -1, 0, 1, 0, 1, 0, 6.12323e-17, 6, 0, -10.5)
+surface_material_override/0 = ExtResource("stone")
+surface_material_override/1 = ExtResource("glass")
+
+[node name="Nave_E2_3" parent="Structure/NaveAndApse" unique_id=637647107 instance=ExtResource("17_win_p")]
+transform = Transform3D(6.12323e-17, 0, -1, 0, 1, 0, 1, 0, 6.12323e-17, 6, 6, 3)
+surface_material_override/0 = ExtResource("stone")
+surface_material_override/1 = ExtResource("glass")
+
+[node name="Nave_E2_-3" parent="Structure/NaveAndApse" unique_id=410291962 instance=ExtResource("17_win_p")]
+transform = Transform3D(6.12323e-17, 0, -1, 0, 1, 0, 1, 0, 6.12323e-17, 6, 6, -3)
+surface_material_override/0 = ExtResource("stone")
+surface_material_override/1 = ExtResource("glass")
+
+[node name="Nave_E2_-9" parent="Structure/NaveAndApse" unique_id=637348800 instance=ExtResource("14_win_m")]
+transform = Transform3D(6.12323e-17, 0, -1, 0, 1, 0, 1, 0, 6.12323e-17, 6, 6, -9)
+surface_material_override/0 = ExtResource("stone")
+surface_material_override/1 = ExtResource("glass")
+
+[node name="Post1_-6_-12" parent="Structure/NaveAndApse" unique_id=472059213 instance=ExtResource("32_post_b6")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -6, 0, -12)
+surface_material_override/0 = ExtResource("church_trim_v2")
+
+[node name="Post2_-6_-12" parent="Structure/NaveAndApse" unique_id=697722305 instance=ExtResource("32_post_b6")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -6, 6, -12)
+surface_material_override/0 = ExtResource("church_trim_v2")
+
+[node name="Post1_6_-12" parent="Structure/NaveAndApse" unique_id=1819735410 instance=ExtResource("32_post_b6")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 6, 0, -12)
+surface_material_override/0 = ExtResource("church_trim_v2")
+
+[node name="Post2_6_-12" parent="Structure/NaveAndApse" unique_id=2068237999 instance=ExtResource("32_post_b6")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 6, 6, -12)
+surface_material_override/0 = ExtResource("church_trim_v2")
+
+[node name="Post1_-6_6" parent="Structure/NaveAndApse" unique_id=268710845 instance=ExtResource("32_post_b6")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -6, 0, 6)
+surface_material_override/0 = ExtResource("church_trim_v2")
+
+[node name="Post2_-6_6" parent="Structure/NaveAndApse" unique_id=585272749 instance=ExtResource("32_post_b6")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -6, 6, 6)
+surface_material_override/0 = ExtResource("church_trim_v2")
+
+[node name="Post1_6_6" parent="Structure/NaveAndApse" unique_id=2096040462 instance=ExtResource("32_post_b6")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 6, 0, 6)
+surface_material_override/0 = ExtResource("church_trim_v2")
+
+[node name="Post2_6_6" parent="Structure/NaveAndApse" unique_id=1310514308 instance=ExtResource("32_post_b6")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 6, 6, 6)
+surface_material_override/0 = ExtResource("church_trim_v2")
+
+[node name="Vault_3" parent="Structure/NaveAndApse" unique_id=1966425631 instance=ExtResource("21_vault_c")]
+transform = Transform3D(6.12323e-17, 0, 1, 0, 1, 0, -1.006, 0, 6.15996938e-17, 0, 6, 3)
+surface_material_override/0 = ExtResource("stone")
+
+[node name="Vault_-3" parent="Structure/NaveAndApse" unique_id=1052399263 instance=ExtResource("21_vault_c")]
+transform = Transform3D(6.12323e-17, 0, 1, 0, 1, 0, -1.006, 0, 6.15996938e-17, 0, 6, -3)
+surface_material_override/0 = ExtResource("stone")
+
+[node name="Vault_-9" parent="Structure/NaveAndApse" unique_id=123807968 instance=ExtResource("21_vault_c")]
+transform = Transform3D(6.12323e-17, 0, 1, 0, 1, 0, -1.006, 0, 6.15996938e-17, 0, 6, -9)
+surface_material_override/0 = ExtResource("stone")
+
+[node name="Roof_Front" parent="Structure/NaveAndApse" unique_id=2001733795 instance=ExtResource("22_roof_ch_a")]
+transform = Transform3D(6.12323e-17, 0, 1, 0, 1, 0, -1.05, 0, 6.4293915e-17, 0, 12, 3.15)
+surface_material_override/0 = ExtResource("slate")
+
+[node name="Roof_Mid" parent="Structure/NaveAndApse" unique_id=1959280391 instance=ExtResource("22_roof_ch_a")]
+transform = Transform3D(6.12323e-17, 0, 1, 0, 1, 0, -1.004, 0, 6.147722e-17, 0, 11.9991, -3)
+surface_material_override/0 = ExtResource("slate")
+
+[node name="Roof_Back" parent="Structure/NaveAndApse" unique_id=1334297 instance=ExtResource("22_roof_ch_a")]
+transform = Transform3D(6.12323e-17, 0, 1, 0, 1, 0, -1.05, 0, 6.4293915e-17, 0, 12, -9.15)
+surface_material_override/0 = ExtResource("slate")
+
+[node name="Gable_Apse" type="CSGPolygon3D" parent="Structure/NaveAndApse" unique_id=1406615401]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -11.85)
+use_collision = true
+polygon = PackedVector2Array(-6, 11.986, 6, 11.986, 6, 12.006, 0, 18.006, -6, 12.006)
+depth = 0.3
+material = ExtResource("38_brick")
+
+[node name="Gable_Front" type="CSGPolygon3D" parent="Structure/NaveAndApse" unique_id=860533574]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 6.15)
+use_collision = true
+polygon = PackedVector2Array(-6, 11.986, 6, 11.986, 6, 12.006, 0, 18.006, -6, 12.006)
+depth = 0.3
+material = ExtResource("38_brick")
+
+[node name="Cross_RoofFront_Day3" type="Node3D" parent="Structure/NaveAndApse" unique_id=199428696]
+transform = Transform3D(1.15, 0, 0, 0, 1.15, 0, 0, 0, 1.15, 0, 17.95, 5.2)
+
+[node name="Wooden cross" parent="Structure/NaveAndApse/Cross_RoofFront_Day3" instance=ExtResource("church_cross")]
+position = Vector3(0, 1.20, 0)
+scale = Vector3(1.25, 1.276, 1.46)
+
+[node name="CrossSolid" type="StaticBody3D" parent="Structure/NaveAndApse/Cross_RoofFront_Day3"]
+
+[node name="Upright" type="CollisionShape3D" parent="Structure/NaveAndApse/Cross_RoofFront_Day3/CrossSolid"]
+position = Vector3(0, 1.20, 0)
+shape = SubResource("RoofCrossUpright")
+
+[node name="Crossarm" type="CollisionShape3D" parent="Structure/NaveAndApse/Cross_RoofFront_Day3/CrossSolid"]
+position = Vector3(0, 1.65, 0)
+shape = SubResource("RoofCrossArm")
+
+[node name="CrossRepairInteract" type="StaticBody3D" parent="Structure/NaveAndApse/Cross_RoofFront_Day3" unique_id=948930332]
+collision_layer = 2
+collision_mask = 0
+script = ExtResource("44_cross_repair")
+cross_visual_path = NodePath("..")
+
+[node name="Col" type="CollisionShape3D" parent="Structure/NaveAndApse/Cross_RoofFront_Day3/CrossRepairInteract" unique_id=193812553]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.1999998, 0.33631277)
+shape = SubResource("BoxShape3D_cross_interact")
+
+[node name="Cross_RoofApse" type="Node3D" parent="Structure/NaveAndApse" unique_id=2124334206]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 17.95, -11.6)
+
+[node name="Wooden cross" parent="Structure/NaveAndApse/Cross_RoofApse" instance=ExtResource("church_cross")]
+position = Vector3(0, 1.20, 0)
+scale = Vector3(1.25, 1.276, 1.46)
+
+[node name="CrossSolid" type="StaticBody3D" parent="Structure/NaveAndApse/Cross_RoofApse"]
+
+[node name="Upright" type="CollisionShape3D" parent="Structure/NaveAndApse/Cross_RoofApse/CrossSolid"]
+position = Vector3(0, 1.20, 0)
+shape = SubResource("RoofCrossUpright")
+
+[node name="Crossarm" type="CollisionShape3D" parent="Structure/NaveAndApse/Cross_RoofApse/CrossSolid"]
+position = Vector3(0, 1.65, 0)
+shape = SubResource("RoofCrossArm")
+
+[node name="EntranceTower" type="Node3D" parent="Structure" unique_id=113219635]
+
+[node name="MainPortalWall" parent="Structure/EntranceTower" unique_id=741597214 instance=ExtResource("8_wdoor_i")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 12)
+surface_material_override/0 = ExtResource("stone")
+
+[node name="Narthex_S_WinW" parent="Structure/EntranceTower" unique_id=1468775094 instance=ExtResource("15_win_n")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4.5, 0, 12)
+surface_material_override/0 = ExtResource("stone")
+surface_material_override/1 = ExtResource("glass")
+
+[node name="Narthex_S_WinE" parent="Structure/EntranceTower" unique_id=1251845435 instance=ExtResource("15_win_n")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4.5, 0, 12)
+surface_material_override/0 = ExtResource("stone")
+surface_material_override/1 = ExtResource("glass")
+
+[node name="Narthex_W_Win" parent="Structure/EntranceTower" unique_id=777310908 instance=ExtResource("15_win_n")]
+transform = Transform3D(6.12323e-17, 0, 1, 0, 1, 0, -1, 0, 6.12323e-17, -6.0000052, -0.00019788742, 7.5)
+surface_material_override/0 = ExtResource("stone")
+surface_material_override/1 = ExtResource("glass")
+
+[node name="Narthex_W_Wall" parent="Structure/EntranceTower" unique_id=146802089 instance=ExtResource("16_win_o")]
+transform = Transform3D(6.12323e-17, 0, 1, 0, 1, 0, -1, 0, 6.12323e-17, -6, 0, 10.5)
+surface_material_override/0 = ExtResource("stone")
+surface_material_override/1 = ExtResource("glass")
+
+[node name="Narthex_E_Win" parent="Structure/EntranceTower" unique_id=819710010 instance=ExtResource("15_win_n")]
+transform = Transform3D(6.12323e-17, 0, -1, 0, 1, 0, 1, 0, 6.12323e-17, 6, 0, 7.5)
+surface_material_override/0 = ExtResource("stone")
+surface_material_override/1 = ExtResource("glass")
+
+[node name="Narthex_E_Wall" parent="Structure/EntranceTower" unique_id=869884884 instance=ExtResource("16_win_o")]
+transform = Transform3D(6.12323e-17, 0, -1, 0, 1, 0, 1, 0, 6.12323e-17, 6, 0, 10.5)
+surface_material_override/0 = ExtResource("stone")
+surface_material_override/1 = ExtResource("glass")
+
+[node name="Narthex_Arch_Center" parent="Structure/EntranceTower" unique_id=1978613074 instance=ExtResource("8_wdoor_i")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 6)
+surface_material_override/0 = ExtResource("stone")
+
+[node name="Narthex_Arch_W" parent="Structure/EntranceTower" unique_id=870443710 instance=ExtResource("12_wdoor_a")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4.5, 0, 6)
+surface_material_override/0 = ExtResource("stone")
+
+[node name="Narthex_Arch_E" parent="Structure/EntranceTower" unique_id=1008452311 instance=ExtResource("12_wdoor_a")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4.5, 0, 6)
+surface_material_override/0 = ExtResource("stone")
+
+[node name="Narthex_2_E" parent="Structure/EntranceTower" unique_id=1616119050 instance=ExtResource("19_wall_e")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4.5, 6, 6)
+surface_material_override/0 = ExtResource("stone")
+
+[node name="Narthex_2_W" parent="Structure/EntranceTower" unique_id=647176420 instance=ExtResource("19_wall_e")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4.5, 6, 6)
+surface_material_override/0 = ExtResource("stone")
+
+[node name="NarthexUpperMasonryW" parent="Structure/EntranceTower" instance=ExtResource("19_wall_e")]
+position = Vector3(-1.5, 6, 6)
+surface_material_override/0 = ExtResource("stone")
+
+[node name="NarthexUpperMasonryE" parent="Structure/EntranceTower" instance=ExtResource("19_wall_e")]
+position = Vector3(1.5, 6, 6)
+surface_material_override/0 = ExtResource("stone")
+
+[node name="NarthexCeiling" type="CSGBox3D" parent="Structure/EntranceTower"]
+position = Vector3(0, 6, 9)
+size = Vector3(12.12, 0.20, 6.10)
+material = ExtResource("38_brick")
+use_collision = true
+
+[node name="Narthex_Gable_E" type="CSGPolygon3D" parent="Structure/EntranceTower" unique_id=148565814]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 12.13)
+use_collision = true
+polygon = PackedVector2Array(3, 6, 6, 6, 3, 9)
+depth = 0.26
+material = ExtResource("38_brick")
+
+[node name="Narthex_Gable_W" type="CSGPolygon3D" parent="Structure/EntranceTower" unique_id=1399053107]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 12.13)
+use_collision = true
+polygon = PackedVector2Array(-3, 6, -6, 6, -3, 9)
+depth = 0.26
+material = ExtResource("38_brick")
+
+[node name="Narthex_Roof_W" parent="Structure/EntranceTower" unique_id=653267721 instance=ExtResource("29_roof_3a")]
+transform = Transform3D(6.12323e-17, 0, -0.5, 0, 1, 0, 1, 0, 3.06162e-17, -6, 5.85, 9)
+surface_material_override/0 = ExtResource("slate")
+
+[node name="Narthex_Roof_E" parent="Structure/EntranceTower" unique_id=1303281789 instance=ExtResource("29_roof_3a")]
+transform = Transform3D(6.12323e-17, 0, 0.5, 0, 1, 0, -1, 0, 3.06162e-17, 6, 5.85, 9)
+surface_material_override/0 = ExtResource("slate")
+
+[node name="Tower_2_Front" parent="Structure/EntranceTower" unique_id=911583345 instance=ExtResource("14_win_m")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 6, 12)
+surface_material_override/0 = ExtResource("stone")
+surface_material_override/1 = ExtResource("glass")
+
+[node name="Tower_2_W1" parent="Structure/EntranceTower" unique_id=969845691 instance=ExtResource("15_win_n")]
+transform = Transform3D(6.12323e-17, 0, 1, 0, 1, 0, -1, 0, 6.12323e-17, -3, 6, 10.5)
+surface_material_override/0 = ExtResource("stone")
+surface_material_override/1 = ExtResource("glass")
+
+[node name="Tower_2_W2" parent="Structure/EntranceTower" unique_id=790705294 instance=ExtResource("19_wall_e")]
+transform = Transform3D(6.12323e-17, 0, 1, 0, 1, 0, -1, 0, 6.12323e-17, -3, 6, 7.5)
+surface_material_override/0 = ExtResource("stone")
+
+[node name="Tower_2_E1" parent="Structure/EntranceTower" unique_id=1369755335 instance=ExtResource("15_win_n")]
+transform = Transform3D(6.12323e-17, 0, -1, 0, 1, 0, 1, 0, 6.12323e-17, 3, 6, 10.5)
+surface_material_override/0 = ExtResource("stone")
+surface_material_override/1 = ExtResource("glass")
+
+[node name="Tower_2_E2" parent="Structure/EntranceTower" unique_id=2120038437 instance=ExtResource("19_wall_e")]
+transform = Transform3D(6.12323e-17, 0, -1, 0, 1, 0, 1, 0, 6.12323e-17, 3, 6, 7.5)
+surface_material_override/0 = ExtResource("stone")
+
+[node name="Tower_3_FrontRose" parent="Structure/EntranceTower" unique_id=1831497358 instance=ExtResource("18_win_rose")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 12, 12)
+surface_material_override/0 = ExtResource("stone")
+surface_material_override/1 = ExtResource("glass")
+
+[node name="UV corners" type="Node" parent="Structure/EntranceTower/Tower_3_FrontRose"]
+script = ExtResource("rose_uv_corner")
+
+[node name="Tower_3_Back" type="CSGPolygon3D" parent="Structure/EntranceTower" unique_id=129464116]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 6.15)
+use_collision = true
+polygon = PackedVector2Array(-3, 15, 0, 18, 3, 15, 3, 18, -3, 18)
+depth = 0.3
+material = ExtResource("38_brick")
+
+[node name="Tower_3_W_Wall" parent="Structure/EntranceTower" unique_id=539460837 instance=ExtResource("19_wall_e")]
+transform = Transform3D(6.12323e-17, 0, 1, 0, 1, 0, -1, 0, 6.12323e-17, -3, 12, 7.5)
+surface_material_override/0 = ExtResource("stone")
+
+[node name="Tower_3_W_Win" parent="Structure/EntranceTower" unique_id=1801710822 instance=ExtResource("15_win_n")]
+transform = Transform3D(6.12323e-17, 0, 1, 0, 1, 0, -1, 0, 6.12323e-17, -3, 12, 10.5)
+surface_material_override/0 = ExtResource("stone")
+surface_material_override/1 = ExtResource("glass")
+
+[node name="Tower_3_E_Win" parent="Structure/EntranceTower" unique_id=243892544 instance=ExtResource("15_win_n")]
+transform = Transform3D(6.12323e-17, 0, -1, 0, 1, 0, 1, 0, 6.12323e-17, 3, 12, 10.5)
+surface_material_override/0 = ExtResource("stone")
+surface_material_override/1 = ExtResource("glass")
+
+[node name="Tower_3_E_Wall" parent="Structure/EntranceTower" unique_id=1310479975 instance=ExtResource("19_wall_e")]
+transform = Transform3D(6.12323e-17, 0, -1, 0, 1, 0, 1, 0, 6.12323e-17, 3, 12, 7.5)
+surface_material_override/0 = ExtResource("stone")
+
+[node name="TowerPost_0_-3" parent="Structure/EntranceTower" unique_id=1787188086 instance=ExtResource("32_post_b6")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3, 0, 12)
+surface_material_override/0 = ExtResource("church_trim_v2")
+
+[node name="TowerPost_0_3" parent="Structure/EntranceTower" unique_id=528214141 instance=ExtResource("32_post_b6")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3, 0, 12)
+surface_material_override/0 = ExtResource("church_trim_v2")
+
+[node name="TowerPost_6_-3" parent="Structure/EntranceTower" unique_id=857948737 instance=ExtResource("32_post_b6")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3, 6, 12)
+surface_material_override/0 = ExtResource("church_trim_v2")
+
+[node name="TowerPost_6_3" parent="Structure/EntranceTower" unique_id=1977818823 instance=ExtResource("32_post_b6")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3, 6, 12)
+surface_material_override/0 = ExtResource("church_trim_v2")
+
+[node name="TowerPost_12_-3" parent="Structure/EntranceTower" unique_id=1132433 instance=ExtResource("32_post_b6")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3, 12, 12)
+surface_material_override/0 = ExtResource("church_trim_v2")
+
+[node name="TowerPost_12_3" parent="Structure/EntranceTower" unique_id=175267273 instance=ExtResource("32_post_b6")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3, 12, 12)
+surface_material_override/0 = ExtResource("church_trim_v2")
+
+[node name="NarthexPost_-3_6" parent="Structure/EntranceTower" unique_id=2010358552 instance=ExtResource("32_post_b6")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3, 0, 6)
+surface_material_override/0 = ExtResource("church_trim_v2")
+
+[node name="NarthexPost_3_6" parent="Structure/EntranceTower" unique_id=789110239 instance=ExtResource("32_post_b6")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3, 0, 6)
+surface_material_override/0 = ExtResource("church_trim_v2")
+
+[node name="NarthexPost_-6_12" parent="Structure/EntranceTower" unique_id=969231014 instance=ExtResource("32_post_b6")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -6, 0, 12)
+surface_material_override/0 = ExtResource("church_trim_v2")
+
+[node name="NarthexPost_6_12" parent="Structure/EntranceTower" unique_id=20141405 instance=ExtResource("32_post_b6")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 6, 0, 12)
+surface_material_override/0 = ExtResource("church_trim_v2")
+
+[node name="TowerSpire" parent="Structure/EntranceTower" unique_id=415115020 instance=ExtResource("24_roof_tower")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 18, 9)
+surface_material_override/0 = ExtResource("slate")
+
+[node name="Cross_SpireTop" type="Node3D" parent="Structure/EntranceTower" unique_id=408147915]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 29, 9)
+
+[node name="Wooden cross" parent="Structure/EntranceTower/Cross_SpireTop" instance=ExtResource("church_cross")]
+position = Vector3(0, 1.20, 0)
+scale = Vector3(1.25, 1.276, 1.46)
+
+[node name="CrossSolid" type="StaticBody3D" parent="Structure/EntranceTower/Cross_SpireTop"]
+
+[node name="Upright" type="CollisionShape3D" parent="Structure/EntranceTower/Cross_SpireTop/CrossSolid"]
+position = Vector3(0, 1.20, 0)
+shape = SubResource("RoofCrossUpright")
+
+[node name="Crossarm" type="CollisionShape3D" parent="Structure/EntranceTower/Cross_SpireTop/CrossSolid"]
+position = Vector3(0, 1.65, 0)
+shape = SubResource("RoofCrossArm")
+
+[node name="OrganChapel" type="Node3D" parent="Structure" unique_id=542984592]
+
+[node name="Organ_Wall_W_Bot" type="CSGBox3D" parent="Structure/OrganChapel" unique_id=650480729]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -10, 0.6, 0)
+use_collision = true
+size = Vector3(0.28, 1.2, 6)
+material = ExtResource("38_brick")
+
+[node name="Organ_Wall_W_Mid" type="CSGBox3D" parent="Structure/OrganChapel" unique_id=1827098942]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -10, 3.6, -1.9)
+use_collision = true
+size = Vector3(0.28, 4.8, 2.2)
+material = ExtResource("38_brick")
+
+[node name="Organ_Wall_W_R" type="CSGBox3D" parent="Structure/OrganChapel" unique_id=1847204012]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -10, 3.6, 2)
+use_collision = true
+size = Vector3(0.28, 4.8, 2)
+material = ExtResource("38_brick")
+
+[node name="Organ_Wall_W_Top" type="CSGBox3D" parent="Structure/OrganChapel" unique_id=1039720861]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -10, 5.3, 0.1)
+use_collision = true
+size = Vector3(0.28, 1.4, 1.8)
+material = ExtResource("38_brick")
+
+[node name="Organ_Wall_S" type="CSGBox3D" parent="Structure/OrganChapel" unique_id=1013982629]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -8, 3, 3)
+use_collision = true
+size = Vector3(4, 6, 0.28)
+material = ExtResource("38_brick")
+
+[node name="Organ_Wall_N" type="CSGBox3D" parent="Structure/OrganChapel" unique_id=1190051495]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -8, 3, -3)
+use_collision = true
+size = Vector3(4, 6, 0.28)
+material = ExtResource("38_brick")
+
+[node name="Organ_Ceiling" type="CSGBox3D" parent="Structure/OrganChapel" unique_id=1733287783]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -8, 6, 0)
+use_collision = true
+size = Vector3(4, 0.18, 6)
+material = ExtResource("39_wood")
+
+[node name="Organ_Gable_N" type="CSGPolygon3D" parent="Structure/OrganChapel" unique_id=637127514]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -2.86)
+use_collision = true
+polygon = PackedVector2Array(-10, 6, -6, 6, -6, 9)
+depth = 0.28
+material = ExtResource("38_brick")
+
+[node name="Organ_Gable_S" type="CSGPolygon3D" parent="Structure/OrganChapel" unique_id=926448684]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 3.14)
+use_collision = true
+polygon = PackedVector2Array(-10, 6, -6, 6, -6, 9)
+depth = 0.28
+material = ExtResource("38_brick")
+
+[node name="Organ_Roof" parent="Structure/OrganChapel" unique_id=255363500 instance=ExtResource("29_roof_3a")]
+transform = Transform3D(0, 0, -0.6666667, 0, 1, 0, 1, 0, 0, -10, 5.85, 0)
+surface_material_override/0 = ExtResource("slate")
+
+[node name="EastWing" type="Node3D" parent="Structure" unique_id=895921797]
+
+[node name="EW_South_L" type="CSGBox3D" parent="Structure/EastWing" unique_id=935463174]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 6.425, 1.8, 3)
+use_collision = true
+size = Vector3(0.85, 3.6, 0.26)
+material = ExtResource("38_brick")
+
+[node name="EW_South_DoorTop" type="CSGBox3D" parent="Structure/EastWing" unique_id=519001014]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 7.5, 3.05, 3)
+use_collision = true
+size = Vector3(1.32, 1.1, 0.26)
+material = ExtResource("38_brick")
+
+[node name="EW_South_Mid" type="CSGBox3D" parent="Structure/EastWing" unique_id=197212549]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 9.58, 1.8, 3)
+use_collision = true
+size = Vector3(2.84, 3.6, 0.26)
+material = ExtResource("38_brick")
+
+[node name="EW_South_WinBot" type="CSGBox3D" parent="Structure/EastWing" unique_id=1637178716]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 12, 0.55, 3)
+use_collision = true
+size = Vector3(2, 1.1, 0.26)
+material = ExtResource("38_brick")
+
+[node name="EW_South_WinTop" type="CSGBox3D" parent="Structure/EastWing" unique_id=1534489291]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 12, 3.1, 3)
+use_collision = true
+size = Vector3(2, 1, 0.26)
+material = ExtResource("38_brick")
+
+[node name="EW_South_R" type="CSGBox3D" parent="Structure/EastWing" unique_id=816001534]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 14, 1.8, 3)
+use_collision = true
+size = Vector3(2, 3.6, 0.26)
+material = ExtResource("38_brick")
+
+[node name="EW_East_S" type="CSGBox3D" parent="Structure/EastWing" unique_id=515634682]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 15, 1.8, 2)
+use_collision = true
+size = Vector3(0.26, 3.6, 2)
+material = ExtResource("38_brick")
+
+[node name="EW_East_Win1Bot" type="CSGBox3D" parent="Structure/EastWing" unique_id=731283463]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 15, 0.55, 0)
+use_collision = true
+size = Vector3(0.26, 1.1, 2)
+material = ExtResource("38_brick")
+
+[node name="EW_East_Win1Top" type="CSGBox3D" parent="Structure/EastWing" unique_id=843591083]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 15, 3.1, 0)
+use_collision = true
+size = Vector3(0.26, 1, 2)
+material = ExtResource("38_brick")
+
+[node name="EW_East_Mid" type="CSGBox3D" parent="Structure/EastWing" unique_id=2118720146]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 15, 1.8, -3)
+use_collision = true
+size = Vector3(0.26, 3.6, 4)
+material = ExtResource("38_brick")
+
+[node name="EW_East_Win2Bot" type="CSGBox3D" parent="Structure/EastWing" unique_id=682261591]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 15, 0.55, -6)
+use_collision = true
+size = Vector3(0.26, 1.1, 2)
+material = ExtResource("38_brick")
+
+[node name="EW_East_Win2Top" type="CSGBox3D" parent="Structure/EastWing" unique_id=2097819578]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 15, 3.1, -6)
+use_collision = true
+size = Vector3(0.26, 1, 2)
+material = ExtResource("38_brick")
+
+[node name="EW_East_N" type="CSGBox3D" parent="Structure/EastWing" unique_id=496315434]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 15, 1.8, -8)
+use_collision = true
+size = Vector3(0.26, 3.6, 2)
+material = ExtResource("38_brick")
+
+[node name="EW_North_West" type="CSGBox3D" parent="Structure/EastWing"]
+position = Vector3(8.4, 1.8, -9)
+rotation = Vector3(0, 0, 0)
+use_collision = true
+size = Vector3(5, 3.6, 0.26)
+material = ExtResource("38_brick")
+
+[node name="EW_North_East" type="CSGBox3D" parent="Structure/EastWing"]
+position = Vector3(14.1, 1.8, -9)
+rotation = Vector3(0, 0, 0)
+use_collision = true
+size = Vector3(2, 3.6, 0.26)
+material = ExtResource("38_brick")
+
+[node name="EW_North_Base" type="CSGBox3D" parent="Structure/EastWing"]
+position = Vector3(12, 0.41, -9)
+rotation = Vector3(0, 0, 0)
+use_collision = true
+size = Vector3(2.2, 0.82, 0.26)
+material = ExtResource("38_brick")
+
+[node name="EW_North_Top" type="CSGBox3D" parent="Structure/EastWing"]
+position = Vector3(12, 3.1, -9)
+rotation = Vector3(0, 0, 0)
+use_collision = true
+size = Vector3(2.2, 1, 0.26)
+material = ExtResource("38_brick")
+
+[node name="Frame_L" type="CSGBox3D" parent="Structure/EastWing"]
+position = Vector3(10.94, 1.71, -9)
+rotation = Vector3(0, 0, 0)
+use_collision = true
+size = Vector3(0.08, 1.78, 0.4)
+material = ExtResource("39_wood")
+
+[node name="Frame_R" type="CSGBox3D" parent="Structure/EastWing"]
+position = Vector3(13.06, 1.71, -9)
+rotation = Vector3(0, 0, 0)
+use_collision = true
+size = Vector3(0.08, 1.78, 0.4)
+material = ExtResource("39_wood")
+
+[node name="Frame_Sill" type="CSGBox3D" parent="Structure/EastWing"]
+position = Vector3(12, 0.84, -9)
+rotation = Vector3(0, 0, 0)
+use_collision = true
+size = Vector3(2.36, 0.09, 0.4)
+material = ExtResource("39_wood")
+
+[node name="Frame_Lintel" type="CSGBox3D" parent="Structure/EastWing"]
+position = Vector3(12, 2.57, -9)
+rotation = Vector3(0, 0, 0)
+use_collision = true
+size = Vector3(2.2, 0.06, 0.4)
+material = ExtResource("39_wood")
+
+[node name="EW_West_Cell" type="CSGBox3D" parent="Structure/EastWing" unique_id=2102977337]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 6, 3, -3)
+use_collision = true
+size = Vector3(0.26, 6, 6)
+material = ExtResource("38_brick")
+
+[node name="Part_X9_N" type="CSGBox3D" parent="Structure/EastWing" unique_id=793185088]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 9, 1.8, -8.464)
+use_collision = true
+size = Vector3(0.2, 3.6, 1.0719995)
+material = ExtResource("39_wood")
+
+[node name="Part_X9_CellTop" type="CSGBox3D" parent="Structure/EastWing" unique_id=1344542908]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 9, 3.05, -5.531902)
+use_collision = true
+size = Vector3(0.2, 1.1, 4.855796)
+material = ExtResource("39_wood")
+
+[node name="Part_X9_Mid" type="CSGBox3D" parent="Structure/EastWing" unique_id=2111834169]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 9, 1.8, -1.8839551)
+use_collision = true
+size = Vector3(0.2, 3.6, 2.44791)
+material = ExtResource("39_wood")
+
+[node name="Part_X9_KitTop" type="CSGBox3D" parent="Structure/EastWing" unique_id=1324030652]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 9, 3.05, 0)
+use_collision = true
+size = Vector3(0.2, 1.1, 1.32)
+material = ExtResource("39_wood")
+
+[node name="Part_X9_S" type="CSGBox3D" parent="Structure/EastWing" unique_id=12336716]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 9, 1.8, 1.83)
+use_collision = true
+size = Vector3(0.2, 3.6, 2.34)
+material = ExtResource("39_wood")
+
+[node name="Part_CellKitchen" type="CSGBox3D" parent="Structure/EastWing" unique_id=871597243]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 12, 1.8, -3)
+use_collision = true
+size = Vector3(6, 3.6, 0.2)
+material = ExtResource("39_wood")
+
+[node name="Ceiling_EastWing" type="CSGBox3D" parent="Structure/EastWing" unique_id=405401916]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 10.5, 3.4619496, -3)
+use_collision = true
+size = Vector3(9, 0.16, 12)
+material = ExtResource("39_wood")
+
+[node name="Wing_Gable_N" type="CSGPolygon3D" parent="Structure/EastWing" unique_id=1127009439]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -8.87)
+use_collision = true
+polygon = PackedVector2Array(6, 3.6, 15, 3.6, 6, 5.6)
+depth = 0.26
+material = ExtResource("38_brick")
+
+[node name="Wing_Gable_S" type="CSGPolygon3D" parent="Structure/EastWing" unique_id=280546583]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 3.13)
+use_collision = true
+polygon = PackedVector2Array(6, 3.6, 15, 3.6, 6, 5.6)
+depth = 0.26
+material = ExtResource("38_brick")
+
+[node name="Roof_EastWing_1" parent="Structure/EastWing" unique_id=1323650709 instance=ExtResource("25_roof_2a")]
+transform = Transform3D(6.12323e-17, 0, 1.5, 0, 1, 0, -1, 0, 9.18485e-17, 15, 3.45, 0)
+surface_material_override/0 = ExtResource("slate")
+
+[node name="Roof_EastWing_2" parent="Structure/EastWing" unique_id=433121847 instance=ExtResource("25_roof_2a")]
+transform = Transform3D(6.12323e-17, 0, 1.5, 0, 1, 0, -1, 0, 9.18485e-17, 15, 3.45, -6)
+surface_material_override/0 = ExtResource("slate")
+
+[node name="NorthGlass" type="MeshInstance3D" parent="Structure/EastWing"]
+position = Vector3(12, 1.71, -9)
+mesh = SubResource("Pane")
+cast_shadow = 0
+
+[node name="Doors" type="Node3D" parent="Structure" unique_id=204664896]
+
+[node name="WingDoor" parent="Structure/Doors" unique_id=68033182 instance=ExtResource("11_door_b")]
+transform = Transform3D(6.12323e-17, 0, -1, 0, 1, 0, 1, 0, 6.12323e-17, 6, 0, 1.5)
+script = ExtResource("43_gls_door")
+manual_open_away = true
+psx_door_finish = 2
+
+[node name="MainDoor" parent="Structure/Doors" unique_id=1348891667 instance=ExtResource("9_door_i")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 12)
+script = ExtResource("43_gls_door")
+manual_open_away = true
+psx_door_finish = 1
+heavy_temple_timbre = true
+
+[node name="Свет порога" type="Node3D" parent="Structure/Doors/MainDoor"]
+visible = false
+
+[node name="Полоса" type="MeshInstance3D" parent="Structure/Doors/MainDoor/Свет порога"]
+position = Vector3(0, 0.018, -0.11)
+mesh = SubResource("threshold")
+
+[node name="Ручка" type="MeshInstance3D" parent="Structure/Doors/MainDoor/Door_I_A"]
+position = Vector3(1.7, 1.19, -0.117)
+mesh = SubResource("door_handle")
+
+[node name="Засов" type="MeshInstance3D" parent="Structure/Doors/MainDoor/Door_I_A"]
+position = Vector3(1.78, 0.94, -0.110)
+mesh = SubResource("door_latch")
+
+[node name="Ручка" type="MeshInstance3D" parent="Structure/Doors/MainDoor/Door_I_B"]
+position = Vector3(-1.7, 1.19, -0.117)
+mesh = SubResource("door_handle")
+
+[node name="Засов" type="MeshInstance3D" parent="Structure/Doors/MainDoor/Door_I_B"]
+position = Vector3(-1.78, 0.94, -0.110)
+mesh = SubResource("door_latch")
+
+[node name="EastExitDoor" parent="Structure/Doors" unique_id=313911598 instance=ExtResource("13_door_a")]
+transform = Transform3D(1.2, 0, 0, 0, 1.1, 0, 0, 0, 1, 7.5, 0, 3)
+script = ExtResource("43_gls_door")
+manual_open_away = true
+psx_door_finish = 3
+
+[node name="KitchenDoor" parent="Structure/Doors" unique_id=1711845826 instance=ExtResource("13_door_a")]
+transform = Transform3D(7.34788e-17, 0, -1, 0, 1.1, 0, 1.2, 0, 6.12323e-17, 9, 0, 0)
+script = ExtResource("43_gls_door")
+manual_open_away = true
+psx_door_finish = 4
+
+[node name="Stonework" type="MeshInstance3D" parent="Structure" unique_id=1887078128]
+script = ExtResource("detail")
+
+[node name="Glazing" type="StaticBody3D" parent="Structure" unique_id=1800305616]
+
+[node name="Pane0" type="MeshInstance3D" parent="Structure/Glazing" unique_id=864928609]
+transform = Transform3D(7.54979e-08, 0, 1, 0, 1, 0, -1, 0, 7.54979e-08, 15, 1.85, 0)
+mesh = SubResource("WingPane")
+
+[node name="Block0" type="CollisionShape3D" parent="Structure/Glazing" unique_id=613334955]
+transform = Transform3D(7.54979e-08, 0, 1, 0, 1, 0, -1, 0, 7.54979e-08, 15, 1.85, 0)
+shape = SubResource("WingPaneShape")
+
+[node name="Pane1" type="MeshInstance3D" parent="Structure/Glazing" unique_id=1573883842]
+transform = Transform3D(7.54979e-08, 0, 1, 0, 1, 0, -1, 0, 7.54979e-08, 15, 1.85, -6)
+mesh = SubResource("WingPane")
+
+[node name="Block1" type="CollisionShape3D" parent="Structure/Glazing" unique_id=1893948040]
+transform = Transform3D(7.54979e-08, 0, 1, 0, 1, 0, -1, 0, 7.54979e-08, 15, 1.85, -6)
+shape = SubResource("WingPaneShape")
+
+[node name="Pane2" type="MeshInstance3D" parent="Structure/Glazing" unique_id=1623989048]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 12, 1.85, 3)
+mesh = SubResource("WingPane")
+
+[node name="Block2" type="CollisionShape3D" parent="Structure/Glazing" unique_id=315989065]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 12, 1.85, 3)
+shape = SubResource("WingPaneShape")
+
+[node name="Pane3" type="MeshInstance3D" parent="Structure/Glazing" unique_id=1521050963]
+transform = Transform3D(7.54979e-08, 0, 1, 0, 1, 0, -1, 0, 7.54979e-08, -10, 2.9, 0.1)
+mesh = SubResource("OrganPane")
+
+[node name="Block3" type="CollisionShape3D" parent="Structure/Glazing" unique_id=342783577]
+transform = Transform3D(7.54979e-08, 0, 1, 0, 1, 0, -1, 0, 7.54979e-08, -10, 2.9, 0.1)
+shape = SubResource("OrganPaneShape")
+
+[node name="Lighting" type="Node3D" parent="." unique_id=1463697226]
+
+[node name="NaveLight_Warm" type="OmniLight3D" parent="Lighting" unique_id=344181225]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 5.2, -1)
+light_color = Color(1, 0.79, 0.59, 1)
+light_energy = 0.68
+omni_range = 6.45
+light_specular = 0.12
+
+[node name="SanctuaryLight_Warm" type="OmniLight3D" parent="Lighting" unique_id=117038941]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 4.2, -9)
+light_color = Color(1, 0.66, 0.34, 1)
+omni_range = 5.55
+light_energy = 1.68
+omni_attenuation = 1.42
+
+
+[node name="NarthexLight_Warm" type="OmniLight3D" parent="Lighting" unique_id=1580254108]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 3.8, 9)
+light_color = Color(0.95, 0.68, 0.4, 1)
+light_energy = 0.74
+omni_range = 6.0
+omni_attenuation = 1.3
+
+
+[node name="OrganChapelLight" type="OmniLight3D" parent="Lighting" unique_id=1257383172]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -8, 3.4, 0)
+light_color = Color(0.93, 0.78, 0.58, 1)
+omni_range = 7.4
+light_specular = 0.2
+
+[node name="WingHallLight" type="OmniLight3D" parent="Lighting" unique_id=898199816]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 7.5, 3.1, 0)
+light_color = Color(0.92, 0.76, 0.52, 1)
+light_energy = 0.9
+omni_range = 8.5
+
+[node name="KitchenLight" type="OmniLight3D" parent="Lighting" unique_id=1506165478]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 12, 3.1, 0)
+light_color = Color(1, 0.86, 0.69, 1)
+light_energy = 0.72
+omni_range = 5.15
+light_specular = 0.15
+omni_attenuation = 1.18
+
+[node name="CellLight" type="OmniLight3D" parent="Lighting" unique_id=314408319]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 12, 3.1, -6)
+light_color = Color(0.94, 0.78, 0.63, 1)
+light_energy = 0.78
+omni_range = 4.75
+light_specular = 0.18
+omni_attenuation = 1.24
+
+[node name="ApseDayLight" type="OmniLight3D" parent="Lighting" unique_id=221066830 groups=["day_window_lights"]]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 5, -9.8)
+light_color = Color(0.84, 0.9, 1, 1)
+light_energy = 0.73
+omni_range = 5.35
+omni_attenuation = 1.51
+light_specular = 0.17
+
+
+[node name="ConsoleDayBounce" type="SpotLight3D" parent="Lighting" groups=["day_window_lights"]]
+position = Vector3(-2.16, 2.67, -8.65)
+rotation = Vector3(-0.683, 0.273, 0)
+light_color = Color(0.83, 0.88, 0.96, 1)
+light_energy = 0.83
+light_specular = 0.56
+spot_range = 3.75
+spot_angle = 38.0
+spot_attenuation = 1.47
+
+[node name="ApseApertureKey" type="SpotLight3D" parent="Lighting" groups=["aperture_window_lights"]]
+visible = false
+position = Vector3(0.07, 3.7, -11.82)
+rotation = Vector3(-0.556377, -3.002683, 0)
+light_color = Color(0.80, 0.86, 0.96, 1)
+light_energy = 5.6
+light_volumetric_fog_energy = 2.1
+light_specular = 0.52
+light_size = 0.28
+shadow_enabled = true
+shadow_bias = 0.055
+shadow_normal_bias = 0.68
+shadow_blur = 1.22
+distance_fade_enabled = true
+distance_fade_begin = 24.0
+distance_fade_shadow = 18.0
+distance_fade_length = 4.0
+spot_range = 7.5
+spot_angle = 34.0
+spot_angle_attenuation = 0.82
+spot_attenuation = 1.33
+
+[node name="WestApertureKey" type="SpotLight3D" parent="Lighting" groups=["aperture_window_lights"]]
+visible = false
+position = Vector3(-5.81, 3.38, -4.52)
+rotation = Vector3(-0.424, -2.008428, 0)
+light_color = Color(0.75, 0.84, 0.98, 1)
+light_energy = 23.0
+light_volumetric_fog_energy = 1.55
+light_specular = 0.52
+light_size = 0.28
+shadow_enabled = true
+shadow_bias = 0.055
+shadow_normal_bias = 0.68
+shadow_blur = 1.22
+distance_fade_enabled = true
+distance_fade_begin = 24.0
+distance_fade_shadow = 18.0
+distance_fade_length = 4.0
+spot_range = 12.6
+spot_angle = 21.0
+spot_angle_attenuation = 0.82
+spot_attenuation = 1.33
+
+[node name="ApseBloodLight" type="OmniLight3D" parent="Lighting" unique_id=1926052196 groups=["blood_window_lights"]]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 5.5, -9.8)
+light_color = Color(1, 0.1, 0.08, 1)
+light_energy = 0.0
+omni_range = 7.65
+omni_attenuation = 1.72
+light_specular = 0.21
+
+
+[node name="NaveBloodLight_W" type="OmniLight3D" parent="Lighting" unique_id=132218782 groups=["blood_window_lights"]]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4.2, 7.5, -3)
+light_color = Color(1, 0.105, 0.075, 1)
+light_energy = 0.0
+omni_range = 7.1
+omni_attenuation = 1.68
+light_specular = 0.15
+
+
+[node name="NaveBloodLight_E" type="OmniLight3D" parent="Lighting" unique_id=995581505 groups=["blood_window_lights"]]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4.2, 7.5, -3)
+light_color = Color(1, 0.105, 0.075, 1)
+light_energy = 0.0
+omni_range = 7.4
+omni_attenuation = 1.68
+light_specular = 0.15
+
+
+[node name="RoseBloodLight" type="OmniLight3D" parent="Lighting" unique_id=1509400283 groups=["blood_window_lights"]]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 14.2, 10.2)
+light_color = Color(1, 0.08, 0.08, 1)
+light_energy = 0.0
+omni_range = 6.4
+omni_attenuation = 1.62
+
+
+[node name="PortalW" type="SpotLight3D" parent="Lighting" unique_id=1242356462]
+position = Vector3(-2.95, 2.70, 13.26)
+rotation = Vector3(-0.92, 3.46, 0)
+light_color = Color(1, 0.76, 0.51, 1)
+light_energy = 1.42
+light_specular = 0.34
+spot_range = 4.85
+spot_angle = 63.0
+spot_attenuation = 1.44
+
+[node name="PortalE" type="SpotLight3D" parent="Lighting" unique_id=353229504]
+position = Vector3(2.95, 2.70, 13.26)
+rotation = Vector3(-0.92, 2.82, 0)
+light_color = Color(1, 0.76, 0.51, 1)
+light_energy = 1.56
+light_specular = 0.34
+spot_range = 5.0
+spot_angle = 66.0
+spot_attenuation = 1.44
+
+[node name="PortalSconceBounceWest" type="OmniLight3D" parent="Lighting"]
+position = Vector3(-2.95, 2.86, 13.23)
+light_color = Color(1, 0.71, 0.44, 1)
+light_energy = 0.46
+light_specular = 0.11
+omni_range = 3.95
+omni_attenuation = 1.4
+
+[node name="PortalSconceBounceEast" type="OmniLight3D" parent="Lighting"]
+position = Vector3(2.95, 2.86, 13.23)
+light_color = Color(1, 0.71, 0.44, 1)
+light_energy = 0.42
+light_specular = 0.11
+omni_range = 2.5
+omni_attenuation = 1.64
+
+[node name="PortalE2" type="OmniLight3D" parent="Lighting" unique_id=1726552115]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.067086816, 28.607405, 8.592589)
+light_color = Color(1, 0.6, 0.26, 1)
+light_energy = 2.4
+omni_range = 5.8
+
+[node name="CrownFront" type="SpotLight3D" parent="Lighting" unique_id=45157473]
+position = Vector3(0, 5.24, 2)
+rotation = Vector3(-0.778682, -0.485513, 0)
+light_color = Color(1, 0.77, 0.50, 1)
+light_energy = 4.35
+light_specular = 0.64
+spot_range = 8.3
+spot_angle = 38.0
+spot_attenuation = 1.26
+light_size = 0.12
+
+
+[node name="CrownRear" type="SpotLight3D" parent="Lighting" unique_id=2060044454]
+position = Vector3(0, 5.24, -5)
+rotation = Vector3(-1.115032, -1.308676, 0)
+light_color = Color(1, 0.81, 0.59, 1)
+light_energy = 4.35
+light_specular = 0.64
+spot_range = 7.6
+spot_angle = 44.0
+spot_attenuation = 1.22
+light_size = 0.15
+
+
+[node name="EastPorch" type="OmniLight3D" parent="Lighting" unique_id=477609850]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 8.6, 2.12, 3.87)
+light_color = Color(1, 0.6, 0.26, 1)
+light_energy = 1.35
+omni_range = 4.2

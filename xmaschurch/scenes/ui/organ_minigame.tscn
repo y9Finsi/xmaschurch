@@ -1,0 +1,138 @@
+[gd_scene format=3 uid="uid://dqxga5rka74oy"]
+
+[ext_resource type="Script" uid="uid://brbdts8ew4aq1" path="res://scenes/ui/organ_minigame.gd" id="1_script"]
+
+[ext_resource type="Script" path="res://scenes/ui/organ_score.gd" id="2_score"]
+
+[sub_resource type="StyleBoxFlat" id="OrganCase"]
+content_margin_left = 32.0
+content_margin_top = 24.0
+content_margin_right = 32.0
+content_margin_bottom = 24.0
+bg_color = Color(0, 0, 0, 1)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(0, 0, 0, 1)
+shadow_size = 16
+
+[node name="OrganMinigame" type="CanvasLayer" unique_id=637698526]
+layer = 10
+script = ExtResource("1_script")
+
+[node name="Backdrop" type="ColorRect" parent="." unique_id=1260318160]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0, 0, 0, 0.52)
+
+[node name="Panel" type="PanelContainer" parent="." unique_id=187570382]
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -297.0
+offset_top = -236.0
+offset_right = 297.0
+offset_bottom = 236.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_styles/panel = SubResource("OrganCase")
+
+[node name="VBox" type="VBoxContainer" parent="Panel" unique_id=1829324431]
+layout_mode = 2
+theme_override_constants/separation = 9
+alignment = 1
+
+[node name="Plate" type="HBoxContainer" parent="Panel/VBox"]
+layout_mode = 2
+theme_override_constants/separation = 12
+
+[node name="Title" type="Label" parent="Panel/VBox/Plate" unique_id=1937207498]
+layout_mode = 2
+size_flags_horizontal = 3
+text = "Пульт органа"
+
+[node name="RoundLabel" type="Label" parent="Panel/VBox/Plate" unique_id=461376465]
+layout_mode = 2
+text = "Регистр: Флейта · 1 / 3"
+horizontal_alignment = 2
+vertical_alignment = 1
+
+[node name="Rule" type="ColorRect" parent="Panel/VBox"]
+layout_mode = 2
+custom_minimum_size = Vector2(0, 1)
+mouse_filter = 2
+color = Color(0.25, 0.25, 0.25, 1)
+
+[node name="StatusLabel" type="Label" parent="Panel/VBox" unique_id=1564117101]
+layout_mode = 2
+text = "Слушай трубы..."
+
+[node name="Score" type="Control" parent="Panel/VBox"]
+custom_minimum_size = Vector2(0, 112)
+layout_mode = 2
+mouse_filter = 2
+script = ExtResource("2_score")
+
+[node name="Progress" type="Label" parent="Panel/VBox" unique_id=325973672]
+visible = false
+layout_mode = 2
+theme_override_colors/font_color = Color(0.9, 0.9, 0.9, 1)
+theme_override_font_sizes/font_size = 20
+horizontal_alignment = 1
+
+[node name="Keys" type="HBoxContainer" parent="Panel/VBox" unique_id=1593764551]
+layout_mode = 2
+theme_override_constants/separation = 2
+alignment = 1
+
+[node name="KeyA" type="Button" parent="Panel/VBox/Keys" unique_id=857218923]
+custom_minimum_size = Vector2(78, 92)
+layout_mode = 2
+theme_override_font_sizes/font_size = 24
+text = "A"
+
+[node name="KeyS" type="Button" parent="Panel/VBox/Keys" unique_id=1399018250]
+custom_minimum_size = Vector2(78, 92)
+layout_mode = 2
+theme_override_font_sizes/font_size = 24
+text = "S"
+
+[node name="KeyD" type="Button" parent="Panel/VBox/Keys" unique_id=315077153]
+custom_minimum_size = Vector2(78, 92)
+layout_mode = 2
+theme_override_font_sizes/font_size = 24
+text = "D"
+
+[node name="KeyF" type="Button" parent="Panel/VBox/Keys" unique_id=2018075318]
+custom_minimum_size = Vector2(78, 92)
+layout_mode = 2
+theme_override_font_sizes/font_size = 24
+text = "F"
+
+[node name="Actions" type="HBoxContainer" parent="Panel/VBox"]
+layout_mode = 2
+theme_override_constants/separation = 16
+
+[node name="Replay" type="Button" parent="Panel/VBox/Actions" unique_id=1854366279]
+layout_mode = 2
+size_flags_horizontal = 3
+text = "Послушать ещё раз  [R]"
+
+[node name="Exit" type="Button" parent="Panel/VBox/Actions" unique_id=605987752]
+layout_mode = 2
+text = "Отойти  [Esc]"
+
+[node name="FlashRect" type="ColorRect" parent="." unique_id=741292118]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+color = Color(0, 0, 0, 0)

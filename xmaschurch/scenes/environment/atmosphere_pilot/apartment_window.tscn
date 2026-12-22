@@ -1,0 +1,57 @@
+[gd_scene format=3]
+
+[ext_resource type="Shader" path="res://assets/shaders/church_snow_volume.gdshader" id="1_snow"]
+[ext_resource type="AudioStream" path="res://assets/audio/atmosphere/window_wind_filtered.ogg" id="2_wind"]
+
+[sub_resource type="Gradient" id="Fade"]
+offsets = PackedFloat32Array(0, 0.15, 0.86, 1)
+colors = PackedColorArray(1, 1, 1, 0, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 0)
+
+[sub_resource type="GradientTexture1D" id="FadeTexture"]
+gradient = SubResource("Fade")
+
+[sub_resource type="ParticleProcessMaterial" id="Drift"]
+emission_shape = 3
+emission_box_extents = Vector3(0.88, 0.18, 1.20)
+direction = Vector3(-0.09, -1, 0.29)
+spread = 9.0
+initial_velocity_min = 0.53
+initial_velocity_max = 0.69
+gravity = Vector3(0, -0.02, 0.017)
+scale_min = 0.56
+scale_max = 1.05
+color_ramp = SubResource("FadeTexture")
+
+[sub_resource type="ShaderMaterial" id="Flakes"]
+render_priority = -3
+shader = ExtResource("1_snow")
+shader_parameter/shell_mask = 0
+shader_parameter/distance_range = Vector2(0.28, 19.0)
+
+[sub_resource type="QuadMesh" id="WindowFlecks"]
+material = SubResource("Flakes")
+size = Vector2(0.031, 0.041)
+
+[node name="WindowAtmosphere" type="Node3D"]
+
+[node name="SnowBeyondGlass" type="GPUParticles3D" parent="."]
+position = Vector3(-4.21, 2.80, -0.40)
+cast_shadow = 0
+amount = 78
+lifetime = 4.05
+preprocess = 4.1
+fixed_fps = 0
+visibility_aabb = AABB(-1.25, -3.05, -1.42, 2.34, 3.34, 3.98)
+process_material = SubResource("Drift")
+draw_pass_1 = SubResource("WindowFlecks")
+
+[node name="WindBehindPane" type="AudioStreamPlayer3D" parent="."]
+position = Vector3(-2.83, 1.66, -0.18)
+stream = ExtResource("2_wind")
+volume_db = -27.0
+max_db = -27.0
+autoplay = true
+unit_size = 0.90
+max_distance = 4.40
+panning_strength = 0.39
+area_mask = 0

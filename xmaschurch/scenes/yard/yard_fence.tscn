@@ -1,0 +1,117 @@
+[gd_scene format=3 uid="uid://dpsqn2bdvjx2j"]
+
+[ext_resource type="Script" uid="uid://cnss23fw7nvd5" path="res://scenes/yard/fence_repair.gd" id="6_fence_repair"]
+[ext_resource type="Script" uid="uid://dyfe82n3p510o" path="res://scenes/yard/gate_passage.gd" id="7_pibk0"]
+[ext_resource type="Script" path="res://scenes/yard/snowdrift_hint.gd" id="8_snowdrift"]
+
+[ext_resource type="Script" path="res://scenes/yard/church_railings.gd" id="9_iron"]
+
+[ext_resource type="Material" path="res://assets/materials/grounds/snow.tres" id="10_drift_snow"]
+[ext_resource type="Script" path="res://scenes/yard/gate_windslab.gd" id="11_windslab"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_repair"]
+size = Vector3(1.25, 1.85, 2.7)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_back"]
+size = Vector3(37.3, 2.23, 0.46)
+
+[sub_resource type="BoxShape3D" id="BackWest"]
+size = Vector3(5.3, 2.23, 0.46)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_side"]
+size = Vector3(0.46, 2.23, 58.6)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_front_l"]
+size = Vector3(19.2, 2.38, 0.49)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_front_r"]
+size = Vector3(23.2, 2.38, 0.49)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_xy0cv"]
+size = Vector3(2, 1.2, 0.6)
+
+[sub_resource type="BoxShape3D" id="RoadEdge"]
+size = Vector3(0.6, 3, 10)
+
+[sub_resource type="BoxShape3D" id="RoadEnd"]
+size = Vector3(44, 3, 0.6)
+
+[node name="YardFence" type="Node3D" unique_id=1949168675]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.22, 0)
+
+[node name="Walls" type="Node3D" parent="." unique_id=1105801128]
+
+[node name="RepairBay" type="Node3D" parent="Walls"]
+position = Vector3(23.85, 0, 16)
+
+[node name="Broken" type="Node3D" parent="Walls/RepairBay"]
+
+[node name="Fixed" type="Node3D" parent="Walls/RepairBay"]
+visible = false
+
+[node name="FenceRepair" type="StaticBody3D" parent="." unique_id=59573889]
+position = Vector3(23.38, 0.92, 16)
+script = ExtResource("6_fence_repair")
+broken_node_path = NodePath("../Walls/RepairBay/Broken")
+fixed_node_path = NodePath("../Walls/RepairBay/Fixed")
+
+[node name="Col" type="CollisionShape3D" parent="FenceRepair" unique_id=1052805759]
+shape = SubResource("BoxShape3D_repair")
+
+[node name="Colliders" type="StaticBody3D" parent="." unique_id=1427358731]
+
+[node name="Col_Back" type="CollisionShape3D" parent="Colliders" unique_id=1240266417]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5.65, 1.12, -30)
+shape = SubResource("BoxShape3D_back")
+
+[node name="Col_BackWest" type="CollisionShape3D" parent="Colliders"]
+position = Vector3(-17.65, 1.12, -30)
+shape = SubResource("BackWest")
+
+[node name="Col_Left" type="CollisionShape3D" parent="Colliders" unique_id=758408008]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -20, 1.12, -1)
+shape = SubResource("BoxShape3D_side")
+
+[node name="Col_Right" type="CollisionShape3D" parent="Colliders" unique_id=1913005242]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 24, 1.12, -1)
+shape = SubResource("BoxShape3D_side")
+
+[node name="Col_FrontL" type="CollisionShape3D" parent="Colliders" unique_id=610880276]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -10.6, 1.12, 28)
+shape = SubResource("BoxShape3D_front_l")
+
+[node name="Col_FrontR" type="CollisionShape3D" parent="Colliders" unique_id=408340199]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 12.6, 1.12, 28)
+shape = SubResource("BoxShape3D_front_r")
+
+[node name="RoadWest" type="CollisionShape3D" parent="Colliders"]
+position = Vector3(-20, 1.5, 33)
+shape = SubResource("RoadEdge")
+
+[node name="RoadEast" type="CollisionShape3D" parent="Colliders"]
+position = Vector3(24, 1.5, 33)
+shape = SubResource("RoadEdge")
+
+[node name="RoadSouth" type="CollisionShape3D" parent="Colliders"]
+position = Vector3(2, 1.5, 37.6)
+shape = SubResource("RoadEnd")
+
+[node name="GatePassage" type="Node3D" parent="." unique_id=526788387]
+script = ExtResource("7_pibk0")
+
+[node name="Snowdrift" type="StaticBody3D" parent="GatePassage" unique_id=989572901]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 28)
+collision_layer = 3
+collision_mask = 0
+script = ExtResource("8_snowdrift")
+
+[node name="Col" type="CollisionShape3D" parent="GatePassage/Snowdrift" unique_id=1376651776]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.6, 0)
+shape = SubResource("BoxShape3D_xy0cv")
+
+[node name="Mesh" type="MeshInstance3D" parent="GatePassage/Snowdrift" unique_id=376395281]
+material_override = ExtResource("10_drift_snow")
+script = ExtResource("11_windslab")
+
+[node name="Ironwork" type="Node3D" parent="."]
+script = ExtResource("9_iron")

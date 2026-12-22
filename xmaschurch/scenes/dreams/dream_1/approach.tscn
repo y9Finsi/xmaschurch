@@ -1,0 +1,420 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scenes/dreams/dream_1/approach_structure.gd" id="fitted_stump"]
+
+[ext_resource type="PackedScene" path="res://assets/world_rework_art/dream_1/dimon_wolf_psx_hatchet_2.glb" id="found_hatchet"]
+[ext_resource type="Texture2D" path="res://assets/world_rework_art/dream_1/dimon_wolf_psx_hatchet_2_hatchet.png" id="hatchet_albedo"]
+
+[ext_resource type="Material" path="res://assets/materials/snow.tres" id="snow"]
+
+[ext_resource type="PackedScene" path="res://assets/world_rework_art/final_rooms/yard_drift.glb" id="fw"]
+
+[ext_resource type="PackedScene" path="res://scenes/props/spruce_a.tscn" id="sp1"]
+
+[ext_resource type="PackedScene" path="res://scenes/props/spruce_b.tscn" id="sp2"]
+
+[ext_resource type="PackedScene" path="res://assets/world_rework_art/final_rooms/yard_branch.glb" id="fallen_pine"]
+
+[ext_resource type="Shader" path="res://scenes/dreams/dream_1/handcrafted_finish.gdshader" id="hand_finish"]
+[ext_resource type="Texture2D" path="res://assets/textures/finish_library/wood.png" id="finish_wood"]
+[ext_resource type="Texture2D" path="res://assets/textures/final_world/dark_wood_n.png" id="finish_n_rectory_wood_n"]
+[ext_resource type="Shader" path="res://scenes/dreams/dream_1/stump_cut.gdshader" id="stump_cut"]
+
+[ext_resource type="Script" path="res://scenes/dreams/dream_1/clearing_dressing.gd" id="clearing_dressing"]
+
+[sub_resource type="ShaderMaterial" id="Bark"]
+shader = ExtResource("hand_finish")
+shader_parameter/finish_tex = ExtResource("finish_wood")
+shader_parameter/relief_tex = ExtResource("finish_n_rectory_wood_n")
+shader_parameter/base_tone = Color(0.3, 0.22, 0.172, 1)
+shader_parameter/tiling = Vector2(2.1, 3.6)
+shader_parameter/grain = 1
+shader_parameter/relief = 0.28
+shader_parameter/matte = 0.95
+shader_parameter/metal = 0
+shader_parameter/spec = 0.18
+shader_parameter/long_grain = true
+
+[sub_resource type="ShaderMaterial" id="WoodCut"]
+shader = ExtResource("stump_cut")
+
+[sub_resource type="StandardMaterial3D" id="Mat_found_hatchet"]
+albedo_color = Color(0.72, 0.70, 0.66, 1)
+albedo_texture = ExtResource("hatchet_albedo")
+metallic = 0.04
+metallic_specular = 0.22
+roughness = 0.88
+texture_filter = 2
+
+[sub_resource type="CylinderMesh" id="Y_9"]
+top_radius = 0.254
+bottom_radius = 0.272
+height = 0.023
+radial_segments = 9
+rings = 1
+material = SubResource("WoodCut")
+
+[sub_resource type="CylinderMesh" id="Y_10"]
+top_radius = 0.265
+bottom_radius = 0.33
+height = 0.43
+radial_segments = 9
+rings = 1
+material = SubResource("Bark")
+
+[sub_resource type="BoxShape3D" id="C_11"]
+size = Vector3(0.26, 2.28, 0.26)
+
+[sub_resource type="BoxShape3D" id="C_12"]
+size = Vector3(0.65, 5.6, 33)
+
+[sub_resource type="BoxShape3D" id="C_13"]
+size = Vector3(21.1, 5.6, 0.7)
+
+[sub_resource type="BoxShape3D" id="C_14"]
+size = Vector3(0.65, 5.6, 10)
+
+[sub_resource type="BoxShape3D" id="C_15"]
+size = Vector3(7, 5.6, 0.68)
+
+[sub_resource type="BoxShape3D" id="C_16"]
+size = Vector3(0.65, 5.6, 5.9)
+
+[sub_resource type="CylinderShape3D" id="StumpSolid"]
+height = 0.40
+radius = 0.30
+
+[node name="Approach" type="Node3D"]
+script = ExtResource("fitted_stump")
+
+[node name="ClearingCue" type="Marker3D" parent="."]
+position = Vector3(0.4, 1.28, -5.35)
+
+[node name="AxePose" type="Node3D" parent="."]
+position = Vector3(-1.72, 0.56, -10.92)
+rotation = Vector3(0.13, -0.30, -0.41)
+
+[node name="FoundHatchet" parent="AxePose" instance=ExtResource("found_hatchet")]
+transform = Transform3D(-0.3859393, 0.8463231, 0.52885574, -0.522028, -0.65446603, 0.6663792, 0.8505514, -0.017659398, 0.6489612, -0.27742863, 0.16442847, -0.016343117)
+
+[node name="hatchet" parent="AxePose/FoundHatchet" index="0"]
+layers = 33
+surface_material_override/0 = SubResource("Mat_found_hatchet")
+
+[node name="StumpRings" type="MeshInstance3D" parent="."]
+layers = 33
+position = Vector3(-1.728, 0.395, -10.905)
+rotation = Vector3(0.023, -0.03, -0.069)
+mesh = SubResource("Y_9")
+
+[node name="Stump" type="MeshInstance3D" parent="."]
+position = Vector3(-1.73, 0.172, -10.90)
+rotation = Vector3(0.023, -0.03, -0.069)
+mesh = SubResource("Y_10")
+
+[node name="AxeGlint" type="SpotLight3D" parent="."]
+position = Vector3(-2.610000, 2.030000, -11.970000)
+rotation = Vector3(-0.864862, -2.519561, 0.000000)
+light_color = Color(0.88, 0.90, 0.98, 1)
+light_energy = 1.65
+light_indirect_energy = 0.0
+light_specular = 0.39
+light_cull_mask = 32
+spot_range = 3.4
+spot_attenuation = 1.55
+spot_angle = 15.0
+spot_angle_attenuation = 0.83
+
+[node name="StumpBody" type="StaticBody3D" parent="."]
+position = Vector3(-1.73, 0.17, -10.90)
+
+[node name="Shape" type="CollisionShape3D" parent="StumpBody"]
+shape = SubResource("StumpSolid")
+
+[node name="ForestPassage" type="Node3D" parent="."]
+
+[node name="GateLeft" parent="ForestPassage" instance=ExtResource("sp2")]
+position = Vector3(5.5000, -0.0450, 20.8000)
+rotation = Vector3(0.0000, 1.1000, 0.0000)
+scale = Vector3(0.4300, 0.5100, 0.4300)
+
+[node name="GateLeftTrunk" type="StaticBody3D" parent="ForestPassage"]
+position = Vector3(5.5000, 1.1000, 20.8000)
+
+[node name="Shape" type="CollisionShape3D" parent="ForestPassage/GateLeftTrunk"]
+shape = SubResource("C_11")
+
+[node name="GateRight" parent="ForestPassage" instance=ExtResource("sp1")]
+position = Vector3(10.7500, -0.0450, 21.8000)
+rotation = Vector3(0.0000, -0.8000, 0.0000)
+scale = Vector3(0.4900, 0.6300, 0.4900)
+
+[node name="GateRightTrunk" type="StaticBody3D" parent="ForestPassage"]
+position = Vector3(10.7500, 1.1000, 21.8000)
+
+[node name="Shape" type="CollisionShape3D" parent="ForestPassage/GateRightTrunk"]
+shape = SubResource("C_11")
+
+[node name="OuterGate" parent="ForestPassage" instance=ExtResource("sp2")]
+position = Vector3(11.3000, -0.0450, 18.8000)
+rotation = Vector3(0.0000, 2.2000, 0.0000)
+scale = Vector3(0.3000, 0.2900, 0.3000)
+
+[node name="OuterGateTall" parent="ForestPassage" instance=ExtResource("sp1")]
+position = Vector3(12.7000, -0.0450, 16.4000)
+rotation = Vector3(0.0000, 0.6000, 0.0000)
+scale = Vector3(0.4700, 0.5600, 0.4700)
+
+[node name="BendLeft" parent="ForestPassage" instance=ExtResource("sp1")]
+position = Vector3(1.3500, -0.0450, 16.9000)
+rotation = Vector3(0.0000, 0.5200, 0.0000)
+scale = Vector3(0.4400, 0.5000, 0.4400)
+
+[node name="BendLeftTrunk" type="StaticBody3D" parent="ForestPassage"]
+position = Vector3(1.3500, 1.1000, 16.9000)
+
+[node name="Shape" type="CollisionShape3D" parent="ForestPassage/BendLeftTrunk"]
+shape = SubResource("C_11")
+
+[node name="BehindBend" parent="ForestPassage" instance=ExtResource("sp2")]
+position = Vector3(-0.8300, -0.0450, 18.5200)
+rotation = Vector3(0.0000, -1.5600, 0.0000)
+scale = Vector3(0.3600, 0.4300, 0.3600)
+
+[node name="BendRidge" parent="ForestPassage" instance=ExtResource("sp1")]
+position = Vector3(6.8200, -0.0450, 15.1500)
+rotation = Vector3(0.0000, 0.8000, 0.0000)
+scale = Vector3(0.3700, 0.5000, 0.3700)
+
+[node name="BendRidgeTrunk" type="StaticBody3D" parent="ForestPassage"]
+position = Vector3(6.8200, 1.1000, 15.1500)
+
+[node name="Shape" type="CollisionShape3D" parent="ForestPassage/BendRidgeTrunk"]
+shape = SubResource("C_11")
+
+[node name="BendFar" parent="ForestPassage" instance=ExtResource("sp2")]
+position = Vector3(7.4000, -0.0450, 12.0500)
+rotation = Vector3(0.0000, 2.1000, 0.0000)
+scale = Vector3(0.4600, 0.5500, 0.4600)
+
+[node name="InsideLeft" parent="ForestPassage" instance=ExtResource("sp2")]
+position = Vector3(-2.3500, -0.0450, 11.4500)
+rotation = Vector3(0.0000, -0.5000, 0.0000)
+scale = Vector3(0.3200, 0.3700, 0.3200)
+
+[node name="InsideLeftTrunk" type="StaticBody3D" parent="ForestPassage"]
+position = Vector3(-2.3500, 1.1000, 11.4500)
+
+[node name="Shape" type="CollisionShape3D" parent="ForestPassage/InsideLeftTrunk"]
+shape = SubResource("C_11")
+
+[node name="InsideRim" parent="ForestPassage" instance=ExtResource("sp1")]
+position = Vector3(-5.1000, -0.0450, 12.0000)
+rotation = Vector3(0.0000, 0.4500, 0.0000)
+scale = Vector3(0.5100, 0.5900, 0.5100)
+
+[node name="QuietLeft" parent="ForestPassage" instance=ExtResource("sp1")]
+position = Vector3(-3.7000, -0.0975, 5.8000)
+rotation = Vector3(0.0000, 1.4000, 0.0000)
+scale = Vector3(0.4200, 0.5800, 0.4200)
+
+[node name="QuietLeftTrunk" type="StaticBody3D" parent="ForestPassage"]
+position = Vector3(-3.7000, 1.0475, 5.8000)
+
+[node name="Shape" type="CollisionShape3D" parent="ForestPassage/QuietLeftTrunk"]
+shape = SubResource("C_11")
+
+[node name="QuietRight" parent="ForestPassage" instance=ExtResource("sp2")]
+position = Vector3(4.2300, -0.0643, 6.2500)
+rotation = Vector3(0.0000, 2.8000, 0.0000)
+scale = Vector3(0.2900, 0.3300, 0.2900)
+
+[node name="QuietRightTrunk" type="StaticBody3D" parent="ForestPassage"]
+position = Vector3(4.2300, 1.0807, 6.2500)
+
+[node name="Shape" type="CollisionShape3D" parent="ForestPassage/QuietRightTrunk"]
+shape = SubResource("C_11")
+
+[node name="QuietPair" parent="ForestPassage" instance=ExtResource("sp1")]
+position = Vector3(5.9400, 0.0637, 4.8300)
+rotation = Vector3(0.0000, -0.8200, 0.0000)
+scale = Vector3(0.4500, 0.5900, 0.4500)
+
+[node name="SparseRidge" parent="ForestPassage" instance=ExtResource("sp2")]
+position = Vector3(-6.3000, 0.1349, 2.9500)
+rotation = Vector3(0.0000, 0.2000, 0.0000)
+scale = Vector3(0.3100, 0.3600, 0.3100)
+
+[node name="ThresholdWest" parent="ForestPassage" instance=ExtResource("sp1")]
+position = Vector3(-2.99, -0.069, -4.82)
+rotation = Vector3(0.0000, -0.1200, 0.0000)
+scale = Vector3(0.4000, 0.5000, 0.4000)
+
+[node name="ThresholdWestTrunk" type="StaticBody3D" parent="ForestPassage"]
+position = Vector3(-2.99, 1.076, -4.82)
+
+[node name="Shape" type="CollisionShape3D" parent="ForestPassage/ThresholdWestTrunk"]
+shape = SubResource("C_11")
+
+[node name="ThresholdEast" parent="ForestPassage" instance=ExtResource("sp2")]
+position = Vector3(3.61, 0.029, -7.2)
+rotation = Vector3(0.0000, 2.0500, 0.0000)
+scale = Vector3(0.3200, 0.3800, 0.3200)
+
+[node name="ThresholdEastTrunk" type="StaticBody3D" parent="ForestPassage"]
+position = Vector3(3.61, 1.174, -7.2)
+
+[node name="Shape" type="CollisionShape3D" parent="ForestPassage/ThresholdEastTrunk"]
+shape = SubResource("C_11")
+
+[node name="FarLeft" parent="ForestPassage" instance=ExtResource("sp1")]
+position = Vector3(-9.3000, -0.0450, 17.2000)
+rotation = Vector3(0.0000, 1.5500, 0.0000)
+scale = Vector3(0.4300, 0.5600, 0.4300)
+
+[node name="FarRight" parent="ForestPassage" instance=ExtResource("sp1")]
+position = Vector3(10.3000, 0.2019, 9.5500)
+rotation = Vector3(0.0000, -0.3500, 0.0000)
+scale = Vector3(0.4200, 0.5100, 0.4200)
+
+[node name="GateSnow" parent="ForestPassage" instance=ExtResource("fw")]
+position = Vector3(11.1500, -0.0750, 20.0000)
+rotation = Vector3(0.0000, -0.4000, 0.0000)
+scale = Vector3(1.1200, 0.5700, 0.8400)
+
+[node name="BendSnow" parent="ForestPassage" instance=ExtResource("fw")]
+position = Vector3(2.1500, -0.0750, 16.8200)
+rotation = Vector3(0.0000, 0.4800, 0.0000)
+scale = Vector3(1.0200, 0.4400, 1.1000)
+
+[node name="InnerSnow" parent="ForestPassage" instance=ExtResource("fw")]
+position = Vector3(3.8000, -0.1130, 8.6000)
+rotation = Vector3(0.0000, -0.6300, 0.0000)
+scale = Vector3(1.2100, 0.4700, 0.8300)
+
+[node name="LeftDrift" parent="ForestPassage" instance=ExtResource("fw")]
+position = Vector3(-5.3000, 0.2192, -4.5000)
+rotation = Vector3(0.0000, 0.3000, 0.0000)
+scale = Vector3(1.5000, 0.5000, 1.1200)
+
+[node name="FarSnow" parent="ForestPassage" instance=ExtResource("fw")]
+position = Vector3(6.7000, 0.1236, -12.8000)
+rotation = Vector3(0.0000, -0.4400, 0.0000)
+scale = Vector3(1.1400, 0.6400, 1.1600)
+
+[node name="BackDrift" parent="ForestPassage" instance=ExtResource("fw")]
+position = Vector3(-5.22, 0.247, -17.47)
+rotation = Vector3(0.0000, 0.9200, 0.0000)
+scale = Vector3(1.4000, 0.5400, 1.0000)
+
+[node name="WindfallAtBend" parent="ForestPassage" instance=ExtResource("fallen_pine")]
+position = Vector3(6.8000, -0.0850, 16.6000)
+rotation = Vector3(0.0550, -0.7400, -0.0400)
+scale = Vector3(0.5500, 0.5500, 0.5500)
+
+[node name="ClearingWindfall" parent="ForestPassage" instance=ExtResource("fallen_pine")]
+position = Vector3(4.7, 0.182, -17.35)
+rotation = Vector3(0.04, -1.72, -0.06)
+scale = Vector3(0.57, 0.52, 0.63)
+
+[node name="ClearingWest.Limit" type="StaticBody3D" parent="ForestPassage"]
+position = Vector3(-10.4, 1.3, -6.3)
+rotation = Vector3(0, 0, 0)
+
+[node name="Shape" type="CollisionShape3D" parent="ForestPassage/ClearingWest.Limit"]
+shape = SubResource("C_12")
+
+[node name="ClearingEast.Limit" type="StaticBody3D" parent="ForestPassage"]
+position = Vector3(10.4, 1.3, -6.3)
+rotation = Vector3(0, 0, 0)
+
+[node name="Shape" type="CollisionShape3D" parent="ForestPassage/ClearingEast.Limit"]
+shape = SubResource("C_12")
+
+[node name="ClearingBack.Limit" type="StaticBody3D" parent="ForestPassage"]
+position = Vector3(0, 1.3, -22.45)
+rotation = Vector3(0, 0, 0)
+
+[node name="Shape" type="CollisionShape3D" parent="ForestPassage/ClearingBack.Limit"]
+shape = SubResource("C_13")
+
+[node name="TrailWest.Limit" type="StaticBody3D" parent="ForestPassage"]
+position = Vector3(-4.85, 1.3, 16)
+rotation = Vector3(0, 0, 0)
+
+[node name="Shape" type="CollisionShape3D" parent="ForestPassage/TrailWest.Limit"]
+shape = SubResource("C_14")
+
+[node name="ForestNorth.Limit" type="StaticBody3D" parent="ForestPassage"]
+position = Vector3(-6.7, 1.3, 10.4)
+rotation = Vector3(0, 0, 0)
+
+[node name="Shape" type="CollisionShape3D" parent="ForestPassage/ForestNorth.Limit"]
+shape = SubResource("C_15")
+
+[node name="ForestEast.Limit" type="StaticBody3D" parent="ForestPassage"]
+position = Vector3(8.2, 1.3, 12.1)
+rotation = Vector3(0, 0, 0)
+
+[node name="Shape" type="CollisionShape3D" parent="ForestPassage/ForestEast.Limit"]
+shape = SubResource("C_16")
+
+[node name="NewClearingDressing" type="Node3D" parent="ForestPassage"]
+script = ExtResource("clearing_dressing")
+
+[node name="TrailBendWash" type="SpotLight3D" parent="."]
+position = Vector3(7.2000, 5.8000, 17.8000)
+light_color = Color(0.68,0.77,0.89,1)
+light_energy = 0.40
+rotation = Vector3(-0.7767, 0.7230, 0.0000)
+spot_range = 9.2
+spot_angle = 51.0
+spot_attenuation = 1.40
+light_specular = 0.17
+
+[node name="TrailClearingWash" type="SpotLight3D" parent="."]
+position = Vector3(-3.5000, 5.1000, 3.5000)
+light_color = Color(0.74,0.81,0.90,1)
+light_energy = 0.32
+rotation = Vector3(-0.6324, -0.6282, 0.0000)
+spot_range = 8.1
+spot_angle = 47.0
+spot_attenuation = 1.34
+light_specular = 0.17
+
+[node name="TrailHead" type="SpotLight3D" parent="."]
+position = Vector3(10.6000, 4.9000, 22.8000)
+light_color = Color(0.52, 0.68, 0.89, 1)
+light_energy = 0.66
+rotation = Vector3(-0.8165, 0.7220, 0.0000)
+spot_range = 8.8
+spot_angle = 36
+spot_angle_attenuation = 0.78
+spot_attenuation = 1.28
+light_specular = 0.17
+
+
+[node name="PineRim" type="SpotLight3D" parent="."]
+position = Vector3(6.440000, 3.190000, -12.770000)
+rotation = Vector3(-0.288115, 1.629623, 0.000000)
+light_color = Color(0.82, 0.90, 1.0, 1)
+light_energy = 7.65
+light_volumetric_fog_energy = 2.25
+light_indirect_energy = 0.0
+light_specular = 0.22
+light_cull_mask = 33
+spot_range = 15.5
+spot_attenuation = 1.16
+spot_angle = 18.8
+spot_angle_attenuation = 0.72
+shadow_enabled = true
+shadow_bias = 0.035
+shadow_normal_bias = 0.41
+shadow_blur = 1.2
+distance_fade_enabled = true
+distance_fade_begin = 17.5
+distance_fade_shadow = 16.0
+distance_fade_length = 5.0
+
+[editable path="AxePose/FoundHatchet"]
+

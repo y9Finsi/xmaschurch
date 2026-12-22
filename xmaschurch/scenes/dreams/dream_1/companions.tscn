@@ -1,0 +1,28 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scenes/dreams/dream_1/dream1_actor.gd" id="1"]
+[ext_resource type="Script" path="res://scenes/dreams/dream_1/companions.gd" id="2"]
+
+[node name="Companions" type="Node3D"]
+script = ExtResource("2")
+
+[node name="Vasya" type="Node3D" parent="."]
+scale = Vector3(1.06,1.07,1.06)
+position = Vector3(0.63, 0, 0.08)
+rotation = Vector3(0,1.02,0)
+script = ExtResource("1")
+role = 2
+
+[node name="Quiet" type="Node3D" parent="."]
+position = Vector3(-0.12, 0, -0.96)
+rotation = Vector3(-0.11,1.05,0)
+scale = Vector3(0.96,0.96,0.96)
+script = ExtResource("1")
+role = 3
+
+[node name="Curly" type="Node3D" parent="."]
+position = Vector3(-0.11, 0, 1.25)
+rotation = Vector3(-0.10,1.72,0)
+scale = Vector3(1.04,1.04,1.04)
+script = ExtResource("1")
+role = 4

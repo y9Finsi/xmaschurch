@@ -1,0 +1,20 @@
+[gd_resource type="Resource" format=3]
+
+[ext_resource type="Script" path="res://addons/sprite_rig/live/profile.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+center = Vector2(0.57, 0.354)
+radius = Vector2(0.155, 0.087)
+inertia = 0.62
+hair = 0.0
+follow = false
+moving_normals = true
+layer_depths = {"core": 0.47, "legs": 0.28, "neckline": 0.55, "torso": 0.42, "wing_l": 0.08, "wing_r": 0.13}
+head_pivot = Vector2(0.56, 0.26)
+relief = 0.93
+rim = 0.43
+bounce = 0.72
+contact = 0.55
+highlights = 0.42
+cel = 0.28

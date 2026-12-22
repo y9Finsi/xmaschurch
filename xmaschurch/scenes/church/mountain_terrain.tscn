@@ -1,6 +1,0 @@
-[gd_scene format=3]
-
-[ext_resource type="Script" path="res://scenes/church/mountain_terrain.gd" id="1_mountain"]
-
-[node name="MountainTerrain" type="MeshInstance3D"]
-script = ExtResource("1_mountain")

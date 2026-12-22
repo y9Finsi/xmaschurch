@@ -1,0 +1,167 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" path="res://assets/models/nickben12_firewood/Firewood_Pile_01.glb" id="firewood"]
+[ext_resource type="Material" path="res://assets/materials/finish_library/porch_timber.tres" id="timber"]
+[ext_resource type="Material" path="res://assets/materials/chapel_slate.tres" id="slate"]
+[ext_resource type="Material" path="res://assets/materials/grounds/snow.tres" id="snow"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_mxb4y"]
+size = Vector3(2.31, 1.68, 0.85)
+
+[sub_resource type="BoxMesh" id="FramePost"]
+size = Vector3(0.097, 1.59, 0.106)
+material = ExtResource("timber")
+
+[sub_resource type="BoxMesh" id="RearPost"]
+size = Vector3(0.108, 1.39, 0.103)
+material = ExtResource("timber")
+
+[sub_resource type="BoxMesh" id="PlankCross"]
+size = Vector3(2.214, 0.085, 0.095)
+material = ExtResource("timber")
+
+[sub_resource type="BoxMesh" id="BaseSkid"]
+size = Vector3(0.140, 0.095, 0.778)
+material = ExtResource("timber")
+
+[sub_resource type="BoxMesh" id="RoofBoard"]
+size = Vector3(2.344, 0.046, 0.225)
+material = ExtResource("slate")
+
+[sub_resource type="BoxMesh" id="SnowBoard"]
+size = Vector3(2.188, 0.036, 0.476)
+material = ExtResource("snow")
+
+[node name="Дровник" type="StaticBody3D" unique_id=398264035]
+editor_description = "Original wood store footprint and collision. Four low-poly split-wood piles rest on raised sleepers."
+
+[node name="Деталь 0" type="CollisionShape3D" parent="." unique_id=955557606]
+position = Vector3(0, 0.84, 0)
+shape = SubResource("BoxShape3D_mxb4y")
+
+[node name="Woodshed" type="Node3D" parent="."]
+
+[node name="Front post L" type="MeshInstance3D" parent="Woodshed"]
+position = Vector3(-1.061, 0.758, 0.297)
+rotation = Vector3(0, 0, 0.021)
+mesh = SubResource("FramePost")
+
+[node name="Back post L" type="MeshInstance3D" parent="Woodshed"]
+position = Vector3(-1.061, 0.651, -0.365)
+rotation = Vector3(0, 0, 0.01365)
+mesh = SubResource("RearPost")
+
+[node name="Front post R" type="MeshInstance3D" parent="Woodshed"]
+position = Vector3(1.058, 0.758, 0.297)
+rotation = Vector3(0, 0, -0.014)
+mesh = SubResource("FramePost")
+
+[node name="Back post R" type="MeshInstance3D" parent="Woodshed"]
+position = Vector3(1.058, 0.651, -0.365)
+rotation = Vector3(0, 0, -0.0091)
+mesh = SubResource("RearPost")
+
+[node name="Front header" type="MeshInstance3D" parent="Woodshed"]
+position = Vector3(0, 1.488, 0.3)
+rotation = Vector3(0, 0, 0.008)
+mesh = SubResource("PlankCross")
+
+[node name="Rear header" type="MeshInstance3D" parent="Woodshed"]
+position = Vector3(0, 1.311, -0.368)
+rotation = Vector3(0, 0, -0.009)
+mesh = SubResource("PlankCross")
+
+[node name="Rear slat 1" type="MeshInstance3D" parent="Woodshed"]
+position = Vector3(-0.012, 0.127, -0.366)
+rotation = Vector3(0, 0, 0.01)
+scale = Vector3(0.958, 1, 1)
+mesh = SubResource("PlankCross")
+
+[node name="Rear slat 2" type="MeshInstance3D" parent="Woodshed"]
+position = Vector3(-0.012, 0.43, -0.366)
+rotation = Vector3(0, 0, -0.01)
+scale = Vector3(0.958, 1, 1)
+mesh = SubResource("PlankCross")
+
+[node name="Rear slat 3" type="MeshInstance3D" parent="Woodshed"]
+position = Vector3(-0.012, 0.74, -0.366)
+rotation = Vector3(0, 0, 0.01)
+scale = Vector3(0.958, 1, 1)
+mesh = SubResource("PlankCross")
+
+[node name="Rear slat 4" type="MeshInstance3D" parent="Woodshed"]
+position = Vector3(-0.012, 1.04, -0.366)
+rotation = Vector3(0, 0, -0.01)
+scale = Vector3(0.958, 1, 1)
+mesh = SubResource("PlankCross")
+
+[node name="Split-wood sleeper 1" type="MeshInstance3D" parent="Woodshed"]
+position = Vector3(-0.76, 0.028, -0.018)
+rotation = Vector3(0, 0.017, 0)
+mesh = SubResource("BaseSkid")
+
+[node name="Split-wood sleeper 2" type="MeshInstance3D" parent="Woodshed"]
+position = Vector3(-0.25, 0.028, -0.018)
+rotation = Vector3(0, -0.017, 0)
+mesh = SubResource("BaseSkid")
+
+[node name="Split-wood sleeper 3" type="MeshInstance3D" parent="Woodshed"]
+position = Vector3(0.25, 0.028, -0.018)
+rotation = Vector3(0, 0.017, 0)
+mesh = SubResource("BaseSkid")
+
+[node name="Split-wood sleeper 4" type="MeshInstance3D" parent="Woodshed"]
+position = Vector3(0.76, 0.028, -0.018)
+rotation = Vector3(0, -0.017, 0)
+mesh = SubResource("BaseSkid")
+
+[node name="Shelter roof course 1" type="MeshInstance3D" parent="Woodshed"]
+position = Vector3(0.009, 1.302, -0.427)
+rotation = Vector3(-0.272, 0, 0.009)
+mesh = SubResource("RoofBoard")
+
+[node name="Shelter roof course 2" type="MeshInstance3D" parent="Woodshed"]
+position = Vector3(-0.009, 1.361, -0.217)
+rotation = Vector3(-0.272, 0, -0.009)
+mesh = SubResource("RoofBoard")
+
+[node name="Shelter roof course 3" type="MeshInstance3D" parent="Woodshed"]
+position = Vector3(0.009, 1.419, -0.007)
+rotation = Vector3(-0.272, 0, 0.009)
+mesh = SubResource("RoofBoard")
+
+[node name="Shelter roof course 4" type="MeshInstance3D" parent="Woodshed"]
+position = Vector3(-0.009, 1.478, 0.205)
+rotation = Vector3(-0.272, 0, -0.009)
+mesh = SubResource("RoofBoard")
+
+[node name="Shelter roof course 5" type="MeshInstance3D" parent="Woodshed"]
+position = Vector3(0.009, 1.536, 0.415)
+rotation = Vector3(-0.272, 0, 0.009)
+mesh = SubResource("RoofBoard")
+
+[node name="Thin settled roof snow" type="MeshInstance3D" parent="Woodshed"]
+position = Vector3(-0.025, 1.418, -0.167)
+rotation = Vector3(-0.272, 0, 0.011)
+mesh = SubResource("SnowBoard")
+
+[node name="Split oak left" parent="Woodshed" instance=ExtResource("firewood")]
+position = Vector3(-0.678, 0.078, 0.005)
+rotation = Vector3(0, 1.43, 0)
+scale = Vector3(1.02, 1.04, 1.0)
+
+[node name="Split oak middle" parent="Woodshed" instance=ExtResource("firewood")]
+position = Vector3(-0.025, 0.078, 0.019)
+rotation = Vector3(0, 3.03, 0)
+scale = Vector3(0.99, 1.08, 0.96)
+
+[node name="Split oak right" parent="Woodshed" instance=ExtResource("firewood")]
+position = Vector3(0.659, 0.078, -0.004)
+rotation = Vector3(0, 0.13, 0)
+scale = Vector3(1.045, 0.98, 1.02)
+
+[node name="Selected dry stack" parent="Woodshed" instance=ExtResource("firewood")]
+position = Vector3(-0.417, 0.449, -0.054)
+rotation = Vector3(0, -0.1, 0)
+scale = Vector3(0.96, 0.89, 0.91)
+

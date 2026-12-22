@@ -1,0 +1,6 @@
+# Day 1 working yard
+
+- Snow shovel: **Nickben12**, [PSX Graveyard Starter Pack](https://nickben12.itch.io/psx-graveyard-starter-pack). Derived from Shovel_Dirt_01 with the mound removed, blade grounded and source painted UVs preserved. Permission for commercial game use and edits: LICENSE_Nickben12.txt. Not for standalone redistribution.
+- Split billets: one piece isolated from the project's licensed [Nickben12 firewood](../../../../assets/models/nickben12_firewood/SOURCES.md), original cut-face and bark UVs.
+- Drift shapes, branches and wooden bucket: the existing licensed yard and bath assets in assets/world_rework_art/final_rooms. Snow uses the same triplanar grain and normals as the settled yard. The hatchet is the existing Dimon Wolf model from Dream 1, using the same textured finish. Chopping block and round logs use the original stump geometry and UVs from assets/models/psx_props/axe_and_stump.glb, isolated from its old inseparable axe. Two separate split pieces appear per successful chop.
+- The scene is visual only. YardRoutine controls task progression, triggers and obstruction. Three regular drifts and two individually removable sections at the east exit; fixed courtyard route and original finale collider retained.

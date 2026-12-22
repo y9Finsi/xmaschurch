@@ -1,0 +1,15 @@
+[gd_resource type="ShaderMaterial" format=3]
+
+[ext_resource type="Shader" path="res://scenes/cemetery/trail.gdshader" id="trail"]
+[ext_resource type="Texture2D" path="res://assets/textures/pbr_refboard/snow_powder_color_roughness.png" id="powder"]
+[ext_resource type="Texture2D" path="res://assets/textures/pbr_refboard/snow_compacted_color_roughness.png" id="grit"]
+[ext_resource type="Texture2D" path="res://assets/textures/normal_pilot/snow_powder_n.png" id="powder_n"]
+[ext_resource type="Texture2D" path="res://assets/textures/normal_pilot/snow_compacted_n.png" id="grit_n"]
+
+[resource]
+resource_name = "Cemetery snow: drifted, compacted and exposed"
+shader = ExtResource("trail")
+shader_parameter/snow_color = ExtResource("powder")
+shader_parameter/grit_color = ExtResource("grit")
+shader_parameter/snow_normal = ExtResource("powder_n")
+shader_parameter/grit_normal = ExtResource("grit_n")
