@@ -1,0 +1,114 @@
+{
+  "wood.png": {
+    "page": "https://polyhaven.com/a/dark_wood",
+    "license": "CC0-1.0",
+    "source_files": [
+      {
+        "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/dark_wood/dark_wood_diff_1k.jpg",
+        "sha256": "d68da31655bf47024af893156a6a01a6c95bb60f55d97e2dc9bdd47be320e5b5",
+        "upstream_md5": "47fa883f1bb33acc5711245f64b75975"
+      },
+      {
+        "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/dark_wood/dark_wood_rough_1k.jpg",
+        "sha256": "47ea12dbf649109b02eaa164dde9732a74e839957f29ad0ec7f5266b575d1835",
+        "upstream_md5": "b1acb7bf90785d3945a85eca408dbc6c"
+      }
+    ],
+    "width": 256,
+    "height": 256,
+    "sha256": "94d9d8b47661e86cb33ec51be20f3688bd677f5a49f846a278d0f4be570e1928"
+  },
+  "bronze.png": {
+    "page": "https://ambientcg.com/view?id=Metal013",
+    "license": "CC0-1.0",
+    "source_files": [
+      {
+        "url": "https://ambientcg.com/get?file=Metal013_1K-JPG.zip",
+        "sha256": "798e87f6d5140ccb579968ebdd314c7098a14407b9b86e44fde3a961bd90a864"
+      }
+    ],
+    "width": 128,
+    "height": 128,
+    "sha256": "e631aaf15ea1e712d804a5bbdb52c763f2602f8b574a2560a72097b1920d2315"
+  },
+  "tin.png": {
+    "page": "https://ambientcg.com/view?id=Metal050C",
+    "license": "CC0-1.0",
+    "source_files": [
+      {
+        "url": "https://ambientcg.com/get?file=Metal050C_1K-JPG.zip",
+        "sha256": "f7e0aa7b66dac574196b4daa3f08e1c6061c1d5c90f395dec2e59e8eff8bc1b7"
+      }
+    ],
+    "width": 128,
+    "height": 128,
+    "sha256": "a47390cbb30f20731bb93b4cb183db2837b6ec0b9e981666f5ed517bf19eb845"
+  },
+  "leather.png": {
+    "page": "https://ambientcg.com/view?id=Leather014",
+    "license": "CC0-1.0",
+    "source_files": [
+      {
+        "url": "https://ambientcg.com/get?file=Leather014_1K-JPG.zip",
+        "sha256": "e0d989e5ae4a336cca1b15ca22aca4112722f285d7bdb56061d199b400e60ca4"
+      }
+    ],
+    "width": 128,
+    "height": 128,
+    "sha256": "efab4a376c3bb53acc9e05df739d9f43ae8a7911bbed313fab9d5567061639c7"
+  },
+  "paper.png": {
+    "page": "https://ambientcg.com/view?id=Paper001",
+    "license": "CC0-1.0",
+    "source_files": [
+      {
+        "url": "https://ambientcg.com/get?file=Paper001_1K-JPG.zip",
+        "sha256": "5be094ffad8a6343ed96ec728e6eda3d84ae542cd2b16c32bc2ad67bb57a0013"
+      }
+    ],
+    "width": 128,
+    "height": 128,
+    "sha256": "be56f961547509ae1ee9d794ee053fbc51aee704be971ebfca09a06bab7db1f8"
+  },
+  "iron.png": {
+    "page": "https://polyhaven.com/a/rusty_iron",
+    "license": "CC0-1.0",
+    "source_files": [
+      {
+        "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/rusty_iron/rusty_iron_diff_1k.jpg",
+        "sha256": "04efe66cc0cc235b4b9954351a3d53020510fa347db135b2826851ae8b7919bb",
+        "upstream_md5": "5cbf0d56528b5f0558bfa39e08311680"
+      },
+      {
+        "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/rusty_iron/rusty_iron_rough_1k.jpg",
+        "sha256": "cc08d370358b0f8bd2c44757d688f41f03b6d393887273d07b3b111eef5532a3",
+        "upstream_md5": "b1b0b3f71939641c2a1bc0e4ee236035"
+      }
+    ],
+    "width": 128,
+    "height": 128,
+    "sha256": "b2f725b6edb0243ae8cc65e9af86fcd3526664a1fc96ca2b7920544c3bde6d50"
+  },
+  "slush.png": {
+    "page": "https://ambientcg.com/view?id=Snow004",
+    "license": "CC0-1.0",
+    "source_files": [
+      {
+        "url": "https://ambientcg.com/get?file=Snow004_1K-JPG.zip",
+        "sha256": "8d954173843674de72662459d79dbaa145e8562ede541f457c8460724a8d67e3"
+      }
+    ],
+    "width": 128,
+    "height": 128,
+    "sha256": "2bfb85b67d465007cf765f19f3f2fa927a58dea923c1479610c1add423089c6a"
+  },
+  "ceramic.png": {
+    "page": "https://3dassets.dev/assets/liminal-spaces-kit-shower-wall-0427eaa6",
+    "license": "CC0-1.0",
+    "source_in_project": "assets/world_rework_art/final_rooms/shower_concrete.webp",
+    "source_sha256": "5f815c1eadd78ad190dfad815052a719b5a7e5b180131082690375f69879f9d7",
+    "width": 128,
+    "height": 128,
+    "sha256": "3c0afb464a2d33e58d98d93c5bd09fe9cc30303ffc819d50e2dbdb59070d289b"
+  }
+}
