@@ -3,8 +3,11 @@
 [ext_resource type="Script" path="res://addons/sprite_rig/rig/character_def.gd" id="1_def"]
 [ext_resource type="Texture2D" path="res://assets/characters/demon/base.png" id="2_tex"]
 
+[ext_resource type="Resource" path="res://scenes/characters/profiles/apparition.tres" id="live"]
+
 [resource]
 script = ExtResource("1_def")
+motion_profile = ExtResource("live")
 id = "demon"
 display_name = "Демон (силуэт)"
 category = "demon"

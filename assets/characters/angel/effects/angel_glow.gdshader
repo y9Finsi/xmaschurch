@@ -1,5 +1,5 @@
 shader_type spatial;
-render_mode unshaded, cull_disabled, depth_draw_never, blend_mix;
+render_mode  cull_disabled, depth_draw_never, blend_mix;
 
 // Шейдер Ангела для Sprite3D:
 // - плавное «проявление» из тьмы (dissolve по шуму с золотой кромкой)
@@ -60,8 +60,10 @@ void vertex() {
 	VERTEX.z += cos(TIME * sway_speed * 0.7) * sway_strength * 0.4 * abs(VERTEX.y) * 2.0;
 }
 
+#include "res://addons/sprite_rig/live/paint.gdshaderinc"
 void fragment() {
-	vec4 tex = texture(sprite_tex, UV);
+	vec2 ink_uv=painted_uv(UV,vec4(0.,.00075*sin(TIME*1.9),TIME,.4),vec4(.5,.46,.25,.16));
+	vec4 tex = texture(sprite_tex, ink_uv);
 	if (tex.a < 0.015) {
 		discard;
 	}
@@ -87,13 +89,16 @@ void fragment() {
 
 	// Святой контур: свечение по краю силуэта (по разнице альфы с соседними пикселями)
 	vec2 px = vec2(1.0 / 1024.0, 1.0 / 1536.0) * rim_px;
-	float a_up = texture(sprite_tex, UV + vec2(0.0, -px.y)).a;
-	float a_down = texture(sprite_tex, UV + vec2(0.0, px.y)).a;
-	float a_left = texture(sprite_tex, UV + vec2(-px.x, 0.0)).a;
-	float a_right = texture(sprite_tex, UV + vec2(px.x, 0.0)).a;
+	float a_up = texture(sprite_tex, ink_uv + vec2(0.0, -px.y)).a;
+	float a_down = texture(sprite_tex, ink_uv + vec2(0.0, px.y)).a;
+	float a_left = texture(sprite_tex, ink_uv + vec2(-px.x, 0.0)).a;
+	float a_right = texture(sprite_tex, ink_uv + vec2(px.x, 0.0)).a;
 	float outline = clamp(tex.a - min(min(a_up, a_down), min(a_left, a_right)), 0.0, 1.0);
 	col += rim_color * outline * rim_strength * (0.85 + 0.15 * sin(TIME * glow_pulse_speed));
 
-	ALBEDO = col;
+	NORMAL_MAP=normalize(vec3(a_left-a_right,a_down-a_up,1.))*.5+.5;
+	ALBEDO = col*.12;
+	EMISSION = col*.91;
+	ROUGHNESS=.88;
 	ALPHA = tex.a * COLOR.a * mask;
 }
