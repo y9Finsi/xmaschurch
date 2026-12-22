@@ -290,9 +290,13 @@ func roof_work_open() -> bool:
 
 
 func day3_requests() -> Array:
+	var candle_label := "Погасить все свечи"
+	var total := int(day3_routine.get("candle_total", 0))
+	if total > 0:
+		candle_label = "Погасить все свечи (%d/%d)" % [int(day3_routine.get("candle_out", 0)), total]
 	return [
 		[day3_routine.get("door_stably_open", false), "Оставить входные двери храма открытыми"],
-		[day3_routine.get("all_dark", false), "Погасить все свечи"],
+		[day3_routine.get("all_dark", false), candle_label],
 		[day3_routine.get("both_gates", false), "Ночью открыть главные ворота и калитку"],
 	]
 
