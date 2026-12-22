@@ -1,5 +1,6 @@
 [gd_scene format=4 uid="uid://d3ky41l0co7db"]
 
+[ext_resource type="Script" path="res://scenes/events/day_03/day3_story.gd" id="day3_story_flow"]
 [ext_resource type="PackedScene" path="res://scenes/cemetery/cemetery.tscn" id="north"]
 [ext_resource type="Script" path="res://scenes/environment/atmosphere_reset/world_practical_air.gd" id="world_practical_air"]
 [ext_resource type="Material" path="res://assets/materials/finish_library/forged_iron.tres" id="shed_eaves"]
@@ -1657,6 +1658,9 @@ script = ExtResource("event_stage")
 phase = 2
 
 [node name="Финал" parent="Дни/День 3/Ночь" unique_id=1640834758 instance=ExtResource("39_night3")]
+
+[node name="Третьи сутки" type="Node3D" parent="."]
+script = ExtResource("day3_story_flow")
 
 [node name="Системы" type="Node3D" parent="."]
 
