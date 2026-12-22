@@ -1,0 +1,14 @@
+# Local Godot editor bridge (NPGameDev Toolkit 1.1.2).
+[mcp_servers.godot-mcp-toolkit]
+command = "/opt/homebrew/bin/node"
+args = ["/Users/bogdan/.npm/_npx/8a49799197811fd9/node_modules/@npgamedev/godot-mcp-server/dist/index.js"]
+cwd = "/Users/bogdan/Desktop/Проекты/xmaschurch/xmaschurch"
+startup_timeout_sec = 20
+enabled_tools = ["scene_get_tree", "scene_query", "node_get_property", "node_get_property_list", "project_get_settings"]
+
+[mcp_servers.godot-mcp-toolkit.env]
+GODOT_MCP_CONFIG_VERSION = "1"
+GODOT_MCP_READ_ONLY = "1"
+# Keep editor and game runtime discovery separate.
+GODOT_MCP_EDITOR_PORT = "6550"
+GODOT_MCP_TOKEN_PATH = "/Users/bogdan/Library/Application Support/Godot/app_userdata/xmaschurch/addons/godot_mcp_toolkit/project_instance_a53da765cb2d/mcp_token"
