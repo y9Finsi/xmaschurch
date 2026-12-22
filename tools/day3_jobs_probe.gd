@@ -260,6 +260,17 @@ func repair(accept:bool)->void:
 	must(d.data.get("roof_answer","")==("curious" if accept else "refuse") and GameState.all_tasks_done() and GameState.phase==GameState.Phase.DAY,"branch exact, evening cannot begin on roof")
 	must(Vector2i(GameState.temptation,GameState.faith)==oldscore+Vector2i(int(accept),int(not accept)),"one score update")
 	must(p.can_move and p._look_enabled and not p._interaction_hidden and p.get_node("Camera3D").current,"restored input + camera")
+# The candle target enforces physical reach. Fixture tests position the
+# actor for each hold; day3_walk.gd validates the real walking and ray controls.
+func _hold_candle(target: Node3D) -> void:
+	var previous: Vector3 = p.global_position
+	var near: Vector3 = target.global_position
+	p.global_position = Vector3(near.x, previous.y, near.z)
+	p.velocity = Vector3.ZERO
+	if must(not target.get_prompt().is_empty(), "reachable candle hold"):
+		target.hold_interact()
+	p.global_position = previous
+
 func night_setup(full_alt:bool,leave_one:bool=false)->void:
 	if full_alt and not d.data.get("red_read",false):await note(true)
 	d.door.set_open_immediate(false);d.door.interact();await wait_(.25);d.door.interact();await wait_(.12)
@@ -268,12 +279,12 @@ func night_setup(full_alt:bool,leave_one:bool=false)->void:
 		d.door.interact();await wait_(1.24)
 		must(d.data.get("door_stably_open",false),"stable opening")
 		var cs:Node=d.candles;var n:int=cs.targets.size()
-		for i in n-1:cs.targets[i].hold_interact()
+		for i in n-1:_hold_candle(cs.targets[i])
 		must(cs.r.out.size()==n-1 and not cs.extinguished(),"one last lit wick")
 		if not leave_one:
-			cs.targets[n-1].hold_interact();must(cs.extinguished(),"all wicks out")
-			cs.targets[0].hold_interact();must(not cs.extinguished(),"relight cancels request")
-			cs.targets[0].hold_interact();must(cs.extinguished(),"snuff again")
+			_hold_candle(cs.targets[n-1]);must(cs.extinguished(),"all wicks out")
+			_hold_candle(cs.targets[0]);must(not cs.extinguished(),"relight cancels request")
+			_hold_candle(cs.targets[0]);must(cs.extinguished(),"snuff again")
 func clock_out()->void:
 	var altar_gate:Node=w.get_node("%Аналой")
 	print("D3_CLOCKOUT pending=",altar_gate.has_pending_confessions()," phase=",GameState.phase," end prompt=",d._end_prompt()," p=",p.global_position)
@@ -335,7 +346,7 @@ func late()->void:
 		p.global_position=Vector3(.2,-.1,19.);p.velocity=Vector3.ZERO
 		await open_gates(index%3==0)
 		if index==4:
-			var target:Node=d.candles.targets[-1];target.hold_interact();await wait_(.12)
+			var target:Node=d.candles.targets[-1];_hold_candle(target);await wait_(.12)
 			must(d.data.route=="old" and f._stage==f.Stage.LIGHT_CANDLES and f._lit_count==1,"change mind by lighting actual wick")
 		else:await arrival_alt()
 	else:
