@@ -28,7 +28,7 @@ func _ready() -> void:
 	var args := OS.get_cmdline_user_args()
 	if args.size() > 1 and args[0] == "shots":
 		_shot_dir = args[1]
-	Engine.time_scale = 2.2 if _shot_dir.is_empty() else 1.0
+	Engine.time_scale = 2.2 if _shot_dir.is_empty() and OS.get_environment("XMAS_QA_CAPTURE") != "1" else 1.0
 	_run.call_deferred()
 
 
@@ -36,7 +36,7 @@ func _run() -> void:
 	get_tree().create_timer(165.0, true, false, true).timeout.connect(func():
 		print("DAY1_ROUTINE_TIMEOUT")
 		get_tree().quit(3))
-	for i in (PERMUTATIONS.size() if _shot_dir.is_empty() else 1):
+	for i in (PERMUTATIONS.size() if _shot_dir.is_empty() and OS.get_environment("XMAS_QA_CAPTURE") != "1" else 1):
 		await _spawn()
 		if not _check(is_instance_valid(_routine) and _routine.has_method("fixture_prompt"), "integrated yard controller %d" % i):
 			break
@@ -69,7 +69,7 @@ func _run() -> void:
 			match PERMUTATIONS[i][index]:
 				"clean_yard": await _yard(i == 0)
 				"chop_wood": await _wood(i == 0)
-				"deliver_water": await _water(i == 0)
+				"deliver_water": await _water(i == 0, i == 5)
 			_check(GameState.current_tasks.get(PERMUTATIONS[i][index], false), "order %d task %d awarded" % [i + 1, index + 1])
 			_check(_signals == int(index == 2), "order %d no early evening signals at %d" % [i + 1, index + 1])
 			if i != 3:
@@ -79,11 +79,11 @@ func _run() -> void:
 		GameState.complete_task("clean_yard")
 		GameState.complete_task("chop_wood")
 		GameState.complete_task("deliver_water")
-		_check(_signals == 1 and _scares == 1, "one evening signal and one cook scare in order %d" % (i + 1))
+		_check(_signals == 1 and _scares == int(i != 5), "one evening signal and correct cook accent in order %d" % (i + 1))
 		_check(_player.can_move and _player._look_enabled and not _player._interaction_hidden and _player.held_item == null, "controls and hands free before evening in order %d" % (i + 1))
 		get_tree().node_added.disconnect(count_cue)
-		_check(cues.snow_bell == 5 and cues.task_bells == 3 and cues.iron_sting == 1,
-			"5 snow stages, 3 unique tasks, one scare in order %d: %s" % [i+1,cues])
+		_check(cues.snow_bell == 5 and cues.task_bells == 3 and cues.iron_sting == int(i != 5),
+			"5 snow stages, 3 unique tasks, expected scare in order %d: %s" % [i+1,cues])
 		GameState.tasks_all_done.disconnect(all)
 		if i == 0:
 			_check(await _until(func(): return GameState.phase == GameState.Phase.EVENING, 8.0), "DayFlow reaches evening")
@@ -189,8 +189,10 @@ func _yard(edges: bool) -> void:
 
 
 func _wood(edges: bool) -> void:
+	var axe := _routine.get_node("Axe") as Node3D
+	_place(axe.global_position + Vector3(-1.12, -.36, 1.29), axe.global_position)
 	_tap(&"Axe")
-	_check(await _until(func(): return not _routine._axe_memory_running, 2.0), "first axe lifts cinematics and releases input")
+	_check(await _until(func(): return not _routine._axe_memory_running, 4.5), "first axe lifts cinematics and releases input")
 	for id in [&"Log1", &"Log2", &"Log3", &"Log4"]:
 		_tap(id)
 		_tap(&"ChopBlock")
@@ -207,6 +209,9 @@ func _wood(edges: bool) -> void:
 		_tap(&"ChopBlock")
 		_tap(&"ChopBlock")
 		await _until(func(): return not _routine._split_pending(), 2.25)
+	_check(not GameState.current_tasks["chop_wood"], "fourth physical split holds evening until the forest reply is readable")
+	_check(await _until(func(): return _routine._active_yard_thought == "wood_reply", 18.0), "forest reply waits for earlier thought")
+	_check(await _until(func(): return GameState.current_tasks["chop_wood"], 14.0), "wood awards after the forest reply clears")
 	if edges:
 		_check(_routine._count("split") == 4 and _routine._block_log().is_empty(), "four distinct chopped logs, no staged remainder")
 		if not _shot_dir.is_empty():
@@ -215,7 +220,7 @@ func _wood(edges: bool) -> void:
 			await _shot("stage2-split-stack")
 
 
-func _water(edges: bool) -> void:
+func _water(edges: bool, inside_approach := false) -> void:
 	var aim := _routine.get_node_or_null("Well") as Node3D
 	if not _check(is_instance_valid(aim), "well is an actual shared player fixture"):
 		return
@@ -262,28 +267,40 @@ func _water(edges: bool) -> void:
 	await _until(func(): return _routine._cargo_key() == &"Bucket", 2.4)
 	_check(_routine._cargo_key() == &"Bucket" and not GameState.current_tasks["deliver_water"], "raised full bucket is not yet delivered")
 	if edges:
-		_check(not _kitchen.is_open, "cook preparation shut open kitchen door outside line of sight")
+		_check(_kitchen.is_open, "cook preparation preserves an already-open kitchen door")
 		_player.drop_held_item()
 		_check(_routine.flag("bucket_full") and _routine._cargo_key().is_empty() and _routine.fixture_prompt(&"Well").begins_with("[E]"), "dropped full bucket returns to rim without relifting")
 		_tap(&"Well")
 		_check(_routine._cargo_key() == &"Bucket", "full bucket recovered cleanly")
-	_place(Vector3(8.33, .04, 0), _kitchen.global_position + Vector3.UP * 1.28)
-	await _frames(4)
-	_check(_scares == 0, "no scare behind closed door")
-	_key("interact", true)
-	await _frames(5)
-	_key("interact", false)
-	if not _check(await _until(func(): return _scares == 1, 2.55), "opening with full water reveals real cook"):
-		return
-	await _shot("stage2-cook-reveal")
+	if inside_approach:
+		_place(Vector3(9.88,.04,1.02), Vector3(14.1,1.44,1.8))
+		_check(await _until(func(): return _routine._cook_state == _routine.CookBeat.COMPOSED, 3.4), "already inside / facing away: cook steps out without moving the player")
+		_check(_scares == 0 and _player.can_move and _player._look_enabled, "the backward entrance gets no false close-up")
+		_place(Vector3(9.88,.04,1.02), Vector3(10.54,1.51,-.41))
+	else:
+		_kitchen.set_open_immediate(false)
+		_place(Vector3(8.33, .04, 0), _kitchen.global_position + Vector3.UP * 1.40)
+		await _frames(4)
+		_check(_scares == 0, "no scare behind closed door")
+		_key("interact", true)
+		await _frames(5)
+		_key("interact", false)
+		_place(Vector3(8.33,.04,0), Vector3(9.28,1.54,-.31))
+		if not _check(await _until(func(): return _scares == 1, 8.5), "opening with full water reveals real cook"):
+			return
+		_check(_player.can_move and _player._look_enabled, "close peek never steers player or camera")
+		await _shot("stage2-cook-reveal")
+
 	_check(await _until(func():
 		var balloon := _routine.get_node_or_null("WaterDialogue") as ConfessionBalloon
-		return balloon != null and balloon.is_waiting_for_input, 2.1), "water reaction dialogue presented")
+		return balloon != null and balloon.is_waiting_for_input, 6.0), "water reaction dialogue presented")
 	var talk := _routine.get_node_or_null("WaterDialogue") as ConfessionBalloon
 	if talk and talk.dialogue_line:
 		_check(talk.dialogue_line.text == "Ой, отче, это вы! Я вас не напугала?", "verbatim water reaction")
+		_check(_routine._cook.global_position.distance_to(_routine._cook_wait.global_position) < .045, "cook is already stepped back and composed before line one")
 	await _advance_water_lines(["Ой, отче, это вы! Я вас не напугала?", "Да есть немного…", "Господи, ну и пугливые же нынче батюшки пошли."])
 	_check(await _until(func(): return _routine._cook_state == 3, 4.3), "cook steps back before separate delivery")
+	var carried_bucket: Node3D = _routine._cargo.get_child(0) as Node3D
 	if edges:
 		_place(Vector3(7.87, .04, -.55), _kitchen.global_position + Vector3.UP * 1.15)
 		await _seconds(.32)
@@ -302,6 +319,8 @@ func _water(edges: bool) -> void:
 		_check(await _until(func(): return _routine.get_node_or_null("WaterDialogue") != null, 2.5), "seen woman adds the authored dialogue")
 		await _advance_water_lines(["А у нас ещё кто-нибудь живёт?", "В смысле?", clue, "Нет, отче. Из женщин здесь только я.", "Может, из деревни кто приходил."])
 	_check(await _until(func(): return GameState.current_tasks.get("deliver_water", false), 3.25), "second action awards completed water job")
+	_check(is_instance_valid(carried_bucket) and _routine._water_art._delivery_bucket == carried_bucket and carried_bucket.get_parent() == _routine._water_art,
+		"the same physical bucket reaches the kitchen floor")
 	if not had_seen:
 		_check(_routine.get_node_or_null("WaterDialogue") == null, "never seeing the woman skips kitchen question")
 

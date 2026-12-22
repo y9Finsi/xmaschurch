@@ -53,7 +53,17 @@ func _cycle(probe: QALifecycle) -> bool:
 				GameState.day1_routine[key] = true
 		if night == 2:
 			assert(not bed.can_sleep())
-			GameState.finish_wash(false)
+			# Lifecycle fixture only: model an already dressed/returning player.
+			# The campaign uses day2_story_probe and opens these stages in the world.
+			if GameState.day2_story_active:
+				GameState.set_churchyard_latched(true)
+				GameState.set_day2_stage(GameState.Day2Stage.COMPLETE)
+				GameState.set_day2_bath(GameState.Day2Bath.CHOICE)
+				assert(GameState.record_bath_answer(false))
+				GameState.set_day2_bath(GameState.Day2Bath.DRESSED)
+				assert(GameState.leave_day2_bath())
+			else:
+				assert(GameState.finish_wash(false))
 		if not bed.can_sleep():
 			push_error("Кровать заблокирована перед сном %d: %s" % [night + 1, bed.get_prompt()])
 			return false
@@ -121,6 +131,12 @@ func _drive_red_room(dream: Node, branch: String, all_topics := false) -> bool:
 	if test == null:
 		return false
 	var driver := test.new() as Node
+	# This runner goes through actual Day 1; the character is not necessarily
+	# in the no-sighting fixture used when the phone probe runs by itself.
+	var flags:=GameState.day1_routine
+	var day_seen:bool=flags.get("woman_kitchen_seen",false) or flags.get("woman_forest_seen",false) or flags.get("woman_yard_seen",false)
+	var night_seen:bool=flags.get("woman_bedroom_seen",false) or flags.get("woman_bedroom_distant_seen",false)
+	driver.story_case=("both" if night_seen else "day") if day_seen else ("night" if night_seen else "none")
 	add_child(driver)
 	var passed: bool = await driver.play(dream, branch, all_topics)
 	driver.queue_free()

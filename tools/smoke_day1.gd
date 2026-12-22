@@ -38,12 +38,15 @@ var _wrong_request_tested := false
 func _ready() -> void:
 	if not standalone:
 		return
-	Engine.time_scale = 7.0
-	for options: Array in [[false, false], [false, true], [true, false], [true, true]]:
+	var args := OS.get_cmdline_user_args()
+	var capture := OS.get_environment("XMAS_QA_CAPTURE") == "1"
+	Engine.time_scale = 1.0 if capture else 7.0
+	var cases: Array = [[true, true]] if capture else [[false, false], [false, true], [true, false], [true, true]]
+	for options: Array in cases:
 		_accept_log = options[0]
 		_offer_wood = options[1]
 		_accept_water = _accept_log != _offer_wood
-		_turn = _accept_log and _offer_wood
+		_turn = _accept_log and _offer_wood and not args.has("silent-no-turn")
 		_candle_slot = 2 if _offer_wood else 1
 		await _run()
 		if is_instance_valid(church):
@@ -261,7 +264,7 @@ func _maybe_look() -> void:
 
 func _check_finish() -> void:
 	_expect(_started == SMOKE_IDS and _arrived == [0, 1, 2, 3] and _left == [0, 1, 2, 3], "wrong visit order or duplicate visitor")
-	_expect(_scares == ["day1_06_silent"] and queue._scare_accent_count == 1, "silent scare did not fire exactly once")
+	_expect(_scares == (["day1_06_silent"] if _turn else []) and queue._scare_accent_count == int(_turn), "loud Silent accent only plays after a visible return")
 	_expect(queue._scare_via_look == _turn, "look/fallback branch was not reached as requested")
 	_expect(_saw_steady_silent, "silent silhouette moved while seated")
 	_expect(_finished_door_open and not queue.work_light_pending, "door or obsolete light gate still blocks queue finish")
