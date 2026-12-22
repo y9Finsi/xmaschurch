@@ -1,0 +1,123 @@
+{
+  "snapshots": {
+    "cast-angelessa": {
+      "visible_bindings": 1,
+      "visible_textures": 8,
+      "geometry_rows": 1,
+      "effect_rows": 5
+    },
+    "cast-demoness": {
+      "visible_bindings": 1,
+      "visible_textures": 13,
+      "geometry_rows": 1,
+      "effect_rows": 10
+    },
+    "cast-hero": {
+      "visible_bindings": 3,
+      "visible_textures": 7,
+      "geometry_rows": 3,
+      "effect_rows": 0
+    },
+    "dream-1-stage-1": {
+      "visible_bindings": 191,
+      "visible_textures": 45,
+      "geometry_rows": 590,
+      "effect_rows": 2
+    },
+    "dream-1-stage-2": {
+      "visible_bindings": 140,
+      "visible_textures": 29,
+      "geometry_rows": 590,
+      "effect_rows": 3
+    },
+    "dream-1-stage-3": {
+      "visible_bindings": 79,
+      "visible_textures": 13,
+      "geometry_rows": 590,
+      "effect_rows": 2
+    },
+    "dream-1": {
+      "visible_bindings": 307,
+      "visible_textures": 67,
+      "geometry_rows": 590,
+      "effect_rows": 2
+    },
+    "dream-2": {
+      "visible_bindings": 9,
+      "visible_textures": 3,
+      "geometry_rows": 9,
+      "effect_rows": 2
+    },
+    "dream-3": {
+      "visible_bindings": 9,
+      "visible_textures": 13,
+      "geometry_rows": 10,
+      "effect_rows": 12
+    },
+    "world-01": {
+      "visible_bindings": 885,
+      "visible_textures": 209,
+      "geometry_rows": 1307,
+      "effect_rows": 15
+    },
+    "world-10": {
+      "visible_bindings": 1093,
+      "visible_textures": 221,
+      "geometry_rows": 1300,
+      "effect_rows": 14
+    },
+    "world-11": {
+      "visible_bindings": 1087,
+      "visible_textures": 219,
+      "geometry_rows": 1300,
+      "effect_rows": 14
+    },
+    "world-12": {
+      "visible_bindings": 1087,
+      "visible_textures": 219,
+      "geometry_rows": 1300,
+      "effect_rows": 14
+    },
+    "world-20": {
+      "visible_bindings": 886,
+      "visible_textures": 213,
+      "geometry_rows": 1300,
+      "effect_rows": 14
+    },
+    "world-21": {
+      "visible_bindings": 885,
+      "visible_textures": 210,
+      "geometry_rows": 1300,
+      "effect_rows": 14
+    },
+    "world-22": {
+      "visible_bindings": 885,
+      "visible_textures": 210,
+      "geometry_rows": 1300,
+      "effect_rows": 14
+    },
+    "world-30": {
+      "visible_bindings": 886,
+      "visible_textures": 212,
+      "geometry_rows": 1300,
+      "effect_rows": 14
+    },
+    "world-31": {
+      "visible_bindings": 886,
+      "visible_textures": 212,
+      "geometry_rows": 1300,
+      "effect_rows": 14
+    },
+    "world-32": {
+      "visible_bindings": 890,
+      "visible_textures": 212,
+      "geometry_rows": 1300,
+      "effect_rows": 14
+    }
+  },
+  "texture_rows": 366,
+  "shader_rows": 51,
+  "visible_textures": 325,
+  "visible_shaders": 47,
+  "flag_counts": {}
+}

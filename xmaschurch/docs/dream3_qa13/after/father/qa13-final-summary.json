@@ -1,0 +1,120 @@
+{
+  "round": "final-father-r1",
+  "full_game_captions": [
+    67,
+    67
+  ],
+  "story_issues": 0,
+  "log_errors_warnings": [
+    "ERROR: Capture not registered: 'dm'."
+  ],
+  "sound": {
+    "source": "production rendered digital stereo, test output attenuated to below a PCM16 quantum; no loudspeaker listening claim",
+    "samplerate": 48000,
+    "sample_frames": 30273024,
+    "seconds": 630.688,
+    "contact_to_reveal_sec": 4.128,
+    "bands": {
+      "pre": {
+        "L_rms_dBFS": -29.98,
+        "R_rms_dBFS": -26.71,
+        "L_peak_dBFS": -20.02,
+        "R_peak_dBFS": -16.08
+      },
+      "strike": {
+        "L_rms_dBFS": -42.12,
+        "R_rms_dBFS": -42.67,
+        "L_peak_dBFS": -18.3,
+        "R_peak_dBFS": -18.87
+      },
+      "quiet_after_contact": {
+        "L_rms_dBFS": -83.66,
+        "R_rms_dBFS": -83.74,
+        "L_peak_dBFS": -57.64,
+        "R_peak_dBFS": -58.05
+      }
+    }
+  },
+  "journey": {
+    "samples": 4580,
+    "extrema": [
+      0.0,
+      1.0
+    ],
+    "largest_increase": 0.0,
+    "furthest_progress_m": 353.62637,
+    "samples_finale_ink": 1509,
+    "pins": [
+      "bottle.png",
+      "bus.png",
+      "cemetery.png",
+      "dinner.png",
+      "drink.png",
+      "entry.png",
+      "garage0.png",
+      "garage7.png",
+      "glass.png",
+      "hall.png",
+      "hand-hold.png",
+      "hand-settled.png",
+      "phone.png",
+      "reverse_262.png",
+      "reverse_60.png",
+      "ring.png",
+      "swing.png",
+      "tea-physical-contact.png",
+      "tea-physical-pour.png",
+      "tea-physical-sip.png",
+      "tower.png",
+      "tree.png"
+    ]
+  },
+  "controls_and_sound": {
+    "captures": [
+      {
+        "opaque_after": true,
+        "opaque_before": true,
+        "slow_ms": 1102
+      },
+      {
+        "busy": true,
+        "fov": 55.0,
+        "gate": "first_destination_draw",
+        "opaque": true,
+        "pillow_delta": 0.0,
+        "pos": "(13.45, 0.79, -5.19)"
+      },
+      {
+        "effective_can_move": true,
+        "fov": 75.0,
+        "gate": "destination_revealed"
+      }
+    ],
+    "discarded": 0,
+    "drawn": 1,
+    "midcut_sound": [
+      "foley:LastSwingCreak",
+      "foley:",
+      "foley:Day4RoomTone",
+      "foley:Day4RoomTone+Day4Linen"
+    ],
+    "peak_linear": 0.198172807693481,
+    "reveals": 1,
+    "slow_actual_ms": 1102,
+    "slow_requested": true,
+    "stereo_frames": 30273024,
+    "stereo_hz": 48000.0,
+    "unique_choice_commits": 1
+  },
+  "right_after_the_covered_draw": {
+    "samples": 2,
+    "max_opaque_p95_luma": 0.0,
+    "flat_gray_candidates": 0
+  },
+  "wake_video": {
+    "frames": 181,
+    "largest_capture_interval_ms": 2828,
+    "seconds": 16.853
+  },
+  "harness": "single F1/W/E route per branch; separate pre-attenuation taps, observing the same production audio"
+}

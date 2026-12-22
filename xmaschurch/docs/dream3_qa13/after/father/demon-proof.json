@@ -1,0 +1,23 @@
+{
+  "active_material": "res://addons/sprite_rig/live/finish.gdshader",
+  "eyes_px": [
+    639.050048828125,
+    190.133987426758
+  ],
+  "eyes_raw_unproject": [
+    851.750244140625,
+    253.511795043945
+  ],
+  "fov": 32.0,
+  "ink_view_rendered": true,
+  "logical_canvas": [
+    1706.0,
+    720.0
+  ],
+  "method": "paired actual frames on/off/restored plus optional translucent-only rendered alpha; gameplay never teleported",
+  "scope": "temporary actor hide in independent colour diagnostic during already-visible choice; not included in wake movie",
+  "viewport": [
+    1280,
+    540
+  ]
+}

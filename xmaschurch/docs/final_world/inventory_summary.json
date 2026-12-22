@@ -1,0 +1,96 @@
+{
+  "visible_nodes": 882,
+  "rows": 1162,
+  "surface_material_pairs": 663,
+  "normal_bound_rows": 389,
+  "unique_mesh_paths": 280,
+  "exact_texture_paths": 198,
+  "dependency_resources": 442,
+  "states": {
+    "Superhero_Male_FullBody": {
+      "day": 2,
+      "phase": 0
+    },
+    "day0_1": {
+      "day": 0,
+      "phase": 1
+    },
+    "day1_0": {
+      "day": 1,
+      "phase": 0
+    },
+    "day1_1": {
+      "day": 1,
+      "phase": 1
+    },
+    "day1_2": {
+      "day": 1,
+      "phase": 2
+    },
+    "day2_0": {
+      "day": 2,
+      "phase": 0
+    },
+    "day2_1": {
+      "day": 2,
+      "phase": 1
+    },
+    "day2_2": {
+      "day": 2,
+      "phase": 2
+    },
+    "day3_0": {
+      "day": 3,
+      "phase": 0
+    },
+    "day3_1": {
+      "day": 3,
+      "phase": 1
+    },
+    "day3_2": {
+      "day": 3,
+      "phase": 2
+    },
+    "dream_1": {
+      "day": 2,
+      "phase": 0
+    },
+    "dream_2": {
+      "day": 2,
+      "phase": 0
+    },
+    "dream_3": {
+      "day": 2,
+      "phase": 0
+    }
+  },
+  "decision_counts": {
+    "bound eligible relief": 389,
+    "solid palette/geometry, no authored color map": 213,
+    "authored color-only atlas or scan; no verified UV-matched data map": 418,
+    "alpha, glass, diffuser, mask or effect; preserve": 110,
+    "printed graphic or quiet flat paper; preserve": 11,
+    "modeled tile joints or baked wet-room texture, no matching source relief": 8,
+    "authored vertex palette or distant silhouette; preserve": 13
+  },
+  "findings": [
+    {
+      "node": "('Мир/Храм/Здание/Structure/NaveAndApse/Apse_2_Rose', 2, 'surface')",
+      "flags": [
+        "3 zero-area UV triangle(s)"
+      ]
+    },
+    {
+      "node": "('Мир/Храм/Здание/Structure/EntranceTower/Tower_3_FrontRose', 2, 'surface')",
+      "flags": [
+        "3 zero-area UV triangle(s)"
+      ]
+    },
+    {
+      "node": "('Мир/События двора/Mitten/Knit/Mesh', 0, 'surface')",
+      "flags": [
+        "1 zero-area UV triangle(s)"
+      ]
+    }
+  ]
+}

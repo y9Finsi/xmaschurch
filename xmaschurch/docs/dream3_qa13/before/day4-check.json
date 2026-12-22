@@ -1,0 +1,37 @@
+{
+ "main.tscn": {
+  "same_sha256": null,
+  "file_last_modified_before_baseline": true,
+  "sha256": "636d3e3a64e95d0fe25d689928fa2d7c27269ca1188a543358a0b5a1b49dd735"
+ },
+ "project.godot": {
+  "same_sha256": true,
+  "file_last_modified_before_baseline": true,
+  "sha256": "7e0a22e633a740f6a1c095ba0126285bdc914dc78c4a5b206e81af63e67cfc98"
+ },
+ "scripts/game_state.gd": {
+  "same_sha256": true,
+  "file_last_modified_before_baseline": true,
+  "sha256": "a8db789f770eb3b5bae61e903f4f1c1e1104ee35a63aba3eafd97c7d5d74e126"
+ },
+ "scripts/scene_handoff.gd": {
+  "same_sha256": true,
+  "file_last_modified_before_baseline": true,
+  "sha256": "d3db563807076701bd53aea22894a81cc766a4253dd548d68a3cadff79551049"
+ },
+ "scripts/day_flow.gd": {
+  "same_sha256": true,
+  "file_last_modified_before_baseline": true,
+  "sha256": "75d31969a354a5d6c90ff7ed9774866ae5f2544c27dd692871c012b9bfe00bbb"
+ },
+ "scenes/characters/player.gd": {
+  "same_sha256": true,
+  "file_last_modified_before_baseline": true,
+  "sha256": "4adb25015213e01cd7236d32539a5cb203cef04e792ea166f8ca4834956077aa"
+ },
+ "scenes/characters/player.tscn": {
+  "same_sha256": true,
+  "file_last_modified_before_baseline": true,
+  "sha256": "bca96e12c133fcb5bd144c38af839636b1aa634275c49b5ed1b35b29d6359f2e"
+ }
+}

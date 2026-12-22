@@ -1,0 +1,99 @@
+{
+  "wav": "/private/tmp/d3-qa13-0724/final-family-r2/stereo.wav",
+  "sampling_rate": 48000,
+  "gap_audio_seconds": 4.117333333333334,
+  "gap_wall_seconds": 4.113,
+  "score_pcm": [
+    {
+      "segment": "first_pour",
+      "z_at_max_grit": "-200.380",
+      "grit": "0.169780",
+      "z_at_max_pcm": "-200.380",
+      "peak_dBFS": -25.13,
+      "RMS_dBFS": -37.57,
+      "largest_sample_change_dBFS": -37.88
+    },
+    {
+      "segment": "rise",
+      "z_at_max_grit": "-268.735",
+      "grit": "0.973089",
+      "z_at_max_pcm": "-262.553",
+      "peak_dBFS": -15.67,
+      "RMS_dBFS": -28.74,
+      "largest_sample_change_dBFS": -32.85
+    },
+    {
+      "segment": "garage_row",
+      "z_at_max_grit": "-272.779",
+      "grit": "1.000000",
+      "z_at_max_pcm": "-301.959",
+      "peak_dBFS": -14.54,
+      "RMS_dBFS": -27.03,
+      "largest_sample_change_dBFS": -30.06
+    },
+    {
+      "segment": "shutting",
+      "z_at_max_grit": "-321.605",
+      "grit": "1.000000",
+      "z_at_max_pcm": "-321.896",
+      "peak_dBFS": -15.47,
+      "RMS_dBFS": -28.82,
+      "largest_sample_change_dBFS": -35.36
+    },
+    {
+      "segment": "quiet",
+      "z_at_max_grit": "-321.896",
+      "grit": "0.000000",
+      "z_at_max_pcm": "-321.896",
+      "peak_dBFS": -127.45,
+      "RMS_dBFS": -143.29,
+      "largest_sample_change_dBFS": -144.88
+    },
+    {
+      "segment": "residue",
+      "z_at_max_grit": "-321.896",
+      "grit": "0.000000",
+      "z_at_max_pcm": "-337.117",
+      "peak_dBFS": -37.37,
+      "RMS_dBFS": -50.22,
+      "largest_sample_change_dBFS": -50.99
+    }
+  ],
+  "wave_cover_black_frames": 1,
+  "rgb_max_while_opaque": 0.0,
+  "wake_frames": 77,
+  "largest_frame_interval_ms": 896,
+  "wake_audio_seconds": 6.207999999999998,
+  "foley": [
+    {
+      "ms": "220008",
+      "sample": "10560000",
+      "marker": "foley:SnowExhale"
+    },
+    {
+      "ms": "221413",
+      "sample": "10627584",
+      "marker": "foley:"
+    },
+    {
+      "ms": "222440",
+      "sample": "10676736",
+      "marker": "foley:Day4RoomTone"
+    },
+    {
+      "ms": "222942",
+      "sample": "10701312",
+      "marker": "foley:Day4RoomTone+Day4Linen"
+    },
+    {
+      "ms": "224009",
+      "sample": "10752512",
+      "marker": "foley:Day4RoomTone"
+    },
+    {
+      "ms": "224960",
+      "sample": "10798080",
+      "marker": "foley:"
+    }
+  ]
+}

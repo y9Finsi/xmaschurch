@@ -1,0 +1,55 @@
+Angel (normal)
+Godot Engine v4.8.stable.official.6b1d9928d - https://godotengine.org
+CAMPAIGN MORNING 1
+CAMPAIGN MORNING 2
+CAMPAIGN MORNING 3
+CAMPAIGN ROOF OPEN
+CAMPAIGN ROOF TOP (0.013572, 18.35047, 3.70089)
+CAMPAIGN ROOF CHOICE
+CAMPAIGN RETURN (7.5, 0.010938, 1.7) inside=true tasks={ "clean_yard": true, "cook": true, "fix_cross": true }
+CAMPAIGN FINALE START
+CAMPAIGN ENDING (temptation, faith) (1, 16) -> (1, 17) accepted=false ending=angel
+QA LIFECYCLE campaign ending angel watched={ "scene:Мир": 1, "AudioStreamPlayer3D": 15, "AudioStreamPlayer": 13, "SubViewport": 1, "actor:Sprite3D": 11, "actor:CharacterBody3D": 1, "scene:EndingScreen": 1 } survivors={  }
+CAMPAIGN_RESULT fails=0 ending=angel
+
+Demon (optional skip/accept)
+Godot Engine v4.8.stable.official.6b1d9928d - https://godotengine.org
+CAMPAIGN MORNING 1
+CAMPAIGN MORNING 2
+CAMPAIGN MORNING 3
+CAMPAIGN ROOF OPEN
+CAMPAIGN ROOF TOP (0.013572, 18.35047, 3.70089)
+CAMPAIGN ROOF CHOICE
+CAMPAIGN RETURN (7.5, 0.010938, 1.7) inside=true tasks={ "clean_yard": true, "cook": true, "fix_cross": true }
+CAMPAIGN FINALE START
+CAMPAIGN ENDING (temptation, faith) (4, 13) -> (5, 13) accepted=true ending=demon
+QA LIFECYCLE campaign ending demon watched={ "scene:Мир": 1, "AudioStreamPlayer3D": 15, "AudioStreamPlayer": 13, "SubViewport": 1, "actor:Sprite3D": 11, "actor:CharacterBody3D": 1, "scene:EndingScreen": 1 } survivors={  }
+CAMPAIGN_RESULT fails=0 ending=demon
+
+Bad (physical damage + retry)
+Godot Engine v4.8.stable.official.6b1d9928d - https://godotengine.org
+QA LIFECYCLE bad/retry cycle 1 watched={ "scene:Мир": 2, "AudioStreamPlayer3D": 31, "AudioStreamPlayer": 23, "actor:Sprite3D": 22, "actor:CharacterBody3D": 2, "scene:EndingScreen": 1 } survivors={  }
+QA MONITORS bad/retry cycle 1 (objects, resources, nodes, orphans)=(3929, 1528, 168, 0)
+DRESSING_RESULT fails=0 ending=bad cycles=1
+
+Six confessions
+Godot Engine v4.8.stable.official.6b1d9928d - https://godotengine.org
+QUEUE_STRESS interrupted=false states=[2, 3, 4, 5, 6, 7, 8] requests=["candle", "stool", "water", "door"] visits=6 sleep=true
+QUEUE_STRESS interrupted=true states=[2, 3, 4, 5, 6, 7, 8] requests=["candle", "stool", "water", "door"] visits=6 sleep=true
+SMOKE_RESULT fails=0 results={ "day1_01_oldwoman": "forgiven", "day1_02_man": "forgiven", "day1_03_boy": "forgiven", "day1_04_woman": "interrupted", "day1_05_knows": "condemned", "day1_06_silent": "vanished" } interrupted={ "day1_04_woman": true } faith=9 temptation=1 phase=Ночь
+
+Audio lifecycle
+Godot Engine v4.8.stable.official.6b1d9928d - https://godotengine.org
+PERF_LIFECYCLE_RESULT fails=0
+
+Metal startup
+Godot Engine v4.8.stable.official.6b1d9928d - https://godotengine.org
+Metal 4.0 - Forward+ - Using Device #0: Apple - Apple M4 (Apple9)
+
+Bath localized mix and wind (recorded Dummy output, current clips):
+NIGHT_AUDIO wind playing template onsets=[] door_creak_stream=0.72500002384186 knock_stream=0.25 db=-3.0
+NIGHT_AUDIO night-beat playing template onsets=[] door_creak_stream=0.72500002384186 knock_stream=0.25 db=-3.0
+NIGHT_CHECK PASS wind duck measured -11.0 dB, then restored to -3.0 dB
+NIGHT_AUDIO duck-control playing template onsets=[] door_creak_stream=0.72500002384186 knock_stream=0.25 db=-3.0
+NIGHT_AUDIO voices-only playing template onsets=[] door_creak_stream=0.72500002384186 knock_stream=0.25 db=-3.0
+NIGHT_PROBE_RESULT fails=0

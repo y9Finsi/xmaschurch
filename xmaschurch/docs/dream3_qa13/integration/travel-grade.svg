@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="800" height="258" viewBox="0 0 800 258" role="img" aria-labelledby="tt"><title id="tt">Доля исходной насыщенности в модели дороги</title><rect width="800" height="258" fill="#10191e" rx="12"/><g font-family="Arial, sans-serif"><text x="22" y="27" fill="#f0ece3" font-size="18" font-weight="bold">Как меняется насыщенность на дороге</text><text x="24" y="246" fill="#b0b6bb" font-size="11">Программная величина по маркерам. Это не измерение RGB готового кадра. Возврат не восстанавливает цвет.</text>
+<line x1="80" x2="767" y1="199.00" y2="199.00" stroke="#334249"/><text x="72" y="203.00" text-anchor="end" fill="#bfc6c7" font-size="12">0%</text>
+<line x1="80" x2="767" y1="163.25" y2="163.25" stroke="#334249"/><text x="72" y="167.25" text-anchor="end" fill="#bfc6c7" font-size="12">25%</text>
+<line x1="80" x2="767" y1="127.50" y2="127.50" stroke="#334249"/><text x="72" y="131.50" text-anchor="end" fill="#bfc6c7" font-size="12">50%</text>
+<line x1="80" x2="767" y1="91.75" y2="91.75" stroke="#334249"/><text x="72" y="95.75" text-anchor="end" fill="#bfc6c7" font-size="12">75%</text>
+<line x1="80" x2="767" y1="56.00" y2="56.00" stroke="#334249"/><text x="72" y="60.00" text-anchor="end" fill="#bfc6c7" font-size="12">100%</text>
+<polyline points="86.00,56.00 120.37,56.00 181.48,70.30 242.59,77.45 305.60,91.75 355.25,127.50 381.99,138.94 429.73,163.25 481.29,170.40 534.76,177.55 576.77,184.70 616.87,187.56 710.44,199.00 762.00,199.00 761.62,199.00" fill="none" stroke="#ceb798" stroke-width="3" stroke-linejoin="round"/>
+<circle cx="86.00" cy="56.00" r="2.6" fill="#eee9de"/>
+<circle cx="120.37" cy="56.00" r="2.6" fill="#eee9de"/>
+<circle cx="181.48" cy="70.30" r="2.6" fill="#eee9de"/>
+<circle cx="242.59" cy="77.45" r="2.6" fill="#eee9de"/>
+<circle cx="305.60" cy="91.75" r="2.6" fill="#eee9de"/>
+<circle cx="355.25" cy="127.50" r="2.6" fill="#eee9de"/>
+<circle cx="381.99" cy="138.94" r="2.6" fill="#eee9de"/>
+<circle cx="429.73" cy="163.25" r="2.6" fill="#eee9de"/>
+<circle cx="481.29" cy="170.40" r="2.6" fill="#eee9de"/>
+<circle cx="534.76" cy="177.55" r="2.6" fill="#eee9de"/>
+<circle cx="576.77" cy="184.70" r="2.6" fill="#eee9de"/>
+<circle cx="616.87" cy="187.56" r="2.6" fill="#eee9de"/>
+<circle cx="710.44" cy="199.00" r="2.6" fill="#eee9de"/>
+<circle cx="762.00" cy="199.00" r="2.6" fill="#eee9de"/>
+<circle cx="761.62" cy="199.00" r="2.6" fill="#eee9de"/>
+<text x="93.64" y="217" text-anchor="middle" fill="#c6cdcd" font-size="12">Вход</text>
+<text x="242.59" y="217" text-anchor="middle" fill="#c6cdcd" font-size="12">Остановка</text>
+<text x="429.73" y="217" text-anchor="middle" fill="#c6cdcd" font-size="12">Могила</text>
+<text x="616.87" y="217" text-anchor="middle" fill="#c6cdcd" font-size="12">Гаражи</text>
+<text x="762.00" y="217" text-anchor="middle" fill="#c6cdcd" font-size="12">Стекло</text>
+</g></svg>

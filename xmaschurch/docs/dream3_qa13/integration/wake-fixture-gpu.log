@@ -1,0 +1,41 @@
+Godot Engine v4.8.stable.official.6b1d9928d - https://godotengine.org
+Metal 4.0 - Forward+ - Using Device #0: Apple - Apple M4 (Apple9)
+
+[MCPRuntimeServer] port 16752 (pinned via GODOT_MCP_RUNTIME_PORT)
+[MCPRuntimeServer] listening on 127.0.0.1:16752
+[MCPRegistry] runtime port 16752 registered for /users/bogdan/desktop/проекты/xmaschurch/xmaschurch
+WAKE_CHECK OK actual Runtime MCP get_node_state
+WARNING: Cannot switch to scene: res://tools/snow_wake_intentionally_missing.tscn
+   at: push_warning (core/variant/variant_utility.cpp:1034)
+   GDScript backtrace (most recent call first):
+       [0] go (res://scripts/scene_handoff.gd:124)
+       [1] _alpha (res://scripts/scene_handoff.gd:185)
+WAKE_CHECK OK missing destination did not commit
+WAKE_CHECK OK missing destination restores source visibility, mouse and movement
+WAKE_CHECK OK failure cleans up sound bridge
+WAKE_CHECK OK opaque before blocking destination
+WAKE_CHECK OK opaque after blocking destination
+WAKE_CHECK OK actual destination draw still covered for res://tools/snow_wake_artificial_slow.tscn
+WAKE_CHECK OK opaque cover survives artificially slow destination entry
+WAKE_CHECK OK one successful commit after slow destination
+WAKE_CHECK OK actual destination draw still covered for res://main.tscn
+WAKE_CHECK OK bedroom has active camera on covered draw
+WAKE_CHECK OK covered camera starts at real pillow at 55°
+WAKE_CHECK OK Day4 arrival commits one saved outcome
+WAKE_CHECK OK Day4, daytime, right outcome, no ending screen
+WAKE_CHECK OK held W/E blocked through camera return
+WAKE_CHECK OK standing FOV and one player gate restored
+WAKE_CHECK OK prompts restored and held E prevented from leaking
+WAKE_CHECK OK held W begins a physical step AFTER the camera gate
+WAKE_CHECK OK Runtime MCP sees the arrival Player
+WAKE_CHECK OK actual destination draw still covered for res://main.tscn
+WAKE_CHECK OK bedroom has active camera on covered draw
+WAKE_CHECK OK covered camera starts at real pillow at 55°
+WAKE_CHECK OK Day4 arrival commits one saved outcome
+WAKE_CHECK OK Day4, daytime, right outcome, no ending screen
+WAKE_CHECK OK held W/E blocked through camera return
+WAKE_CHECK OK standing FOV and one player gate restored
+WAKE_CHECK OK prompts restored and held E prevented from leaking
+WAKE_CHECK OK held W begins a physical step AFTER the camera gate
+WAKE_CHECK OK Runtime MCP sees the arrival Player
+WAKE_FIXTURE_PASS errors=0 covered_draws=3 slow_ms=1101

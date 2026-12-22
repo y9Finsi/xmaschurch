@@ -1,0 +1,61 @@
+Godot Engine v4.8.stable.official.6b1d9928d - https://godotengine.org
+[MCPRuntimeServer] port 7254 (pinned via GODOT_MCP_RUNTIME_PORT)
+STORY_AUDIO PASS Runtime MCP WebSocket connected
+STORY_AUDIO PASS no silent background title stream
+STORY_AUDIO PASS body uses actual breath WAV loop and a sampled paired heart beat
+STORY_AUDIO PASS runtime.get_node_state: sampled body pulse (AudioStreamPlayer)
+STORY_AUDIO PASS BPM changes spacing but not pitch
+STORY_AUDIO PASS intro body audio stops with the scene
+STORY_AUDIO PASS runtime.get_node_state: authored title bed (AudioStreamPlayer)
+STORY_AUDIO PASS title stops explicitly at level zero
+STORY_AUDIO PASS recorded Master intro_body_title
+STORY_AUDIO PASS first doorway sequence uses a different authored cue
+STORY_AUDIO PASS passing the threshold can start the prerecorded cue
+STORY_AUDIO PASS threshold cue stops after its authored fade
+STORY_AUDIO PASS recorded Master threshold
+STORY_AUDIO PASS normal opening plays recorded guides through world pipes
+STORY_AUDIO PASS runtime.get_node_state: organ pipes in nave (AudioStreamPlayer3D)
+STORY_AUDIO PASS cancelling stops pipes and returns player input
+STORY_AUDIO PASS recorded Master organ_in_nave
+STORY_AUDIO PASS guide file register 1 note 1
+STORY_AUDIO PASS guide file register 1 note 2
+STORY_AUDIO PASS guide file register 1 note 3
+STORY_AUDIO PASS guide file register 1 note 4
+STORY_AUDIO PASS guide file register 2 note 1
+STORY_AUDIO PASS guide file register 2 note 2
+STORY_AUDIO PASS guide file register 2 note 3
+STORY_AUDIO PASS guide file register 2 note 4
+STORY_AUDIO PASS guide file register 3 note 1
+STORY_AUDIO PASS guide file register 3 note 2
+STORY_AUDIO PASS guide file register 3 note 3
+STORY_AUDIO PASS guide file register 3 note 4
+STORY_AUDIO PASS wrong key uses recorded detuned chord
+STORY_AUDIO PASS final chord uses recorded layered pipes
+STORY_AUDIO PASS three sets of four actual recorded guides
+STORY_AUDIO PASS recorded Master organ_three_registers
+STORY_AUDIO PASS first dream tree
+STORY_AUDIO PASS chopped tree and pinned music loop
+STORY_AUDIO PASS recorded Master dream_1
+STORY_AUDIO PASS second dream uses a private looping copy
+STORY_AUDIO PASS recorded Master dream_2
+STORY_AUDIO PASS third dream remains audible through demon reveal
+STORY_AUDIO PASS recorded Master dream_3
+STORY_AUDIO PASS third match triggers rock-solid spatial door hit on entrance
+STORY_AUDIO PASS runtime.get_node_state: impact localized at the actual church entrance (AudioStreamPlayer3D)
+STORY_AUDIO PASS fight to altar silence, no preemptive music
+STORY_AUDIO PASS demon first cue starts on approach only
+STORY_AUDIO PASS runtime.get_node_state: actor cue after the pause (AudioStreamPlayer)
+STORY_AUDIO PASS recorded Master night_three_entrance_altar
+STORY_AUDIO PASS angel room cue precedes music
+STORY_AUDIO PASS angel has distinct delayed score
+STORY_AUDIO PASS runtime.get_node_state: ending angel (AudioStreamPlayer)
+STORY_AUDIO PASS recorded Master end_angel
+STORY_AUDIO PASS demon room cue precedes music
+STORY_AUDIO PASS demon has distinct delayed score
+STORY_AUDIO PASS runtime.get_node_state: ending demon (AudioStreamPlayer)
+STORY_AUDIO PASS recorded Master end_demon
+STORY_AUDIO PASS bad room cue precedes music
+STORY_AUDIO PASS bad has distinct delayed score
+STORY_AUDIO PASS runtime.get_node_state: ending bad (AudioStreamPlayer)
+STORY_AUDIO PASS recorded Master end_bad
+STORY_AUDIO_RESULT checks=58 failures=0

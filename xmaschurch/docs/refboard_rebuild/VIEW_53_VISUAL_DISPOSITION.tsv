@@ -1,0 +1,54 @@
+scope	ID	result	visual evidence	files
+bedroom	849	seen	сундук стоит в углу	bedroom-849-0.jpg bedroom-849-1.jpg
+bedroom	850	seen	кольцо и окантовка сундука читаются спереди	bedroom-850-0.jpg bedroom-850-1.jpg
+bedroom	851	seen	сложенная ткань на крышке	bedroom-851-0.jpg bedroom-851-1.jpg
+bedroom	852	seen	настенная планка с отверстиями, не 2nd camera in wall	bedroom-852-0.jpg bedroom-852-1.jpg
+bedroom	855	seen	матрас / край с видимой простынёй	bedroom-855-0.jpg bedroom-855-1.jpg
+bedroom	856	assembly	тонкий кант не отделяется от простыни	bedroom-856-0.jpg bedroom-856-1.jpg
+bedroom	859	assembly	шов полотна видно как часть постели	bedroom-859-0.jpg bedroom-859-1.jpg
+bedroom	860	assembly	плед читается, конкретная вложенная плоскость не однозначна	bedroom-860-0.jpg bedroom-860-1.jpg
+kitchen	889	seen	цельный корпус холодильника перед стеной со следами эмали	kitchen-889-0.jpg kitchen-889-1.jpg
+kitchen	890	still-blind	оба прицельных угла поверх холодильника попали за стену, не игровой дефект	kitchen-890-0.jpg kitchen-890-1.jpg
+kitchen	919	assembly	плетение видно как одна дорожка	kitchen-919-0.jpg kitchen-919-1.jpg
+kitchen	920	assembly	повтор плетения внутри той же дорожки	kitchen-920-0.jpg kitchen-920-1.jpg
+kitchen	921	assembly	повтор плетения внутри той же дорожки	kitchen-921-0.jpg kitchen-921-1.jpg
+kitchen	922	assembly	повтор плетения внутри той же дорожки	kitchen-922-0.jpg kitchen-922-1.jpg
+kitchen	923	seen	контрастная узкая кромка вплотную к поверхности стола	kitchen-923-0.jpg
+kitchen	924	assembly	противоположная кромка не отделяется цветом	kitchen-924-0.jpg
+kitchen	1033	assembly	стул целиком, составная часть не выделена	kitchen-1033-0.jpg kitchen-1033-1.jpg
+kitchen	1034	assembly	стул целиком, составная часть не выделена	kitchen-1034-0.jpg kitchen-1034-1.jpg
+kitchen	1035	assembly	стул целиком, составная часть не выделена	kitchen-1035-0.jpg kitchen-1035-1.jpg
+kitchen	1036	assembly	стул целиком, составная часть не выделена	kitchen-1036-0.jpg kitchen-1036-1.jpg
+sauna-pre	2756	seen	зона плитки рядом с переходом на доски	sauna-pre-2756-0.jpg sauna-pre-2756-1.jpg
+sauna-pre	2757	seen	плитка напротив стенки душа	sauna-pre-2757-0.jpg sauna-pre-2757-1.jpg
+sauna-pre	2758	assembly	видны облицовка и трубка, отдельный submesh не идентифицирован	sauna-pre-2758-0.jpg sauna-pre-2758-1.jpg
+sauna-pre	2759	assembly	видны облицовка и трубка, отдельный submesh не идентифицирован	sauna-pre-2759-0.jpg sauna-pre-2759-1.jpg
+sauna-pre	2760	still-blind	оба near угла за стеной отделённой парилки	sauna-pre-2760-0.jpg sauna-pre-2760-1.jpg
+sauna-pre	2761	assembly	видны облицовка и трубка, отдельный submesh не идентифицирован	sauna-pre-2761-0.jpg sauna-pre-2761-1.jpg
+sauna-pre	2762	assembly	видны облицовка и трубка, отдельный submesh не идентифицирован	sauna-pre-2762-0.jpg sauna-pre-2762-1.jpg
+sauna-pre	2766	seen	решётка в плитке, контакт по угловому кадру	sauna-pre-2766-0.jpg sauna-pre-2766-1.jpg
+sauna-pre	2767	seen	решётка в дерево, контакт без висящего края	sauna-pre-2767-0.jpg sauna-pre-2767-1.jpg
+dream-apartment	372	seen	синяя вставка левой дверцы CRT	dream-apartment-372-0.jpg dream-apartment-372-1.jpg
+dream-apartment	373	seen	синяя вставка правой дверцы CRT	dream-apartment-373-0.jpg dream-apartment-373-1.jpg
+dream-apartment	382	seen	столешница и её световой островок читаются	dream-apartment-382-0.jpg dream-apartment-382-1.jpg
+dream-apartment	383	seen	полка снизу в очень слабом свете	dream-apartment-383-0.jpg dream-apartment-383-1.jpg
+dream-apartment	384	assembly	левая торцевая часть столика не читается отдельно	dream-apartment-384-0.jpg dream-apartment-384-1.jpg
+dream-apartment	385	seen	правая боковина на фоне порога	dream-apartment-385-0.jpg dream-apartment-385-1.jpg
+dream-apartment	386	still-blind	тыльная часть столика скрыта стеной	dream-apartment-386-0.jpg dream-apartment-386-1.jpg
+dream-apartment	387	assembly	пачка денег, отдельная лента не читается	dream-apartment-387-0.jpg
+dream-apartment	388	assembly	бумага, отдельный тонкий торец не читается	dream-apartment-388-0.jpg dream-apartment-388-1.jpg
+dream-apartment	389	assembly	бумага, отдельный тонкий торец не читается	dream-apartment-389-0.jpg dream-apartment-389-1.jpg
+dream-apartment	455	seen	розетка на полосатой стене	dream-apartment-455-0.jpg
+dream-apartment	473	seen	коврик точно утоплен у входного порога	dream-apartment-473-0.jpg dream-apartment-473-1.jpg
+dream-apartment	486	assembly	связан по точному положению, в кадре рядом угловая крышка/световая зона	dream-apartment-486-0.jpg dream-apartment-486-1.jpg
+dream-apartment	487	seen	лист в теплом пятне на столе, граница читается	dream-apartment-487-0.jpg dream-apartment-487-1.jpg
+dream-facade	6811	seen	закреплённая ручка в боковом кадре	dream-facade-6811-0.jpg dream-facade-6811-1.jpg
+dream-facade	6812	seen	вторая ручка в боковом кадре	dream-facade-6812-0.jpg dream-facade-6812-1.jpg
+dream-garage	152	still-blind	не отделены маленькие болты от тени петли	dream-garage-152-0.jpg dream-garage-152-1.jpg
+dream-garage	153	assembly	створка и ручка как одно пятно в ржавом поле	dream-garage-153-0.jpg dream-garage-153-1.jpg
+dream-garage	155	still-blind	не отделены маленькие болты от тени петли	dream-garage-155-0.jpg dream-garage-155-1.jpg
+dream-garage	156	assembly	створка и ручка через вложенный угол	dream-garage-156-0.jpg dream-garage-156-1.jpg
+dream-garage	159	still-blind	прицельная камера попала в верхнюю поверхность створки	dream-garage-159-0.jpg dream-garage-159-1.jpg
+dream-garage	160	still-blind	прицельная камера попала в верхнюю поверхность створки	dream-garage-160-0.jpg
+dream-garage	161	still-blind	тёмный корпус/перекрытие, конкретная подсветка не доказана	dream-garage-161-0.jpg
+dream-garage	162	still-blind	камера видит поверх створки, а не конкретный практический меш	dream-garage-162-0.jpg dream-garage-162-1.jpg

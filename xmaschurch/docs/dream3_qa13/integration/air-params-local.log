@@ -1,0 +1,27 @@
+Godot Engine v4.8.stable.official.6b1d9928d - https://godotengine.org
+
+ERROR: Condition "ret != noErr" is true. Returning: ""
+   at: get_system_ca_certificates (platform/macos/os_macos.mm:1015)
+GRADE08 Entry z=4.0 saturation=1.000 mid_trim=0.000
+GRADE08 FirstApartment z=-14.0 saturation=1.000 mid_trim=0.000
+GRADE08 Swing z=-46.0 saturation=0.900 mid_trim=0.000
+GRADE08 BusStop z=-78.0 saturation=0.850 mid_trim=0.002
+GRADE08 NewYear z=-111.0 saturation=0.750 mid_trim=0.020
+GRADE08 PhoneRing z=-137.0 saturation=0.500 mid_trim=0.110
+GRADE08 Phone z=-151.0 saturation=0.420 mid_trim=0.145
+GRADE08 Cemetery z=-176.0 saturation=0.250 mid_trim=0.213
+GRADE08 FirstDrink z=-203.0 saturation=0.200 mid_trim=0.230
+GRADE08 Dinner z=-231.0 saturation=0.150 mid_trim=0.243
+GRADE08 EmptyHall z=-253.0 saturation=0.100 mid_trim=0.253
+GRADE08 Garages z=-274.0 saturation=0.080 mid_trim=0.255
+GRADE08 GarageEnd z=-323.0 saturation=0.000 mid_trim=0.260
+GRADE08 Glass z=-350.0 saturation=0.000 mid_trim=0.260
+GRADE08 failures=0
+[MCPRuntimeServer] port 7208 (pinned via GODOT_MCP_RUNTIME_PORT)
+WARNING: [MCPRuntimeServer] pinned port 7208 in use - retrying the same port briefly in case a prior instance is still releasing it
+   at: push_warning (core/variant/variant_utility.cpp:1034)
+   GDScript backtrace (most recent call first):
+       [0] _pin_listen (res://addons/godot_mcp_toolkit/transport/ws_transport.gd:346)
+       [1] ensure_listening (res://addons/godot_mcp_toolkit/transport/ws_transport.gd:275)
+       [2] _start_server (res://addons/godot_mcp_toolkit/runtime/mcp_runtime_server.gd:185)
+       [3] _ready (res://addons/godot_mcp_toolkit/runtime/mcp_runtime_server.gd:130)

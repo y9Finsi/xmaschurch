@@ -1,0 +1,165 @@
+N	Лист	Источник сцены или файла	Группа рисунка	Источник экземпляра в QA	Число частей
+1	1	res://assets/LoafbrrAssets/GothicLikeStructures/Scenes/ModularParts/ChurchParts/ceiling_vaulted_c.scn	res://assets/LoafbrrAssets/GothicLikeStructures/Scenes/ModularParts/ChurchParts/ceiling_vaulted_c.scn	/root/ModelSurvey/Мир/Храм/Здание/Structure/NaveAndApse/Vault_3	1
+2	1	res://assets/LoafbrrAssets/GothicLikeStructures/Scenes/ModularParts/ChurchParts/roof_church_a.scn	res://assets/LoafbrrAssets/GothicLikeStructures/Scenes/ModularParts/ChurchParts/roof_church_a.scn	/root/ModelSurvey/Мир/Храм/Здание/Structure/NaveAndApse/Roof_Front	1
+3	1	res://assets/LoafbrrAssets/GothicLikeStructures/Scenes/ModularParts/ChurchParts/roof_tower.scn	res://assets/LoafbrrAssets/GothicLikeStructures/Scenes/ModularParts/ChurchParts/roof_tower.scn	/root/ModelSurvey/Мир/Храм/Здание/Structure/EntranceTower/TowerSpire	1
+4	1	res://assets/LoafbrrAssets/GothicLikeStructures/Scenes/ModularParts/Doors/door_a_frame.scn	res://assets/LoafbrrAssets/GothicLikeStructures/Scenes/ModularParts/Doors/door_a_frame.scn	/root/ModelSurvey/Мир/Храм/Здание/Structure/Doors/EastExitDoor	4
+5	1	res://assets/LoafbrrAssets/GothicLikeStructures/Scenes/ModularParts/Doors/door_b_frame.scn	res://assets/LoafbrrAssets/GothicLikeStructures/Scenes/ModularParts/Doors/door_b_frame.scn	/root/ModelSurvey/Мир/Храм/Здание/Structure/Doors/WingDoor	9
+6	1	res://assets/LoafbrrAssets/GothicLikeStructures/Scenes/ModularParts/Doors/door_i_frame.scn	res://assets/LoafbrrAssets/GothicLikeStructures/Scenes/ModularParts/Doors/door_i_frame.scn	/root/ModelSurvey/Мир/Храм/Здание/Structure/Doors/MainDoor	14
+7	1	res://assets/LoafbrrAssets/GothicLikeStructures/Scenes/ModularParts/Doors/wall_door_a.scn	res://assets/LoafbrrAssets/GothicLikeStructures/Scenes/ModularParts/Doors/wall_door_a.scn	/root/ModelSurvey/Мир/Храм/Здание/Structure/EntranceTower/Narthex_Arch_W	1
+8	1	res://assets/LoafbrrAssets/GothicLikeStructures/Scenes/ModularParts/Doors/wall_door_b.scn	res://assets/LoafbrrAssets/GothicLikeStructures/Scenes/ModularParts/Doors/wall_door_b.scn	/root/ModelSurvey/Мир/Храм/Здание/Structure/NaveAndApse/Nave_E1_DoorWing	1
+9	1	res://assets/LoafbrrAssets/GothicLikeStructures/Scenes/ModularParts/Doors/wall_door_i.scn	res://assets/LoafbrrAssets/GothicLikeStructures/Scenes/ModularParts/Doors/wall_door_i.scn	/root/ModelSurvey/Мир/Храм/Здание/Structure/NaveAndApse/Nave_W1_ArchOrgan	1
+10	1	res://assets/LoafbrrAssets/GothicLikeStructures/Scenes/ModularParts/Floors/floor_6x_6_a.scn	res://assets/LoafbrrAssets/GothicLikeStructures/Scenes/ModularParts/Floors/floor_6x_6_a.scn	/root/ModelSurvey/Мир/Храм/Здание/Structure/Floors/Floor_Main_-3_9	1
+11	1	res://assets/LoafbrrAssets/GothicLikeStructures/Scenes/ModularParts/Posts/post_b_6m.scn	res://assets/LoafbrrAssets/GothicLikeStructures/Scenes/ModularParts/Posts/post_b_6m.scn	/root/ModelSurvey/Мир/Храм/Здание/Structure/NaveAndApse/Post1_-6_-12	1
+12	1	res://assets/LoafbrrAssets/GothicLikeStructures/Scenes/ModularParts/Roof/roof_2m_h_a.scn	res://assets/LoafbrrAssets/GothicLikeStructures/Scenes/ModularParts/Roof/roof_2m_h_a.scn	/root/ModelSurvey/Мир/Храм/Здание/Structure/EastWing/Roof_EastWing_1	1
+13	1	res://assets/LoafbrrAssets/GothicLikeStructures/Scenes/ModularParts/Roof/roof_3m_h_a.scn	res://assets/LoafbrrAssets/GothicLikeStructures/Scenes/ModularParts/Roof/roof_3m_h_a.scn	/root/ModelSurvey/Мир/Храм/Здание/Structure/EntranceTower/Narthex_Roof_W	1
+14	1	res://assets/LoafbrrAssets/GothicLikeStructures/Scenes/ModularParts/Wall/wall_b_6m.scn	res://assets/LoafbrrAssets/GothicLikeStructures/Scenes/ModularParts/Wall/wall_b_6m.scn	/root/ModelSurvey/Мир/Храм/Здание/Structure/NaveAndApse/Apse_2_W	1
+15	1	res://assets/LoafbrrAssets/GothicLikeStructures/Scenes/ModularParts/Window/wall_window_m.scn	res://assets/LoafbrrAssets/GothicLikeStructures/Scenes/ModularParts/Window/wall_window_m.scn	/root/ModelSurvey/Мир/Храм/Здание/Structure/NaveAndApse/Apse_1_Center	1
+16	1	res://assets/LoafbrrAssets/GothicLikeStructures/Scenes/ModularParts/Window/wall_window_n.scn	res://assets/LoafbrrAssets/GothicLikeStructures/Scenes/ModularParts/Window/wall_window_n.scn	/root/ModelSurvey/Мир/Храм/Здание/Structure/NaveAndApse/Apse_1_W	1
+17	1	res://assets/LoafbrrAssets/GothicLikeStructures/Scenes/ModularParts/Window/wall_window_o.scn	res://assets/LoafbrrAssets/GothicLikeStructures/Scenes/ModularParts/Window/wall_window_o.scn	/root/ModelSurvey/Мир/Храм/Здание/Structure/NaveAndApse/Nave_W1_m45	1
+18	1	res://assets/LoafbrrAssets/GothicLikeStructures/Scenes/ModularParts/Window/wall_window_p.scn	res://assets/LoafbrrAssets/GothicLikeStructures/Scenes/ModularParts/Window/wall_window_p.scn	/root/ModelSurvey/Мир/Храм/Здание/Structure/NaveAndApse/Nave_W2_3	1
+19	1	res://assets/LoafbrrAssets/GothicLikeStructures/Scenes/ModularParts/Window/wall_window_rose.scn	res://assets/LoafbrrAssets/GothicLikeStructures/Scenes/ModularParts/Window/wall_window_rose.scn	/root/ModelSurvey/Мир/Храм/Здание/Structure/NaveAndApse/Apse_2_Rose	1
+20	1	res://assets/dream1_apartment/hall_caged_lamp.glb	res://assets/dream1_apartment/hall_caged_lamp.glb	/root/ModelSurvey/Dream1/Apartment/CageLamp/POD_CageLamp	1
+21	1	res://assets/dream1_apartment/hall_door_padded.glb	res://assets/dream1_apartment/hall_door_padded.glb	/root/ModelSurvey/Dream1/Apartment/ExitDoor/DoorModel/POD_ApartmentDoor	2
+22	1	res://assets/dream1_apartment/stairwell.scn	res://assets/dream1_apartment/stairwell.scn	/root/ModelSurvey/Dream1/Yard/Residential/Entrance/Stairwell/StairFlight	17
+23	1	res://assets/dream1_apartment/toy_blue_arch.glb	res://assets/dream1_apartment/toy_blue_arch.glb	/root/ModelSurvey/Dream1/Apartment/WoodenBlocks/Toy2/Arch_G	1
+24	1	res://assets/dream1_apartment/toy_red_cube.glb	res://assets/dream1_apartment/toy_red_cube.glb	/root/ModelSurvey/Dream1/Apartment/WoodenBlocks/Toy0/Cube_R	1
+25	1	res://assets/dream1_apartment/toy_yellow_roof.glb	res://assets/dream1_apartment/toy_yellow_roof.glb	/root/ModelSurvey/Dream1/Apartment/WoodenBlocks/Toy1/Triangle_Y	1
+26	1	res://assets/final_church_assets/bronze_handbell.glb	res://assets/final_church_assets/bronze_handbell.glb	/root/ModelSurvey/Мир/Храм/Мебель/Аналой/Колокольчик/Mesh/Bronze handbell/hand-bell/hand-bell_0	3
+27	1	res://assets/final_church_assets/cathedral_stone_altar_source.glb	res://assets/final_church_assets/cathedral_stone_altar_source.glb	/root/ModelSurvey/Мир/Художественный проход/Sanctuary/Limestone altar/cathedral-altar/cathedral-altar_0	4
+28	1	res://assets/final_church_assets/forged_wall_lantern.glb	res://assets/final_church_assets/forged_wall_lantern.glb	/root/ModelSurvey/Мир/Храм/Здание/Structure/Stonework/Side entry lantern/lantern-watch-wall-lantern/lantern-watch-wall-lantern_0	3
+29	1	res://assets/final_church_assets/iron_chandelier.glb	res://assets/final_church_assets/iron_chandelier.glb	/root/ModelSurvey/Мир/Храм/Здание/Structure/Stonework/Entrance crown/iron-chandelier/iron-chandelier_0	3
+30	1	res://assets/final_church_assets/monastery_candle_stand.glb	res://assets/final_church_assets/monastery_candle_stand.glb	/root/ModelSurvey/Мир/Храм/Мебель/Свеча у входа слева/candle-stand/candle-stand_0	2
+31	1	res://assets/final_church_assets/monastery_votive_table.glb	res://assets/final_church_assets/monastery_votive_table.glb	/root/ModelSurvey/Мир/Храм/Мебель/Стол со свечами/Модель/altar-table/altar-table_0	3
+32	1	res://assets/final_church_assets/refectory_bench.glb	res://assets/final_church_assets/refectory_bench.glb	/root/ModelSurvey/Мир/Храм/Мебель/Скамья у окна/Модель/refectory-bench/refectory-bench_0	1
+33	1	res://assets/final_church_assets/snow_bracket_lantern.glb	res://assets/final_church_assets/snow_bracket_lantern.glb	/root/ModelSurvey/Мир/Храм/Здание/Structure/Stonework/West portal lantern/bracket-wall-lantern/bracket-wall-lantern-iron	3
+34	1	res://assets/final_church_assets/stone_garden_angel.glb	res://assets/final_church_assets/stone_garden_angel.glb	/root/ModelSurvey/Мир/Художественный проход/Sanctuary/Sanctuary angel with cross/Stone garden angel/Mesh	1
+35	1	res://assets/final_church_assets/wall_artwork_panel.glb	res://assets/final_church_assets/wall_artwork_panel.glb	/root/ModelSurvey/Мир/Художественный проход/Grounded nave details/Angel with palm/Oak frame/wall-artwork-panel/wall-artwork-panel_0	4
+36	1	res://assets/final_church_assets/wooden_wall_cross.glb	res://assets/final_church_assets/wooden_wall_cross.glb	/root/ModelSurvey/Мир/Храм/Здание/Structure/NaveAndApse/Cross_RoofFront_Day3/Wooden cross/Mesh	1
+37	1	res://assets/models/dream_1_finale/wooden_chair.glb	res://assets/models/dream_1_finale/wooden_chair.glb	/root/ModelSurvey/Мир/Храм/Мебель/Табурет/WoodenChair/Chair/Cube_031	4
+38	1	res://assets/models/kitchen_props/beer_bottle.glb	res://assets/models/kitchen_props/beer_bottle.glb	/root/ModelSurvey/Мир/Двор/Уборка/BeerBottleDay2/Model/beer bottle	1
+39	1	res://assets/models/kitchen_props/can_cola_cola.glb	res://assets/models/kitchen_props/can_cola_cola.glb	/root/ModelSurvey/Мир/Жилое крыло/Кухня/Стол с тостером/DrinkCan/Can/Model/can cola cola	1
+40	1	res://assets/models/kitchen_props/clean_plate.glb	res://assets/models/kitchen_props/clean_plate.glb	/root/ModelSurvey/Dream1/Apartment/ServiceRooms/Kitchen/Plate/clean plate	1
+41	1	res://assets/models/kitchen_props/empty_glass.glb	res://assets/models/kitchen_props/empty_glass.glb	/root/ModelSurvey/Мир/Дни/День 1/MorningArt/Breakfast/TeaGlass/empty_glass/empty glass	1
+42	1	res://assets/models/kitchen_props/fridge_close.glb	res://assets/models/kitchen_props/fridge_close.glb	/root/ModelSurvey/Dream1/Apartment/ServiceRooms/Kitchen/Fridge/fridge close	1
+43	2	res://assets/models/kitchen_props/fridge_door.glb	res://assets/models/kitchen_props/fridge_door.glb	/root/ModelSurvey/Dream1/Apartment/ServiceRooms/Kitchen/FridgeDoor/fridge door	1
+44	2	res://assets/models/kitchen_props/microwave.glb	res://assets/models/kitchen_props/microwave.glb	/root/ModelSurvey/Dream1/Apartment/ServiceRooms/Kitchen/Microwave/microwave	1
+45	2	res://assets/models/kitchen_props/spoon.glb	res://assets/models/kitchen_props/spoon.glb	/root/ModelSurvey/Мир/Дни/День 1/MorningArt/Breakfast/spoon2/spoon	1
+46	2	res://assets/models/kitchen_props/toast.glb	res://assets/models/kitchen_props/toast.glb	/root/ModelSurvey/Мир/Жилое крыло/Кухня/Стол с тостером/BreadPoint/ToastItem/Model/toast	1
+47	2	res://assets/models/kitchen_props/toasted_toast.glb	res://assets/models/kitchen_props/toasted_toast.glb	/root/ModelSurvey/Мир/Дни/День 1/MorningArt/Breakfast/BreadSaucer/@Node3D@969/toasted_toast/toasted toast	1
+48	2	res://assets/models/kitchen_props/toaster.glb	res://assets/models/kitchen_props/toaster.glb	/root/ModelSurvey/Мир/Жилое крыло/Кухня/Стол с тостером/Toaster/Appliance/Model/toaster	1
+49	2	res://assets/models/nickben12_firewood/Firewood_Pile_01.glb	res://assets/models/nickben12_firewood/Firewood_Pile_01.glb	/root/ModelSurvey/Мир/Двор/Баня/Interior/StoveFuel/Firewood_Pile_01	1
+50	2	res://assets/models/psx_chapel/props/candelabra.tscn	res://assets/models/psx_chapel/props/candelabra.tscn	/root/ModelSurvey/Мир/Храм/Мебель/Канделябр слева/candelabra	1
+51	2	res://assets/models/psx_chapel/props/candle_pillar.tscn	res://assets/models/psx_chapel/props/candle_pillar.tscn	/root/ModelSurvey/Мир/Дни/День 3/Ночь/Финал/Candles/Candle1/Model/candle_pillar	1
+52	2	res://assets/models/psx_chapel/props/pew.tscn	res://assets/models/psx_chapel/props/pew.tscn	/root/ModelSurvey/Мир/Храм/Мебель/Скамьи/Левая 1/Скамья/pew	1
+53	2	res://assets/models/psx_furniture_clean/PSX_Furniture_1_Clean_GLB/GLB_Clean/armchair_wingback.glb	res://assets/models/psx_furniture_clean/PSX_Furniture_1_Clean_GLB/GLB_Clean/armchair_wingback.glb	/root/ModelSurvey/Dream1/FinaleVoid/ArmchairReveal/RedUpholsteredArmchair/armchair_wingback2/armchair_wingback	1
+54	2	res://assets/models/psx_furniture_clean/PSX_Furniture_1_Clean_GLB/GLB_Photo/chest_of_drawers.glb	res://assets/models/psx_furniture_clean/PSX_Furniture_1_Clean_GLB/GLB_Photo/chest_of_drawers.glb	/root/ModelSurvey/Dream1/Apartment/WestDresser/chest_of_drawers	1
+55	2	res://assets/models/psx_furniture_clean/PSX_Furniture_1_Clean_GLB/GLB_Photo/coat_stand.glb	res://assets/models/psx_furniture_clean/PSX_Furniture_1_Clean_GLB/GLB_Photo/coat_stand.glb	/root/ModelSurvey/Dream1/Apartment/CoatStand/coat_stand	1
+56	2	res://assets/models/psx_furniture_clean/PSX_Furniture_1_Clean_GLB/GLB_Photo/rug_rect.glb	res://assets/models/psx_furniture_clean/PSX_Furniture_1_Clean_GLB/GLB_Photo/rug_rect.glb	/root/ModelSurvey/Dream1/Apartment/Rug/rug_rect	1
+57	2	res://assets/models/psx_furniture_clean/PSX_Furniture_1_Clean_GLB/GLB_Photo/sofa_floral_2seat.glb	res://assets/models/psx_furniture_clean/PSX_Furniture_1_Clean_GLB/GLB_Photo/sofa_floral_2seat.glb	/root/ModelSurvey/Dream1/Apartment/Sofa/sofa_floral_2seat	1
+58	2	res://assets/models/psx_furniture_clean/PSX_Furniture_1_Clean_GLB/GLB_Photo/tv_cabinet_crt.glb	res://assets/models/psx_furniture_clean/PSX_Furniture_1_Clean_GLB/GLB_Photo/tv_cabinet_crt.glb	/root/ModelSurvey/Dream1/Apartment/TV/CabinetModel/tv_cabinet_crt	3
+59	2	res://assets/models/psx_props/SM_Motel_TowelStack.glb	res://assets/models/psx_props/SM_Motel_TowelStack.glb	/root/ModelSurvey/Мир/Двор/Баня/Interior/FoldedTowels/SM_Motel_TowelStack	1
+60	2	res://assets/models/psx_props/axe_and_stump.glb	res://assets/models/psx_props/axe_and_stump.glb	/root/ModelSurvey/Мир/Двор/Сруб/Топор и пень/axe_and_stump	1
+61	2	res://assets/models/psx_props/coat_stand.glb	res://assets/models/psx_props/coat_stand.glb	/root/ModelSurvey/Мир/Храм/Мебель/Вешалка/coat_stand	1
+62	2	res://assets/models/psx_props/grandfather_clock.glb	res://assets/models/psx_props/grandfather_clock.glb	/root/ModelSurvey/Мир/Храм/Мебель/Напольные часы/grandfather_clock	2
+63	2	res://assets/models/psx_props/lantern_hand.glb	res://assets/models/psx_props/lantern_hand.glb	/root/ModelSurvey/Мир/Двор/Баня/Interior/EntryLantern/lantern_hand	1
+64	2	res://assets/models/psx_props/linen_cupboard.glb	res://assets/models/psx_props/linen_cupboard.glb	/root/ModelSurvey/Мир/Жилое крыло/Кабинет/Ризница/Model/linen_cupboard	3
+65	2	res://assets/models/three_cabins/Three Cabins/Three Izba Cabins.fbx	res://assets/models/three_cabins/Three Cabins/Three Izba Cabins.fbx	/root/ModelSurvey/Мир/Двор/Сруб/Изба/Cabin One	3
+66	2	res://assets/models/winter_cemetery/Tree_Dead_01.glb	res://assets/models/winter_cemetery/Tree_Dead_01.glb	/root/ModelSurvey/Dream1/Apartment/WindowView/CourtyardTree/Tree_Dead_01	1
+67	2	res://assets/retroworld/3D_Retro_World 0.01/GLTF/Roads/Tower_01.glb	res://assets/retroworld/3D_Retro_World 0.01/GLTF/Roads/Tower_01.glb	/root/ModelSurvey/Мир/Окружение/Лес и камни/Tower1/Tower_01_001	1
+68	2	res://assets/retroworld/3D_Retro_World 0.01/GLTF/Rocks/Rock_01.glb	res://assets/retroworld/3D_Retro_World 0.01/GLTF/Rocks/Rock_01.glb	/root/ModelSurvey/Мир/Окружение/Лес и камни/Rock1/Rock_01_001	1
+69	2	res://assets/retroworld/3D_Retro_World 0.01/GLTF/Rocks/Rock_03.glb	res://assets/retroworld/3D_Retro_World 0.01/GLTF/Rocks/Rock_03.glb	/root/ModelSurvey/Мир/Окружение/Лес и камни/Rock3/Rock_03_001	1
+70	2	res://assets/retroworld/Utility Infrastructure/Electric Utilities/Poles/pole_concrete_a_lod_0.glb	res://assets/retroworld/Utility Infrastructure/Electric Utilities/Poles/pole_concrete_a_lod_0.glb	/root/ModelSurvey/Dream1/Yard/Lamp/ConcretePole/pole_concrete_a_lod_0	1
+71	2	res://assets/retroworld/Utility Infrastructure/Electric Utilities/Poles/prop_lamp.glb	res://assets/retroworld/Utility Infrastructure/Electric Utilities/Poles/prop_lamp.glb	/root/ModelSurvey/Dream1/Yard/Lamp/Head/prop_lamp	1
+72	2	res://assets/world_rework_art/dream_1/dimon_wolf_psx_hatchet_2.glb	res://assets/world_rework_art/dream_1/dimon_wolf_psx_hatchet_2.glb	/root/ModelSurvey/Мир/Дни/День 1/YardArt/Axe/dimon_wolf_psx_hatchet_2/hatchet	1
+73	2	res://assets/world_rework_art/dream_1/olego_open_garage_bay.glb	res://assets/world_rework_art/dream_1/olego_open_garage_bay.glb	/root/ModelSurvey/Dream1/Yard/Residential/Garages/OpenTransitionBay/AbandonedSovietGarage/Shell	8
+74	2	res://assets/world_rework_art/dream_1/piaterochka_shop_new.glb	res://assets/world_rework_art/dream_1/piaterochka_shop_new.glb	/root/ModelSurvey/Dream1/Yard/Shop/PiaterochkaFacade/Sketchfab_model/Collada visual scene group/Piaterochka/Piaterochka1-material	10
+75	2	res://assets/world_rework_art/dream_1/randombug_closed_garage_row.glb	res://assets/world_rework_art/dream_1/randombug_closed_garage_row.glb	/root/ModelSurvey/Dream1/Yard/Residential/Garages/RustyClosedRow/Randombug/RustyClosedPair_0	2
+76	2	res://assets/world_rework_art/dream_1/stay_retro_vodka.glb	res://assets/world_rework_art/dream_1/stay_retro_vodka.glb	/root/ModelSurvey/Dream1/Yard/Bottle/LyingBottle/VodkaBottle/Object004	1
+77	2	res://assets/world_rework_art/final_rooms/bench.glb	res://assets/world_rework_art/final_rooms/bench.glb	/root/ModelSurvey/Мир/Двор/Поклонный крест и скамьи/@StaticBody3D@680/bench/painted_wooden_bench	1
+78	2	res://assets/world_rework_art/final_rooms/books.glb	res://assets/world_rework_art/final_rooms/books.glb	/root/ModelSurvey/Мир/Жилое крыло/Кабинет/Письменный стол/Ведомости/psx_prop_newspapers_01/Fold	4
+79	2	res://assets/world_rework_art/final_rooms/bottles.glb	res://assets/world_rework_art/final_rooms/bottles.glb	/root/ModelSurvey/Мир/Жилое крыло/Коридор/Полка/Стекло на полке/psx_prop_bottles_01/Bottle_0	3
+80	2	res://assets/world_rework_art/final_rooms/bucket.glb	res://assets/world_rework_art/final_rooms/bucket.glb	/root/ModelSurvey/Мир/Жилое крыло/Умывальник/Ведро/wooden_bucket_01	2
+81	2	res://assets/world_rework_art/final_rooms/cabin_door.glb	res://assets/world_rework_art/final_rooms/cabin_door.glb	/root/ModelSurvey/Мир/Двор/Сруб/Крыльцо/Вход в баню/Door/SM_Cabin_Door_Realistic_Low	2
+82	2	res://assets/world_rework_art/final_rooms/clock.glb	res://assets/world_rework_art/final_rooms/clock.glb	/root/ModelSurvey/Мир/Жилое крыло/Кухня/Часы/psx_prop_wall_clock_01/ClockFace	2
+83	2	res://assets/world_rework_art/final_rooms/desk_lamp.glb	res://assets/world_rework_art/final_rooms/desk_lamp.glb	/root/ModelSurvey/Мир/Жилое крыло/Кабинет/Письменный стол/Настольная лампа/Lamp	1
+84	2	res://assets/world_rework_art/final_rooms/dining_table.glb	res://assets/world_rework_art/final_rooms/dining_table.glb	/root/ModelSurvey/Dream1/Apartment/ServiceRooms/Kitchen/BreakfastTable/psx_prop_kitchen_table_01/Apron_-0_33	9
+85	3	res://assets/world_rework_art/final_rooms/door.glb	res://assets/world_rework_art/final_rooms/door.glb	/root/ModelSurvey/Мир/Двор/Баня/Interior/InteriorDoor/psx_house_door_01/DoorLeaf	8
+86	3	res://assets/world_rework_art/final_rooms/drain.glb	res://assets/world_rework_art/final_rooms/drain.glb	/root/ModelSurvey/Мир/Двор/Баня/Interior/WashDrain/grate_grime	1
+87	3	res://assets/world_rework_art/final_rooms/jug.glb	res://assets/world_rework_art/final_rooms/jug.glb	/root/ModelSurvey/Мир/Жилое крыло/Кухня/Стол с тостером/Кувшин/Модель кувшина/SM_Kendi_001	1
+88	3	res://assets/world_rework_art/final_rooms/ladle.glb	res://assets/world_rework_art/final_rooms/ladle.glb	/root/ModelSurvey/Мир/Двор/Баня/Interior/BirchLadle/wooden_spoon	1
+89	3	res://assets/world_rework_art/final_rooms/laundry_sink.glb	res://assets/world_rework_art/final_rooms/laundry_sink.glb	/root/ModelSurvey/Мир/Жилое крыло/Умывальник/Раковина/Модель мойки/sink_grime	1
+90	3	res://assets/world_rework_art/final_rooms/mitten.glb	res://assets/world_rework_art/final_rooms/mitten.glb	/root/ModelSurvey/Мир/События двора/Mitten/Knit/Mesh	1
+91	3	res://assets/world_rework_art/final_rooms/mug.glb	res://assets/world_rework_art/final_rooms/mug.glb	/root/ModelSurvey/Мир/Жилое крыло/Кухня/Обеденный стол/Одна кружка/psx_prop_mug_01/Cup	2
+92	3	res://assets/world_rework_art/final_rooms/pallet.glb	res://assets/world_rework_art/final_rooms/pallet.glb	/root/ModelSurvey/Мир/Двор/Баня/Interior/DryFloorGrate/Pallet_C	1
+93	3	res://assets/world_rework_art/final_rooms/pendant.glb	res://assets/world_rework_art/final_rooms/pendant.glb	/root/ModelSurvey/Мир/Жилое крыло/Кухня/Лампа/Модель светильника/psx_prop_ceiling_lamp_01/CeilingRose	4
+94	3	res://assets/world_rework_art/final_rooms/pot.glb	res://assets/world_rework_art/final_rooms/pot.glb	/root/ModelSurvey/Мир/Дни/День 1/MorningArt/Pot/psx_prop_cooking_pot_01/Handle_-1	3
+95	3	res://assets/world_rework_art/final_rooms/shelf.glb	res://assets/world_rework_art/final_rooms/shelf.glb	/root/ModelSurvey/Мир/Жилое крыло/Коридор/Полка/Model/psx_prop_wall_shelf_01/Bracket_-0_37	5
+96	3	res://assets/world_rework_art/final_rooms/shower.glb	res://assets/world_rework_art/final_rooms/shower.glb	/root/ModelSurvey/Мир/Двор/Баня/Interior/ShowerRiser/shower-wall/shower-wall_0	5
+97	3	res://assets/world_rework_art/final_rooms/soap.glb	res://assets/world_rework_art/final_rooms/soap.glb	/root/ModelSurvey/Мир/Двор/Баня/Interior/Soap/soap	1
+98	3	res://assets/world_rework_art/final_rooms/stove.glb	res://assets/world_rework_art/final_rooms/stove.glb	/root/ModelSurvey/Мир/Жилое крыло/Кухня/Обстановка/Stove/potbelly-stove/door-stove/door-stove_brass	3
+99	3	res://assets/world_rework_art/final_rooms/tube_light.glb	res://assets/world_rework_art/final_rooms/tube_light.glb	/root/ModelSurvey/Мир/Двор/Баня/Interior/WetLamp/flu_light	1
+100	3	res://assets/world_rework_art/final_rooms/vent.glb	res://assets/world_rework_art/final_rooms/vent.glb	/root/ModelSurvey/Мир/Двор/Баня/Interior/Vent/AC_Vent_B	1
+101	3	res://assets/world_rework_art/final_rooms/wardrobe.glb	res://assets/world_rework_art/final_rooms/wardrobe.glb	/root/ModelSurvey/Мир/Жилое крыло/Спальня/Шкаф/WardrobeModel/wardrobe-2-door/door-left/door-left_black	10
+102	3	res://assets/world_rework_art/final_rooms/wash_mirror.glb	res://assets/world_rework_art/final_rooms/wash_mirror.glb	/root/ModelSurvey/Мир/Жилое крыло/Умывальник/Зеркало/Модель зеркала/mirror_grime	1
+103	3	res://assets/world_rework_art/final_rooms/wash_surface.glb	res://assets/world_rework_art/final_rooms/wash_surface.glb	/root/ModelSurvey/Мир/Двор/Баня/Interior/WetTile0/floor_grime	1
+104	3	res://assets/world_rework_art/final_rooms/wash_wall.glb	res://assets/world_rework_art/final_rooms/wash_wall.glb	/root/ModelSurvey/Мир/Двор/Баня/Interior/WashWallRear/wall_grime	1
+105	3	res://assets/world_rework_art/final_rooms/workbench.glb	res://assets/world_rework_art/final_rooms/workbench.glb	/root/ModelSurvey/Мир/Двор/Ремонтный навес/Верстак/garage_workbench	1
+106	3	res://assets/world_rework_art/final_rooms/yard_branch.glb	res://assets/world_rework_art/final_rooms/yard_branch.glb	/root/ModelSurvey/Мир/Двор/Уборка/Branch1/BranchModel/SM_Dead_Log_Realistic_Low	1
+107	3	res://assets/world_rework_art/final_rooms/yard_drift.glb	res://assets/world_rework_art/final_rooms/yard_drift.glb	/root/ModelSurvey/Мир/Двор/Уборка/SnowPile1/Mesh/SM_SnowDrift_Realistic_Low	1
+108	3	res://assets/world_rework_art/house_rooms/iron_bed.glb	res://assets/world_rework_art/house_rooms/iron_bed.glb	/root/ModelSurvey/Мир/Жилое крыло/Спальня/Кровать/BedModel/IronFrame	7
+109	3	res://assets/world_rework_art/house_rooms/kitchen_workwall.glb	res://assets/world_rework_art/house_rooms/kitchen_workwall.glb	/root/ModelSurvey/Мир/Жилое крыло/Кухня/Рабочая зона/WorkShelf	24
+110	3	res://assets/world_rework_art/house_rooms/rectory_bedroom.glb	res://assets/world_rework_art/house_rooms/rectory_bedroom.glb	/root/ModelSurvey/Мир/Жилое крыло/Спальня/Обстановка/NorthWallFinish	22
+111	3	res://main.tscn	res://main.tscn / ArrayMesh@0	/root/ModelSurvey/Мир/Художественный проход/Winter yard and forest/Distant spruce stand 02/Crown LOD 0	17
+112	3	res://scenes/cemetery/cemetery.tscn	res://scenes/cemetery/cemetery.tscn / BoxMesh@37	/root/ModelSurvey/Мир/Старое кладбище/@MultiMeshInstance3D@631	1
+113	3	res://scenes/characters/angelessa/angelessa_3d.tscn	res://scenes/characters/angelessa/angelessa_3d.tscn / Quad	/root/ModelSurvey/Dream1/FinaleVoid/ArmchairReveal/Angelessa/Quad	1
+114	3	res://scenes/characters/cook/cook_3d.tscn	res://scenes/characters/cook/cook_3d.tscn / Quad	/root/ModelSurvey/Мир/Дни/День 1/WaterArt/Cook/Portrait/Quad	1
+115	3	res://scenes/characters/demon_girl_3d.tscn	res://scenes/characters/demon_girl_3d.tscn / Quad	/root/ModelSurvey/Dream3/DemonActor/Quad	1
+116	3	res://scenes/church/catholic_church.tscn	res://scenes/church/catholic_church.tscn / Structure/Glazing	/root/ModelSurvey/Мир/Храм/Здание/Structure/Glazing/Pane0	4
+117	3	res://scenes/church/organ_station.tscn	res://scenes/church/organ_station.tscn / ArrayMesh@1	/root/ModelSurvey/Мир/Храм/Мебель/Орган/Корпус/Трубы/Модель/@MultiMeshInstance3D@200	2
+118	3	res://scenes/church/roof_route.tscn	res://scenes/church/roof_route.tscn / RoofTimberArt/LadderBearing0	/root/ModelSurvey/Мир/Двор/Леса/RoofTimberArt/LadderBearing0/@MeshInstance3D@735	1
+119	3	res://scenes/dreams/dream_1.tscn	res://scenes/dreams/dream_1.tscn / Floor/Snow	/root/ModelSurvey/Dream1/Floor/Snow	1
+120	3	res://scenes/dreams/dream_1/apartment.tscn	res://scenes/dreams/dream_1/apartment.tscn / runtime BoxMesh	/root/ModelSurvey/Dream1/Apartment/@MeshInstance3D@3557	49
+121	3	res://scenes/dreams/dream_1/approach.tscn	res://scenes/dreams/dream_1/approach.tscn / Stump	/root/ModelSurvey/Dream1/Approach/Stump	1
+122	3	res://scenes/dreams/dream_1/entrance.tscn	res://scenes/dreams/dream_1/entrance.tscn / FloorNumbers/FirstFloor	/root/ModelSurvey/Dream1/Yard/Residential/Entrance/FloorNumbers/FirstFloor/Plate	1
+123	3	res://scenes/dreams/dream_1/entry_locked_door.tscn	res://scenes/dreams/dream_1/entry_locked_door.tscn / DoorFittings/CastAssembly	/root/ModelSurvey/Dream1/Yard/Residential/Entrance/Apartments/Apartment45/DoorFittings/CastAssembly	1
+124	3	res://scenes/dreams/dream_1/finale_room.gd	res://scenes/dreams/dream_1/finale_room.gd / runtime QuadMesh	/root/ModelSurvey/Dream1/FinaleVoid/@MeshInstance3D@3751	2
+125	3	res://scenes/dreams/dream_1/play_court.tscn	res://scenes/dreams/dream_1/play_court.tscn / CylinderMesh@10	/root/ModelSurvey/Dream1/Yard/Residential/PlayCourt/RocketClimber/PaintedSteel	1
+126	3	res://scenes/dreams/dream_1/service_rooms.tscn	res://scenes/dreams/dream_1/service_rooms.tscn / Bathroom/BathFloor	/root/ModelSurvey/Dream1/Apartment/ServiceRooms/Bathroom/BathFloor	1
+127	4	res://scenes/dreams/dream_1/window_view.tscn	res://scenes/dreams/dream_1/window_view.tscn / BoxMesh@0	/root/ModelSurvey/Dream1/Apartment/WindowView/FirstPanelBlock/Panels	2
+128	4	res://scenes/dreams/dream_1/yard.tscn	res://scenes/dreams/dream_1/yard.tscn / BoxMesh@1	/root/ModelSurvey/Dream1/Yard/Residential/EntryBlock/Panels	8
+129	4	res://scenes/dreams/dream_2.tscn	res://scenes/dreams/dream_2.tscn / PleatsBack	/root/ModelSurvey/Dream2/PleatsBack	1
+130	4	res://scenes/dreams/dream_3.tscn	res://scenes/dreams/dream_3.tscn / PleatsBack	/root/ModelSurvey/Dream3/PleatsBack	1
+131	4	res://scenes/environment/mountain_terrain.tscn	res://scenes/environment/mountain_terrain.tscn / .	/root/ModelSurvey/Мир/Окружение/Горы	1
+132	4	res://scenes/events/day_01/art/day1_evening_art.tscn	res://scenes/events/day_01/art/day1_evening_art.tscn / Contact	/root/ModelSurvey/Мир/Храм/Мебель/Аналой/EveningArt/Contact	1
+133	4	res://scenes/events/day_01/art/day1_morning_art.tscn	res://scenes/events/day_01/art/day1_morning_art.tscn / runtime SphereMesh	/root/ModelSurvey/Мир/Дни/День 1/MorningArt/@Node3D@982/@Node3D@983/SimmerBubble	9
+134	4	res://scenes/events/day_01/yard_art/chopping_round.glb	res://scenes/events/day_01/yard_art/chopping_round.glb / Adzed chopping wood	/root/ModelSurvey/Мир/Дни/День 1/YardArt/ChopBlock/@Node3D@901/chopping_round/Adzed chopping wood	1
+135	4	res://scenes/events/day_01/yard_art/day1_yard_art.tscn	res://scenes/events/day_01/yard_art/day1_yard_art.tscn / Tool rack	/root/ModelSurvey/Мир/Дни/День 1/YardArt/Tool rack/@MeshInstance3D@898	3
+136	4	res://scenes/events/day_01/yard_art/snow_shovel.glb	res://scenes/events/day_01/yard_art/snow_shovel.glb / Snow shovel	/root/ModelSurvey/Мир/Дни/День 1/YardArt/Shovel/snow_shovel/Snow shovel	1
+137	4	res://scenes/events/day_01/yard_art/split_billet.glb	res://scenes/events/day_01/yard_art/split_billet.glb / Firewood_Pile_01	/root/ModelSurvey/Мир/Дни/День 1/YardArt/ChopBlock/split_billet/Firewood_Pile_01	1
+138	4	res://scenes/events/day_03/night3_finale.tscn	res://scenes/events/day_03/night3_finale.tscn / Candles/Candle1	/root/ModelSurvey/Мир/Дни/День 3/Ночь/Финал/Candles/Candle1/Flame	1
+139	4	res://scenes/living_wing/day1_kitchen_v2/day1_kitchen.tscn	res://scenes/living_wing/day1_kitchen_v2/day1_kitchen.tscn / Lining/DoorPier	/root/ModelSurvey/Мир/Жилое крыло/Кухня/Обстановка/Lining/DoorPier	1
+140	4	res://scenes/props/altar/candlestick.tscn	res://scenes/props/altar/candlestick.tscn / Candle	/root/ModelSurvey/Мир/Храм/Мебель/Аналой/Свеча на аналое/Candle	1
+141	4	res://scenes/props/altar/lectern.tscn	res://scenes/props/altar/lectern.tscn / Столярные детали/Книга	/root/ModelSurvey/Мир/Храм/Мебель/Аналой/Стол с книгой/Столярные детали/Книга/Переплёт	4
+142	4	res://scenes/props/altar/water_glass.tscn	res://scenes/props/altar/water_glass.tscn / Glass	/root/ModelSurvey/Мир/Жилое крыло/Кухня/Стол с тостером/Стакан воды/Glass	1
+143	4	res://scenes/props/pine_a.tscn	res://scenes/props/pine_a.tscn / .	/root/ModelSurvey/Мир/Окружение/Лес и камни/PineA1	1
+144	4	res://scenes/props/spruce_a.tscn	res://scenes/props/spruce_a.tscn / .	/root/ModelSurvey/Мир/Окружение/Лес и камни/SpruceA1	1
+145	4	res://scenes/props/spruce_b.tscn	res://scenes/props/spruce_b.tscn / .	/root/ModelSurvey/Мир/Окружение/Лес и камни/SpruceB1	1
+146	4	res://scenes/yard/cabin_pull.tscn	res://scenes/yard/cabin_pull.tscn / .	/root/ModelSurvey/Мир/Двор/Сруб/Крыльцо/Вход в баню/Door/CabinPull	1
+147	4	res://scenes/yard/porch.tscn	res://scenes/yard/porch.tscn / runtime ArrayMesh	/root/ModelSurvey/Мир/Двор/Сруб/Крыльцо/@MeshInstance3D@838	5
+148	4	res://scenes/yard/sauna.tscn	res://scenes/yard/sauna.tscn / ArrayMesh@0	/root/ModelSurvey/Мир/Двор/Баня/Interior/SteamBench/Полок — доски и каркас	2
+149	4	res://scenes/yard/woodpile.tscn	res://scenes/yard/woodpile.tscn / Woodshed/Back post L	/root/ModelSurvey/Мир/Двор/Сруб/Крыльцо/Дровник/Woodshed/Back post L	1
+150	4	res://scenes/yard/yard_cleanup.tscn	res://scenes/yard/yard_cleanup.tscn / Landmarks/FootprintsDay2	/root/ModelSurvey/Мир/Двор/Уборка/Landmarks/FootprintsDay2/@MeshInstance3D@773	48
+151	4	res://scenes/yard/yard_fence.tscn	res://scenes/yard/yard_fence.tscn / iron_rail_arch_Fence_Mixed_002ArrayMesh@1	/root/ModelSurvey/Мир/Двор/Ограда/Ironwork/@MultiMeshInstance3D@698	1
+152	4	res://scenes/dreams/dream_1/apartment.tscn	res://scenes/dreams/dream_1/apartment.tscn / Curtain	/root/ModelSurvey/Dream1/Apartment/Curtain	1
+153	4	res://scenes/dreams/dream_1/apartment.tscn	res://scenes/dreams/dream_1/apartment.tscn / WindowBase/Mesh	/root/ModelSurvey/Dream1/Apartment/WindowBase/Mesh	1
+154	4	res://scenes/dreams/dream_1/apartment.tscn	res://scenes/dreams/dream_1/apartment.tscn / DoorMat	/root/ModelSurvey/Dream1/Apartment/DoorMat	1
+155	4	res://scenes/dreams/dream_1/entrance.tscn	res://scenes/dreams/dream_1/entrance.tscn / Hinge/Window	/root/ModelSurvey/Dream1/Yard/Residential/Entrance/Hinge/Window	1
+156	4	res://scenes/dreams/dream_1/entrance.tscn	res://scenes/dreams/dream_1/entrance.tscn / Hinge/DoorFittings	/root/ModelSurvey/Dream1/Yard/Residential/Entrance/Hinge/DoorFittings/CastAssembly	1
+157	4	res://scenes/dreams/dream_1/service_rooms.tscn	res://scenes/dreams/dream_1/service_rooms.tscn / Bathroom/Curtain0	/root/ModelSurvey/Dream1/Apartment/ServiceRooms/Bathroom/Curtain0	1
+158	4	res://scenes/dreams/dream_1/service_rooms.tscn	res://scenes/dreams/dream_1/service_rooms.tscn / Kitchen/Window	/root/ModelSurvey/Dream1/Apartment/ServiceRooms/Kitchen/Window	1
+159	4	res://scenes/dreams/dream_1/service_rooms.tscn	res://scenes/dreams/dream_1/service_rooms.tscn / Passage/DoorFittings	/root/ModelSurvey/Dream1/Apartment/ServiceRooms/Passage/DoorFittings/CastAssembly	1
+160	4	res://scenes/dreams/dream_1/yard.tscn	res://scenes/dreams/dream_1/yard.tscn / Shop/DoorFittings	/root/ModelSurvey/Dream1/Yard/Shop/DoorFittings/CastAssembly	1
+161	4	res://scenes/living_wing/day1_kitchen_v2/day1_kitchen.tscn	res://scenes/living_wing/day1_kitchen_v2/day1_kitchen.tscn / Window/Chives	/root/ModelSurvey/Мир/Жилое крыло/Кухня/Обстановка/Window/Chives	1
+162	4	res://scenes/living_wing/day1_kitchen_v2/day1_kitchen.tscn	res://scenes/living_wing/day1_kitchen_v2/day1_kitchen.tscn / Lining/DoorPier2	/root/ModelSurvey/Мир/Жилое крыло/Кухня/Обстановка/Lining/DoorPier2	1
+163	4	res://scenes/yard/sauna.tscn	res://scenes/yard/sauna.tscn / Interior/WindowHeaderWoodwork	/root/ModelSurvey/Мир/Двор/Баня/Interior/WindowHeaderWoodwork	1
+164	4	res://scenes/yard/sauna.tscn	res://scenes/yard/sauna.tscn / DoorFrameLWoodwork	/root/ModelSurvey/Мир/Двор/Баня/DoorFrameLWoodwork	1

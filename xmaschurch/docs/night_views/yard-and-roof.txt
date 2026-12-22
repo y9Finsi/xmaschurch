@@ -1,0 +1,26 @@
+Godot Engine v4.8.stable.official.6b1d9928d - https://godotengine.org
+Metal 4.0 - Forward+ - Using Device #0: Apple - Apple M4 (Apple9)
+NIGHT_PROBE forward_plus/metal (960, 540)
+NIGHT_WINDOW_FRAME camera=(12.0, 1.72, -8.41) head=(12.0, 1.72, -8.41) feet=(12.0, 0.02, -8.41) look=1.0 figure=(12.0, 1.27, -19.44)
+NIGHT_CHECK PASS live player camera actually faces the window cue
+NIGHT_CHECK PASS window actually saw the porch figure
+NIGHT_CHECK PASS window figure Runtime MCP node Sprite3D
+NIGHT_CHECK PASS Runtime MCP screenshot window 960.0x540.0
+NIGHT_CHECK PASS window figure disappears after looking
+NIGHT_CHECK PASS window beat does not replay
+NIGHT_CHECK PASS sauna lantern from east Runtime MCP node OmniLight3D
+NIGHT_CHECK PASS Runtime MCP screenshot bath-east 960.0x540.0
+NIGHT_CHECK PASS east journey ran both nighttime cues
+NIGHT_CHECK PASS Runtime MCP screenshot bath-west 960.0x540.0
+NIGHT_CHECK PASS no wood/door/knocks replay before washing on west return
+NIGHT_ROUTE_SFX ["door_open.ogg", "impact_redwood.wav", "impact_redwood.wav", "impact_redwood.wav"]
+NIGHT_CHECK PASS no re-arm on a second approach
+NIGHT_CHECK PASS tracks active after bath
+NIGHT_CHECK PASS actual ladder RayCast
+NIGHT_CHECK PASS lookout reveal turns to visible silhouette
+NIGHT_CHECK PASS ladder figure Runtime MCP node Sprite3D
+NIGHT_CHECK PASS Runtime MCP screenshot ladder-look 960.0x540.0
+NIGHT_CHECK PASS E climb completed, control restored, silhouette vanishes
+NIGHT_CHECK PASS Runtime MCP screenshot roof-beams 960.0x540.0
+NIGHT_CHECK PASS both beams carry the player to the cross
+NIGHT_PROBE_RESULT fails=0

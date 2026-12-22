@@ -1,0 +1,67 @@
+BEFORE: E + WALK
+DOOR_CHECK FAIL crossed without remaining blocked main/1.0
+DOOR_SWING main/1.0 E_frame=1 mid_frames=14 crossed_frame=-1 overlaps_frames=14 finish=(2.282006, 0.000948, 12.62722) plane=(0.23, 0.0, 12.0)
+DOOR_SWING main/-1.0 E_frame=1 mid_frames=14 crossed_frame=13 overlaps_frames=0 finish=(0.23, -0.007813, 12.875) plane=(0.23, 0.0, 12.0)
+DOOR_WIDTH main sampled_center_width=0.875 usable_throat_at_least=1.515 includes frame/furniture
+DOOR_CHECK FAIL crossed without remaining blocked east/1.0
+DOOR_SWING east/1.0 E_frame=1 mid_frames=14 crossed_frame=-1 overlaps_frames=12 finish=(8.524884, 0.000551, 3.450169) plane=(7.5, 0.0, 3.0)
+DOOR_SWING east/-1.0 E_frame=1 mid_frames=14 crossed_frame=13 overlaps_frames=0 finish=(7.5, -0.038047, 3.875018) plane=(7.5, 0.0, 3.0)
+DOOR_WIDTH east sampled_center_width=0.595 usable_throat_at_least=1.235 includes frame/furniture
+DOOR_SWING wing/1.0 E_frame=1 mid_frames=14 crossed_frame=24 overlaps_frames=5 finish=(6.841588, 0.010125, 1.499586) plane=(6.0, 0.0, 1.63)
+DOOR_SWING wing/-1.0 E_frame=1 mid_frames=14 crossed_frame=13 overlaps_frames=0 finish=(5.124998, 0.000625, 1.63) plane=(6.0, 0.0, 1.63)
+DOOR_WIDTH wing sampled_center_width=0.875 usable_throat_at_least=1.515 includes frame/furniture
+DOOR_CHECK FAIL crossed without remaining blocked kitchen/1.0
+DOOR_SWING kitchen/1.0 E_frame=1 mid_frames=14 crossed_frame=-1 overlaps_frames=12 finish=(8.57937, 0.010551, 1.024984) plane=(9.0, 0.0, 0.0)
+DOOR_SWING kitchen/-1.0 E_frame=1 mid_frames=14 crossed_frame=13 overlaps_frames=0 finish=(8.124884, 0.011016, 0.0) plane=(9.0, 0.0, 0.0)
+DOOR_WIDTH kitchen sampled_center_width=0.595 usable_throat_at_least=1.235 includes frame/furniture
+DOOR_CHECK FAIL crossed without remaining blocked bedroom/1.0
+DOOR_SWING bedroom/1.0 E_frame=1 mid_frames=14 crossed_frame=-1 overlaps_frames=12 finish=(8.578346, 0.010551, -4.575021) plane=(9.0, 0.0, -5.6)
+DOOR_SWING bedroom/-1.0 E_frame=1 mid_frames=14 crossed_frame=13 overlaps_frames=0 finish=(8.124884, 0.011016, -5.6) plane=(9.0, 0.0, -5.6)
+DOOR_WIDTH bedroom sampled_center_width=0.595 usable_throat_at_least=1.235 includes frame/furniture
+DOOR_CHECK OK bath E ray closed
+DOOR_CHECK OK bath portal in closed
+DOOR_CHECK OK bath return E ray closed
+DOOR_CHECK OK bath portal out closed
+DOOR_CHECK OK bath E ray swing
+DOOR_CHECK OK bath portal in swing
+DOOR_CHECK OK bath return E ray swing
+DOOR_CHECK OK bath portal out swing
+DOOR_SWING_RESULT fails=4
+
+AFTER: E + WALK, BOTH SIDES AND TOPOLOGY
+DOOR_SWING main/1.0 E_frame=1 mid_frames=14 crossed_frame=13 overlaps_frames=0 finish=(0.23, 0.0005, 11.125) plane=(0.23, 0.0, 12.0)
+DOOR_WIDTH main/1.0 sampled_center_width=0.875 usable_throat_at_least=1.515 includes frame/furniture
+DOOR_SWING main/-1.0 E_frame=1 mid_frames=14 crossed_frame=13 overlaps_frames=0 finish=(0.23, -0.007813, 12.875) plane=(0.23, 0.0, 12.0)
+DOOR_WIDTH main/-1.0 sampled_center_width=0.875 usable_throat_at_least=1.515 includes frame/furniture
+DOOR_TOPOLOGY main Door_I_A tris=1636 normal_array_misses=0 sizes=(1.975726, 5.214548, 0.19812) active_shapes=["ConcavePolygonShape3D"]
+DOOR_TOPOLOGY main Door_I_B tris=1636 normal_array_misses=0 sizes=(1.975726, 5.214548, 0.198128) active_shapes=["ConcavePolygonShape3D"]
+DOOR_SWING east/1.0 E_frame=1 mid_frames=14 crossed_frame=13 overlaps_frames=0 finish=(7.5, 0.010236, 2.127481) plane=(7.5, 0.0, 3.0)
+DOOR_WIDTH east/1.0 sampled_center_width=0.49 usable_throat_at_least=1.13 includes frame/furniture
+DOOR_SWING east/-1.0 E_frame=1 mid_frames=14 crossed_frame=13 overlaps_frames=0 finish=(7.5, -0.038047, 3.875018) plane=(7.5, 0.0, 3.0)
+DOOR_WIDTH east/-1.0 sampled_center_width=0.595 usable_throat_at_least=1.235 includes frame/furniture
+DOOR_TOPOLOGY east Door_A tris=620 normal_array_misses=0 sizes=(1.013008, 2.236199, 0.212304) active_shapes=["ConcavePolygonShape3D"]
+DOOR_SWING wing/1.0 E_frame=1 mid_frames=14 crossed_frame=13 overlaps_frames=0 finish=(6.872588, 0.010237, 1.63) plane=(6.0, 0.0, 1.63)
+DOOR_WIDTH wing/1.0 sampled_center_width=0.875 usable_throat_at_least=1.515 includes frame/furniture
+DOOR_SWING wing/-1.0 E_frame=1 mid_frames=14 crossed_frame=13 overlaps_frames=0 finish=(5.124998, 0.000625, 1.63) plane=(6.0, 0.0, 1.63)
+DOOR_WIDTH wing/-1.0 sampled_center_width=0.875 usable_throat_at_least=1.515 includes frame/furniture
+DOOR_TOPOLOGY wing Door_B_A tris=588 normal_array_misses=0 sizes=(1.034489, 2.236197, 0.103494) active_shapes=["ConcavePolygonShape3D", "ConcavePolygonShape3D"]
+DOOR_TOPOLOGY wing Door_B_B tris=496 normal_array_misses=0 sizes=(1.034568, 2.236198, 0.103494) active_shapes=["ConcavePolygonShape3D", "ConcavePolygonShape3D"]
+DOOR_SWING kitchen/1.0 E_frame=1 mid_frames=14 crossed_frame=13 overlaps_frames=0 finish=(9.872566, 0.020237, 0.0) plane=(9.0, 0.0, 0.0)
+DOOR_WIDTH kitchen/1.0 sampled_center_width=0.49 usable_throat_at_least=1.13 includes frame/furniture
+DOOR_SWING kitchen/-1.0 E_frame=1 mid_frames=14 crossed_frame=13 overlaps_frames=0 finish=(8.124884, 0.011016, 0.0) plane=(9.0, 0.0, 0.0)
+DOOR_WIDTH kitchen/-1.0 sampled_center_width=0.595 usable_throat_at_least=1.235 includes frame/furniture
+DOOR_TOPOLOGY kitchen Door_A tris=620 normal_array_misses=0 sizes=(1.013008, 2.236199, 0.212304) active_shapes=["ConcavePolygonShape3D"]
+DOOR_SWING bedroom/1.0 E_frame=1 mid_frames=14 crossed_frame=13 overlaps_frames=0 finish=(9.872566, 0.020237, -5.6) plane=(9.0, 0.0, -5.6)
+DOOR_WIDTH bedroom/1.0 sampled_center_width=0.49 usable_throat_at_least=1.13 includes frame/furniture
+DOOR_SWING bedroom/-1.0 E_frame=1 mid_frames=14 crossed_frame=13 overlaps_frames=0 finish=(8.124884, 0.011016, -5.6) plane=(9.0, 0.0, -5.6)
+DOOR_WIDTH bedroom/-1.0 sampled_center_width=0.595 usable_throat_at_least=1.235 includes frame/furniture
+DOOR_TOPOLOGY bedroom Door_A tris=620 normal_array_misses=0 sizes=(1.013008, 2.236199, 0.212304) active_shapes=["ConcavePolygonShape3D"]
+DOOR_CHECK OK bath E ray closed
+DOOR_CHECK OK bath portal in closed
+DOOR_CHECK OK bath return E ray closed
+DOOR_CHECK OK bath portal out closed
+DOOR_CHECK OK bath E ray swing
+DOOR_CHECK OK bath portal in swing
+DOOR_CHECK OK bath return E ray swing
+DOOR_CHECK OK bath portal out swing
+DOOR_SWING_RESULT fails=0

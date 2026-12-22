@@ -1,0 +1,109 @@
+{
+  "segmentation": "actual composited alpha, intersect visibility from on/off/restored pairs",
+  "gate": {
+    "active_material": "res://addons/sprite_rig/live/finish.gdshader",
+    "eyes_px": [
+      639.050048828125,
+      190.133987426758
+    ],
+    "eyes_raw_unproject": [
+      851.750244140625,
+      253.511795043945
+    ],
+    "fov": 32.0,
+    "ink_view_rendered": true,
+    "logical_canvas": [
+      1706.0,
+      720.0
+    ],
+    "method": "paired actual frames on/off/restored plus optional translucent-only rendered alpha; gameplay never teleported",
+    "scope": "temporary actor hide in independent colour diagnostic during already-visible choice; not included in wake movie",
+    "viewport": [
+      1280,
+      540
+    ]
+  },
+  "world_off": {
+    "n": 401068,
+    "median_span_255": 0.0,
+    "p95_span_255": 0.0,
+    "p99_span_255": 0.0,
+    "max_span_255": 0,
+    "fraction_over2": 0.0,
+    "p05_luma": 34.0,
+    "p50_luma": 39.0,
+    "p95_luma": 68.0,
+    "p99_luma": 86.0
+  },
+  "world_on_outside_ink": {
+    "n": 349962,
+    "median_span_255": 0.0,
+    "p95_span_255": 0.0,
+    "p99_span_255": 0.0,
+    "max_span_255": 1,
+    "fraction_over2": 0.0,
+    "p05_luma": 34.0,
+    "p50_luma": 41.0,
+    "p95_luma": 70.0,
+    "p99_luma": 87.0
+  },
+  "world_restored": {
+    "n": 349962,
+    "median_span_255": 0.0,
+    "p95_span_255": 0.0,
+    "p99_span_255": 0.0,
+    "max_span_255": 1,
+    "fraction_over2": 0.0,
+    "p05_luma": 34.0,
+    "p50_luma": 41.0,
+    "p95_luma": 70.0,
+    "p99_luma": 87.0
+  },
+  "world_over_luma11": {
+    "n": 349962,
+    "median_span_255": 0.0,
+    "p95_span_255": 0.0,
+    "p99_span_255": 0.0,
+    "max_span_255": 1,
+    "fraction_over2": 0.0,
+    "p05_luma": 34.0,
+    "p50_luma": 41.0,
+    "p95_luma": 70.0,
+    "p99_luma": 87.0
+  },
+  "visible_figure": {
+    "n": 37508,
+    "median_span_255": 80.0,
+    "p95_span_255": 198.0,
+    "p99_span_255": 204.0,
+    "max_span_255": 213,
+    "fraction_over2": 0.958302,
+    "p05_luma": 4.072,
+    "p50_luma": 97.055,
+    "p95_luma": 237.388,
+    "p99_luma": 247.625
+  },
+  "visible_hair_and_temple": {
+    "n": 15127,
+    "median_span_255": 144.0,
+    "p95_span_255": 202.0,
+    "p99_span_255": 206.0,
+    "max_span_255": 212,
+    "fraction_over2": 0.993786,
+    "p05_luma": 14.551,
+    "p50_luma": 88.747,
+    "p95_luma": 232.918,
+    "p99_luma": 249.987
+  },
+  "visible_px": 77098,
+  "world_mask_px": 349962,
+  "magenta_hud_px": 225,
+  "restored_diff_gray_world_median": 0.0,
+  "technical_checks": {
+    "authored_ink": true,
+    "nontrivial_world": true,
+    "world_gray": true,
+    "hair_coloured": true,
+    "hud_ungraded": true
+  }
+}

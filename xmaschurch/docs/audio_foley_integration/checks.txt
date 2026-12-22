@@ -1,0 +1,64 @@
+world-foley:
+FOLEY OK real Godot Runtime MCP websocket
+FOLEY OK walking input selects snow stream
+FOLEY OK MCP actual AudioStreamPlayer3D GroundFootsteps
+FOLEY OK no adjacent repeats and at least three real clips snow
+FOLEY OK walking input selects wood stream
+FOLEY OK no adjacent repeats and at least three real clips wood
+FOLEY OK walking input selects stone stream
+FOLEY OK no adjacent repeats and at least three real clips stone
+FOLEY OK E aimed at the physical temple leaf
+FOLEY OK E plays a recorded heavy door, from hinge
+FOLEY OK MCP actual AudioStreamPlayer3D @AudioStreamPlayer3D@146
+FOLEY OK exactly one far field recording on quiet Day 1 forecourt
+FOLEY OK wolf localized well beyond player at low gain
+FOLEY OK no second wolf on revisit while first still plays
+FOLEY OK bell is a single recorded source in the bell tower
+FOLEY OK MCP actual AudioStreamPlayer3D EveningTowerBell
+FOLEY OK no campfire voice active outside the room
+FOLEY OK near stove plays live sampled fire bed
+FOLEY OK hold arms actual shower recording
+FOLEY OK releasing the input stops shower immediately
+FOLEY OK decision ducks stove
+FOLEY OK decision restores stove
+FOLEY OK MCP actual AudioStreamPlayer3D RecordedStoveBed
+FOLEY OK stove remains silent outside
+FOLEY OK reuses the same stove event on re-entry
+FOLEY OK imported recorded loop wind_forest
+FOLEY OK imported recorded loop wind_gust
+FOLEY OK imported recorded loop wash_loop
+FOLEY OK imported recorded loop stove_bed
+FOLEY OK actual world uses recorded wind
+FOLEY OK MCP actual AudioStreamPlayer3D Ветер
+FOLEY_RESULT checks=31 fails=0
+
+night-foley:
+NIGHT_CHECK PASS Godot master stereo WAV wind
+NIGHT_CHECK PASS Godot master stereo WAV night-beat
+NIGHT_CHECK PASS creak plus exactly two distinct knocks without restarting their tail
+NIGHT_CHECK PASS wind duck measured -11.0 dB, then restored to -3.0 dB
+NIGHT_CHECK PASS Godot master stereo WAV duck-control
+NIGHT_CHECK PASS Godot master stereo WAV voices-only
+NIGHT_CHECK PASS organ can open
+NIGHT_CHECK PASS organ audio plays in minigame and stops on exit
+NIGHT_CHECK PASS ambient wind present before finale
+NIGHT_CHECK PASS after the arena the wind stops before any altar drone
+NIGHT_PROBE_RESULT fails=0
+
+door_swing_qa:
+DOOR_SWING_RESULT fails=0
+
+smoke_routes:
+ROUTES_RESULT fails=0
+
+smoke_roof:
+ROOF_RESULT fails=0
+
+final_rooms_check:
+ROOMS_RESULT fails=0
+
+performance_lifecycle_probe:
+PERF_LIFECYCLE_RESULT fails=0
+
+Master: 2 ch / 44100 Hz, night-beat 3.437 sec, peak -11.4 dBFS, RMS -35.6 dBFS, clipped samples 0.
+

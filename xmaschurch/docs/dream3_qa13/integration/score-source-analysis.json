@@ -1,0 +1,205 @@
+{
+  "source_seconds": 201.75002267573697,
+  "source_slices": [
+    {
+      "from": 0,
+      "to": 1.82,
+      "rms_dBFS": -32.71,
+      "peak_dBFS": -20.64,
+      "relative_first_difference_dB": -23.0,
+      "samples": 40131
+    },
+    {
+      "from": 1.82,
+      "to": 10,
+      "rms_dBFS": -28.34,
+      "peak_dBFS": -13.69,
+      "relative_first_difference_dB": -22.94,
+      "samples": 180369
+    },
+    {
+      "from": 10,
+      "to": 35,
+      "rms_dBFS": -25.67,
+      "peak_dBFS": -12.21,
+      "relative_first_difference_dB": -23.4,
+      "samples": 551250
+    },
+    {
+      "from": 35,
+      "to": 37.9615,
+      "rms_dBFS": -21.56,
+      "peak_dBFS": -10.64,
+      "relative_first_difference_dB": -24.7,
+      "samples": 65302
+    },
+    {
+      "from": 37.9615,
+      "to": 54,
+      "rms_dBFS": -23.15,
+      "peak_dBFS": -10.47,
+      "relative_first_difference_dB": -23.7,
+      "samples": 353648
+    },
+    {
+      "from": 54,
+      "to": 67.5,
+      "rms_dBFS": -23.28,
+      "peak_dBFS": -10.55,
+      "relative_first_difference_dB": -23.73,
+      "samples": 297675
+    },
+    {
+      "from": 67.5,
+      "to": 84,
+      "rms_dBFS": -22.71,
+      "peak_dBFS": -9.25,
+      "relative_first_difference_dB": -21.62,
+      "samples": 363825
+    },
+    {
+      "from": 84,
+      "to": 100,
+      "rms_dBFS": -22.18,
+      "peak_dBFS": -9.35,
+      "relative_first_difference_dB": -21.24,
+      "samples": 352800
+    },
+    {
+      "from": 100,
+      "to": 110,
+      "rms_dBFS": -23.26,
+      "peak_dBFS": -9.9,
+      "relative_first_difference_dB": -21.57,
+      "samples": 220500
+    },
+    {
+      "from": 110,
+      "to": 124,
+      "rms_dBFS": -20.5,
+      "peak_dBFS": -5.02,
+      "relative_first_difference_dB": -16.45,
+      "samples": 308700
+    },
+    {
+      "from": 124,
+      "to": 132,
+      "rms_dBFS": -13.65,
+      "peak_dBFS": -1.81,
+      "relative_first_difference_dB": -17.95,
+      "samples": 176400
+    },
+    {
+      "from": 132,
+      "to": 140,
+      "rms_dBFS": -14.57,
+      "peak_dBFS": -2.2,
+      "relative_first_difference_dB": -15.44,
+      "samples": 176400
+    },
+    {
+      "from": 140,
+      "to": 143.15,
+      "rms_dBFS": -15.51,
+      "peak_dBFS": -3.29,
+      "relative_first_difference_dB": -13.68,
+      "samples": 69458
+    },
+    {
+      "from": 143.15,
+      "to": 149,
+      "rms_dBFS": -14.86,
+      "peak_dBFS": -2.87,
+      "relative_first_difference_dB": -14.1,
+      "samples": 128992
+    },
+    {
+      "from": 149,
+      "to": 155,
+      "rms_dBFS": -14.65,
+      "peak_dBFS": -2.68,
+      "relative_first_difference_dB": -13.8,
+      "samples": 132300
+    },
+    {
+      "from": 155,
+      "to": 162,
+      "rms_dBFS": -13.95,
+      "peak_dBFS": -2.95,
+      "relative_first_difference_dB": -15.24,
+      "samples": 154350
+    },
+    {
+      "from": 162,
+      "to": 172.68,
+      "rms_dBFS": -14.05,
+      "peak_dBFS": -2.39,
+      "relative_first_difference_dB": -15.71,
+      "samples": 235494
+    },
+    {
+      "from": 172.68,
+      "to": 179,
+      "rms_dBFS": -16.63,
+      "peak_dBFS": -3.46,
+      "relative_first_difference_dB": -17.15,
+      "samples": 139356
+    },
+    {
+      "from": 179,
+      "to": 190,
+      "rms_dBFS": -17.07,
+      "peak_dBFS": -3.52,
+      "relative_first_difference_dB": -18.9,
+      "samples": 242550
+    },
+    {
+      "from": 190,
+      "to": 200,
+      "rms_dBFS": -13.9,
+      "peak_dBFS": -1.83,
+      "relative_first_difference_dB": -19.24,
+      "samples": 220500
+    },
+    {
+      "from": 200,
+      "to": 201.75,
+      "rms_dBFS": -38.66,
+      "peak_dBFS": -22.88,
+      "relative_first_difference_dB": -18.68,
+      "samples": 38588
+    }
+  ],
+  "loops": [
+    {
+      "file": "dream3_waiting.ogg",
+      "rate": 44100,
+      "duration": 67.5,
+      "loop_at": 37.96154195,
+      "join_step_dBFS": -49.42,
+      "local_p99_step_dBFS": -47.21,
+      "join_relative_dB": -2.21,
+      "local_average": {
+        "rms_dBFS": -27.74,
+        "peak_dBFS": -17.76,
+        "relative_first_difference_dB": -26.49,
+        "samples": 22050
+      }
+    },
+    {
+      "file": "dream3_garage_grind.ogg",
+      "rate": 44100,
+      "duration": 29.53845804988662,
+      "loop_at": 0.0,
+      "join_step_dBFS": -32.63,
+      "local_p99_step_dBFS": -26.16,
+      "join_relative_dB": -6.47,
+      "local_average": {
+        "rms_dBFS": -14.94,
+        "peak_dBFS": -4.3,
+        "relative_first_difference_dB": -19.87,
+        "samples": 22050
+      }
+    }
+  ]
+}

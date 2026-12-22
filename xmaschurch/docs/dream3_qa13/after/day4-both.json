@@ -1,0 +1,70 @@
+{
+  "К семье": {
+    "original": "final-family-r2",
+    "timing_origin": "last_actual_caption",
+    "first_physical_input_millis": 224728,
+    "selected": [
+      {
+        "i": "24",
+        "ms": "221212",
+        "sample": "10617856",
+        "scene": "res://scenes/dreams/dream_4.tscn",
+        "fov": "48.0",
+        "alpha": "0.0",
+        "p95": "0.509804"
+      },
+      {
+        "i": "44",
+        "ms": "223359",
+        "sample": "10721280",
+        "scene": "res://main.tscn",
+        "fov": "61.9969177246094",
+        "alpha": "0.27188181877136",
+        "p95": "0.187633"
+      },
+      {
+        "i": "65",
+        "ms": "224719",
+        "sample": "10786304",
+        "scene": "res://main.tscn",
+        "fov": "75.0",
+        "alpha": "0.0",
+        "p95": "0.248958"
+      }
+    ]
+  },
+  "К отцу": {
+    "original": "final-father-r1",
+    "timing_origin": "last_actual_caption",
+    "first_physical_input_millis": 629923,
+    "selected": [
+      {
+        "i": "133",
+        "ms": "624420",
+        "sample": "29971968",
+        "scene": "res://scenes/dreams/dream_4.tscn",
+        "fov": "57.0",
+        "alpha": "0.06475341320038",
+        "p95": "0.337255"
+      },
+      {
+        "i": "150",
+        "ms": "628512",
+        "sample": "30168576",
+        "scene": "res://main.tscn",
+        "fov": "61.9332275390625",
+        "alpha": "0.28411042690277",
+        "p95": "0.176769"
+      },
+      {
+        "i": "168",
+        "ms": "629921",
+        "sample": "30236160",
+        "scene": "res://main.tscn",
+        "fov": "75.0",
+        "alpha": "0.0",
+        "p95": "0.250378"
+      }
+    ]
+  }
+}

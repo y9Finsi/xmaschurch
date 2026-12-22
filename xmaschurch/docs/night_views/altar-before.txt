@@ -1,0 +1,20 @@
+Godot Engine v4.8.stable.official.6b1d9928d - https://godotengine.org
+Metal 4.0 - Forward+ - Using Device #0: Apple - Apple M4 (Apple9)
+NIGHT_PROBE forward_plus/metal (720, 660)
+NIGHT_CHECK PASS side actual altar RayCast DemonFinalInteract:<StaticBody3D#260566946888>
+NIGHT_CHECK PASS side camera Runtime MCP node Camera3D
+NIGHT_CHECK PASS staged demon Runtime MCP node Node3D
+NIGHT_CHECK PASS Runtime MCP screenshot side-waiting (720, 660)
+NIGHT_FRAME side pose=1 eye=(0.475371, 0.162154) horn=(0.474394, 0.072451) behind=false
+NIGHT_CHECK PASS Runtime MCP screenshot side-pose-1 (720, 660)
+NIGHT_FRAME side pose=2 eye=(-0.890826, 0.45045) horn=(-0.485529, 0.498371) behind=true
+NIGHT_CHECK PASS Runtime MCP screenshot side-pose-2 (720, 660)
+NIGHT_FRAME side pose=3 eye=(-0.890826, 0.45045) horn=(-0.485529, 0.498371) behind=true
+NIGHT_CHECK PASS Runtime MCP screenshot side-pose-3 (720, 660)
+NIGHT_DIALOGUE side pose=1 full_visible_seconds=2.25 target=3.2 (fade excluded)
+NIGHT_DIALOGUE side pose=2 full_visible_seconds=2.4 target=3.8 (fade excluded)
+NIGHT_DIALOGUE side pose=3 full_visible_seconds=1.1 target=3.6 (fade excluded)
+NIGHT_CHECK PASS side choice at frame 598
+NIGHT_CHECK PASS side visible mouse for choice
+NIGHT_CHECK PASS Runtime MCP screenshot side-choice (720, 660)
+NIGHT_PROBE_RESULT fails=0

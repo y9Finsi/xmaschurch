@@ -1,0 +1,1476 @@
+[
+  {
+    "file": "step_snow_01.ogg",
+    "seconds": 0.33,
+    "loop": false,
+    "rate": 24000,
+    "channels": 1,
+    "peak_db": -8.0,
+    "rms_db": -21.40999984741211,
+    "sources": [
+      {
+        "id": "snow",
+        "url": "https://bigsoundbank.com/footstep-in-the-snow-2-s2890.html",
+        "licence": "CC0 1.0",
+        "seconds": [
+          2.76,
+          3.09
+        ],
+        "delay": 0,
+        "gain": 1,
+        "author": "Joseph Sardin"
+      }
+    ],
+    "low_cut": 66,
+    "high_cut": 6500,
+    "sha256": "3cb05a853384311b1e5bb0bc9611c18c7ad99511516d5b1658e59b0016ffdb90"
+  },
+  {
+    "file": "step_snow_02.ogg",
+    "seconds": 0.32,
+    "loop": false,
+    "rate": 24000,
+    "channels": 1,
+    "peak_db": -8.0,
+    "rms_db": -20.549999237060547,
+    "sources": [
+      {
+        "id": "snow",
+        "url": "https://bigsoundbank.com/footstep-in-the-snow-2-s2890.html",
+        "licence": "CC0 1.0",
+        "seconds": [
+          12.44,
+          12.76
+        ],
+        "delay": 0,
+        "gain": 1,
+        "author": "Joseph Sardin"
+      }
+    ],
+    "low_cut": 66,
+    "high_cut": 6500,
+    "sha256": "1327eb3005714b089ff2ba3318a206923003ed736592c3d2d9387d35ffa75bb2"
+  },
+  {
+    "file": "step_snow_03.ogg",
+    "seconds": 0.34,
+    "loop": false,
+    "rate": 24000,
+    "channels": 1,
+    "peak_db": -8.0,
+    "rms_db": -21.489999771118164,
+    "sources": [
+      {
+        "id": "snow",
+        "url": "https://bigsoundbank.com/footstep-in-the-snow-2-s2890.html",
+        "licence": "CC0 1.0",
+        "seconds": [
+          36.02,
+          36.36
+        ],
+        "delay": 0,
+        "gain": 1,
+        "author": "Joseph Sardin"
+      }
+    ],
+    "low_cut": 66,
+    "high_cut": 6500,
+    "sha256": "5aab0dc4fce1d67d3767340d3d6b35d89c8497dbab7cabd488495a93e4b9d00a"
+  },
+  {
+    "file": "step_snow_04.ogg",
+    "seconds": 0.33,
+    "loop": false,
+    "rate": 24000,
+    "channels": 1,
+    "peak_db": -8.0,
+    "rms_db": -21.34000015258789,
+    "sources": [
+      {
+        "id": "snow",
+        "url": "https://bigsoundbank.com/footstep-in-the-snow-2-s2890.html",
+        "licence": "CC0 1.0",
+        "seconds": [
+          40.75,
+          41.08
+        ],
+        "delay": 0,
+        "gain": 1,
+        "author": "Joseph Sardin"
+      }
+    ],
+    "low_cut": 66,
+    "high_cut": 6500,
+    "sha256": "dee2a11d1a3dabccf4e66e9f2dc2ec320e88417d595b183b4083ba4056619858"
+  },
+  {
+    "file": "step_wood_01.ogg",
+    "seconds": 0.31,
+    "loop": false,
+    "rate": 24000,
+    "channels": 1,
+    "peak_db": -8.0,
+    "rms_db": -23.489999771118164,
+    "sources": [
+      {
+        "id": "woodsteps",
+        "url": "https://bigsoundbank.com/steps-on-a-wooden-floor-4-s1518.html",
+        "licence": "CC0 1.0",
+        "seconds": [
+          3.16,
+          3.47
+        ],
+        "delay": 0,
+        "gain": 1,
+        "author": "Joseph Sardin"
+      }
+    ],
+    "low_cut": 66,
+    "high_cut": 6500,
+    "sha256": "b58134b74a42329cfd553164920b8ccfbe3e7470155e1d5b16c92bf61fab05a1"
+  },
+  {
+    "file": "step_wood_02.ogg",
+    "seconds": 0.32,
+    "loop": false,
+    "rate": 24000,
+    "channels": 1,
+    "peak_db": -8.0,
+    "rms_db": -23.709999084472656,
+    "sources": [
+      {
+        "id": "woodsteps",
+        "url": "https://bigsoundbank.com/steps-on-a-wooden-floor-4-s1518.html",
+        "licence": "CC0 1.0",
+        "seconds": [
+          12.77,
+          13.09
+        ],
+        "delay": 0,
+        "gain": 1,
+        "author": "Joseph Sardin"
+      }
+    ],
+    "low_cut": 66,
+    "high_cut": 6500,
+    "sha256": "dbbb2f26e662455636e606750937354a01ac057ca7fc0516d3bca683caad53c4"
+  },
+  {
+    "file": "step_wood_03.ogg",
+    "seconds": 0.32,
+    "loop": false,
+    "rate": 24000,
+    "channels": 1,
+    "peak_db": -8.0,
+    "rms_db": -23.170000076293945,
+    "sources": [
+      {
+        "id": "woodsteps2",
+        "url": "https://bigsoundbank.com/man-footsteps-on-the-wooden-floor-s0165.html",
+        "licence": "CC0 1.0",
+        "seconds": [
+          4.05,
+          4.37
+        ],
+        "delay": 0,
+        "gain": 1,
+        "author": "Joseph Sardin"
+      }
+    ],
+    "low_cut": 66,
+    "high_cut": 6500,
+    "sha256": "cdb91b2d46b9d880fde94969ab499dd7105cba75976ace2a57d0c099d4a4eea3"
+  },
+  {
+    "file": "step_wood_04.ogg",
+    "seconds": 0.26,
+    "loop": false,
+    "rate": 24000,
+    "channels": 1,
+    "peak_db": -8.0,
+    "rms_db": -23.709999084472656,
+    "sources": [
+      {
+        "id": "woodsteps2",
+        "url": "https://bigsoundbank.com/man-footsteps-on-the-wooden-floor-s0165.html",
+        "licence": "CC0 1.0",
+        "seconds": [
+          7.34,
+          7.6
+        ],
+        "delay": 0,
+        "gain": 1,
+        "author": "Joseph Sardin"
+      }
+    ],
+    "low_cut": 66,
+    "high_cut": 6500,
+    "sha256": "375ddd86d177c08d008c28b9bd9d53cbe89b3d61e4c52117de2f609232358ab9"
+  },
+  {
+    "file": "step_stone_01.ogg",
+    "seconds": 0.26,
+    "loop": false,
+    "rate": 24000,
+    "channels": 1,
+    "peak_db": -8.0,
+    "rms_db": -25.670000076293945,
+    "sources": [
+      {
+        "id": "stone",
+        "url": "https://bigsoundbank.com/step-shoe-on-stone-staircase-s0606.html",
+        "licence": "CC0 1.0",
+        "seconds": [
+          1.39,
+          1.65
+        ],
+        "delay": 0,
+        "gain": 1,
+        "author": "Joseph Sardin"
+      }
+    ],
+    "low_cut": 66,
+    "high_cut": 6500,
+    "sha256": "27b28640bf1ffb9621137cac1541f7d0f6f115017529a506faba67ff880ff82e"
+  },
+  {
+    "file": "step_stone_02.ogg",
+    "seconds": 0.25,
+    "loop": false,
+    "rate": 24000,
+    "channels": 1,
+    "peak_db": -8.0,
+    "rms_db": -25.020000457763672,
+    "sources": [
+      {
+        "id": "stone",
+        "url": "https://bigsoundbank.com/step-shoe-on-stone-staircase-s0606.html",
+        "licence": "CC0 1.0",
+        "seconds": [
+          7.44,
+          7.69
+        ],
+        "delay": 0,
+        "gain": 1,
+        "author": "Joseph Sardin"
+      }
+    ],
+    "low_cut": 66,
+    "high_cut": 6500,
+    "sha256": "e1bb4e18c91cf53ba14f38051f289c0c82bb73fe3faedf510e32fbf5b233b6c3"
+  },
+  {
+    "file": "step_stone_03.ogg",
+    "seconds": 0.3,
+    "loop": false,
+    "rate": 24000,
+    "channels": 1,
+    "peak_db": -8.0,
+    "rms_db": -23.989999771118164,
+    "sources": [
+      {
+        "id": "tile",
+        "url": "https://bigsoundbank.com/steps-slipper-on-tiling-s0179.html",
+        "licence": "CC0 1.0",
+        "seconds": [
+          8.51,
+          8.81
+        ],
+        "delay": 0,
+        "gain": 1,
+        "author": "Joseph Sardin"
+      }
+    ],
+    "low_cut": 66,
+    "high_cut": 6500,
+    "sha256": "17cc84c3d7093d0bf6ab5e558db1e4316dd1613b5f52ccf11ae217c793ccf92b"
+  },
+  {
+    "file": "snow_weight.ogg",
+    "seconds": 0.47,
+    "loop": false,
+    "rate": 24000,
+    "channels": 1,
+    "peak_db": -8.0,
+    "rms_db": -33.4900016784668,
+    "sources": [
+      {
+        "id": "snow2",
+        "url": "https://bigsoundbank.com/on-snow-s0208.html",
+        "licence": "CC0 1.0",
+        "seconds": [
+          24.47,
+          24.94
+        ],
+        "delay": 0,
+        "gain": 1,
+        "author": "Joseph Sardin"
+      }
+    ],
+    "low_cut": 59,
+    "high_cut": 2350,
+    "sha256": "49bb37f981bd5063417b32083afcf4f2cc522d965e3cd93ba30de852d435a831"
+  },
+  {
+    "file": "bell_single.ogg",
+    "seconds": 3.121,
+    "loop": false,
+    "rate": 24000,
+    "channels": 1,
+    "peak_db": -4.0,
+    "rms_db": -24.18000030517578,
+    "sources": [
+      {
+        "id": "bell",
+        "url": "https://bigsoundbank.com/church-bell-s0135.html",
+        "licence": "CC0 1.0",
+        "seconds": [
+          9.949,
+          13.07
+        ],
+        "delay": 0,
+        "gain": 1,
+        "author": "Joseph Sardin"
+      }
+    ],
+    "low_cut": 81,
+    "high_cut": 4800,
+    "sha256": "6f2b16c1712198abcebdeb9045df97f664a76e25bedf4c1e4d75a974fe92d2c9"
+  },
+  {
+    "file": "bell_hand.ogg",
+    "seconds": 1.79,
+    "loop": false,
+    "rate": 24000,
+    "channels": 1,
+    "peak_db": -7.0,
+    "rms_db": -26.1299991607666,
+    "sources": [
+      {
+        "id": "handbell",
+        "url": "https://bigsoundbank.com/small-bell-1-s0292.html",
+        "licence": "CC0 1.0",
+        "seconds": [
+          0.16,
+          1.95
+        ],
+        "delay": 0,
+        "gain": 1,
+        "author": "Joseph Sardin"
+      }
+    ],
+    "low_cut": 140,
+    "high_cut": 7000,
+    "sha256": "d042780dd5eb5e3c82f670ff53735d0aa838c02d96d244f3cee1ec4f4bbf6d82"
+  },
+  {
+    "file": "wind_forest.ogg",
+    "seconds": 27.85,
+    "loop": true,
+    "rate": 24000,
+    "channels": 1,
+    "peak_db": -11.1,
+    "rms_db": -24.8,
+    "sources": [
+      {
+        "id": "windstudio",
+        "url": "https://bigsoundbank.com/wind-s0595.html",
+        "licence": "CC0 1.0",
+        "seconds": [
+          12.0,
+          42.0
+        ],
+        "delay": 0,
+        "gain": 1.0
+      }
+    ],
+    "low_cut": 53,
+    "high_cut": 2150
+  },
+  {
+    "file": "wind_gust.ogg",
+    "seconds": 21.5,
+    "loop": true,
+    "rate": 24000,
+    "channels": 1,
+    "peak_db": -14.8,
+    "rms_db": -28.0,
+    "sources": [
+      {
+        "id": "windstudio",
+        "url": "https://bigsoundbank.com/wind-s0595.html",
+        "licence": "CC0 1.0",
+        "seconds": [
+          47.3,
+          70.4
+        ],
+        "delay": 0,
+        "gain": 1.0
+      }
+    ],
+    "low_cut": 105,
+    "high_cut": 2450
+  },
+  {
+    "file": "wind_draft.ogg",
+    "seconds": 1.9,
+    "loop": false,
+    "rate": 24000,
+    "channels": 1,
+    "peak_db": -12.4,
+    "rms_db": -24.8,
+    "sources": [
+      {
+        "id": "windstudio",
+        "url": "https://bigsoundbank.com/wind-s0595.html",
+        "licence": "CC0 1.0",
+        "seconds": [
+          75.0,
+          76.9
+        ],
+        "delay": 0,
+        "gain": 1.0
+      }
+    ],
+    "low_cut": 95,
+    "high_cut": 2350
+  },
+  {
+    "file": "forest_wolf.ogg",
+    "seconds": 4.44,
+    "loop": false,
+    "rate": 24000,
+    "channels": 1,
+    "peak_db": -4.0,
+    "rms_db": -15.329999923706055,
+    "sources": [
+      {
+        "id": "wolf_fws",
+        "url": "https://commons.wikimedia.org/wiki/File:Wolf_howls.ogg",
+        "licence": "Public domain (USFWS official-duty recording; PD-USGov-FWS)",
+        "seconds": [
+          11.22,
+          15.66
+        ],
+        "delay": 0,
+        "gain": 1,
+        "author": "U.S. Fish and Wildlife Service"
+      }
+    ],
+    "low_cut": 190,
+    "high_cut": 2050,
+    "sha256": "cb204c1f7cf4d0e4d4c4c26017200b978f8caa6177290579ff759f570c734b0b"
+  },
+  {
+    "file": "door_temple_open.ogg",
+    "seconds": 0.87,
+    "loop": false,
+    "rate": 24000,
+    "channels": 1,
+    "peak_db": -11.0,
+    "rms_db": -31.6,
+    "sources": [
+      {
+        "id": "light",
+        "url": "https://bigsoundbank.com/light-door-s0224.html",
+        "licence": "CC0 1.0",
+        "seconds": [
+          3.5,
+          4.37
+        ],
+        "delay": 0,
+        "gain": 0.54
+      },
+      {
+        "id": "heavy",
+        "url": "https://bigsoundbank.com/wooden-barn-door-s0538.html",
+        "licence": "CC0 1.0",
+        "seconds": [
+          3.69,
+          4.17
+        ],
+        "delay": 0.07,
+        "gain": 0.4
+      }
+    ],
+    "low_cut": 67,
+    "high_cut": 2400
+  },
+  {
+    "file": "door_temple_close.ogg",
+    "seconds": 0.475,
+    "loop": false,
+    "rate": 24000,
+    "channels": 1,
+    "peak_db": -8.0,
+    "rms_db": -30.610000610351562,
+    "sources": [
+      {
+        "id": "heavy",
+        "url": "https://bigsoundbank.com/wooden-barn-door-s0538.html",
+        "licence": "CC0 1.0",
+        "seconds": [
+          6.71,
+          7.18
+        ],
+        "delay": 0,
+        "gain": 0.8,
+        "author": "Joseph Sardin"
+      },
+      {
+        "id": "key",
+        "url": "https://bigsoundbank.com/lock-and-big-key-s0378.html",
+        "licence": "CC0 1.0",
+        "seconds": [
+          3.17,
+          3.52
+        ],
+        "delay": 0.125,
+        "gain": 0.42,
+        "author": "Joseph Sardin"
+      }
+    ],
+    "low_cut": 52,
+    "high_cut": 4700,
+    "sha256": "04f8cd12d99f50f0369000df34999cba5050bba8e15a43f9f257dff9a1dd202c"
+  },
+  {
+    "file": "door_inner_open.ogg",
+    "seconds": 0.51,
+    "loop": false,
+    "rate": 24000,
+    "channels": 1,
+    "peak_db": -12.1,
+    "rms_db": -31.1,
+    "sources": [
+      {
+        "id": "light",
+        "url": "https://bigsoundbank.com/light-door-s0224.html",
+        "licence": "CC0 1.0",
+        "seconds": [
+          7.62,
+          8.13
+        ],
+        "delay": 0,
+        "gain": 1.0
+      }
+    ],
+    "low_cut": 90,
+    "high_cut": 3200
+  },
+  {
+    "file": "door_inner_close.ogg",
+    "seconds": 0.59,
+    "loop": false,
+    "rate": 24000,
+    "channels": 1,
+    "peak_db": -10.0,
+    "rms_db": -30.489999771118164,
+    "sources": [
+      {
+        "id": "wood_close",
+        "url": "https://bigsoundbank.com/apartment-door-closing-1-s1704.html",
+        "licence": "CC0 1.0",
+        "seconds": [
+          2.62,
+          3.21
+        ],
+        "delay": 0,
+        "gain": 1,
+        "author": "Joseph Sardin"
+      }
+    ],
+    "low_cut": 92,
+    "high_cut": 5900,
+    "sha256": "bc92c5ab8d4376c2d1203dcce339aacee2d0c395e31c830827bc78c920c0a616"
+  },
+  {
+    "file": "door_bath_in.ogg",
+    "seconds": 0.565,
+    "loop": false,
+    "rate": 24000,
+    "channels": 1,
+    "peak_db": -9.0,
+    "rms_db": -22.969999313354492,
+    "sources": [
+      {
+        "id": "small",
+        "url": "https://bigsoundbank.com/grincement-de-porte-de-placard-s0305.html",
+        "licence": "CC0 1.0",
+        "seconds": [
+          0.025,
+          0.59
+        ],
+        "delay": 0,
+        "gain": 1,
+        "author": "Joseph Sardin"
+      }
+    ],
+    "low_cut": 74,
+    "high_cut": 5400,
+    "sha256": "8b355b24e9e9e5b705ed57d7cd490bbbe1e800b3e1783e8eacc205710176179d"
+  },
+  {
+    "file": "door_bath_out.ogg",
+    "seconds": 0.84,
+    "loop": false,
+    "rate": 24000,
+    "channels": 1,
+    "peak_db": -9.0,
+    "rms_db": -21.5,
+    "sources": [
+      {
+        "id": "gentle",
+        "url": "https://bigsoundbank.com/door-squeaks-and-rubs-1-s1159.html",
+        "licence": "CC0 1.0",
+        "seconds": [
+          4.34,
+          5.18
+        ],
+        "delay": 0,
+        "gain": 1,
+        "author": "Joseph Sardin"
+      }
+    ],
+    "low_cut": 68,
+    "high_cut": 3800,
+    "sha256": "6682e2c0b45e4eee9b71b6b5abb855e0b246ef29b5e3f2de42f9ad5a31d92dfa"
+  },
+  {
+    "file": "door_bath_warning.ogg",
+    "seconds": 0.725,
+    "loop": false,
+    "rate": 24000,
+    "channels": 1,
+    "peak_db": -6.0,
+    "rms_db": -22.780000686645508,
+    "sources": [
+      {
+        "id": "night",
+        "url": "https://bigsoundbank.com/creaking-barn-door-s0539.html",
+        "licence": "CC0 1.0",
+        "seconds": [
+          0.27,
+          0.995
+        ],
+        "delay": 0,
+        "gain": 1,
+        "author": "Joseph Sardin"
+      }
+    ],
+    "low_cut": 60,
+    "high_cut": 3800,
+    "sha256": "6cbe37db1883f9ac7590cbc27b44a51db837ebf50cbcd3f7f1d94516bdddfbae"
+  },
+  {
+    "file": "door_window_creak.ogg",
+    "seconds": 1.26,
+    "loop": false,
+    "rate": 24000,
+    "channels": 1,
+    "peak_db": -7.0,
+    "rms_db": -19.280000686645508,
+    "sources": [
+      {
+        "id": "tense",
+        "url": "https://bigsoundbank.com/creaking-door-4-s3207.html",
+        "licence": "CC0 1.0",
+        "seconds": [
+          1.01,
+          2.27
+        ],
+        "delay": 0,
+        "gain": 1,
+        "author": "Joseph Sardin"
+      }
+    ],
+    "low_cut": 75,
+    "high_cut": 2700,
+    "sha256": "f682ab2fa3a99dcb7db58aefea514a5280dd0a5a60319764c5a65982ca037bc8"
+  },
+  {
+    "file": "roof_bath_creak.ogg",
+    "seconds": 0.82,
+    "loop": false,
+    "rate": 24000,
+    "channels": 1,
+    "peak_db": -8.0,
+    "rms_db": -26.329999923706055,
+    "sources": [
+      {
+        "id": "night",
+        "url": "https://bigsoundbank.com/creaking-barn-door-s0539.html",
+        "licence": "CC0 1.0",
+        "seconds": [
+          8.02,
+          8.84
+        ],
+        "delay": 0,
+        "gain": 1,
+        "author": "Joseph Sardin"
+      }
+    ],
+    "low_cut": 79,
+    "high_cut": 2600,
+    "sha256": "f0839bea742c088cba41c541e5b70caa0d070d80a8d3ec769beb2d5f27f65849"
+  },
+  {
+    "file": "door_intro.ogg",
+    "seconds": 0.84,
+    "loop": false,
+    "rate": 24000,
+    "channels": 1,
+    "peak_db": -11.0,
+    "rms_db": -30.0,
+    "sources": [
+      {
+        "id": "light",
+        "url": "https://bigsoundbank.com/light-door-s0224.html",
+        "licence": "CC0 1.0",
+        "seconds": [
+          3.51,
+          4.35
+        ],
+        "delay": 0,
+        "gain": 0.83
+      },
+      {
+        "id": "heavy",
+        "url": "https://bigsoundbank.com/wooden-barn-door-s0538.html",
+        "licence": "CC0 1.0",
+        "seconds": [
+          3.69,
+          4.24
+        ],
+        "delay": 0.14,
+        "gain": 0.32
+      }
+    ],
+    "low_cut": 62,
+    "high_cut": 2500
+  },
+  {
+    "file": "door_warning.ogg",
+    "seconds": 1.18,
+    "loop": false,
+    "rate": 24000,
+    "channels": 1,
+    "peak_db": -8.0,
+    "rms_db": -29.280000686645508,
+    "sources": [
+      {
+        "id": "tense",
+        "url": "https://bigsoundbank.com/creaking-door-4-s3207.html",
+        "licence": "CC0 1.0",
+        "seconds": [
+          4.13,
+          5.31
+        ],
+        "delay": 0,
+        "gain": 1,
+        "author": "Joseph Sardin"
+      }
+    ],
+    "low_cut": 78,
+    "high_cut": 4450,
+    "sha256": "d0653012ae0f064fcb54913bfc093b51f904b61074bb189e451f27d2ae53d2da"
+  },
+  {
+    "file": "latch_iron.ogg",
+    "seconds": 0.26,
+    "loop": false,
+    "rate": 24000,
+    "channels": 1,
+    "peak_db": -9.0,
+    "rms_db": -28.93000030517578,
+    "sources": [
+      {
+        "id": "key",
+        "url": "https://bigsoundbank.com/lock-and-big-key-s0378.html",
+        "licence": "CC0 1.0",
+        "seconds": [
+          11.42,
+          11.68
+        ],
+        "delay": 0,
+        "gain": 1,
+        "author": "Joseph Sardin"
+      }
+    ],
+    "low_cut": 104,
+    "high_cut": 6800,
+    "sha256": "1c25b1d773551e35c1d51b80704376161ef058317ae0436c6cac33d567d5bae3"
+  },
+  {
+    "file": "knock_intro.ogg",
+    "seconds": 0.25,
+    "loop": false,
+    "rate": 24000,
+    "channels": 1,
+    "peak_db": -6.0,
+    "rms_db": -30.549999237060547,
+    "sources": [
+      {
+        "id": "knock_a",
+        "url": "https://bigsoundbank.com/door-knock-s0095.html",
+        "licence": "CC0 1.0",
+        "seconds": [
+          2.09,
+          2.34
+        ],
+        "delay": 0,
+        "gain": 1,
+        "author": "Joseph Sardin"
+      }
+    ],
+    "low_cut": 53,
+    "high_cut": 4900,
+    "sha256": "2486283e6a0d0f76e3b21f6ad29247fbf0779de1fac26ab4d543c9cd0a22b639"
+  },
+  {
+    "file": "knock_bath_01.ogg",
+    "seconds": 0.2,
+    "loop": false,
+    "rate": 24000,
+    "channels": 1,
+    "peak_db": -4.0,
+    "rms_db": -27.389999389648438,
+    "sources": [
+      {
+        "id": "knock_a",
+        "url": "https://bigsoundbank.com/door-knock-s0095.html",
+        "licence": "CC0 1.0",
+        "seconds": [
+          7.56,
+          7.76
+        ],
+        "delay": 0,
+        "gain": 1,
+        "author": "Joseph Sardin"
+      }
+    ],
+    "low_cut": 54,
+    "high_cut": 4000,
+    "sha256": "520639999727f1e01fd97a6cb9cad9bdd41a012e133f846dc0440bb0b39f12d0"
+  },
+  {
+    "file": "knock_bath_02.ogg",
+    "seconds": 0.23,
+    "loop": false,
+    "rate": 24000,
+    "channels": 1,
+    "peak_db": -5.0,
+    "rms_db": -26.860000610351562,
+    "sources": [
+      {
+        "id": "knock_b",
+        "url": "https://bigsoundbank.com/knock-on-a-light-door-s0374.html",
+        "licence": "CC0 1.0",
+        "seconds": [
+          4.0,
+          4.23
+        ],
+        "delay": 0,
+        "gain": 1,
+        "author": "Joseph Sardin"
+      }
+    ],
+    "low_cut": 62,
+    "high_cut": 3900,
+    "sha256": "bd0f7572b20335754e71c3274344293f386da9f44cb6728dbd19b6333f929674"
+  },
+  {
+    "file": "shovel_snow.ogg",
+    "seconds": 0.79,
+    "loop": false,
+    "rate": 24000,
+    "channels": 1,
+    "peak_db": -9.0,
+    "rms_db": -35.81999969482422,
+    "sources": [
+      {
+        "id": "shovel",
+        "url": "https://bigsoundbank.com/dig-with-a-shovel-s1305.html",
+        "licence": "CC0 1.0",
+        "seconds": [
+          44.69,
+          45.48
+        ],
+        "delay": 0,
+        "gain": 1,
+        "author": "Joseph Sardin"
+      }
+    ],
+    "low_cut": 99,
+    "high_cut": 4800,
+    "sha256": "dc6975a85b86ee68db0ae86bdb8399f043f2af8c3ab7f06a0f09ecc2b6f0336e"
+  },
+  {
+    "file": "branch_lift.ogg",
+    "seconds": 0.72,
+    "loop": false,
+    "rate": 24000,
+    "channels": 1,
+    "peak_db": -9.0,
+    "rms_db": -25.700000762939453,
+    "sources": [
+      {
+        "id": "ax",
+        "url": "https://bigsoundbank.com/ax-on-log-s0705.html",
+        "licence": "CC0 1.0",
+        "seconds": [
+          2.12,
+          2.4
+        ],
+        "delay": 0.11,
+        "gain": 0.4,
+        "author": "Joseph Sardin"
+      },
+      {
+        "id": "brush",
+        "url": "https://bigsoundbank.com/brush-on-wood-s1106.html",
+        "licence": "CC0 1.0",
+        "seconds": [
+          0.08,
+          0.8
+        ],
+        "delay": 0,
+        "gain": 0.55,
+        "author": "Joseph Sardin"
+      }
+    ],
+    "low_cut": 99,
+    "high_cut": 5700,
+    "sha256": "e67ea9a58f15207ff2753b96cdfefe95cf7c20898f5edc18f425c48d9336616e"
+  },
+  {
+    "file": "fence_hammer.ogg",
+    "seconds": 0.41,
+    "loop": false,
+    "rate": 24000,
+    "channels": 1,
+    "peak_db": -8.0,
+    "rms_db": -37.65999984741211,
+    "sources": [
+      {
+        "id": "hammer",
+        "url": "https://bigsoundbank.com/nail-and-hammer-1-s0005.html",
+        "licence": "CC0 1.0",
+        "seconds": [
+          5.72,
+          6.13
+        ],
+        "delay": 0,
+        "gain": 1,
+        "author": "Joseph Sardin"
+      }
+    ],
+    "low_cut": 75,
+    "high_cut": 5600,
+    "sha256": "fe53a7d1c6e17eaca3c6b46777bd29e124869bd7941b90a7402e818072d8811e"
+  },
+  {
+    "file": "roof_beam.ogg",
+    "seconds": 0.59,
+    "loop": false,
+    "rate": 24000,
+    "channels": 1,
+    "peak_db": -7.0,
+    "rms_db": -36.45000076293945,
+    "sources": [
+      {
+        "id": "beam",
+        "url": "https://bigsoundbank.com/floating-floor-squeaks-s0518.html",
+        "licence": "CC0 1.0",
+        "seconds": [
+          8.04,
+          8.63
+        ],
+        "delay": 0,
+        "gain": 1,
+        "author": "Joseph Sardin"
+      }
+    ],
+    "low_cut": 52,
+    "high_cut": 4200,
+    "sha256": "8bbdc6105e03f82d311e9142e16ccd00dfd24d871c8ae82ca8d2690b3771e68d"
+  },
+  {
+    "file": "roof_rung.ogg",
+    "seconds": 0.29,
+    "loop": false,
+    "rate": 24000,
+    "channels": 1,
+    "peak_db": -10.0,
+    "rms_db": -28.850000381469727,
+    "sources": [
+      {
+        "id": "parquet",
+        "url": "https://bigsoundbank.com/squeaking-parquet-10-s3060.html",
+        "licence": "CC0 1.0",
+        "seconds": [
+          0.1,
+          0.39
+        ],
+        "delay": 0,
+        "gain": 1,
+        "author": "Joseph Sardin"
+      }
+    ],
+    "low_cut": 66,
+    "high_cut": 4500,
+    "sha256": "2c7a136c3a5d96b1d4a12b27d138a11a1388469977f2bea45fbb23ecedf8e7a9"
+  },
+  {
+    "file": "pew_creak.ogg",
+    "seconds": 0.49,
+    "loop": false,
+    "rate": 24000,
+    "channels": 1,
+    "peak_db": -10.0,
+    "rms_db": -30.940000534057617,
+    "sources": [
+      {
+        "id": "beam",
+        "url": "https://bigsoundbank.com/floating-floor-squeaks-s0518.html",
+        "licence": "CC0 1.0",
+        "seconds": [
+          4.0,
+          4.49
+        ],
+        "delay": 0,
+        "gain": 1,
+        "author": "Joseph Sardin"
+      }
+    ],
+    "low_cut": 73,
+    "high_cut": 4700,
+    "sha256": "d3f7c051e14cdec12aff3509f17f814ba613805037ed14a1a5336476de9e3f80"
+  },
+  {
+    "file": "cross_metal.ogg",
+    "seconds": 0.8,
+    "loop": false,
+    "rate": 24000,
+    "channels": 1,
+    "peak_db": -8.0,
+    "rms_db": -27.0,
+    "sources": [
+      {
+        "id": "metal",
+        "url": "https://bigsoundbank.com/swing-lightly-loaded-s1094.html",
+        "licence": "CC0 1.0",
+        "seconds": [
+          6.72,
+          7.52
+        ],
+        "delay": 0,
+        "gain": 1,
+        "author": "Joseph Sardin"
+      }
+    ],
+    "low_cut": 78,
+    "high_cut": 5500,
+    "sha256": "63578c51e6fe07ad008039986ed0e72a0f6b6d5f4c95bf5ee1608d20c41a295a"
+  },
+  {
+    "file": "clock_tick.ogg",
+    "seconds": 0.24,
+    "loop": false,
+    "rate": 24000,
+    "channels": 1,
+    "peak_db": -12.0,
+    "rms_db": -33.58000183105469,
+    "sources": [
+      {
+        "id": "clock",
+        "url": "https://bigsoundbank.com/clock-s0007.html",
+        "licence": "CC0 1.0",
+        "seconds": [
+          3.19,
+          3.43
+        ],
+        "delay": 0,
+        "gain": 1,
+        "author": "Joseph Sardin"
+      }
+    ],
+    "low_cut": 119,
+    "high_cut": 6900,
+    "sha256": "8b2a3c80c5c6ba4d47cc5c0e3b701c30cf404a6e49447f40777f08b9a5aba2b9"
+  },
+  {
+    "file": "stool_move.ogg",
+    "seconds": 0.71,
+    "loop": false,
+    "rate": 24000,
+    "channels": 1,
+    "peak_db": -8.0,
+    "rms_db": -34.45000076293945,
+    "sources": [
+      {
+        "id": "chair",
+        "url": "https://bigsoundbank.com/chaise-s0666.html",
+        "licence": "CC0 1.0",
+        "seconds": [
+          36.14,
+          36.85
+        ],
+        "delay": 0,
+        "gain": 1,
+        "author": "Joseph Sardin"
+      }
+    ],
+    "low_cut": 86,
+    "high_cut": 4900,
+    "sha256": "78b91bbd94e701766eb78fc5271a432318c565239795f9c1c74cd5c35f1e8736"
+  },
+  {
+    "file": "can_open.ogg",
+    "seconds": 0.653,
+    "loop": false,
+    "rate": 24000,
+    "channels": 1,
+    "peak_db": -9.0,
+    "rms_db": -32.310001373291016,
+    "sources": [
+      {
+        "id": "can",
+        "url": "https://bigsoundbank.com/can-of-soda-opening-s0116.html",
+        "licence": "CC0 1.0",
+        "seconds": [
+          0.037,
+          0.69
+        ],
+        "delay": 0,
+        "gain": 1,
+        "author": "Joseph Sardin"
+      }
+    ],
+    "low_cut": 112,
+    "high_cut": 7500,
+    "sha256": "5d5e8907c2c12a9f849af46266826a20bce3958a2adaf236f34280bb39c29a58"
+  },
+  {
+    "file": "paper_open.ogg",
+    "seconds": 1.02,
+    "loop": false,
+    "rate": 24000,
+    "channels": 1,
+    "peak_db": -9.0,
+    "rms_db": -31.079999923706055,
+    "sources": [
+      {
+        "id": "paper_large",
+        "url": "https://bigsoundbank.com/great-page-that-turns-1-s0363.html",
+        "licence": "CC0 1.0",
+        "seconds": [
+          0.15,
+          1.17
+        ],
+        "delay": 0,
+        "gain": 1,
+        "author": "Joseph Sardin"
+      }
+    ],
+    "low_cut": 131,
+    "high_cut": 6600,
+    "sha256": "b65f2befd19567034bb5c2ee151e698a0cedf0d1748566bb4a9697d3ac74687e"
+  },
+  {
+    "file": "paper_fold.ogg",
+    "seconds": 0.81,
+    "loop": false,
+    "rate": 24000,
+    "channels": 1,
+    "peak_db": -10.0,
+    "rms_db": -35.529998779296875,
+    "sources": [
+      {
+        "id": "paper_pages",
+        "url": "https://bigsoundbank.com/news-paper-pages-s1250.html",
+        "licence": "CC0 1.0",
+        "seconds": [
+          6.46,
+          7.27
+        ],
+        "delay": 0,
+        "gain": 1,
+        "author": "Joseph Sardin"
+      }
+    ],
+    "low_cut": 117,
+    "high_cut": 5900,
+    "sha256": "9094bca97a8fd0e724e198fade76cc9e3f70460729b0daed28d066f473daf36c"
+  },
+  {
+    "file": "paper_turn.ogg",
+    "seconds": 0.39,
+    "loop": false,
+    "rate": 24000,
+    "channels": 1,
+    "peak_db": -10.0,
+    "rms_db": -36.9900016784668,
+    "sources": [
+      {
+        "id": "dry_paper",
+        "url": "https://bigsoundbank.com/turned-page-s0164.html",
+        "licence": "CC0 1.0",
+        "seconds": [
+          0.1,
+          0.49
+        ],
+        "delay": 0,
+        "gain": 1,
+        "author": "Joseph Sardin"
+      }
+    ],
+    "low_cut": 142,
+    "high_cut": 6500,
+    "sha256": "0441cbbdf6db5d1ffb78ed26ba3a7cd3c788907aa1a4104fa8d2f00dba7bfff4"
+  },
+  {
+    "file": "match_strike.ogg",
+    "seconds": 0.69,
+    "loop": false,
+    "rate": 24000,
+    "channels": 1,
+    "peak_db": -9.0,
+    "rms_db": -33.68000030517578,
+    "sources": [
+      {
+        "id": "ignite",
+        "url": "https://bigsoundbank.com/match-2-s1271.html",
+        "licence": "CC0 1.0",
+        "seconds": [
+          4.22,
+          4.91
+        ],
+        "delay": 0,
+        "gain": 1,
+        "author": "Joseph Sardin"
+      }
+    ],
+    "low_cut": 190,
+    "high_cut": 7400,
+    "sha256": "5267be983279ac02831b72d7189bbd21d64666d38cef0a27ed306ca25917aa44"
+  },
+  {
+    "file": "cassette_click.ogg",
+    "seconds": 0.273,
+    "loop": false,
+    "rate": 24000,
+    "channels": 1,
+    "peak_db": -9.0,
+    "rms_db": -24.389999389648438,
+    "sources": [
+      {
+        "id": "click",
+        "url": "https://bigsoundbank.com/industrial-switch-1-s3061.html",
+        "licence": "CC0 1.0",
+        "seconds": [
+          0.017,
+          0.29
+        ],
+        "delay": 0,
+        "gain": 1,
+        "author": "Joseph Sardin"
+      }
+    ],
+    "low_cut": 92,
+    "high_cut": 6300,
+    "sha256": "e07450ad58227b41221b322dc6f69a7f4133509bc52ee1f91d49e6fda1d5fedf"
+  },
+  {
+    "file": "cloth_layers.ogg",
+    "seconds": 1.075,
+    "loop": false,
+    "rate": 24000,
+    "channels": 1,
+    "peak_db": -11.0,
+    "rms_db": -39.310001373291016,
+    "sources": [
+      {
+        "id": "cloth",
+        "url": "https://bigsoundbank.com/tissu-s0013.html",
+        "licence": "CC0 1.0",
+        "seconds": [
+          0.095,
+          1.17
+        ],
+        "delay": 0,
+        "gain": 1,
+        "author": "Joseph Sardin"
+      }
+    ],
+    "low_cut": 86,
+    "high_cut": 5750,
+    "sha256": "41de3f11ac5cf3eb0bc42545a54b5b0480457f110d5f9683a35ed44c76dedfb9"
+  },
+  {
+    "file": "stove_steam.ogg",
+    "seconds": 1.182,
+    "loop": false,
+    "rate": 24000,
+    "channels": 1,
+    "peak_db": -9.0,
+    "rms_db": -27.100000381469727,
+    "sources": [
+      {
+        "id": "hiss",
+        "url": "https://bigsoundbank.com/quenching-cooling-3-s1696.html",
+        "licence": "CC0 1.0",
+        "seconds": [
+          0.036,
+          1.22
+        ],
+        "delay": 0,
+        "gain": 1,
+        "author": "Joseph Sardin"
+      }
+    ],
+    "low_cut": 123,
+    "high_cut": 5700,
+    "sha256": "54200ba503a6e838548db22274e6453b8cf0f9ccce1a4bab34ce1d9a121b93a8"
+  },
+  {
+    "file": "wash_loop.ogg",
+    "seconds": 3.98,
+    "loop": true,
+    "rate": 24000,
+    "channels": 1,
+    "peak_db": -10.0,
+    "rms_db": -24.4,
+    "sources": [
+      {
+        "id": "water",
+        "url": "https://bigsoundbank.com/water-flow-3-s1219.html",
+        "licence": "CC0 1.0",
+        "seconds": [
+          11.1,
+          15.3
+        ],
+        "delay": 0,
+        "gain": 1,
+        "author": "Joseph Sardin"
+      }
+    ],
+    "low_cut": 130,
+    "high_cut": 5500,
+    "sha256": "c07fa5c6f64e02f10fc756db226d56c80599438ec0b5c7822591ad1fa54b4c22"
+  },
+  {
+    "file": "steam_air.ogg",
+    "seconds": 1.35,
+    "loop": false,
+    "rate": 24000,
+    "channels": 1,
+    "peak_db": -14.0,
+    "rms_db": -33.0,
+    "sources": [
+      {
+        "id": "water",
+        "url": "https://bigsoundbank.com/water-flow-3-s1219.html",
+        "licence": "CC0 1.0",
+        "seconds": [
+          14.56,
+          15.91
+        ],
+        "delay": 0,
+        "gain": 1,
+        "author": "Joseph Sardin"
+      }
+    ],
+    "low_cut": 181,
+    "high_cut": 2400,
+    "sha256": "0a01cf45c65fe0689dcb38330e0282cb6222970ca735f9793fd03990623c2322"
+  },
+  {
+    "file": "wash_glass.ogg",
+    "seconds": 0.9,
+    "loop": false,
+    "rate": 24000,
+    "channels": 1,
+    "peak_db": -8.0,
+    "rms_db": -29.1200008392334,
+    "sources": [
+      {
+        "id": "cloth",
+        "url": "https://bigsoundbank.com/tissu-s0013.html",
+        "licence": "CC0 1.0",
+        "seconds": [
+          6.62,
+          7.52
+        ],
+        "delay": 0,
+        "gain": 0.78,
+        "author": "Joseph Sardin"
+      },
+      {
+        "id": "glass",
+        "url": "https://bigsoundbank.com/knock-on-a-glass-door-1-s0319.html",
+        "licence": "CC0 1.0",
+        "seconds": [
+          0.96,
+          1.39
+        ],
+        "delay": 0.355,
+        "gain": 0.18,
+        "author": "Joseph Sardin"
+      }
+    ],
+    "low_cut": 121,
+    "high_cut": 5350,
+    "sha256": "5a19db46636258ed9e2895ed146d3d9335b0dddd3987661bb2ef37bbfb4ea616"
+  },
+  {
+    "file": "stove_bed.ogg",
+    "seconds": 11.72,
+    "loop": true,
+    "rate": 24000,
+    "channels": 1,
+    "peak_db": -12.0,
+    "rms_db": -28.1,
+    "sources": [
+      {
+        "id": "fire",
+        "url": "https://bigsoundbank.com/fireplace-2-s0031.html",
+        "licence": "CC0 1.0",
+        "seconds": [
+          17.25,
+          29.65
+        ],
+        "delay": 0,
+        "gain": 1,
+        "author": "Joseph Sardin"
+      }
+    ],
+    "low_cut": 59,
+    "high_cut": 3800,
+    "sha256": "aa7e01af3ef107b33b2094e59a9effd1d619d43d79f5c769b1c1231769204ed9"
+  },
+  {
+    "file": "blessing_fabric.ogg",
+    "seconds": 0.4,
+    "loop": false,
+    "rate": 24000,
+    "channels": 1,
+    "peak_db": -14.0,
+    "rms_db": -31.0,
+    "sources": [
+      {
+        "id": "cloth",
+        "url": "https://bigsoundbank.com/tissu-s0013.html",
+        "licence": "CC0 1.0",
+        "seconds": [
+          2.18,
+          2.58
+        ],
+        "delay": 0,
+        "gain": 1.0
+      }
+    ],
+    "low_cut": 105,
+    "high_cut": 2900
+  }
+]

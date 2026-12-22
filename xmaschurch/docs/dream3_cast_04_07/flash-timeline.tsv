@@ -1,0 +1,16 @@
+frame	ms	energy	garland	star_count	optical_excludes_photographer
+0	-1	0.000	false	1	true
+1	-1	0.000	false	1	true
+2	0	8.400	false	1	true
+3	108	8.400	false	1	true
+4	187	3.904	false	1	true
+5	258	0.411	false	1	true
+6	318	0.000	false	1	true
+7	358	0.000	true	1	true
+8	418	0.000	true	1	true
+9	489	0.000	true	1	true
+10	575	0.000	true	1	true
+11	628	0.000	true	1	true
+12	664	0.000	true	1	true
+13	715	0.000	true	1	true
+14	753	0.000	true	1	true

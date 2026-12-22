@@ -1,0 +1,43 @@
+{
+  "exit_codes": {
+    "church_architecture_check": 0,
+    "final_world_geometry": 0,
+    "smoke_outdoor": 0,
+    "smoke_world": 0,
+    "smoke_routes": 0,
+    "smoke_sleep": 0,
+    "smoke_roof": 0,
+    "smoke_dressing": 0,
+    "smoke_layout": 0,
+    "smoke_art_placement": 0,
+    "smoke_day1": 0,
+    "smoke_polish_lights": 0,
+    "smoke_tape_ui": 0,
+    "final_church_check": 0,
+    "final_rooms_check": 0,
+    "room_pass_probe": 0,
+    "layout_audit": 0,
+    "smoke_campaign": 0,
+    "campaign_demon": 0,
+    "smoke_periods": 0
+  },
+  "architecture_checks": 1731,
+  "campaign_endings": [
+    "angel",
+    "demon",
+    "bad"
+  ],
+  "rooms_bath_branches": 2,
+  "post_attachment_exit_codes": {
+    "final_world_geometry": 0,
+    "final_rooms_check": 0,
+    "smoke_roof": 0,
+    "smoke_world": 0,
+    "smoke_routes": 0,
+    "smoke_outdoor": 0,
+    "room_pass_probe": 0,
+    "smoke_dressing": 0,
+    "smoke_campaign": 0,
+    "campaign_demon": 0
+  }
+}

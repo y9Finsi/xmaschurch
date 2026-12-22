@@ -1,0 +1,348 @@
+Godot Engine v4.8.stable.official.6b1d9928d - https://godotengine.org
+
+[MCPRuntimeServer] port 7929 (pinned via GODOT_MCP_RUNTIME_PORT)
+[MCPRuntimeServer] listening on 127.0.0.1:7929
+[MCPRegistry] runtime port 7929 registered for /users/bogdan/desktop/проекты/xmaschurch/xmaschurch
+QA13_ISOLATION ["/private/tmp/d3-qa13-integration/pre-matrix-2","/private/tmp/d3-qa13-integration/pre-matrix-2/home/Library/Application Support/Godot/app_userdata/xmaschurch","headless","Dummy"]
+QA13_RUNTIME {"auth":true,"live_node":true,"mode":"matrix","port":"7929"}
+DREAM3_LAUNCH dream_4 F1 start
+DREAM3_LAUNCH dream_4 F1 done
+DREAM3_LAUNCH dream_4 physics ready
+DREAM3_CUE apartment_start at 2s
+DREAM3_CUE apartment_laugh at 5s
+DREAM3_CUE cube_fall at 5s
+DREAM3_CUE cube_rest at 6s
+DREAM3_CUE swing_start at 14s
+DREAM3_CUE swing_father_laugh at 19s
+DREAM3_CUE swing_empty at 23s
+DREAM3_CUE swing_passed at 23s
+DREAM3_CUE bus_stop_start at 28s
+DREAM3_CUE bus_stop_tea at 32s
+DREAM3_CUE tea_pour at 33s
+DREAM3_CUE tea_sip at 34s
+DREAM3_CUE bus_stop_laugh at 38s
+DREAM3_CUE new_year_start at 46s
+DREAM3_CUE new_year_countdown at 48s
+DREAM3_CUE new_year_plant_star at 49s
+DREAM3_CUE new_year_star_set at 49s
+DREAM3_CUE new_year_flash at 50s
+DREAM3_CUE new_year_garland at 50s
+DREAM3_CUE new_year_chimes at 51s
+DREAM3_CUE new_year_laughter at 52s
+DREAM3_CUE warmth_end at 55s
+DREAM3_CUE phone_ring at 63s
+DREAM3_CUE phone_pickup at 67s
+DREAM3_CUE phone_hangup at 87s
+DREAM3_CUE cemetery_reveal at 89s
+DREAM3_CUE cemetery_start at 95s
+DREAM3_CUE grief_question at 99s
+DREAM3_CUE cemetery_fade at 108s
+DREAM3_CUE first_drink_start at 113s
+DREAM3_CUE first_pour at 116s
+DREAM3_CUE bottle_distant at 117s
+DREAM3_CUE dinner_start at 124s
+DREAM3_CUE empty_hall_start at 132s
+DREAM3_CUE garages_start at 143s
+DREAM3_CUE garage_voice_1 at 144s
+DREAM3_CUE garage_line_done_1 at 144s
+D3_ROW_MOTION index=1 player=(-0.492553, 0.000011, -273.6529) station_z=-277.0 original_leaves=4 climax=false
+DREAM3_CUE garage_voice_2 at 146s
+DREAM3_CUE garage_line_done_2 at 147s
+D3_ROW_MOTION index=2 player=(-0.439824, 0.000011, -281.6545) station_z=-285.0 original_leaves=4 climax=false
+DREAM3_CUE garage_voice_3 at 149s
+DREAM3_CUE garage_line_done_3 at 149s
+D3_ROW_MOTION index=3 player=(-0.387104, 0.000011, -289.6547) station_z=-293.0 original_leaves=4 climax=false
+DREAM3_CUE garage_voice_4 at 151s
+DREAM3_CUE garage_line_done_4 at 152s
+D3_ROW_MOTION index=4 player=(-0.334392, 0.000011, -297.6536) station_z=-301.0 original_leaves=4 climax=false
+DREAM3_CUE garage_voice_5 at 154s
+DREAM3_CUE garage_line_done_5 at 154s
+D3_ROW_MOTION index=5 player=(-0.281673, 0.000011, -305.6538) station_z=-309.0 original_leaves=4 climax=false
+DREAM3_CUE garage_voice_6 at 156s
+DREAM3_CUE garage_line_done_6 at 157s
+D3_ROW_MOTION index=6 player=(-0.228954, 0.000011, -313.6541) station_z=-317.0 original_leaves=4 climax=false
+DREAM3_CUE garage_voice_7 at 158s
+DREAM3_CUE garage_line_done_7 at 159s
+DREAM3_CUE garages_before_slam at 159s
+D3_ROW_MOTION index=7 player=(-0.176172, 0.000011, -321.6639) station_z=-325.0 original_leaves=4 climax=true
+DREAM3_CUE garages_slam at 160s
+DREAM3_CUE garages_contact at 160s
+DREAM3_CUE bottle_reveal at 164s
+DREAM3_CUE glass_ready at 169s
+DREAM3_CUE glass_touch at 171s
+DREAM3_CUE glass_fingers at 172s
+DREAM3_CUE bottle_guilt at 173s
+DREAM3_CUE glass_release at 177s
+DREAM3_CUE demon_start_angel at 178s
+DREAM3_CUE demon_turn at 181s
+DREAM3_CUE demon_approach at 182s
+DREAM3_CUE demon_close at 183s
+DREAM3_CUE demon_smile at 188s
+DREAM3_CUE father_offer at 193s
+DREAM3_CUE family_ending at 199s
+DREAM3_CASE trust=angel father=false clarify=false skip_cube=true reading=false time_sec=201 cues=[&"apartment_start", &"apartment_laugh", &"cube_fall", &"cube_rest", &"swing_start", &"swing_father_laugh", &"swing_empty", &"swing_passed", &"bus_stop_start", &"bus_stop_tea", &"tea_pour", &"tea_sip", &"bus_stop_laugh", &"new_year_start", &"new_year_countdown", &"new_year_plant_star", &"new_year_star_set", &"new_year_flash", &"new_year_garland", &"new_year_chimes", &"new_year_laughter", &"warmth_end", &"phone_ring", &"phone_pickup", &"phone_hangup", &"cemetery_reveal", &"cemetery_start", &"grief_question", &"cemetery_fade", &"first_drink_start", &"first_pour", &"bottle_distant", &"dinner_start", &"empty_hall_start", &"garages_start", &"garage_voice_1", &"garage_line_done_1", &"garage_voice_2", &"garage_line_done_2", &"garage_voice_3", &"garage_line_done_3", &"garage_voice_4", &"garage_line_done_4", &"garage_voice_5", &"garage_line_done_5", &"garage_voice_6", &"garage_line_done_6", &"garage_voice_7", &"garage_line_done_7", &"garages_before_slam", &"garages_slam", &"garages_contact", &"bottle_reveal", &"glass_ready", &"glass_touch", &"glass_fingers", &"bottle_guilt", &"glass_release", &"demon_start_angel", &"demon_turn", &"demon_approach", &"demon_close", &"demon_smile", &"father_offer", &"family_ending"]
+DREAM3_LAUNCH dream_4 F1 start
+ERROR: Parameter "material" is null.
+   at: material_get_instance_shader_parameters (servers/rendering/dummy/storage/material_storage.cpp:264)
+   GDScript backtrace (most recent call first):
+       [0] _go_to (res://scripts/debug_menu.gd:619)
+ERROR: Parameter "material" is null.
+   at: material_get_instance_shader_parameters (servers/rendering/dummy/storage/material_storage.cpp:264)
+   GDScript backtrace (most recent call first):
+       [0] _go_to (res://scripts/debug_menu.gd:619)
+DREAM3_LAUNCH dream_4 F1 done
+DREAM3_LAUNCH dream_4 physics ready
+DREAM3_CUE apartment_start at 2s
+DREAM3_CUE apartment_laugh at 5s
+DREAM3_CUE cube_fall at 5s
+DREAM3_CUE cube_rest at 6s
+DREAM3_CUE cube_taken at 6s
+DREAM3_CUE swing_start at 14s
+DREAM3_CUE swing_father_laugh at 19s
+DREAM3_CUE swing_empty at 23s
+DREAM3_CUE swing_passed at 23s
+DREAM3_CUE bus_stop_start at 28s
+DREAM3_CUE bus_stop_tea at 32s
+DREAM3_CUE tea_pour at 34s
+DREAM3_CUE tea_sip at 34s
+DREAM3_CUE bus_stop_laugh at 38s
+DREAM3_CUE new_year_start at 47s
+DREAM3_CUE new_year_countdown at 48s
+DREAM3_CUE new_year_plant_star at 49s
+DREAM3_CUE new_year_star_set at 49s
+DREAM3_CUE new_year_flash at 50s
+DREAM3_CUE new_year_garland at 50s
+DREAM3_CUE new_year_chimes at 51s
+DREAM3_CUE new_year_laughter at 52s
+DREAM3_CUE warmth_end at 55s
+DREAM3_CUE phone_ring at 64s
+DREAM3_CUE phone_pickup at 67s
+DREAM3_CUE phone_hangup at 87s
+DREAM3_CUE cemetery_reveal at 89s
+DREAM3_CUE cemetery_start at 95s
+DREAM3_CUE grief_question at 99s
+DREAM3_CUE cemetery_fade at 108s
+DREAM3_CUE first_drink_start at 113s
+DREAM3_CUE first_pour at 116s
+DREAM3_CUE bottle_distant at 117s
+DREAM3_CUE dinner_start at 124s
+DREAM3_CUE empty_hall_start at 132s
+DREAM3_CUE garages_start at 143s
+DREAM3_CUE garage_voice_1 at 144s
+DREAM3_CUE garage_line_done_1 at 144s
+D3_ROW_MOTION index=1 player=(-0.492517, 0.000011, -273.6534) station_z=-277.0 original_leaves=4 climax=false
+DREAM3_CUE garage_voice_2 at 146s
+DREAM3_CUE garage_line_done_2 at 147s
+D3_ROW_MOTION index=2 player=(-0.4398, 0.000011, -281.6537) station_z=-285.0 original_leaves=4 climax=false
+DREAM3_CUE garage_voice_3 at 149s
+DREAM3_CUE garage_line_done_3 at 149s
+D3_ROW_MOTION index=3 player=(-0.387083, 0.000011, -289.6539) station_z=-293.0 original_leaves=4 climax=false
+DREAM3_CUE garage_voice_4 at 151s
+DREAM3_CUE garage_line_done_4 at 152s
+D3_ROW_MOTION index=4 player=(-0.334367, 0.000011, -297.6542) station_z=-301.0 original_leaves=4 climax=false
+DREAM3_CUE garage_voice_5 at 154s
+DREAM3_CUE garage_line_done_5 at 154s
+D3_ROW_MOTION index=5 player=(-0.281651, 0.000011, -305.6544) station_z=-309.0 original_leaves=4 climax=false
+DREAM3_CUE garage_voice_6 at 156s
+DREAM3_CUE garage_line_done_6 at 157s
+D3_ROW_MOTION index=6 player=(-0.228935, 0.000011, -313.6547) station_z=-317.0 original_leaves=4 climax=false
+DREAM3_CUE garage_voice_7 at 159s
+DREAM3_CUE garage_line_done_7 at 159s
+DREAM3_CUE garages_before_slam at 159s
+D3_ROW_MOTION index=7 player=(-0.176157, 0.000011, -321.6645) station_z=-325.0 original_leaves=4 climax=true
+DREAM3_CUE garages_slam at 160s
+DREAM3_CUE garages_contact at 160s
+DREAM3_CUE bottle_reveal at 164s
+DREAM3_CUE glass_ready at 170s
+DREAM3_CUE glass_touch at 171s
+DREAM3_CUE glass_fingers at 172s
+DREAM3_CUE bottle_guilt at 174s
+DREAM3_CUE glass_release at 177s
+DREAM3_CUE demon_start_angel at 178s
+DREAM3_CUE demon_turn at 181s
+DREAM3_CUE demon_approach at 182s
+DREAM3_CUE demon_close at 183s
+DREAM3_CUE demon_smile at 188s
+DREAM3_CUE father_offer at 193s
+DREAM3_CUE demon_frown at 198s
+DREAM3_CUE demon_laugh at 207s
+DREAM3_CUE father_ending at 209s
+DREAM3_CUE father_path_walk at 213s
+DREAM3_CASE trust=angel father=true clarify=true skip_cube=false reading=false time_sec=217 cues=[&"apartment_start", &"apartment_laugh", &"cube_fall", &"cube_rest", &"cube_taken", &"swing_start", &"swing_father_laugh", &"swing_empty", &"swing_passed", &"bus_stop_start", &"bus_stop_tea", &"tea_pour", &"tea_sip", &"bus_stop_laugh", &"new_year_start", &"new_year_countdown", &"new_year_plant_star", &"new_year_star_set", &"new_year_flash", &"new_year_garland", &"new_year_chimes", &"new_year_laughter", &"warmth_end", &"phone_ring", &"phone_pickup", &"phone_hangup", &"cemetery_reveal", &"cemetery_start", &"grief_question", &"cemetery_fade", &"first_drink_start", &"first_pour", &"bottle_distant", &"dinner_start", &"empty_hall_start", &"garages_start", &"garage_voice_1", &"garage_line_done_1", &"garage_voice_2", &"garage_line_done_2", &"garage_voice_3", &"garage_line_done_3", &"garage_voice_4", &"garage_line_done_4", &"garage_voice_5", &"garage_line_done_5", &"garage_voice_6", &"garage_line_done_6", &"garage_voice_7", &"garage_line_done_7", &"garages_before_slam", &"garages_slam", &"garages_contact", &"bottle_reveal", &"glass_ready", &"glass_touch", &"glass_fingers", &"bottle_guilt", &"glass_release", &"demon_start_angel", &"demon_turn", &"demon_approach", &"demon_close", &"demon_smile", &"father_offer", &"demon_frown", &"demon_laugh", &"father_ending", &"father_path_walk"]
+DREAM3_LAUNCH dream_4_trust_demon F1 start
+ERROR: Parameter "material" is null.
+   at: material_get_instance_shader_parameters (servers/rendering/dummy/storage/material_storage.cpp:264)
+   GDScript backtrace (most recent call first):
+       [0] _go_to (res://scripts/debug_menu.gd:619)
+ERROR: Parameter "material" is null.
+   at: material_get_instance_shader_parameters (servers/rendering/dummy/storage/material_storage.cpp:264)
+   GDScript backtrace (most recent call first):
+       [0] _go_to (res://scripts/debug_menu.gd:619)
+DREAM3_LAUNCH dream_4_trust_demon F1 done
+DREAM3_LAUNCH dream_4_trust_demon physics ready
+DREAM3_CUE apartment_start at 2s
+DREAM3_CUE apartment_laugh at 5s
+DREAM3_CUE cube_fall at 5s
+DREAM3_CUE cube_rest at 6s
+DREAM3_CUE swing_start at 14s
+DREAM3_CUE swing_father_laugh at 19s
+DREAM3_CUE swing_empty at 23s
+DREAM3_CUE swing_passed at 23s
+DREAM3_CUE bus_stop_start at 36s
+DREAM3_CUE bus_stop_tea at 40s
+DREAM3_CUE tea_pour at 41s
+DREAM3_CUE tea_sip at 42s
+DREAM3_CUE bus_stop_laugh at 45s
+DREAM3_CUE new_year_start at 54s
+DREAM3_CUE new_year_countdown at 56s
+DREAM3_CUE new_year_plant_star at 56s
+DREAM3_CUE new_year_star_set at 57s
+DREAM3_CUE new_year_flash at 58s
+DREAM3_CUE new_year_garland at 58s
+DREAM3_CUE new_year_chimes at 58s
+DREAM3_CUE new_year_laughter at 59s
+DREAM3_CUE warmth_end at 63s
+DREAM3_CUE phone_ring at 71s
+DREAM3_CUE phone_pickup at 75s
+DREAM3_CUE phone_hangup at 95s
+DREAM3_CUE cemetery_reveal at 97s
+DREAM3_CUE cemetery_start at 102s
+DREAM3_CUE grief_question at 107s
+DREAM3_CUE cemetery_fade at 116s
+DREAM3_CUE first_drink_start at 120s
+DREAM3_CUE first_pour at 124s
+DREAM3_CUE bottle_distant at 124s
+DREAM3_CUE dinner_start at 131s
+DREAM3_CUE empty_hall_start at 140s
+DREAM3_CUE garages_start at 150s
+DREAM3_CUE garage_voice_1 at 151s
+DREAM3_CUE garage_line_done_1 at 152s
+D3_ROW_MOTION index=1 player=(-0.492584, 0.000011, -273.6529) station_z=-277.0 original_leaves=4 climax=false
+DREAM3_CUE garage_voice_2 at 154s
+DREAM3_CUE garage_line_done_2 at 154s
+D3_ROW_MOTION index=2 player=(-0.439851, 0.000011, -281.6544) station_z=-285.0 original_leaves=4 climax=false
+DREAM3_CUE garage_voice_3 at 156s
+DREAM3_CUE garage_line_done_3 at 157s
+D3_ROW_MOTION index=3 player=(-0.387128, 0.000011, -289.6547) station_z=-293.0 original_leaves=4 climax=false
+DREAM3_CUE garage_voice_4 at 159s
+DREAM3_CUE garage_line_done_4 at 159s
+D3_ROW_MOTION index=4 player=(-0.334405, 0.000011, -297.6549) station_z=-301.0 original_leaves=4 climax=false
+DREAM3_CUE garage_voice_5 at 162s
+DREAM3_CUE garage_line_done_5 at 162s
+D3_ROW_MOTION index=5 player=(-0.281691, 0.000011, -305.6538) station_z=-309.0 original_leaves=4 climax=false
+DREAM3_CUE garage_voice_6 at 164s
+DREAM3_CUE garage_line_done_6 at 164s
+D3_ROW_MOTION index=6 player=(-0.228968, 0.000011, -313.6541) station_z=-317.0 original_leaves=4 climax=false
+DREAM3_CUE garage_voice_7 at 166s
+DREAM3_CUE garage_line_done_7 at 166s
+DREAM3_CUE garages_before_slam at 167s
+D3_ROW_MOTION index=7 player=(-0.176183, 0.000011, -321.6638) station_z=-325.0 original_leaves=4 climax=true
+DREAM3_CUE garages_slam at 167s
+DREAM3_CUE garages_contact at 168s
+DREAM3_CUE bottle_reveal at 172s
+DREAM3_CUE glass_ready at 177s
+DREAM3_CUE glass_touch at 179s
+DREAM3_CUE glass_fingers at 179s
+DREAM3_CUE bottle_guilt at 181s
+DREAM3_CUE glass_release at 185s
+DREAM3_CUE demon_start_demon at 186s
+DREAM3_CUE demon_turn at 190s
+DREAM3_CUE demon_approach at 191s
+DREAM3_CUE demon_close at 192s
+DREAM3_CUE demon_smile at 199s
+DREAM3_CUE father_offer at 207s
+DREAM3_CUE demon_frown at 212s
+DREAM3_CUE demon_laugh at 221s
+DREAM3_CUE family_ending at 224s
+DREAM3_CASE trust=demon father=false clarify=true skip_cube=true reading=false time_sec=226 cues=[&"apartment_start", &"apartment_laugh", &"cube_fall", &"cube_rest", &"swing_start", &"swing_father_laugh", &"swing_empty", &"swing_passed", &"bus_stop_start", &"bus_stop_tea", &"tea_pour", &"tea_sip", &"bus_stop_laugh", &"new_year_start", &"new_year_countdown", &"new_year_plant_star", &"new_year_star_set", &"new_year_flash", &"new_year_garland", &"new_year_chimes", &"new_year_laughter", &"warmth_end", &"phone_ring", &"phone_pickup", &"phone_hangup", &"cemetery_reveal", &"cemetery_start", &"grief_question", &"cemetery_fade", &"first_drink_start", &"first_pour", &"bottle_distant", &"dinner_start", &"empty_hall_start", &"garages_start", &"garage_voice_1", &"garage_line_done_1", &"garage_voice_2", &"garage_line_done_2", &"garage_voice_3", &"garage_line_done_3", &"garage_voice_4", &"garage_line_done_4", &"garage_voice_5", &"garage_line_done_5", &"garage_voice_6", &"garage_line_done_6", &"garage_voice_7", &"garage_line_done_7", &"garages_before_slam", &"garages_slam", &"garages_contact", &"bottle_reveal", &"glass_ready", &"glass_touch", &"glass_fingers", &"bottle_guilt", &"glass_release", &"demon_start_demon", &"demon_turn", &"demon_approach", &"demon_close", &"demon_smile", &"father_offer", &"demon_frown", &"demon_laugh", &"family_ending"]
+DREAM3_LAUNCH dream_4_trust_demon F1 start
+ERROR: Parameter "material" is null.
+   at: material_get_instance_shader_parameters (servers/rendering/dummy/storage/material_storage.cpp:264)
+   GDScript backtrace (most recent call first):
+       [0] _go_to (res://scripts/debug_menu.gd:619)
+ERROR: Parameter "material" is null.
+   at: material_get_instance_shader_parameters (servers/rendering/dummy/storage/material_storage.cpp:264)
+   GDScript backtrace (most recent call first):
+       [0] _go_to (res://scripts/debug_menu.gd:619)
+DREAM3_LAUNCH dream_4_trust_demon F1 done
+DREAM3_LAUNCH dream_4_trust_demon physics ready
+DREAM3_CUE apartment_start at 2s
+DREAM3_CUE apartment_laugh at 5s
+DREAM3_CUE cube_fall at 5s
+DREAM3_CUE cube_rest at 6s
+DREAM3_CUE cube_taken at 6s
+DREAM3_CUE swing_start at 14s
+DREAM3_CUE swing_father_laugh at 19s
+DREAM3_CUE swing_empty at 23s
+DREAM3_CUE swing_passed at 23s
+DREAM3_CUE bus_stop_start at 28s
+DREAM3_CUE bus_stop_tea at 32s
+DREAM3_CUE tea_pour at 34s
+DREAM3_CUE tea_sip at 34s
+DREAM3_CUE bus_stop_laugh at 38s
+DREAM3_CUE new_year_start at 47s
+DREAM3_CUE new_year_countdown at 48s
+DREAM3_CUE new_year_plant_star at 49s
+DREAM3_CUE new_year_star_set at 49s
+DREAM3_CUE new_year_flash at 50s
+DREAM3_CUE new_year_garland at 50s
+DREAM3_CUE new_year_chimes at 51s
+DREAM3_CUE new_year_laughter at 52s
+DREAM3_CUE warmth_end at 55s
+DREAM3_CUE phone_ring at 64s
+DREAM3_CUE phone_pickup at 67s
+DREAM3_CUE phone_hangup at 87s
+DREAM3_CUE cemetery_reveal at 89s
+DREAM3_CUE cemetery_start at 95s
+DREAM3_CUE grief_question at 99s
+DREAM3_CUE cemetery_fade at 108s
+DREAM3_CUE first_drink_start at 113s
+DREAM3_CUE first_pour at 116s
+DREAM3_CUE bottle_distant at 117s
+DREAM3_CUE dinner_start at 124s
+DREAM3_CUE empty_hall_start at 132s
+DREAM3_CUE garages_start at 143s
+DREAM3_CUE garage_voice_1 at 144s
+DREAM3_CUE garage_line_done_1 at 144s
+D3_ROW_MOTION index=1 player=(-0.492517, 0.000011, -273.6534) station_z=-277.0 original_leaves=4 climax=false
+DREAM3_CUE garage_voice_2 at 146s
+DREAM3_CUE garage_line_done_2 at 147s
+D3_ROW_MOTION index=2 player=(-0.4398, 0.000011, -281.6537) station_z=-285.0 original_leaves=4 climax=false
+DREAM3_CUE garage_voice_3 at 149s
+DREAM3_CUE garage_line_done_3 at 149s
+D3_ROW_MOTION index=3 player=(-0.387083, 0.000011, -289.6539) station_z=-293.0 original_leaves=4 climax=false
+DREAM3_CUE garage_voice_4 at 151s
+DREAM3_CUE garage_line_done_4 at 152s
+D3_ROW_MOTION index=4 player=(-0.334367, 0.000011, -297.6542) station_z=-301.0 original_leaves=4 climax=false
+DREAM3_CUE garage_voice_5 at 154s
+DREAM3_CUE garage_line_done_5 at 154s
+D3_ROW_MOTION index=5 player=(-0.281651, 0.000011, -305.6544) station_z=-309.0 original_leaves=4 climax=false
+DREAM3_CUE garage_voice_6 at 156s
+DREAM3_CUE garage_line_done_6 at 157s
+D3_ROW_MOTION index=6 player=(-0.228935, 0.000011, -313.6547) station_z=-317.0 original_leaves=4 climax=false
+DREAM3_CUE garage_voice_7 at 159s
+DREAM3_CUE garage_line_done_7 at 159s
+DREAM3_CUE garages_before_slam at 159s
+D3_ROW_MOTION index=7 player=(-0.176157, 0.000011, -321.6645) station_z=-325.0 original_leaves=4 climax=true
+DREAM3_CUE garages_slam at 160s
+DREAM3_CUE garages_contact at 160s
+DREAM3_CUE bottle_reveal at 164s
+DREAM3_CUE glass_ready at 170s
+DREAM3_CUE glass_touch at 171s
+DREAM3_CUE glass_fingers at 172s
+DREAM3_CUE bottle_guilt at 174s
+DREAM3_CUE glass_release at 177s
+DREAM3_CUE demon_start_demon at 178s
+DREAM3_CUE demon_turn at 182s
+DREAM3_CUE demon_approach at 183s
+DREAM3_CUE demon_close at 184s
+DREAM3_CUE demon_smile at 191s
+DREAM3_CUE father_offer at 199s
+DREAM3_CUE father_ending at 204s
+DREAM3_CUE father_path_walk at 208s
+DREAM3_CASE trust=demon father=true clarify=false skip_cube=false reading=false time_sec=212 cues=[&"apartment_start", &"apartment_laugh", &"cube_fall", &"cube_rest", &"cube_taken", &"swing_start", &"swing_father_laugh", &"swing_empty", &"swing_passed", &"bus_stop_start", &"bus_stop_tea", &"tea_pour", &"tea_sip", &"bus_stop_laugh", &"new_year_start", &"new_year_countdown", &"new_year_plant_star", &"new_year_star_set", &"new_year_flash", &"new_year_garland", &"new_year_chimes", &"new_year_laughter", &"warmth_end", &"phone_ring", &"phone_pickup", &"phone_hangup", &"cemetery_reveal", &"cemetery_start", &"grief_question", &"cemetery_fade", &"first_drink_start", &"first_pour", &"bottle_distant", &"dinner_start", &"empty_hall_start", &"garages_start", &"garage_voice_1", &"garage_line_done_1", &"garage_voice_2", &"garage_line_done_2", &"garage_voice_3", &"garage_line_done_3", &"garage_voice_4", &"garage_line_done_4", &"garage_voice_5", &"garage_line_done_5", &"garage_voice_6", &"garage_line_done_6", &"garage_voice_7", &"garage_line_done_7", &"garages_before_slam", &"garages_slam", &"garages_contact", &"bottle_reveal", &"glass_ready", &"glass_touch", &"glass_fingers", &"bottle_guilt", &"glass_release", &"demon_start_demon", &"demon_turn", &"demon_approach", &"demon_close", &"demon_smile", &"father_offer", &"father_ending", &"father_path_walk"]
+DREAM3_SMOKE count=0 issues=[]
+ERROR: Parameter "material" is null.
+   at: material_get_instance_shader_parameters (servers/rendering/dummy/storage/material_storage.cpp:264)
+ERROR: Parameter "material" is null.
+   at: material_get_instance_shader_parameters (servers/rendering/dummy/storage/material_storage.cpp:264)

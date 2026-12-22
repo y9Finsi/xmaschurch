@@ -1,0 +1,517 @@
+{
+  "snapshots": {
+    "dream1_real_angel": {
+      "surface_observations": 147,
+      "basis_modes": {
+        "base-uv": 21,
+        "no-explicit-normal": 116,
+        "shader-normal-write": 8,
+        "unshaded": 2
+      },
+      "basis_flags": {
+        "degenerate_uv": 2
+      }
+    },
+    "dream1_real_axe": {
+      "surface_observations": 148,
+      "basis_modes": {
+        "base-uv": 21,
+        "no-explicit-normal": 117,
+        "shader-normal-write": 8,
+        "unshaded": 2
+      },
+      "basis_flags": {
+        "bad_tg": 1,
+        "degenerate_tri": 1,
+        "degenerate_uv": 3
+      }
+    },
+    "dream1_real_cash": {
+      "surface_observations": 361,
+      "basis_modes": {
+        "base-triplanar": 16,
+        "base-uv": 4,
+        "no-explicit-normal": 76,
+        "shader-normal-map": 5,
+        "shader-normal-write": 256,
+        "unshaded": 4
+      },
+      "basis_flags": {
+        "bad_tg": 10,
+        "degenerate_tri": 9,
+        "degenerate_uv": 11
+      }
+    },
+    "dream1_real_chop": {
+      "surface_observations": 147,
+      "basis_modes": {
+        "base-uv": 21,
+        "no-explicit-normal": 116,
+        "shader-normal-write": 8,
+        "unshaded": 2
+      },
+      "basis_flags": {
+        "degenerate_uv": 2
+      }
+    },
+    "dream1_real_dig": {
+      "surface_observations": 146,
+      "basis_modes": {
+        "base-uv": 22,
+        "no-explicit-normal": 115,
+        "shader-normal-write": 7,
+        "unshaded": 2
+      },
+      "basis_flags": {
+        "bad_tg": 1,
+        "degenerate_tri": 1,
+        "degenerate_uv": 3
+      }
+    },
+    "dream1_real_exit": {
+      "surface_observations": 353,
+      "basis_modes": {
+        "base-triplanar": 16,
+        "base-uv": 4,
+        "no-explicit-normal": 75,
+        "shader-normal-map": 5,
+        "shader-normal-write": 250,
+        "unshaded": 3
+      },
+      "basis_flags": {
+        "bad_tg": 10,
+        "degenerate_tri": 9,
+        "degenerate_uv": 11
+      }
+    },
+    "dream1_real_fall": {
+      "surface_observations": 152,
+      "basis_modes": {
+        "base-uv": 21,
+        "no-explicit-normal": 122,
+        "shader-normal-write": 8,
+        "unshaded": 1
+      },
+      "basis_flags": {
+        "degenerate_tri": 4,
+        "degenerate_uv": 2
+      }
+    },
+    "dream1_real_final_drop": {
+      "surface_observations": 10,
+      "basis_modes": {
+        "base-uv": 4,
+        "no-explicit-normal": 2,
+        "shader-normal-map": 1,
+        "unshaded": 3
+      },
+      "basis_flags": {}
+    },
+    "dream1_real_garage": {
+      "surface_observations": 208,
+      "basis_modes": {
+        "base-uv": 48,
+        "no-explicit-normal": 60,
+        "shader-normal-map": 1,
+        "shader-normal-write": 96,
+        "unshaded": 3
+      },
+      "basis_flags": {
+        "bad_tg": 4,
+        "degenerate_uv": 6
+      }
+    },
+    "dream1_real_intro": {
+      "surface_observations": 361,
+      "basis_modes": {
+        "base-triplanar": 16,
+        "base-uv": 4,
+        "no-explicit-normal": 76,
+        "shader-normal-map": 5,
+        "shader-normal-write": 256,
+        "unshaded": 4
+      },
+      "basis_flags": {
+        "bad_tg": 10,
+        "degenerate_tri": 9,
+        "degenerate_uv": 11
+      }
+    },
+    "dream1_real_meet": {
+      "surface_observations": 208,
+      "basis_modes": {
+        "base-uv": 48,
+        "no-explicit-normal": 60,
+        "shader-normal-map": 1,
+        "shader-normal-write": 96,
+        "unshaded": 3
+      },
+      "basis_flags": {
+        "bad_tg": 4,
+        "degenerate_uv": 6
+      }
+    },
+    "dream1_real_memory": {
+      "surface_observations": 146,
+      "basis_modes": {
+        "base-uv": 21,
+        "no-explicit-normal": 116,
+        "shader-normal-write": 8,
+        "unshaded": 1
+      },
+      "basis_flags": {
+        "degenerate_uv": 2
+      }
+    },
+    "dream1_real_reveal": {
+      "surface_observations": 148,
+      "basis_modes": {
+        "base-uv": 21,
+        "no-explicit-normal": 117,
+        "shader-normal-write": 8,
+        "unshaded": 2
+      },
+      "basis_flags": {
+        "bad_tg": 1,
+        "degenerate_tri": 1,
+        "degenerate_uv": 3
+      }
+    },
+    "dream1_real_seated": {
+      "surface_observations": 7,
+      "basis_modes": {
+        "base-uv": 4,
+        "unshaded": 3
+      },
+      "basis_flags": {}
+    },
+    "dream1_real_trail": {
+      "surface_observations": 148,
+      "basis_modes": {
+        "base-uv": 21,
+        "no-explicit-normal": 117,
+        "shader-normal-write": 8,
+        "unshaded": 2
+      },
+      "basis_flags": {
+        "bad_tg": 1,
+        "degenerate_tri": 1,
+        "degenerate_uv": 3
+      }
+    },
+    "dream1_real_void_walk": {
+      "surface_observations": 7,
+      "basis_modes": {
+        "base-uv": 4,
+        "unshaded": 3
+      },
+      "basis_flags": {}
+    },
+    "dream1_real_wake": {
+      "surface_observations": 146,
+      "basis_modes": {
+        "base-uv": 22,
+        "no-explicit-normal": 115,
+        "shader-normal-write": 7,
+        "unshaded": 2
+      },
+      "basis_flags": {
+        "bad_tg": 1,
+        "degenerate_tri": 1,
+        "degenerate_uv": 3
+      }
+    },
+    "dream1_real_walk": {
+      "surface_observations": 353,
+      "basis_modes": {
+        "base-triplanar": 16,
+        "base-uv": 4,
+        "no-explicit-normal": 75,
+        "shader-normal-map": 5,
+        "shader-normal-write": 250,
+        "unshaded": 3
+      },
+      "basis_flags": {
+        "bad_tg": 10,
+        "degenerate_tri": 9,
+        "degenerate_uv": 11
+      }
+    },
+    "dream1_stage0": {
+      "surface_observations": 361,
+      "basis_modes": {
+        "base-triplanar": 16,
+        "base-uv": 4,
+        "no-explicit-normal": 76,
+        "shader-normal-map": 5,
+        "shader-normal-write": 256,
+        "unshaded": 4
+      },
+      "basis_flags": {
+        "bad_tg": 10,
+        "degenerate_tri": 9,
+        "degenerate_uv": 11
+      }
+    },
+    "dream1_stage1": {
+      "surface_observations": 208,
+      "basis_modes": {
+        "base-uv": 48,
+        "no-explicit-normal": 60,
+        "shader-normal-map": 1,
+        "shader-normal-write": 96,
+        "unshaded": 3
+      },
+      "basis_flags": {
+        "bad_tg": 4,
+        "degenerate_uv": 6
+      }
+    },
+    "dream1_stage2": {
+      "surface_observations": 146,
+      "basis_modes": {
+        "base-uv": 22,
+        "no-explicit-normal": 115,
+        "shader-normal-write": 7,
+        "unshaded": 2
+      },
+      "basis_flags": {
+        "bad_tg": 1,
+        "degenerate_tri": 1,
+        "degenerate_uv": 3
+      }
+    },
+    "dream1_stage3": {
+      "surface_observations": 85,
+      "basis_modes": {
+        "base-uv": 8,
+        "no-explicit-normal": 74,
+        "shader-normal-write": 2,
+        "unshaded": 1
+      },
+      "basis_flags": {
+        "bad_tg": 1,
+        "degenerate_tri": 1,
+        "degenerate_uv": 1
+      }
+    },
+    "dream2": {
+      "surface_observations": 9,
+      "basis_modes": {
+        "shader-normal-map": 4,
+        "shader-normal-write": 5
+      },
+      "basis_flags": {}
+    },
+    "dream3": {
+      "surface_observations": 9,
+      "basis_modes": {
+        "shader-normal-map": 4,
+        "shader-normal-write": 5
+      },
+      "basis_flags": {}
+    },
+    "world_0_1": {
+      "surface_observations": 1292,
+      "basis_modes": {
+        "base-triplanar": 106,
+        "base-uv": 307,
+        "no-explicit-normal": 340,
+        "shader-normal-map": 210,
+        "shader-normal-write": 321,
+        "unshaded": 8
+      },
+      "basis_flags": {
+        "back": 9,
+        "bad_tg": 22,
+        "degenerate_tri": 45,
+        "degenerate_uv": 22,
+        "side": 43
+      }
+    },
+    "world_0_2": {
+      "surface_observations": 1292,
+      "basis_modes": {
+        "base-triplanar": 106,
+        "base-uv": 307,
+        "no-explicit-normal": 340,
+        "shader-normal-map": 210,
+        "shader-normal-write": 321,
+        "unshaded": 8
+      },
+      "basis_flags": {
+        "back": 9,
+        "bad_tg": 22,
+        "degenerate_tri": 45,
+        "degenerate_uv": 22,
+        "side": 43
+      }
+    },
+    "world_1_0": {
+      "surface_observations": 1423,
+      "basis_modes": {
+        "base-triplanar": 106,
+        "base-uv": 329,
+        "no-explicit-normal": 436,
+        "shader-normal-map": 211,
+        "shader-normal-write": 331,
+        "unshaded": 10
+      },
+      "basis_flags": {
+        "back": 9,
+        "bad_tg": 23,
+        "degenerate_tri": 95,
+        "degenerate_uv": 25,
+        "side": 43
+      }
+    },
+    "world_1_1": {
+      "surface_observations": 1385,
+      "basis_modes": {
+        "base-triplanar": 106,
+        "base-uv": 329,
+        "no-explicit-normal": 403,
+        "shader-normal-map": 211,
+        "shader-normal-write": 331,
+        "unshaded": 5
+      },
+      "basis_flags": {
+        "back": 9,
+        "bad_tg": 23,
+        "degenerate_tri": 64,
+        "degenerate_uv": 25,
+        "side": 43
+      }
+    },
+    "world_1_2": {
+      "surface_observations": 1385,
+      "basis_modes": {
+        "base-triplanar": 106,
+        "base-uv": 329,
+        "no-explicit-normal": 403,
+        "shader-normal-map": 211,
+        "shader-normal-write": 331,
+        "unshaded": 5
+      },
+      "basis_flags": {
+        "back": 9,
+        "bad_tg": 23,
+        "degenerate_tri": 64,
+        "degenerate_uv": 25,
+        "side": 43
+      }
+    },
+    "world_2_0": {
+      "surface_observations": 1340,
+      "basis_modes": {
+        "base-triplanar": 106,
+        "base-uv": 308,
+        "no-explicit-normal": 342,
+        "shader-normal-map": 210,
+        "shader-normal-write": 369,
+        "unshaded": 5
+      },
+      "basis_flags": {
+        "back": 9,
+        "bad_tg": 22,
+        "degenerate_tri": 45,
+        "degenerate_uv": 23,
+        "side": 44
+      }
+    },
+    "world_2_1": {
+      "surface_observations": 1339,
+      "basis_modes": {
+        "base-triplanar": 106,
+        "base-uv": 307,
+        "no-explicit-normal": 342,
+        "shader-normal-map": 210,
+        "shader-normal-write": 369,
+        "unshaded": 5
+      },
+      "basis_flags": {
+        "back": 9,
+        "bad_tg": 22,
+        "degenerate_tri": 45,
+        "degenerate_uv": 23,
+        "side": 43
+      }
+    },
+    "world_2_2": {
+      "surface_observations": 1339,
+      "basis_modes": {
+        "base-triplanar": 106,
+        "base-uv": 307,
+        "no-explicit-normal": 342,
+        "shader-normal-map": 210,
+        "shader-normal-write": 369,
+        "unshaded": 5
+      },
+      "basis_flags": {
+        "back": 9,
+        "bad_tg": 22,
+        "degenerate_tri": 45,
+        "degenerate_uv": 23,
+        "side": 43
+      }
+    },
+    "world_3_0": {
+      "surface_observations": 1355,
+      "basis_modes": {
+        "base-triplanar": 106,
+        "base-uv": 308,
+        "no-explicit-normal": 345,
+        "shader-normal-map": 210,
+        "shader-normal-write": 381,
+        "unshaded": 5
+      },
+      "basis_flags": {
+        "back": 9,
+        "bad_tg": 22,
+        "degenerate_tri": 45,
+        "degenerate_uv": 22,
+        "side": 43
+      }
+    },
+    "world_3_1": {
+      "surface_observations": 1355,
+      "basis_modes": {
+        "base-triplanar": 106,
+        "base-uv": 308,
+        "no-explicit-normal": 345,
+        "shader-normal-map": 210,
+        "shader-normal-write": 381,
+        "unshaded": 5
+      },
+      "basis_flags": {
+        "back": 9,
+        "bad_tg": 22,
+        "degenerate_tri": 45,
+        "degenerate_uv": 22,
+        "side": 43
+      }
+    },
+    "world_3_2": {
+      "surface_observations": 1359,
+      "basis_modes": {
+        "base-triplanar": 106,
+        "base-uv": 308,
+        "no-explicit-normal": 349,
+        "shader-normal-map": 210,
+        "shader-normal-write": 381,
+        "unshaded": 5
+      },
+      "basis_flags": {
+        "back": 9,
+        "bad_tg": 22,
+        "degenerate_tri": 45,
+        "degenerate_uv": 22,
+        "side": 43
+      }
+    }
+  },
+  "surface_groups": 1953,
+  "groups_with_basis_flags": 119,
+  "uv_normal_groups_with_any_geometry_flag": 1,
+  "uv_normal_groups_with_required_basis_fault": 0
+}

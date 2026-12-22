@@ -1,0 +1,93 @@
+{
+  "cue_frames_and_ms": {
+    "new_year_countdown": [
+      18,
+      1454
+    ],
+    "new_year_plant_star": [
+      26,
+      2125
+    ],
+    "new_year_star_set": [
+      35,
+      2857
+    ],
+    "new_year_flash": [
+      96,
+      7984
+    ],
+    "new_year_garland": [
+      101,
+      8338
+    ],
+    "new_year_chimes": [
+      105,
+      8685
+    ],
+    "new_year_laughter": [
+      116,
+      9620
+    ]
+  },
+  "actual_flash_to_garland_ms": 354,
+  "flash_to_chimes_ms": 701,
+  "flash_to_laughter_ms": 1636,
+  "single_scene_cue": 1,
+  "comparison_frames_800x450": {
+    "94": {
+      "mean_luma_change": 0.0026,
+      "p97_luma_change": 0.0,
+      "p99_5_luma_change": 0.79,
+      "n_over_90": 3
+    },
+    "95": {
+      "mean_luma_change": 0.0016,
+      "p97_luma_change": 0.0,
+      "p99_5_luma_change": 1.0,
+      "n_over_90": 2
+    },
+    "96": {
+      "mean_luma_change": 4.3907,
+      "p97_luma_change": 56.65,
+      "p99_5_luma_change": 85.32,
+      "n_over_90": 1210
+    },
+    "97": {
+      "mean_luma_change": 3.6607,
+      "p97_luma_change": 48.28,
+      "p99_5_luma_change": 72.91,
+      "n_over_90": 360
+    },
+    "98": {
+      "mean_luma_change": 1.7277,
+      "p97_luma_change": 23.06,
+      "p99_5_luma_change": 46.12,
+      "n_over_90": 6
+    },
+    "99": {
+      "mean_luma_change": 0.346,
+      "p97_luma_change": 4.0,
+      "p99_5_luma_change": 31.98,
+      "n_over_90": 1
+    },
+    "100": {
+      "mean_luma_change": 0.1077,
+      "p97_luma_change": 1.0,
+      "p99_5_luma_change": 31.92,
+      "n_over_90": 2
+    },
+    "101": {
+      "mean_luma_change": 0.7302,
+      "p97_luma_change": 5.35,
+      "p99_5_luma_change": 40.88,
+      "n_over_90": 249
+    },
+    "102": {
+      "mean_luma_change": 0.8547,
+      "p97_luma_change": 6.28,
+      "p99_5_luma_change": 41.02,
+      "n_over_90": 250
+    }
+  },
+  "note": "Actual live route at 1x, screenshots sampled ~12Hz. Luma is measured vs median of frames -2,-3,-4 and is not an estimate of all-frequency optical energy."
+}

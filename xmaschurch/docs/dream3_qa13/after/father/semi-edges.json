@@ -1,0 +1,103 @@
+{
+  "method": "Paired actual renderer On/Off plus dedicated transparent ink. No added light or duplicate render scene. q05, q50, q95, q99, max are in 0..255. Near-fringe samples use the upper 60% of the viewport; bright/dark are relative to the real playable backdrop only. The separately documented controlled fixture supplies the high-contrast case.",
+  "mixed_alpha_all": {
+    "samples": 2517,
+    "background_luma_q": [
+      34.0,
+      36.0,
+      51.0,
+      51.0,
+      51.0
+    ],
+    "actor_delta_q": [
+      3.0,
+      22.0,
+      77.0,
+      165.0,
+      203.0
+    ],
+    "on_rgb_span_q": [
+      1.0,
+      10.0,
+      44.2,
+      88.0,
+      152.0
+    ]
+  },
+  "natural_lower_background": {
+    "samples": 591,
+    "background_luma_q": [
+      28.0,
+      34.0,
+      34.0,
+      34.0,
+      34.0
+    ],
+    "actor_delta_q": [
+      2.0,
+      25.0,
+      61.5,
+      66.4,
+      111.0
+    ],
+    "on_rgb_span_q": [
+      1.0,
+      13.0,
+      30.0,
+      60.5,
+      127.0
+    ]
+  },
+  "natural_upper_background": {
+    "samples": 611,
+    "background_luma_q": [
+      43.0,
+      50.0,
+      51.0,
+      51.0,
+      51.0
+    ],
+    "actor_delta_q": [
+      4.0,
+      20.0,
+      50.0,
+      65.8,
+      116.0
+    ],
+    "on_rgb_span_q": [
+      1.0,
+      13.0,
+      30.0,
+      41.0,
+      111.0
+    ]
+  },
+  "transparent_outer_band_up_to_3_px": {
+    "samples": 3732,
+    "background_luma_q": [
+      34.0,
+      36.0,
+      51.0,
+      51.0,
+      51.0
+    ],
+    "actor_delta_q": [
+      0.0,
+      0.0,
+      1.0,
+      2.0,
+      7.0
+    ],
+    "on_rgb_span_q": [
+      0.0,
+      0.0,
+      1.0,
+      1.0,
+      3.0
+    ]
+  },
+  "background_lower_upper_quartile": [
+    35.0,
+    41.0
+  ]
+}

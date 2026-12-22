@@ -1,0 +1,7 @@
+ms	event	scene	can_move	curtain	W	E	mouse	crosshair	player_xyz
+530699	choice_hold	res://scenes/dreams/dream_4.tscn	0	0.00000	0	1	0	0	(0.171519, 0.000007, -349.4016)
+534758	choice_press_WE	res://scenes/dreams/dream_4.tscn	0	0.00000	0	0	0	0	(0.171519, 0.000007, -349.4016)
+535427	choice_release_WE	res://scenes/dreams/dream_4.tscn	0	0.00000	1	1	0	0	(0.171519, 0.000007, -349.4016)
+560760	choice_held_ok	res://scenes/dreams/dream_4.tscn	0	0.00000	0	0	0	0	(0.171519, 0.000007, -349.4016)
+627605	drawn	res://main.tscn	0	1.00000	0	0	2	0	(11.87, 0.07, -5.1)
+629838	revealed	res://main.tscn	1	0.00000	1	1	2	0	(11.87, 0.07, -5.1)

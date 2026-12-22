@@ -1,0 +1,13 @@
+Godot Engine v4.8.stable.official.6b1d9928d - https://godotengine.org
+
+[MCPRuntimeServer] port 7928 (pinned via GODOT_MCP_RUNTIME_PORT)
+[MCPRuntimeServer] listening on 127.0.0.1:7928
+[MCPRegistry] runtime port 7928 registered for /users/bogdan/desktop/проекты/xmaschurch/xmaschurch
+QA13_ISOLATION ["/private/tmp/d3-qa13-integration/pre-handoff-1","/private/tmp/d3-qa13-integration/pre-handoff-1/home/Library/Application Support/Godot/app_userdata/xmaschurch","headless","Dummy"]
+QA13_RUNTIME {"auth":true,"live_node":true,"mode":"handoff","port":"7928"}
+WARNING: Cannot switch to scene: res://tools/missing-test-destination.tscn
+   at: push_warning (core/variant/variant_utility.cpp:1034)
+   GDScript backtrace (most recent call first):
+       [0] go (res://scripts/scene_handoff.gd:124)
+       [1] _alpha (res://scripts/scene_handoff.gd:185)
+SCENE_HANDOFF smoke PASS: invalid/duplicate, ending and retry

@@ -1,0 +1,17 @@
+QA13_ISOLATION ["/private/tmp/d3-qa13-integration/main-verbose","/private/tmp/d3-qa13-integration/main-verbose/home/Library/Application Support/Godot/app_userdata/xmaschurch","headless","Dummy"]
+QA13_RUNTIME {"auth":true,"live_node":true,"mode":"load","port":"7932"}
+QA13_RESOURCES 57 failed=[]
+QA13_ACTUAL_MAIN res://main.tscn initialized=true day2=true
+ERROR: Parameter "material" is null.
+   at: material_get_instance_shader_parameters (servers/rendering/dummy/storage/material_storage.cpp:264)
+ERROR: Parameter "material" is null.
+   at: material_get_instance_shader_parameters (servers/rendering/dummy/storage/material_storage.cpp:264)
+WARNING: 20 ObjectDB instances were leaked at exit (run with `--verbose` for details).
+ERROR: 7 resources still in use at exit.
+Resource still in use: res://assets/audio/story_a/intro_breath.ogg::OggPacketSequence_dlflw (OggPacketSequence)
+Resource still in use: res://assets/audio/story_a/intro_heartbeat.wav (AudioStreamWAV)
+Resource still in use: res://assets/audio/foley_b/wind_forest.ogg::OggPacketSequence_b0hjh (OggPacketSequence)
+Resource still in use: res://assets/audio/foley_b/wind_forest.ogg (AudioStreamOggVorbis)
+Resource still in use: res://assets/audio/foley_b/wind_gust.ogg::OggPacketSequence_02s03 (OggPacketSequence)
+Resource still in use: res://assets/audio/foley_b/wind_gust.ogg (AudioStreamOggVorbis)
+Resource still in use: res://assets/audio/story_a/kitchen_fridge_loop.ogg::OggPacketSequence_lek3k (OggPacketSequence)
