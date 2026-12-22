@@ -13,6 +13,15 @@ extends Sprite3D
 
 @export_group("Визуал")
 ## Идентификатор роли/персонажа (id прихожанина, "angel", "demon", ...) — для сценарных групп.
+const Profile = preload("res://addons/sprite_rig/live/profile.gd")
+@export var motion_profile: Profile = preload("res://addons/sprite_rig/live/paper.tres")
+@export_tool_button("Создать свой профиль") var copy_profile = _copy_live_profile
+
+func _copy_live_profile() -> void:
+	motion_profile = motion_profile.duplicate(false) if motion_profile else Profile.new()
+	notify_property_list_changed()
+
+var _sheet := preload("res://addons/sprite_rig/live/sheet.gd").new()
 @export var actor_id: String = ""
 ## Базовая текстура (как у Sprite3D). Эмоции подменяют её поверх.
 @export var base_texture: Texture2D:
@@ -94,6 +103,7 @@ var _last_base_bounds := Rect2i()
 var _base_pixel_size: float = 0.01
 var _base_offset: Vector2 = Vector2.ZERO
 var _base_region_h: float = 1.0
+var _secondary := preload("res://addons/sprite_rig/live/motion.gd").new()
 var _anim_time: float = 0.0
 var _look_applied: bool = false
 var _applied_scale_mul: Vector2 = Vector2.ONE
@@ -120,7 +130,10 @@ func _process(delta: float) -> void:
 		return
 	if route_mode != "off":
 		_update_route(delta)
+	if not is_visible_in_tree():
+		return
 	if animation == "none" and not face_camera:
+		_sheet.sync(self,motion_profile,_anim_time,Vector2.ZERO)
 		return
 	_anim_time += delta * animation_speed
 	var wave := _anim_wave()
@@ -140,6 +153,11 @@ func _process(delta: float) -> void:
 			offset_delta.y = -wave * _base_region_h * 0.022 * animation_amount
 			scale_mul = Vector2(1.0 + wave * 0.004 * animation_amount, 1.0 + wave * 0.006 * animation_amount)
 
+	var drift := Vector2.ZERO
+	if animation != "none":
+		drift = _secondary.step(Vector2(0.,wave*.005),delta)
+		offset_delta += drift * _base_region_h * animation_amount
+	_sheet.sync(self,motion_profile,_anim_time,drift)
 	offset = _base_offset + offset_delta
 
 	if face_camera:
@@ -177,7 +195,8 @@ func _apply_facing(scale_mul: Vector2) -> void:
 		# Fixed Y: поворот только вокруг вертикали.
 		var to_cam := cam.global_position - global_position
 		var yaw := atan2(to_cam.x, to_cam.z)
-		facing = Basis(Vector3.UP, yaw)
+		_secondary.track(to_cam,height,get_process_delta_time())
+		facing = Basis(Vector3.UP, lerp_angle(yaw,_secondary.facing,.34))
 	# Внешний масштаб (твины ходьбы/колен/катсцен) отделяем от нашего множителя анимации.
 	var base := scale
 	base.x /= maxf(_applied_scale_mul.x, 0.001)

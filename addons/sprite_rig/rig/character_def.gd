@@ -15,6 +15,8 @@ extends Resource
 @export_multiline var notes: String = ""
 
 @export_group("Визуал")
+const Profile = preload("res://addons/sprite_rig/live/profile.gd")
+@export var motion_profile: Profile = preload("res://addons/sprite_rig/live/paper.tres")
 @export var base_texture: Texture2D
 ## Эмоции: ключ -> PNG (neutral, sad, angry, scared, hopeful, smile, ...).
 @export var expressions: Dictionary = {}
@@ -44,6 +46,7 @@ func get_pose_names() -> Array:
 func apply_to(sprite: CharacterSprite) -> void:
 	if sprite == null:
 		return
+	sprite.motion_profile = motion_profile
 	sprite.base_texture = base_texture
 	sprite.expressions = expressions
 	sprite.height = height
