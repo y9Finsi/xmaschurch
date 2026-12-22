@@ -12,6 +12,9 @@ const CLOTH := preload("res://assets/audio/foley_b/cloth_layers.ogg")
 const WATER := preload("res://assets/audio/foley_b/wash_loop.ogg")
 const HISS := preload("res://assets/audio/foley_b/stove_steam.ogg")
 const KNOCK := preload("res://assets/audio/foley_b/knock_bath_01.ogg")
+const FALL_STREAKS := preload("res://assets/shaders/dream_1_fall_streaks.gdshader")
+const FALL_AIR := preload("res://assets/audio/foley_b/wind_gust.ogg")
+const DROP_BELL := preload("res://assets/audio/story_a/dream_1_drop_bell.ogg")
 # Across the *east* run (x=24), not behind the opaque north wall of the bath.
 const BATH_OBSERVERS := [Vector3(25.58,-.16,-16.64),Vector3(27.40,-.16,-19.58),Vector3(26.68,-.16,-12.80)]
 const FENCE_LOOK := Vector3(25.78,1.14,-16.64)
@@ -40,7 +43,6 @@ var _wash_fov:=0.
 var _camera_lens:Tween
 var _seam_seen := Vector3.ZERO
 var _stored_origin := Vector3.ZERO
-var _film: ColorRect
 var _original_haze: Material
 var _frost_reveal: Tween
 var _opening:Node3D
@@ -222,6 +224,19 @@ func _dry_tap() -> void:
 	GameState.set_day2_bath(B.DRY_TAP)
 	_end()
 
+func can_trigger_bath_approach() -> bool:
+	if GameState.day2_bath != B.DRY_TAP or _moved_exterior or _approaching:
+		return false
+	var cam := get_viewport().get_camera_3d()
+	if not is_instance_valid(cam):
+		return false
+	if not cam.is_position_in_frustum(FENCE_LOOK):
+		return false
+	var ray := PhysicsRayQueryParameters3D.create(cam.global_position, FENCE_LOOK, 1, [p.get_rid()])
+	var hit := get_world_3d().direct_space_state.intersect_ray(ray)
+	return hit.is_empty() or hit.position.distance_to(FENCE_LOOK) < 1.6
+
+
 func on_bath_approach() -> void:
 	if GameState.day2_bath != B.DRY_TAP or _moved_exterior or _approaching: return
 	_approaching = true
@@ -399,12 +414,12 @@ func _ladle() -> void:
 	await get_tree().create_timer(.4,false).timeout
 	await story._say(["Надо обмыться и идти спать. Уже поздно" if second else "Страшновато выходить. Вдруг эти статуи всё ещё там?"])
 	GameState.set_day2_bath(B.SECOND_LADLE if second else B.FIRST_LADLE)
-	_end()
 	if second:
 		var up:=create_tween().set_trans(Tween.TRANS_SINE)
 		up.tween_property(p.get_node("Head"),"position",_seat_head,.56)
 		await up.finished
 		_release_seat()
+	_end()
 
 func _release_seat() -> void:
 	if not _seated or not is_instance_valid(p): return
@@ -520,19 +535,15 @@ func _shower() -> void:
 	await story._say([["Демонесса","Да не вопи ты. Я могу отправить тебя домой. Хоть сейчас. Ты же скучаешь по ним, да?"],["ГГ","Чт-что? Ты говоришь правду? Почему я должен тебе верить?"],["Демонесса","Тебе не обязательно мне верить. Вот, смотри."]])
 	GameState.set_day2_bath(B.VISION)
 	_voice(preload("res://assets/audio/dream_2/rotary_line.wav"),_pane.global_position,-23.5,.52)
-	_warp(true)
-	await story._fade(1.,.32)
 	if is_instance_valid(water): water.stop();water.queue_free();water=null
-	_warp(false)
+	await _plunge_transition(true)
 	await room.show_room()
 	await get_tree().create_timer(.20,false).timeout
 	await story._fade(0.,.38)
 	await room.home(p)
-	_warp(true)
-	await story._fade(1.,.26)
+	await _plunge_transition(false)
 	room.queue_free()
 	room=null
-	_warp(false)
 	p.global_position = seam_transform
 	p.reset_physics_interpolation()
 	p.get_node("Camera3D").fov=_wash_fov
@@ -548,19 +559,66 @@ func _shower() -> void:
 	_end()
 	await _show_choice()
 
-func _warp(on:bool) -> void:
-	if not on:
-		if is_instance_valid(_film): _film.queue_free(); _film=null
-		return
-	var warp:=Shader.new()
-	warp.code="shader_type canvas_item;uniform sampler2D screen:hint_screen_texture,repeat_disable,filter_linear; void fragment(){vec2 p=SCREEN_UV-vec2(.5);float m=smoothstep(.1,.64,length(p));vec2 uv=SCREEN_UV+p*m*.029+vec2(sin(p.y*23.)*.003*m,0.);COLOR=texture(screen,clamp(uv,vec2(.001),vec2(.999)));}"
-	var mat:=ShaderMaterial.new();mat.shader=warp
-	_film=ColorRect.new()
-	_film.mouse_filter=Control.MOUSE_FILTER_IGNORE
-	_film.material=mat
-	story._horror_ui.add_child(_film)
-	story._horror_ui.move_child(_film,0)
-	_film.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+
+func _plunge_transition(into_vision: bool) -> void:
+	# Reuse the fall-streak shader, wind and bell from Dream 0 finale_room.gd.
+	var cam := p.get_node_or_null("Camera3D") as Camera3D
+	var head := p.get_node_or_null("Head") as Node3D
+	var start_fov := cam.fov if cam else 70.0
+	var start_head_y := head.position.y if head else 1.5
+	var start_pitch := head.rotation.x if head else 0.0
+	var fx := CanvasLayer.new()
+	fx.name = "BathPlungeEffects"
+	fx.layer = 31
+	add_child(fx)
+	var streaks := ColorRect.new()
+	streaks.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+	streaks.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	var mat := ShaderMaterial.new()
+	mat.shader = FALL_STREAKS
+	streaks.material = mat
+	fx.add_child(streaks)
+	var air := AudioStreamPlayer.new()
+	air.stream = FALL_AIR
+	air.volume_db = -42.0
+	air.pitch_scale = 0.82
+	add_child(air)
+	air.play()
+	if into_vision:
+		var chime := AudioStreamPlayer.new()
+		chime.stream = DROP_BELL
+		chime.volume_db = -10.5
+		chime.pitch_scale = 0.88
+		add_child(chime)
+		chime.finished.connect(chime.queue_free, CONNECT_ONE_SHOT)
+		chime.play()
+	var duration := 1.05 if into_vision else 0.82
+	var fade := create_tween().set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_IN)
+	fade.tween_property(story._cover, "color:a", 1.0, duration)
+	story._cover.show()
+	var plunge := create_tween()
+	plunge.tween_method(func(t: float) -> void:
+		var accel := pow(t, 2.0)
+		var gust := smoothstep(0.05, 0.55, t) * (1.0 - smoothstep(0.84, 1.0, t))
+		mat.set_shader_parameter("progress", t)
+		mat.set_shader_parameter("intensity", gust * (0.95 if into_vision else 0.78))
+		air.pitch_scale = lerpf(0.76, 1.24, t)
+		air.volume_db = lerpf(-44.0, -14.5, gust)
+		if is_instance_valid(cam):
+			cam.fov = start_fov + (15.0 if into_vision else 11.0) * accel
+		if is_instance_valid(head):
+			head.position.y = start_head_y - (0.34 if into_vision else 0.22) * accel
+			head.rotation.x = lerpf(start_pitch, -0.78 if into_vision else -0.62, smoothstep(0.0, 0.9, t))
+	, 0.0, 1.0, duration)
+	await plunge.finished
+	if is_instance_valid(head):
+		head.position.y = start_head_y
+		head.rotation.x = start_pitch
+	if is_instance_valid(cam):
+		cam.fov = start_fov
+	air.stop()
+	air.queue_free()
+	fx.queue_free()
 
 func _show_choice() -> void:
 	if is_instance_valid(choice) or not _begin(): return
@@ -578,10 +636,9 @@ func _show_choice() -> void:
 	_mark("сделка")
 
 func _input(event:InputEvent) -> void:
-	if not is_instance_valid(choice) or not event.is_action_pressed("ui_cancel"): return
-	get_viewport().set_input_as_handled()
-	_close_choice()
-	_end()
+	if is_instance_valid(choice) and event.is_action_pressed("ui_cancel"):
+		# Keep the mandatory pact choice open so Esc never leaves the apparition/audio dangling.
+		get_viewport().set_input_as_handled()
 
 func _close_choice() -> void:
 	if is_instance_valid(choice):
@@ -618,7 +675,6 @@ func _clean_apparition() -> void:
 	if is_instance_valid(demon): demon.queue_free();demon=null
 	if is_instance_valid(room): room.queue_free();room=null
 	if is_instance_valid(_pane) and _original_haze: _pane.material=_original_haze
-	_warp(false)
 
 func _exit_tree() -> void:
 	if is_instance_valid(p) and _busy and story._locked:

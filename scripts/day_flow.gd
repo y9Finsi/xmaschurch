@@ -587,6 +587,10 @@ func _process(_delta: float) -> void:
 	# Trigger on either real outdoor approach. The old marker was in the nave.
 	if is_instance_valid(bath_door) and player.global_position.y > -.55 and player.global_position.y < 2.4:
 		if player.global_position.distance_to(bath_door.global_position) <= night_beat_radius:
+			if GameState.day == 2 and GameState.day2_story_active:
+				var scene := get_tree().get_first_node_in_group("day2_evening")
+				if scene and scene.has_method("can_trigger_bath_approach") and not scene.can_trigger_bath_approach():
+					return
 			_trigger_night_beat()
 
 
