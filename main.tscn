@@ -1,68 +1,35 @@
-[gd_scene format=4 uid="uid://d3ky41l0co7db"]
+[gd_scene format=3 uid="uid://d3ky41l0co7db"]
 
-[ext_resource type="Script" path="res://scenes/events/day_03/day3_story.gd" id="day3_story_flow"]
-[ext_resource type="PackedScene" path="res://scenes/cemetery/cemetery.tscn" id="north"]
-[ext_resource type="Script" path="res://scenes/environment/atmosphere_reset/world_practical_air.gd" id="world_practical_air"]
-[ext_resource type="Material" path="res://assets/materials/finish_library/forged_iron.tres" id="shed_eaves"]
-[ext_resource type="PackedScene" path="res://scenes/ui/pause_menu.tscn" id="runtime_pause"]
-[ext_resource type="Shader" path="res://assets/shaders/vhs.gdshader" id="31_world_finish"]
-[ext_resource type="Script" path="res://scenes/events/day_01/day1_morning.gd" id="day1_morning"]
-[ext_resource type="Script" path="res://scenes/events/day_01/day1_yard.gd" id="day1_yard"]
-[ext_resource type="PackedScene" path="res://scenes/events/day_01/yard_art/day1_yard_art.tscn" id="day1_yard_art"]
-[ext_resource type="PackedScene" path="res://scenes/events/day_01/art/day1_water_art.tscn" id="day1_water_art"]
-[ext_resource type="Script" path="res://scenes/events/day_01/day1_well_aperture.gd" id="day1_well_aperture"]
-[ext_resource type="PackedScene" path="res://scenes/events/day_01/art/day1_morning_art.tscn" id="day1_morning_art"]
-[ext_resource type="PackedScene" path="res://scenes/events/day_01/art/day1_evening_art.tscn" id="day1_evening_art"]
-[ext_resource type="PackedScene" path="res://scenes/living_wing/day1_kitchen_v2/day1_kitchen.tscn" id="kitchen_fittings"]
-
-[ext_resource type="Script" path="res://scenes/environment/world_dressing.gd" id="stage6_art"]
-[ext_resource type="Script" path="res://scenes/yard/parish_details.gd" id="parish_details"]
-[ext_resource type="PackedScene" path="res://scenes/yard/woodpile.tscn" id="woodpile"]
-[ext_resource type="PackedScene" path="res://scenes/yard/porch.tscn" id="porch"]
-[ext_resource type="PackedScene" uid="uid://og3xi0ys3vyv" path="res://assets/models/psx_props/linen_cupboard.glb" id="wing_6"]
-[ext_resource type="Script" uid="uid://cu2gbsm0ckdnp" path="res://scenes/church/gls_door.gd" id="wing_3"]
-[ext_resource type="PackedScene" uid="uid://b4fqarqnjxv1h" path="res://assets/LoafbrrAssets/GothicLikeStructures/Scenes/ModularParts/Doors/door_a_frame.scn" id="wing_2"]
-[ext_resource type="Script" uid="uid://076ttwr7vbuu" path="res://scenes/living_wing/living_wing.gd" id="wing_1"]
-[ext_resource type="Shader" uid="uid://cbddyff5b4yy7" path="res://assets/shaders/chapel_runner.gdshader" id="runner"]
-[ext_resource type="Texture2D" path="res://assets/textures/final_world/rectory_linen_n.png" id="church_pile"]
-[ext_resource type="Script" path="res://scenes/church/opaque_fixture_finish.gd" id="church_local_fill"]
-[ext_resource type="PackedScene" path="res://assets/final_church_assets/monastery_candle_stand.glb" id="church_candle_stand"]
-[ext_resource type="PackedScene" path="res://assets/final_church_assets/refectory_bench.glb" id="church_refectory_bench"]
-[ext_resource type="PackedScene" path="res://assets/final_church_assets/monastery_votive_table.glb" id="church_votive_table"]
-[ext_resource type="PackedScene" path="res://assets/models/psx_chapel/props/candelabra.tscn" id="36_candelabra"]
-[ext_resource type="PackedScene" path="res://assets/models/psx_chapel/props/pew.tscn" id="35_pew"]
-[ext_resource type="PackedScene" path="res://scenes/props/altar/lectern.tscn" id="desk"]
-[ext_resource type="Script" path="res://addons/sprite_rig/rig/character_stage.gd" id="event_stage"]
 [ext_resource type="PackedScene" uid="uid://s11bgofq382e" path="res://scenes/characters/player.tscn" id="1_player"]
 [ext_resource type="Script" uid="uid://db20vr2vissu" path="res://scenes/living_wing/bed.gd" id="3_bed"]
 [ext_resource type="Script" uid="uid://crdi18dh6ej1m" path="res://scripts/day_night_lighting.gd" id="4_lighting"]
 [ext_resource type="PackedScene" uid="uid://dffnyomwrfs2q" path="res://scenes/church/catholic_church.tscn" id="5_catholic_church"]
 [ext_resource type="Material" path="res://assets/materials/gls_wood_planks_tri.tres" id="6_planks"]
-[ext_resource type="Material" path="res://assets/materials/wood_furniture.tres" id="6_wood_furniture"]
 [ext_resource type="PackedScene" path="res://scenes/environment/snow_particles.tscn" id="7_jsh0v"]
-[ext_resource type="Material" path="res://assets/materials/snow.tres" id="8_snow"]
-[ext_resource type="Material" path="res://assets/materials/finish_library/aged_paper.tres" id="church_aged_note"]
+[ext_resource type="Shader" uid="uid://q4bira7uhywp" path="res://assets/shaders/yard_surface_finish.gdshader" id="7_off2o"]
+[ext_resource type="Texture2D" uid="uid://c8isvcenmbvvk" path="res://assets/textures/pbr_refboard/snow_powder_color_roughness.png" id="8_tttfs"]
 [ext_resource type="Material" path="res://assets/materials/grounds/snow.tres" id="8_yard_snow"]
+[ext_resource type="Texture2D" uid="uid://coopf70kyg7w2" path="res://assets/textures/normal_pilot/snow_powder_n.png" id="9_1iygd"]
 [ext_resource type="Script" uid="uid://b40d5oife6x0v" path="res://scripts/confession_data.gd" id="9_8in38"]
 [ext_resource type="PackedScene" uid="uid://c8sv341ab1h0a" path="res://scenes/living_wing/closet.tscn" id="9_closet"]
+[ext_resource type="ArrayMesh" path="res://assets/models/mountain_terrain_runtime.res" id="10_g5xqc"]
 [ext_resource type="PackedScene" path="res://scenes/environment/mountain_terrain.tscn" id="10_mountain"]
-[ext_resource type="AudioStream" path="res://assets/audio/foley_b/wind_forest.ogg" id="11_wind"]
-[ext_resource type="Script" path="res://scenes/environment/atmosphere_pilot/church_wind.gd" id="yard_wind_mix"]
+[ext_resource type="AudioStream" uid="uid://km6xyvh7wsgq" path="res://assets/audio/foley_b/wind_forest.ogg" id="11_wind"]
 [ext_resource type="PackedScene" uid="uid://bh2eomunaiqod" path="res://assets/retroworld/3D_Retro_World 0.01/GLTF/Rocks/Rock_01.glb" id="19_htj6l"]
 [ext_resource type="PackedScene" uid="uid://d4miry8lf24xd" path="res://assets/retroworld/3D_Retro_World 0.01/GLTF/Rocks/Rock_03.glb" id="20_nqysl"]
 [ext_resource type="PackedScene" path="res://scenes/props/spruce_a.tscn" id="20_r0hew"]
 [ext_resource type="PackedScene" path="res://scenes/props/spruce_b.tscn" id="21_iyic5"]
 [ext_resource type="PackedScene" path="res://scenes/props/pine_a.tscn" id="22_hdj8x"]
 [ext_resource type="PackedScene" uid="uid://c1k6g7xyc6352" path="res://assets/retroworld/3D_Retro_World 0.01/GLTF/Roads/Tower_01.glb" id="22_q26dd"]
-[ext_resource type="PackedScene" uid="uid://doxvttxh21s7q" path="res://assets/models/derelict_furniture/mattress.glb" id="23_r0hew"]
-[ext_resource type="Script" path="res://scenes/props/rectory_desk.gd" id="rectory_desk"]
-[ext_resource type="PackedScene" uid="uid://cwy6lt25626ru" path="res://assets/models/derelict_furniture/couch.glb" id="27_eia81"]
 [ext_resource type="Script" uid="uid://b3dvnvqy2e2mm" path="res://scenes/events/confession/confessional.gd" id="29_confessional"]
 [ext_resource type="PackedScene" uid="uid://dpsqn2bdvjx2j" path="res://scenes/yard/yard_fence.tscn" id="29_yard_fence"]
 [ext_resource type="Resource" uid="uid://o2g04od4cs10" path="res://data/confessions/night0_test.tres" id="30_night0"]
+[ext_resource type="Shader" uid="uid://1f0a2e7ixics" path="res://assets/shaders/vhs.gdshader" id="31_world_finish"]
 [ext_resource type="Script" uid="uid://nfxkx6fkjomd" path="res://scenes/environment/summit_parallax_3d.gd" id="33_n7jjn"]
-[ext_resource type="Texture2D" uid="uid://du8m1uhh0m8f6" path="res://assets/parallax/layer2_peaks.png" id="34_dr0mc"]
+[ext_resource type="Script" path="res://scenes/environment/mountain_ridges.gd" id="34_ridges"]
+[ext_resource type="PackedScene" path="res://assets/models/psx_chapel/props/pew.tscn" id="35_pew"]
 [ext_resource type="PackedScene" uid="uid://ci0iifsl46gpb" path="res://scenes/yard/yard_cleanup.tscn" id="35_yard_cleanup"]
+[ext_resource type="PackedScene" path="res://assets/models/psx_chapel/props/candelabra.tscn" id="36_candelabra"]
 [ext_resource type="PackedScene" path="res://scenes/living_wing/kitchen_routine.tscn" id="36_kitchen_routine"]
 [ext_resource type="PackedScene" path="res://scenes/church/organ_station.tscn" id="37_organ_station"]
 [ext_resource type="PackedScene" path="res://scenes/events/day_03/night3_finale.tscn" id="39_night3"]
@@ -81,9 +48,8 @@
 [ext_resource type="Script" uid="uid://culrgc0kvtdly" path="res://scenes/ui/note_ui.gd" id="53_1mjrx"]
 [ext_resource type="Script" uid="uid://di2qxyn5wqckd" path="res://scenes/ui/diary_ui.gd" id="54_6hgxc"]
 [ext_resource type="Script" uid="uid://yqrrnqvfe3t2" path="res://scenes/events/day_00/parishioner.gd" id="55_msiu2"]
-[ext_resource type="Texture2D" uid="uid://dmhetit415hqv" path="res://assets/characters/parishioners/day1_02_man/base.png" id="guest_man"]
 [ext_resource type="Texture2D" uid="uid://dpdd231tysrfw" path="res://assets/characters/parishioners/day0_silhouette/base.png" id="56_xfmv0"]
-[ext_resource type="AudioStream" path="res://assets/audio/foley_b/knock_intro.ogg" id="58_rre2u"]
+[ext_resource type="AudioStream" uid="uid://byypn54mr015p" path="res://assets/audio/foley_b/knock_intro.ogg" id="58_rre2u"]
 [ext_resource type="Script" uid="uid://n8tbwu2xyech" path="res://scripts/day_flow.gd" id="60_dayflow"]
 [ext_resource type="PackedScene" path="res://scenes/props/altar/bell.tscn" id="61_bell"]
 [ext_resource type="PackedScene" path="res://scenes/props/altar/candlestick.tscn" id="62_candle"]
@@ -97,94 +63,67 @@
 [ext_resource type="Resource" path="res://data/confessions/day1_05_knows.tres" id="74_d1_05"]
 [ext_resource type="Resource" path="res://data/confessions/day1_06_silent.tres" id="75_d1_06"]
 [ext_resource type="Script" uid="uid://cpxqfdf81kudk" path="res://scenes/church/nave_details.gd" id="77_nave"]
+[ext_resource type="Script" uid="uid://whg26nfyioua" path="res://scenes/living_wing/meal_lamp_beat.gd" id="a27_meal_lamp"]
 [ext_resource type="Script" uid="uid://brbnq3abftyft" path="res://addons/sprite_rig/rig/character_sprite.gd" id="chsp_script"]
+[ext_resource type="Material" path="res://assets/materials/finish_library/aged_paper.tres" id="church_aged_note"]
+[ext_resource type="PackedScene" uid="uid://g4w5p00qmoq8" path="res://assets/final_church_assets/monastery_candle_stand.glb" id="church_candle_stand"]
+[ext_resource type="Script" uid="uid://ber2ehc0wbo2p" path="res://scenes/church/opaque_fixture_finish.gd" id="church_local_fill"]
+[ext_resource type="Texture2D" uid="uid://pmdyb8q2mqdp" path="res://assets/textures/final_world/rectory_linen_n.png" id="church_pile"]
+[ext_resource type="PackedScene" uid="uid://c6iw6jnk0fmv" path="res://assets/final_church_assets/refectory_bench.glb" id="church_refectory_bench"]
+[ext_resource type="PackedScene" uid="uid://co30tjnt1bc0p" path="res://assets/final_church_assets/monastery_votive_table.glb" id="church_votive_table"]
 [ext_resource type="Script" uid="uid://dvjduxug41qgo" path="res://addons/sprite_rig/rig/confession_seat.gd" id="confession_seat_script"]
+[ext_resource type="PackedScene" path="res://scenes/events/day_01/art/day1_evening_art.tscn" id="day1_evening_art"]
+[ext_resource type="Script" uid="uid://c7wrp1dnbyf5h" path="res://scenes/events/day_01/day1_morning.gd" id="day1_morning"]
+[ext_resource type="PackedScene" path="res://scenes/events/day_01/art/day1_morning_art.tscn" id="day1_morning_art"]
+[ext_resource type="PackedScene" path="res://scenes/events/day_01/art/day1_water_art.tscn" id="day1_water_art"]
+[ext_resource type="Script" uid="uid://baxo88pab2jmo" path="res://scenes/events/day_01/day1_well_aperture.gd" id="day1_well_aperture"]
+[ext_resource type="Script" uid="uid://bar31gp4nyfj0" path="res://scenes/events/day_01/day1_yard.gd" id="day1_yard"]
+[ext_resource type="PackedScene" path="res://scenes/events/day_01/yard_art/day1_yard_art.tscn" id="day1_yard_art"]
+[ext_resource type="Script" uid="uid://bqp7xrksncpam" path="res://scenes/events/day_03/day3_story.gd" id="day3_story_flow"]
+[ext_resource type="PackedScene" path="res://scenes/props/altar/lectern.tscn" id="desk"]
+[ext_resource type="Script" uid="uid://bvbwk6xjq2qaf" path="res://addons/sprite_rig/rig/character_stage.gd" id="event_stage"]
+[ext_resource type="Script" uid="uid://bd28224v2168x" path="res://scenes/living_wing/placed_fixture_finish.gd" id="fixture_finish"]
+[ext_resource type="Texture2D" uid="uid://dmhetit415hqv" path="res://assets/characters/parishioners/day1_02_man/base.png" id="guest_man"]
+[ext_resource type="PackedScene" uid="uid://cmwdu0efstkdg" path="res://assets/world_rework_art/house_rooms/rectory_bedroom.glb" id="house_bedroom"]
+[ext_resource type="PackedScene" uid="uid://c128mxvb7to6h" path="res://assets/world_rework_art/house_rooms/kitchen_workwall.glb" id="house_workwall"]
+[ext_resource type="PackedScene" path="res://scenes/living_wing/day1_kitchen_v2/day1_kitchen.tscn" id="kitchen_fittings"]
 [ext_resource type="Script" uid="uid://chrwxf7td7o07" path="res://addons/sprite_rig/rig/scene_isolation.gd" id="loc_iso_script"]
-[ext_resource type="Script" uid="uid://bc3d6rp3fj1qm" path="res://addons/sprite_rig/rig/stage_director.gd" id="stage_director_script"]
-
+[ext_resource type="PackedScene" path="res://scenes/cemetery/cemetery.tscn" id="north"]
+[ext_resource type="Script" uid="uid://dgflhfov0pqgj" path="res://scenes/yard/parish_details.gd" id="parish_details"]
+[ext_resource type="PackedScene" uid="uid://djaffx1cw2h6u" path="res://scenes/yard/porch.tscn" id="porch"]
+[ext_resource type="Texture2D" uid="uid://dx531mdrmotfy" path="res://assets/characters/demon/base.png" id="porch_demon"]
+[ext_resource type="Script" uid="uid://bj1q8yvvnspyq" path="res://scenes/props/rectory_desk.gd" id="rectory_desk"]
 [ext_resource type="PackedScene" path="res://scenes/church/roof_route.tscn" id="roof_route"]
-
-[ext_resource type="Script" path="res://scenes/yard/yard_night_beats.gd" id="yard_beats"]
-[ext_resource type="Texture2D" path="res://assets/characters/demon/base.png" id="porch_demon"]
-
-[ext_resource type="PackedScene" path="res://assets/world_rework_art/house_rooms/iron_bed.glb" id="room_bed"]
-[ext_resource type="PackedScene" path="res://assets/world_rework_art/house_rooms/rectory_bedroom.glb" id="house_bedroom"]
-[ext_resource type="PackedScene" path="res://assets/world_rework_art/house_rooms/kitchen_workwall.glb" id="house_workwall"]
-[ext_resource type="PackedScene" path="res://assets/world_rework_art/final_rooms/clock.glb" id="room_clock"]
-[ext_resource type="PackedScene" path="res://assets/world_rework_art/final_rooms/books.glb" id="room_books"]
-[ext_resource type="PackedScene" path="res://assets/world_rework_art/final_rooms/bottles.glb" id="room_bottles"]
-[ext_resource type="PackedScene" path="res://assets/world_rework_art/final_rooms/bucket.glb" id="room_bucket"]
-[ext_resource type="PackedScene" path="res://assets/world_rework_art/final_rooms/desk_lamp.glb" id="room_desk_lamp"]
-[ext_resource type="PackedScene" path="res://assets/world_rework_art/final_rooms/door.glb" id="room_door"]
-[ext_resource type="PackedScene" path="res://assets/world_rework_art/final_rooms/jug.glb" id="room_jug"]
+[ext_resource type="Script" uid="uid://duux6riiqu2kj" path="res://scenes/living_wing/room_art_polish.gd" id="room_art_polish"]
+[ext_resource type="PackedScene" uid="uid://dkqkom3uuvfab" path="res://assets/world_rework_art/house_rooms/iron_bed.glb" id="room_bed"]
+[ext_resource type="PackedScene" uid="uid://cps8euutccm7j" path="res://assets/world_rework_art/final_rooms/books.glb" id="room_books"]
+[ext_resource type="PackedScene" uid="uid://c7pjh4jpyseuo" path="res://assets/world_rework_art/final_rooms/bottles.glb" id="room_bottles"]
+[ext_resource type="PackedScene" uid="uid://dbfq8egnpxjb6" path="res://assets/world_rework_art/final_rooms/bucket.glb" id="room_bucket"]
+[ext_resource type="PackedScene" uid="uid://bubihjrgqcyrt" path="res://assets/world_rework_art/final_rooms/cabin_door.glb" id="room_cabin_door"]
+[ext_resource type="PackedScene" uid="uid://cafr8y485h8g5" path="res://assets/world_rework_art/final_rooms/clock.glb" id="room_clock"]
+[ext_resource type="PackedScene" uid="uid://vexrj8y644f3" path="res://assets/world_rework_art/final_rooms/desk_lamp.glb" id="room_desk_lamp"]
+[ext_resource type="PackedScene" uid="uid://bjjkq6omdv225" path="res://assets/world_rework_art/final_rooms/jug.glb" id="room_jug"]
 [ext_resource type="PackedScene" path="res://scenes/props/wooden_chair.tscn" id="room_kitchen_chair"]
-[ext_resource type="PackedScene" path="res://assets/world_rework_art/final_rooms/laundry_sink.glb" id="room_laundry_sink"]
-[ext_resource type="PackedScene" path="res://assets/world_rework_art/final_rooms/mug.glb" id="room_mug"]
-[ext_resource type="PackedScene" path="res://assets/world_rework_art/final_rooms/pendant.glb" id="room_pendant"]
-[ext_resource type="PackedScene" path="res://assets/world_rework_art/final_rooms/shelf.glb" id="room_shelf"]
-[ext_resource type="PackedScene" path="res://assets/world_rework_art/final_rooms/wash_mirror.glb" id="room_wash_mirror"]
-[ext_resource type="PackedScene" path="res://assets/world_rework_art/final_rooms/workbench.glb" id="room_workbench"]
-
-[ext_resource type="Script" path="res://scenes/living_wing/placed_fixture_finish.gd" id="fixture_finish"]
-
-[ext_resource type="PackedScene" path="res://assets/world_rework_art/final_rooms/cabin_door.glb" id="room_cabin_door"]
-
-[ext_resource type="Script" path="res://scenes/living_wing/room_art_polish.gd" id="room_art_polish"]
-[ext_resource type="Script" path="res://scenes/living_wing/meal_lamp_beat.gd" id="a27_meal_lamp"]
-
-[ext_resource type="Shader" path="res://assets/shaders/winter_night_sky.gdshader" id="winter_sky"]
-
-[sub_resource type="BoxShape3D" id="RoomsTableCol"]
-size = Vector3(1.25, 0.81, 0.75)
-
-[sub_resource type="BoxShape3D" id="RoomsBedroomPane"]
-size = Vector3(2.12, 1.70, 0.045)
-
-[sub_resource type="BoxShape3D" id="RoomsFrontBasin"]
-size = Vector3(0.18, 0.25, 0.44)
-
-[sub_resource type="BoxShape3D" id="RoomsWorkCol"]
-size = Vector3(1.46, 0.88, 0.64)
-
-[sub_resource type="StandardMaterial3D" id="Mat_bed_collision_only"]
-transparency = 2
-alpha_scissor_threshold = 0.5
-albedo_color = Color(0, 0, 0, 0)
-
-[sub_resource type="StandardMaterial3D" id="DoorVoid"]
-shading_mode = 0
-albedo_color = Color(0.034, 0.028, 0.044, 1)
-
-[sub_resource type="QuadMesh" id="DoorDark"]
-material = SubResource("DoorVoid")
-size = Vector2(0.93, 1.93)
-
-[sub_resource type="BoxShape3D" id="ReturnNave"]
-size = Vector3(11.2, 2.8, 22.0)
-
-[sub_resource type="BoxShape3D" id="ReturnWing"]
-size = Vector3(8.4, 2.8, 10.8)
-
-[sub_resource type="BoxShape3D" id="kitchen_chair"]
-size = Vector3(0.44, 0.91, 0.48)
-
-[sub_resource type="BoxShape3D" id="wing_BoxShape3D_01mco"]
-size = Vector3(0.74, 0.78, 1.55)
-
-[sub_resource type="BoxShape3D" id="wing_BoxShape3D_rw15i"]
-size = Vector3(0.48, 0.9, 0.48)
-
-[sub_resource type="BoxShape3D" id="wing_BoxShape3D_0psa2"]
-size = Vector3(0.6, 2.04, 1.15)
-
-[sub_resource type="ShaderMaterial" id="Brocade"]
-render_priority = 0
-shader = ExtResource("runner")
-shader_parameter/pile_normal = ExtResource("church_pile")
-
-[sub_resource type="PlaneMesh" id="Runner"]
-material = SubResource("Brocade")
-size = Vector2(2.14, 12.86)
+[ext_resource type="PackedScene" uid="uid://bw8x0mj2ew3dx" path="res://assets/world_rework_art/final_rooms/laundry_sink.glb" id="room_laundry_sink"]
+[ext_resource type="PackedScene" uid="uid://c16hv7qwwxb5v" path="res://assets/world_rework_art/final_rooms/mug.glb" id="room_mug"]
+[ext_resource type="PackedScene" uid="uid://beqp7jboe26hk" path="res://assets/world_rework_art/final_rooms/pendant.glb" id="room_pendant"]
+[ext_resource type="PackedScene" uid="uid://cpu5b8s4kdk8g" path="res://assets/world_rework_art/final_rooms/shelf.glb" id="room_shelf"]
+[ext_resource type="PackedScene" uid="uid://bg2t5u7auaimp" path="res://assets/world_rework_art/final_rooms/wash_mirror.glb" id="room_wash_mirror"]
+[ext_resource type="PackedScene" uid="uid://db4rukmvwmuhi" path="res://assets/world_rework_art/final_rooms/workbench.glb" id="room_workbench"]
+[ext_resource type="Shader" uid="uid://cbddyff5b4yy7" path="res://assets/shaders/chapel_runner.gdshader" id="runner"]
+[ext_resource type="PackedScene" path="res://scenes/ui/pause_menu.tscn" id="runtime_pause"]
+[ext_resource type="Material" path="res://assets/materials/finish_library/forged_iron.tres" id="shed_eaves"]
+[ext_resource type="Script" uid="uid://mp4o4xouc0pd" path="res://scenes/environment/world_dressing.gd" id="stage6_art"]
+[ext_resource type="Script" uid="uid://bc3d6rp3fj1qm" path="res://addons/sprite_rig/rig/stage_director.gd" id="stage_director_script"]
+[ext_resource type="Script" uid="uid://076ttwr7vbuu" path="res://scenes/living_wing/living_wing.gd" id="wing_1"]
+[ext_resource type="PackedScene" uid="uid://b4fqarqnjxv1h" path="res://assets/LoafbrrAssets/GothicLikeStructures/Scenes/ModularParts/Doors/door_a_frame.scn" id="wing_2"]
+[ext_resource type="Script" uid="uid://cu2gbsm0ckdnp" path="res://scenes/church/gls_door.gd" id="wing_3"]
+[ext_resource type="PackedScene" uid="uid://og3xi0ys3vyv" path="res://assets/models/psx_props/linen_cupboard.glb" id="wing_6"]
+[ext_resource type="Shader" uid="uid://cbme5w0risb62" path="res://assets/shaders/winter_night_sky.gdshader" id="winter_sky"]
+[ext_resource type="PackedScene" path="res://scenes/yard/woodpile.tscn" id="woodpile"]
+[ext_resource type="Script" uid="uid://bqmp88m7mgbl7" path="res://scenes/environment/atmosphere_reset/world_practical_air.gd" id="world_practical_air"]
+[ext_resource type="Script" uid="uid://bnjuqdidct8oi" path="res://scenes/yard/yard_night_beats.gd" id="yard_beats"]
+[ext_resource type="Script" uid="uid://ctd1uujoj14g5" path="res://scenes/environment/atmosphere_pilot/church_wind.gd" id="yard_wind_mix"]
 
 [sub_resource type="ShaderMaterial" id="Material_winter_sky_church"]
 resource_local_to_scene = true
@@ -192,13 +131,14 @@ shader = ExtResource("winter_sky")
 shader_parameter/zenith = Color(0.115, 0.155, 0.23, 1)
 shader_parameter/horizon = Color(0.26, 0.305, 0.39, 1)
 shader_parameter/nadir = Color(0.075, 0.095, 0.13, 1)
+shader_parameter/light_opening = Vector3(-0.39, 0.37, -0.85)
 shader_parameter/cloud_weight = 0.68
+shader_parameter/horizon_blush = 0.0
 
 [sub_resource type="Sky" id="Sky_church"]
 resource_local_to_scene = true
-radiance_size = 3
-process_mode = 3
 sky_material = SubResource("Material_winter_sky_church")
+process_mode = 3
 
 [sub_resource type="Environment" id="Environment_church"]
 resource_local_to_scene = true
@@ -217,20 +157,58 @@ ssao_light_affect = 0.23
 glow_enabled = true
 glow_intensity = 0.61
 glow_strength = 0.78
-glow_bloom = 0.0
-glow_blend_mode = 1
 glow_hdr_threshold = 1.29
 glow_hdr_luminance_cap = 6.0
 fog_enabled = true
-fog_light_color = Color(0.12, 0.16, 0.25, 1)
-fog_density = 0.04
+fog_light_color = Color(0.17, 0.22, 0.31, 1)
+fog_sun_scatter = 0.15
+fog_density = 0.034
+fog_aerial_perspective = 0.28
 fog_sky_affect = 0.07
+fog_height = 1.0
+fog_height_density = 0.085
 volumetric_fog_enabled = true
-volumetric_fog_density = 0.0034
-volumetric_fog_length = 42.0
-volumetric_fog_ambient_inject = 0.14
-volumetric_fog_sky_affect = 0.10
+volumetric_fog_density = 0.006
 volumetric_fog_anisotropy = 0.46
+volumetric_fog_length = 110.0
+volumetric_fog_ambient_inject = 0.14
+volumetric_fog_sky_affect = 0.1
+
+[sub_resource type="FogMaterial" id="FogMaterial_slope_mist"]
+density = 0.088
+albedo = Color(0.71, 0.78, 0.87, 1)
+emission = Color(0.04, 0.06, 0.09, 1)
+edge_fade = 1.7
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_off2o"]
+resource_name = "Settled yard snow"
+render_priority = 0
+shader = ExtResource("7_off2o")
+shader_parameter/finish_map = ExtResource("8_tttfs")
+shader_parameter/relief_map = ExtResource("9_1iygd")
+shader_parameter/tint = Color(1, 1, 1, 1)
+shader_parameter/repeats_per_metre = Vector2(0.7407407, 0.7407407)
+shader_parameter/reference_tone = 0.722
+shader_parameter/grain_strength = 0.31
+shader_parameter/relief_strength = 0.08
+shader_parameter/finish_roughness = 0.96
+shader_parameter/mapped_roughness = 0.83
+shader_parameter/roughness_minimum = 0.86
+shader_parameter/finish_specular = 0.33
+shader_parameter/sky_bounce = 0.0
+shader_parameter/inherit_vertex_color = true
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_8in38"]
+resource_local_to_scene = true
+cull_mode = 2
+shading_mode = 0
+vertex_color_use_as_albedo = true
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_76u8r"]
+size = Vector3(0.55, 0.5, 0.7)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_altar"]
+size = Vector3(1.376, 1.14, 0.736)
 
 [sub_resource type="BoxShape3D" id="SeatShape"]
 size = Vector3(1.42, 0.46, 0.44)
@@ -238,8 +216,59 @@ size = Vector3(1.42, 0.46, 0.44)
 [sub_resource type="BoxShape3D" id="TableShape"]
 size = Vector3(1.74, 0.89, 0.75)
 
-[sub_resource type="BoxShape3D" id="BoxShape3D_altar"]
-size = Vector3(1.376, 1.14, 0.736)
+[sub_resource type="ShaderMaterial" id="Brocade"]
+render_priority = 0
+shader = ExtResource("runner")
+shader_parameter/pile_normal = ExtResource("church_pile")
+
+[sub_resource type="PlaneMesh" id="Runner"]
+material = SubResource("Brocade")
+size = Vector2(2.14, 12.86)
+
+[sub_resource type="BoxShape3D" id="HouseBedsideCol"]
+size = Vector3(0.44, 0.62, 0.44)
+
+[sub_resource type="BoxShape3D" id="HouseChestCol"]
+size = Vector3(0.81, 0.5, 0.49)
+
+[sub_resource type="BoxShape3D" id="HouseKneelerCol"]
+size = Vector3(0.32, 0.285, 0.495)
+
+[sub_resource type="StandardMaterial3D" id="Mat_bed_collision_only"]
+transparency = 2
+alpha_scissor_threshold = 0.5
+alpha_antialiasing_mode = 0
+albedo_color = Color(0, 0, 0, 0)
+
+[sub_resource type="BoxShape3D" id="RoomsBedroomPane"]
+size = Vector3(2.12, 1.7, 0.045)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_jw8mb"]
+size = Vector3(0.51, 1.84, 0.94)
+
+[sub_resource type="BoxShape3D" id="HouseFridgeCol"]
+size = Vector3(0.695, 1.66, 0.735)
+
+[sub_resource type="BoxShape3D" id="RoomsTableCol"]
+size = Vector3(1.25, 0.81, 0.75)
+
+[sub_resource type="BoxShape3D" id="kitchen_chair"]
+size = Vector3(0.44, 0.91, 0.48)
+
+[sub_resource type="BoxShape3D" id="wing_BoxShape3D_01mco"]
+size = Vector3(0.74, 0.78, 1.55)
+
+[sub_resource type="BoxShape3D" id="wing_BoxShape3D_rw15i"]
+size = Vector3(0.48, 0.9, 0.48)
+
+[sub_resource type="BoxShape3D" id="wing_BoxShape3D_0psa2"]
+size = Vector3(0.6, 2.04, 1.15)
+
+[sub_resource type="BoxShape3D" id="RoomsFrontBasin"]
+size = Vector3(0.18, 0.25, 0.44)
+
+[sub_resource type="BoxShape3D" id="RoomsWorkCol"]
+size = Vector3(1.46, 0.88, 0.64)
 
 [sub_resource type="BoxShape3D" id="Shape_sauna_exit"]
 size = Vector3(1.52, 2.12, 0.12)
@@ -250,25 +279,19 @@ size = Vector3(12.7, 4, 6.65)
 [sub_resource type="BoxShape3D" id="Shape_sauna_portal"]
 size = Vector3(1.02, 2.04, 0.145)
 
-[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_8in38"]
-transparency = 1
-cull_mode = 2
+[sub_resource type="BoxShape3D" id="ReturnNave"]
+size = Vector3(11.2, 2.8, 22)
+
+[sub_resource type="BoxShape3D" id="ReturnWing"]
+size = Vector3(8.4, 2.8, 10.8)
+
+[sub_resource type="StandardMaterial3D" id="DoorVoid"]
 shading_mode = 0
-disable_fog = true
-albedo_color = Color(0.68, 0.74, 0.86, 1)
-albedo_texture = ExtResource("34_dr0mc")
-uv1_scale = Vector3(3, 1, 1)
+albedo_color = Color(0.034, 0.028, 0.044, 1)
 
-[sub_resource type="CylinderMesh" id="CylinderMesh_0jcae"]
-top_radius = 95.0
-bottom_radius = 95.0
-height = 77.010254
-rings = 1
-cap_top = false
-cap_bottom = false
-
-[sub_resource type="BoxShape3D" id="BoxShape3D_76u8r"]
-size = Vector3(0.55, 0.5, 0.7)
+[sub_resource type="QuadMesh" id="DoorDark"]
+material = SubResource("DoorVoid")
+size = Vector2(0.93, 1.93)
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_muis2"]
 size = Vector3(2, 2.3, 1.4)
@@ -288,62 +311,43 @@ size = Vector3(3, 2, 3)
 [sub_resource type="BoxShape3D" id="BoxShape3D_fewab"]
 size = Vector3(3, 2, 3)
 
-[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_7sqsj"]
-albedo_color = Color(0.8745098, 0.83137256, 0.70980394, 1)
-
-[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_8srvd"]
-albedo_color = Color(0.28627452, 0.18039216, 0.1882353, 1)
-
-[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_i3lgn"]
-albedo_color = Color(0.68235296, 0.5058824, 0.3137255, 1)
-metallic = 0.56
-
-[sub_resource type="BoxShape3D" id="BoxShape3D_l6wjs"]
-size = Vector3(2, 0.76, 0.83)
-
-[sub_resource type="BoxShape3D" id="BoxShape3D_jw8mb"]
-size = Vector3(0.51, 1.84, 0.94)
-
-[sub_resource type="BoxShape3D" id="HouseFridgeCol"]
-size = Vector3(0.695, 1.66, 0.735)
-
-[sub_resource type="BoxShape3D" id="HouseKneelerCol"]
-size = Vector3(0.32, 0.285, 0.495)
-
-[sub_resource type="BoxShape3D" id="BoxShape3D_105pa"]
-size = Vector3(0.62, 0.86, 0.62)
-
-[sub_resource type="BoxShape3D" id="HouseBedsideCol"]
-size = Vector3(0.44, 0.62, 0.44)
-
-[sub_resource type="BoxShape3D" id="HouseChestCol"]
-size = Vector3(0.81, 0.5, 0.49)
-
-[sub_resource type="BoxMesh" id="BoxMesh_e3l38"]
-size = Vector3(1.15, 0.98, 0.13)
-
-[sub_resource type="BoxMesh" id="BoxMesh_twobc"]
-size = Vector3(1.21, 0.08, 0.16)
-
-[sub_resource type="BoxMesh" id="BoxMesh_cwm3s"]
-size = Vector3(0.75, 0.14, 0.4)
-
-[sub_resource type="BoxMesh" id="BoxMesh_6iw8f"]
-size = Vector3(1.06, 0.09, 1.41)
-
-[sub_resource type="BoxMesh" id="BoxMesh_1e112"]
-size = Vector3(1.06, 0.04, 0.18)
-
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_world_finish"]
 resource_local_to_scene = true
 shader = ExtResource("31_world_finish")
+shader_parameter/threat_amount = 0.0
 
 [node name="Мир" type="Node3D" unique_id=50496220]
 script = ExtResource("loc_iso_script")
 editor_isolate = false
 hide_in_editor = Array[NodePath]([NodePath("Двор/Баня"), NodePath("Жилое крыло"), NodePath("Двор/Сруб"), NodePath("Двор/Ограда"), NodePath("Двор/Уборка")])
 
-[node name="Окружение" type="Node3D" parent="."]
+[node name="Окружение" type="Node3D" parent="." unique_id=1859277959]
+
+[node name="Туман у склонов" type="Node3D" parent="Окружение"]
+
+[node name="Западный склон" type="FogVolume" parent="Окружение/Туман у склонов"]
+position = Vector3(-34, 0.0, 0)
+size = Vector3(47, 16, 108)
+shape = 0
+material = SubResource("FogMaterial_slope_mist")
+
+[node name="Восточный склон" type="FogVolume" parent="Окружение/Туман у склонов"]
+position = Vector3(36, 0.5, 3)
+size = Vector3(48, 17, 109)
+shape = 0
+material = SubResource("FogMaterial_slope_mist")
+
+[node name="Северный лес" type="FogVolume" parent="Окружение/Туман у склонов"]
+position = Vector3(4, 0.5, -43)
+size = Vector3(103, 18, 49)
+shape = 0
+material = SubResource("FogMaterial_slope_mist")
+
+[node name="Южный лес" type="FogVolume" parent="Окружение/Туман у склонов"]
+position = Vector3(-6, -0.5, 43)
+size = Vector3(104, 16, 44)
+shape = 0
+material = SubResource("FogMaterial_slope_mist")
 
 [node name="Небо и туман" type="WorldEnvironment" parent="Окружение" unique_id=1074220665]
 unique_name_in_owner = true
@@ -370,6 +374,8 @@ script = ExtResource("yard_wind_mix")
 
 [node name="Горы" parent="Окружение" unique_id=1494244686 instance=ExtResource("10_mountain")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2, 0, 2)
+material_override = SubResource("ShaderMaterial_off2o")
+mesh = ExtResource("10_g5xqc")
 
 [node name="Снег" parent="Окружение" unique_id=198136560 instance=ExtResource("7_jsh0v")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2, 11.18, 2)
@@ -387,7 +393,7 @@ transform = Transform3D(0.5, 0, 0, 0, 0.5, 0, 0, 0, 0.5, 12.5, -0.2, 18.5)
 transform = Transform3D(0.4, 0, 0, 0, 0.4, 0, 0, 0, 0.4, -7, -0.2, 23.5)
 
 [node name="Tower1" parent="Окружение/Лес и камни" unique_id=709368789 instance=ExtResource("22_q26dd")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 20.157707, -10.240494, 32.568436)
+transform = Transform3D(0.8884477, 0, 0.4589779, 0, 1, 0, -0.4589779, 0, 0.8884477, 22.756355, -10.240494, 32.568436)
 
 [node name="SpruceA1" parent="Окружение/Лес и камни" unique_id=228379172 instance=ExtResource("20_r0hew")]
 transform = Transform3D(0.85, 0, 0, 0, 0.85, 0, 0, 0, 0.85, -14.2, -0.2, 8.2)
@@ -417,18 +423,15 @@ transform = Transform3D(0.7, 0, 0, 0, 0.7, 0, 0, 0, 0.7, -13.5, -0.2, 20.4)
 transform = Transform3D(0.8, 0, 0, 0, 0.8, 0, 0, 0, 0.8, 15.8, -0.2, 24.5)
 
 [node name="Дальний план" type="Node3D" parent="Окружение" unique_id=853802074]
-transform = Transform3D(1.2, 0, 0, 0, 1.2, 0, 0, 0, 1.2, 0, 10, 0)
 script = ExtResource("33_n7jjn")
+follow_camera_xz = false
 
 [node name="MountainRing360" type="MeshInstance3D" parent="Окружение/Дальний план" unique_id=1761569611]
-transform = Transform3D(0.79999983, 0, 0, 0, 0.79999983, 0, 0, 0, 0.79999983, 0, 4.804103, 0)
 material_override = SubResource("StandardMaterial3D_8in38")
-transparency = 0.12
 cast_shadow = 0
-visibility_range_fade_mode = 1
-mesh = SubResource("CylinderMesh_0jcae")
+script = ExtResource("34_ridges")
 
-[node name="Храм" type="Node3D" parent="."]
+[node name="Храм" type="Node3D" parent="." unique_id=967426822]
 
 [node name="Здание" parent="Храм" unique_id=715708596 instance=ExtResource("5_catholic_church")]
 unique_name_in_owner = true
@@ -441,16 +444,15 @@ script = ExtResource("77_nave")
 
 [node name="Напольные часы" parent="Храм/Мебель" unique_id=1593204566 instance=ExtResource("40_clock")]
 unique_name_in_owner = true
-transform = Transform3D(0, 0, -1, 0, 1, 0, 1, 0, 0, 4.9, 0.02, -4.8)
+transform = Transform3D(-0.82028383, 0, 0.5719567, 0, 1, 0, -0.5719567, 0, -0.82028383, 9.680751, 0.02, -3.6547637)
 
 [node name="Вешалка" parent="Храм/Мебель" unique_id=575285387 instance=ExtResource("41_coat")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4.8, 0.02, 5.2)
 
 [node name="Орган" parent="Храм/Мебель" unique_id=549632264 instance=ExtResource("37_organ_station")]
-position = Vector3(-2.65, 0.22, -10.64)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.65, 0.22, -10.64)
 
 [node name="Аналой" type="StaticBody3D" parent="Храм/Мебель" unique_id=1038951710]
-metadata/_edit_group_ = true
 unique_name_in_owner = true
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.45, 0.22, -8.1)
 collision_layer = 2
@@ -458,27 +460,25 @@ collision_mask = 0
 script = ExtResource("29_confessional")
 confessions = Array[ExtResource("9_8in38")]([ExtResource("30_night0"), ExtResource("70_d1_01"), ExtResource("71_d1_02"), ExtResource("72_d1_03"), ExtResource("73_d1_04"), ExtResource("74_d1_05"), ExtResource("75_d1_06")])
 task_id = "confess"
+metadata/_edit_group_ = true
 
 [node name="Свет свечей" type="OmniLight3D" parent="Храм/Мебель/Аналой" unique_id=1422207204]
 unique_name_in_owner = true
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.45, 1.63, -0.25)
 light_color = Color(1, 0.68, 0.35, 1)
 light_energy = 0.55
+light_size = 0.1
 shadow_enabled = true
-omni_range = 5.0
-light_specular = 0.50
-omni_attenuation = 1.24
-light_size = 0.10
 shadow_blur = 1.18
+omni_attenuation = 1.24
 
+[node name="Точка камеры" type="Marker3D" parent="Храм/Мебель/Аналой" unique_id=27516615]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.1, 1.62, -0.1)
 
-[node name="Точка камеры" type="Marker3D" parent="Храм/Мебель/Аналой"]
-position = Vector3(-1.1, 1.62, -0.1)
+[node name="Стол с книгой" parent="Храм/Мебель/Аналой" unique_id=1461106265 instance=ExtResource("desk")]
+transform = Transform3D(1.6, 0, 0, 0, 1.15, 0, 0, 0, 1.6, 0, 0, 0)
 
-[node name="Стол с книгой" parent="Храм/Мебель/Аналой" instance=ExtResource("desk")]
-scale = Vector3(1.6, 1.15, 1.6)
-
-[node name="Записка вступления" type="Node3D" parent="Храм/Мебель/Аналой"]
+[node name="Записка вступления" type="Node3D" parent="Храм/Мебель/Аналой" unique_id=1523282200]
 script = ExtResource("event_stage")
 day = 0
 
@@ -517,7 +517,7 @@ face_camera = true
 animation = "breathing"
 animation_amount = 0.8
 
-[node name="EveningArt" parent="Храм/Мебель/Аналой" instance=ExtResource("day1_evening_art")]
+[node name="EveningArt" parent="Храм/Мебель/Аналой" unique_id=1119866020 instance=ExtResource("day1_evening_art")]
 
 [node name="ShadowSprite" type="Sprite3D" parent="Храм/Мебель/Аналой" unique_id=1846372920]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.83, 1.51, -0.4)
@@ -549,49 +549,47 @@ face_camera = true
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.464, 1.081, 0.16)
 
 [node name="Свеча на аналое" parent="Храм/Мебель/Аналой" unique_id=1193866322 instance=ExtResource("62_candle")]
-queue_path = NodePath("..")
 unique_name_in_owner = true
 transform = Transform3D(0.8, 0, 0, 0, 0.8, 0, 0, 0, 0.8, 0.464, 1.081, 0.176)
+queue_path = NodePath("..")
 
 [node name="Табурет" parent="Храм/Мебель" unique_id=24364779 instance=ExtResource("64_stool")]
 unique_name_in_owner = true
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.26, 0, -6.12)
 
-[node name="Скамья у окна" type="StaticBody3D" parent="Храм/Мебель"]
+[node name="Скамья у окна" type="StaticBody3D" parent="Храм/Мебель" unique_id=1231923628]
+transform = Transform3D(7.54979e-08, 0, 1, 0, 1, 0, -1, 0, 7.54979e-08, -9.42, 0.01, 0.1)
 metadata/_edit_group_ = true
-position = Vector3(-9.42, 0.01, 0.1)
-rotation = Vector3(0, 1.5707963, 0)
 
-[node name="Коллизия" type="CollisionShape3D" parent="Храм/Мебель/Скамья у окна"]
-position = Vector3(0, 0.23, 0)
+[node name="Коллизия" type="CollisionShape3D" parent="Храм/Мебель/Скамья у окна" unique_id=106349745]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.23, 0)
 shape = SubResource("SeatShape")
 
-[node name="Модель" parent="Храм/Мебель/Скамья у окна" instance=ExtResource("church_refectory_bench")]
+[node name="Модель" parent="Храм/Мебель/Скамья у окна" unique_id=2054520504 instance=ExtResource("church_refectory_bench")]
+transform = Transform3D(0.675, 0, 0, 0, 1, 0, 0, 0, 1.08, 0, 0, 0)
 script = ExtResource("church_local_fill")
 profile = 1
-scale = Vector3(0.675, 1.0, 1.08)
 
-[node name="Стол со свечами" type="StaticBody3D" parent="Храм/Мебель"]
+[node name="Стол со свечами" type="StaticBody3D" parent="Храм/Мебель" unique_id=236313397]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -8.32, 0.01, -2.4)
 metadata/_edit_group_ = true
-position = Vector3(-8.32, 0.01, -2.4)
 
-[node name="Коллизия" type="CollisionShape3D" parent="Храм/Мебель/Стол со свечами"]
-position = Vector3(0, 0.445, 0)
+[node name="Коллизия" type="CollisionShape3D" parent="Храм/Мебель/Стол со свечами" unique_id=1487252591]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.445, 0)
 shape = SubResource("TableShape")
 
-[node name="Модель" parent="Храм/Мебель/Стол со свечами" instance=ExtResource("church_votive_table")]
+[node name="Модель" parent="Храм/Мебель/Стол со свечами" unique_id=823399980 instance=ExtResource("church_votive_table")]
+transform = Transform3D(0.777, 0, 0, 0, 0.872, 0, 0, 0, 0.75, 0, 0, 0)
 script = ExtResource("church_local_fill")
 profile = 2
-scale = Vector3(0.777, 0.872, 0.75)
 
-[node name="VotiveLight" type="OmniLight3D" parent="Храм/Мебель/Стол со свечами"]
-position = Vector3(0, 1.245, 0.03)
+[node name="VotiveLight" type="OmniLight3D" parent="Храм/Мебель/Стол со свечами" unique_id=2051787399]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.245, 0.03)
 light_color = Color(1, 0.54, 0.21, 1)
 light_energy = 0.92
+light_specular = 0.35
 omni_range = 2.65
 omni_attenuation = 1.46
-light_specular = 0.35
-
 
 [node name="Свеча слева" parent="Храм/Мебель/Стол со свечами" unique_id=354834762 instance=ExtResource("62_candle")]
 unique_name_in_owner = true
@@ -605,132 +603,132 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.33, 0.89, 0.2)
 queue_path = NodePath("%Аналой")
 slot_index = 2
 
-[node name="Скамьи" type="Node3D" parent="Храм/Мебель"]
+[node name="Скамьи" type="Node3D" parent="Храм/Мебель" unique_id=1470593803]
 unique_name_in_owner = true
 
-[node name="Левая 1" type="Node3D" parent="Храм/Мебель/Скамьи"]
-position = Vector3(-2.9, 0, -5.2)
+[node name="Левая 1" type="Node3D" parent="Храм/Мебель/Скамьи" unique_id=1349776862]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.9, 0, -5.2)
 metadata/_edit_group_ = true
 
 [node name="Скамья" parent="Храм/Мебель/Скамьи/Левая 1" unique_id=1594520742 instance=ExtResource("35_pew")]
 transform = Transform3D(-1.2, 0, -1.0053619e-07, 0, 1.15, 0, 1.04907336e-07, 0, -1.15, 0, 0, 0)
 
 [node name="Место 1" type="Marker3D" parent="Храм/Мебель/Скамьи/Левая 1" unique_id=1866946]
-position = Vector3(0.42, 0.02, 0.04)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.42, 0.02, 0.04)
 script = ExtResource("confession_seat_script")
 occupant = "day1_02_man"
 
 [node name="Место 2" type="Marker3D" parent="Храм/Мебель/Скамьи/Левая 1" unique_id=1255323240]
-position = Vector3(-0.42, 0.02, 0.04)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.42, 0.02, 0.04)
 script = ExtResource("confession_seat_script")
 
-[node name="Правая 1" type="Node3D" parent="Храм/Мебель/Скамьи"]
-position = Vector3(2.9, 0, -5.2)
+[node name="Правая 1" type="Node3D" parent="Храм/Мебель/Скамьи" unique_id=266925122]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.9, 0, -5.2)
 metadata/_edit_group_ = true
 
 [node name="Скамья" parent="Храм/Мебель/Скамьи/Правая 1" unique_id=2026430032 instance=ExtResource("35_pew")]
 transform = Transform3D(-1.2, 0, -1.0053619e-07, 0, 1.15, 0, 1.04907336e-07, 0, -1.15, 0, 0, 0)
 
 [node name="Место 1" type="Marker3D" parent="Храм/Мебель/Скамьи/Правая 1" unique_id=1350646141]
-position = Vector3(-0.42, 0.02, 0.04)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.42, 0.02, 0.04)
 script = ExtResource("confession_seat_script")
 occupant = "day1_03_boy"
 
 [node name="Место 2" type="Marker3D" parent="Храм/Мебель/Скамьи/Правая 1" unique_id=1871949880]
-position = Vector3(0.42, 0.02, 0.04)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.42, 0.02, 0.04)
 script = ExtResource("confession_seat_script")
 
-[node name="Левая 2" type="Node3D" parent="Храм/Мебель/Скамьи"]
-position = Vector3(-2.9, 0, -2.8)
+[node name="Левая 2" type="Node3D" parent="Храм/Мебель/Скамьи" unique_id=627706462]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.9, 0, -2.8)
 metadata/_edit_group_ = true
 
 [node name="Скамья" parent="Храм/Мебель/Скамьи/Левая 2" unique_id=1871855935 instance=ExtResource("35_pew")]
 transform = Transform3D(-1.2, 0, -1.0053619e-07, 0, 1.15, 0, 1.04907336e-07, 0, -1.15, 0, 0, 0)
 
 [node name="Место 1" type="Marker3D" parent="Храм/Мебель/Скамьи/Левая 2" unique_id=1590045511]
-position = Vector3(0.42, 0.02, 0.04)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.42, 0.02, 0.04)
 script = ExtResource("confession_seat_script")
 occupant = "day1_01_oldwoman"
 
 [node name="Место 2" type="Marker3D" parent="Храм/Мебель/Скамьи/Левая 2" unique_id=498990461]
-position = Vector3(-0.42, 0.02, 0.04)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.42, 0.02, 0.04)
 script = ExtResource("confession_seat_script")
 
-[node name="Правая 2" type="Node3D" parent="Храм/Мебель/Скамьи"]
-position = Vector3(2.9, 0, -2.8)
+[node name="Правая 2" type="Node3D" parent="Храм/Мебель/Скамьи" unique_id=1214783091]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.9, 0, -2.8)
 metadata/_edit_group_ = true
 
 [node name="Скамья" parent="Храм/Мебель/Скамьи/Правая 2" unique_id=672782929 instance=ExtResource("35_pew")]
 transform = Transform3D(-1.2, 0, -1.0053619e-07, 0, 1.15, 0, 1.04907336e-07, 0, -1.15, 0, 0, 0)
 
 [node name="Место 1" type="Marker3D" parent="Храм/Мебель/Скамьи/Правая 2" unique_id=832449501]
-position = Vector3(-0.42, 0.02, 0.04)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.42, 0.02, 0.04)
 script = ExtResource("confession_seat_script")
 occupant = "day1_05_knows"
 
 [node name="Место 2" type="Marker3D" parent="Храм/Мебель/Скамьи/Правая 2" unique_id=1955726078]
-position = Vector3(0.42, 0.02, 0.04)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.42, 0.02, 0.04)
 script = ExtResource("confession_seat_script")
 
-[node name="Левая 3" type="Node3D" parent="Храм/Мебель/Скамьи"]
-position = Vector3(-2.9, 0, -0.4)
+[node name="Левая 3" type="Node3D" parent="Храм/Мебель/Скамьи" unique_id=456914158]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.9, 0, -0.4)
 metadata/_edit_group_ = true
 
 [node name="Скамья" parent="Храм/Мебель/Скамьи/Левая 3" unique_id=741332001 instance=ExtResource("35_pew")]
 transform = Transform3D(-1.2, 0, -1.0053619e-07, 0, 1.15, 0, 1.04907336e-07, 0, -1.15, 0, 0, 0)
 
 [node name="Место 1" type="Marker3D" parent="Храм/Мебель/Скамьи/Левая 3" unique_id=1789861158]
-position = Vector3(0.42, 0.02, 0.04)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.42, 0.02, 0.04)
 script = ExtResource("confession_seat_script")
 
 [node name="Место 2" type="Marker3D" parent="Храм/Мебель/Скамьи/Левая 3" unique_id=476737334]
-position = Vector3(-0.42, 0.02, 0.04)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.42, 0.02, 0.04)
 script = ExtResource("confession_seat_script")
 
-[node name="Правая 3" type="Node3D" parent="Храм/Мебель/Скамьи"]
-position = Vector3(2.9, 0, -0.4)
+[node name="Правая 3" type="Node3D" parent="Храм/Мебель/Скамьи" unique_id=1640350134]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.9, 0, -0.4)
 metadata/_edit_group_ = true
 
 [node name="Скамья" parent="Храм/Мебель/Скамьи/Правая 3" unique_id=526866920 instance=ExtResource("35_pew")]
 transform = Transform3D(-1.2, 0, -1.0053619e-07, 0, 1.15, 0, 1.04907336e-07, 0, -1.15, 0, 0, 0)
 
 [node name="Место 1" type="Marker3D" parent="Храм/Мебель/Скамьи/Правая 3" unique_id=1700510135]
-position = Vector3(-0.42, 0.02, 0.04)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.42, 0.02, 0.04)
 script = ExtResource("confession_seat_script")
 
 [node name="Место 2" type="Marker3D" parent="Храм/Мебель/Скамьи/Правая 3" unique_id=1978292702]
-position = Vector3(0.42, 0.02, 0.04)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.42, 0.02, 0.04)
 script = ExtResource("confession_seat_script")
 
-[node name="Левая 4" type="Node3D" parent="Храм/Мебель/Скамьи"]
-position = Vector3(-2.9, 0, 2.0)
+[node name="Левая 4" type="Node3D" parent="Храм/Мебель/Скамьи" unique_id=960420233]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.9, 0, 2)
 metadata/_edit_group_ = true
 
 [node name="Скамья" parent="Храм/Мебель/Скамьи/Левая 4" unique_id=1071029664 instance=ExtResource("35_pew")]
 transform = Transform3D(-1.2, 0, -1.0053619e-07, 0, 1.15, 0, 1.04907336e-07, 0, -1.15, 0, 0, 0)
 
 [node name="Место 1" type="Marker3D" parent="Храм/Мебель/Скамьи/Левая 4" unique_id=246698045]
-position = Vector3(0.42, 0.02, 0.04)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.42, 0.02, 0.04)
 script = ExtResource("confession_seat_script")
 
 [node name="Место 2" type="Marker3D" parent="Храм/Мебель/Скамьи/Левая 4" unique_id=1351652295]
-position = Vector3(-0.42, 0.02, 0.04)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.42, 0.02, 0.04)
 script = ExtResource("confession_seat_script")
 
-[node name="Правая 4" type="Node3D" parent="Храм/Мебель/Скамьи"]
-position = Vector3(2.9, 0, 2.0)
+[node name="Правая 4" type="Node3D" parent="Храм/Мебель/Скамьи" unique_id=1152558458]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.9, 0, 2)
 metadata/_edit_group_ = true
 
 [node name="Скамья" parent="Храм/Мебель/Скамьи/Правая 4" unique_id=2096287454 instance=ExtResource("35_pew")]
 transform = Transform3D(-1.2, 0, -1.0053619e-07, 0, 1.15, 0, 1.04907336e-07, 0, -1.15, 0, 0, 0)
 
 [node name="Место 1" type="Marker3D" parent="Храм/Мебель/Скамьи/Правая 4" unique_id=2121955601]
-position = Vector3(-0.42, 0.02, 0.04)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.42, 0.02, 0.04)
 script = ExtResource("confession_seat_script")
 occupant = "day1_06_silent"
 
 [node name="Место 2" type="Marker3D" parent="Храм/Мебель/Скамьи/Правая 4" unique_id=1665567821]
-position = Vector3(0.42, 0.02, 0.04)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.42, 0.02, 0.04)
 script = ExtResource("confession_seat_script")
 
 [node name="Ковровая дорожка" type="MeshInstance3D" parent="Храм/Мебель" unique_id=175294118]
@@ -744,16 +742,14 @@ transform = Transform3D(1.15, 0, 0, 0, 1.15, 0, 0, 0, 1.15, -3.2, 0.22, -9.2)
 transform = Transform3D(1.15, 0, 0, 0, 1.15, 0, 0, 0, 1.15, 3.2, 0.22, -9.2)
 
 [node name="Свеча у входа слева" parent="Храм/Мебель" unique_id=287696709 instance=ExtResource("church_candle_stand")]
-script = ExtResource("church_local_fill")
-profile = 0
 transform = Transform3D(1.1, 0, 0, 0, 1.1, 0, 0, 0, 1.1, -2.6, 0, 10.8)
+script = ExtResource("church_local_fill")
 
 [node name="Свеча у входа справа" parent="Храм/Мебель" unique_id=1495647039 instance=ExtResource("church_candle_stand")]
-script = ExtResource("church_local_fill")
-profile = 0
 transform = Transform3D(1.1, 0, 0, 0, 1.1, 0, 0, 0, 1.1, 2.6, 0, 10.8)
+script = ExtResource("church_local_fill")
 
-[node name="Исповедь" type="Node3D" parent="."]
+[node name="Исповедь" type="Node3D" parent="." unique_id=724358724]
 
 [node name="Точки движения" type="Node3D" parent="Исповедь" unique_id=1667828171]
 unique_name_in_owner = true
@@ -795,104 +791,97 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.09, 0.02, -7.24)
 [node name="End" type="Node3D" parent="Исповедь/Мокрый след" unique_id=1846372913]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.09, 0.02, 11.51)
 
-[node name="Жилое крыло" type="Node3D" parent="."]
+[node name="Жилое крыло" type="Node3D" parent="." unique_id=1717167543]
 script = ExtResource("wing_1")
 
+[node name="Спальня" type="Node3D" parent="Жилое крыло" unique_id=73614585]
 
-[node name="Спальня" type="Node3D" parent="Жилое крыло"]
+[node name="Обстановка" parent="Жилое крыло/Спальня" unique_id=1650524222 instance=ExtResource("house_bedroom")]
 
-[node name="Обстановка" parent="Жилое крыло/Спальня" instance=ExtResource("house_bedroom")]
+[node name="Тумба" type="StaticBody3D" parent="Жилое крыло/Спальня" unique_id=1800241895]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 14.32, 0.31, -5.81)
 
-[node name="Тумба" type="StaticBody3D" parent="Жилое крыло/Спальня"]
-position = Vector3(14.32, 0.31, -5.81)
-
-[node name="Корпус" type="CollisionShape3D" parent="Жилое крыло/Спальня/Тумба"]
+[node name="Корпус" type="CollisionShape3D" parent="Жилое крыло/Спальня/Тумба" unique_id=1776265838]
 shape = SubResource("HouseBedsideCol")
 
-[node name="Сундук" type="StaticBody3D" parent="Жилое крыло/Спальня"]
-position = Vector3(9.68, 0.25, -7.91)
+[node name="Сундук" type="StaticBody3D" parent="Жилое крыло/Спальня" unique_id=2025868976]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 9.68, 0.25, -7.91)
 
-[node name="Корпус" type="CollisionShape3D" parent="Жилое крыло/Спальня/Сундук"]
+[node name="Корпус" type="CollisionShape3D" parent="Жилое крыло/Спальня/Сундук" unique_id=2529046]
 shape = SubResource("HouseChestCol")
 
-[node name="Рассеяние от окна" type="SpotLight3D" parent="Жилое крыло/Спальня"]
-position = Vector3(12, 1.89, -8.45)
+[node name="Рассеяние от окна" type="SpotLight3D" parent="Жилое крыло/Спальня" unique_id=1677041687]
+transform = Transform3D(-0.94317883, 0.1040536, -0.31557328, 0, 0.94970524, 0.3131452, 0.3322855, 0.29535192, -0.8957419, 12, 1.89, -8.45)
 light_color = Color(0.69, 0.79, 0.92, 1)
 light_energy = 2.65
 light_volumetric_fog_energy = 1.4
-rotation = Vector3(-0.318503, -2.802867, 0)
-spot_angle = 38.0
-spot_range = 6.4
-spot_attenuation = 1.29
-light_specular = 0.40
 light_size = 0.22
+light_specular = 0.4
 shadow_enabled = true
 shadow_bias = 0.05
 shadow_blur = 1.21
+spot_range = 6.4
+spot_attenuation = 1.29
+spot_angle = 38.0
 
+[node name="Скамеечка" type="StaticBody3D" parent="Жилое крыло/Спальня" unique_id=1774086401]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 14.67, 0.143, -4.52)
 
-[node name="Скамеечка" type="StaticBody3D" parent="Жилое крыло/Спальня"]
-position = Vector3(14.67, 0.143, -4.52)
-
-[node name="Корпус" type="CollisionShape3D" parent="Жилое крыло/Спальня/Скамеечка"]
+[node name="Корпус" type="CollisionShape3D" parent="Жилое крыло/Спальня/Скамеечка" unique_id=1607513795]
 shape = SubResource("HouseKneelerCol")
 
 [node name="Кровать" type="CSGBox3D" parent="Жилое крыло/Спальня" unique_id=1079468755]
-metadata/_edit_group_ = true
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 13.45, 0.24, -4.47)
-use_collision = true
 cast_shadow = 0
+use_collision = true
 size = Vector3(1.04, 0.44, 2.04)
 material = SubResource("Mat_bed_collision_only")
 script = ExtResource("3_bed")
+metadata/_edit_group_ = true
 
-[node name="BedModel" parent="Жилое крыло/Спальня/Кровать" instance=ExtResource("room_bed")]
-position = Vector3(0, -0.22, 0)
-rotation = Vector3(0, 0, 0)
+[node name="BedModel" parent="Жилое крыло/Спальня/Кровать" unique_id=57344628 instance=ExtResource("room_bed")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.22, 0)
 script = ExtResource("room_art_polish")
 
 [node name="Шкаф" parent="Жилое крыло/Спальня" unique_id=1802948899 instance=ExtResource("9_closet")]
 transform = Transform3D(-4.37114e-08, 0, -1, 0, 1, 0, 1, 0, -4.37114e-08, 14.38, 1.12, -7.94)
 
+[node name="NorthWindowGuard" type="StaticBody3D" parent="Жилое крыло/Спальня" unique_id=1256231688]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 12, 1.71, -9)
+collision_layer = 4
+collision_mask = 0
+
+[node name="Col" type="CollisionShape3D" parent="Жилое крыло/Спальня/NorthWindowGuard" unique_id=622457907]
+shape = SubResource("RoomsBedroomPane")
+
 [node name="Кухня" type="Node3D" parent="Жилое крыло" unique_id=169288919]
 
-[node name="Рабочая зона" parent="Жилое крыло/Кухня" instance=ExtResource("house_workwall")]
+[node name="Рабочая зона" parent="Жилое крыло/Кухня" unique_id=2124213010 instance=ExtResource("house_workwall")]
 script = ExtResource("room_art_polish")
 prop = 1
 
-[node name="Обстановка" parent="Жилое крыло/Кухня" instance=ExtResource("kitchen_fittings")]
+[node name="Обстановка" parent="Жилое крыло/Кухня" unique_id=857968258 instance=ExtResource("kitchen_fittings")]
 
-[node name="Часы" parent="Жилое крыло/Кухня" instance=ExtResource("room_clock")]
-position = Vector3(12.19, 2.355, -2.887)
-rotation = Vector3(0, 0, 0)
-scale = Vector3(0.71, 0.71, 0.63)
+[node name="Часы" parent="Жилое крыло/Кухня" unique_id=1412314978 instance=ExtResource("room_clock")]
+transform = Transform3D(0.71, 0, 0, 0, 0.71, 0, 0, 0, 0.63, 12.19, 2.355, -2.887)
 
-[node name="Свет над готовкой" type="OmniLight3D" parent="Жилое крыло/Кухня"]
-position = Vector3(12.2, 2.20, -1.93)
+[node name="Свет над готовкой" type="OmniLight3D" parent="Жилое крыло/Кухня" unique_id=1477411197]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 12.2, 2.2, -1.93)
 light_color = Color(1, 0.86, 0.72, 1)
 light_energy = 0.47
-omni_range = 2.6
-omni_attenuation = 1.34
+light_size = 0.12
 shadow_enabled = true
+shadow_bias = 0.062
 distance_fade_enabled = true
 distance_fade_begin = 12.0
 distance_fade_shadow = 2.4
 distance_fade_length = 0.75
-light_specular = 0.50
-light_size = 0.12
-shadow_bias = 0.062
+omni_range = 2.6
+omni_attenuation = 1.34
 
-
-[node name="Полка" type="Node3D" parent="Жилое крыло/Кухня"]
+[node name="Полка" type="Node3D" parent="Жилое крыло/Кухня" unique_id=817632554]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 14.51, 0.02, -2.235)
 metadata/_edit_group_ = true
-position = Vector3(14.51, 0.02, -2.235)
-
-[node name="Холодильник" type="StaticBody3D" parent="Жилое крыло/Кухня" unique_id=1712112344]
-position = Vector3(14.318, 0, 2.049)
-
-[node name="Коллизия" type="CollisionShape3D" parent="Жилое крыло/Кухня/Холодильник"]
-position = Vector3(0, 0.829, 0)
-shape = SubResource("HouseFridgeCol")
 
 [node name="Корпус" type="StaticBody3D" parent="Жилое крыло/Кухня/Полка" unique_id=992261603]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.94, 0)
@@ -900,83 +889,84 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.94, 0)
 [node name="Collision" type="CollisionShape3D" parent="Жилое крыло/Кухня/Полка/Корпус" unique_id=1247138895]
 shape = SubResource("BoxShape3D_jw8mb")
 
-[node name="Обеденный стол" type="StaticBody3D" parent="Жилое крыло/Кухня"]
-position = Vector3(12.17, 0.02, 1.81)
+[node name="Холодильник" type="StaticBody3D" parent="Жилое крыло/Кухня" unique_id=1712112344]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 14.318, 0, 2.049)
 
-[node name="TableBody" type="StaticBody3D" parent="Жилое крыло/Кухня/Обеденный стол"]
-position = Vector3(0, 0.405, 0)
+[node name="Коллизия" type="CollisionShape3D" parent="Жилое крыло/Кухня/Холодильник" unique_id=760379012]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.829, 0)
+shape = SubResource("HouseFridgeCol")
 
-[node name="Col" type="CollisionShape3D" parent="Жилое крыло/Кухня/Обеденный стол/TableBody"]
-shape = SubResource("RoomsTableCol")
-
-[node name="Стул у стола" type="StaticBody3D" parent="Жилое крыло/Кухня"]
-position = Vector3(12.14, 0.02, 2.49)
-rotation = Vector3(0, -0.15, 0)
-metadata/_edit_group_ = true
-
-[node name="Модель" parent="Жилое крыло/Кухня/Стул у стола" instance=ExtResource("room_kitchen_chair")]
-
-[node name="Коллизия" type="CollisionShape3D" parent="Жилое крыло/Кухня/Стул у стола"]
-position = Vector3(0, 0.455, 0)
-shape = SubResource("kitchen_chair")
-
-[node name="Стол с тостером" parent="Жилое крыло/Кухня" unique_id=1168750681 instance=ExtResource("36_kitchen_routine")]
-position = Vector3(12.15, 0.02, -2.39)
-
-[node name="Стакан воды" parent="Жилое крыло/Кухня/Стол с тостером" unique_id=1236513571 instance=ExtResource("66_pickup")]
-unique_name_in_owner = true
-position = Vector3(-0.515, 0.845, 0.171)
-prompt_text = "Взять воду"
-requires_active_water_request = false
-
-[node name="Кувшин" type="Node3D" parent="Жилое крыло/Кухня/Стол с тостером" unique_id=1223661690]
-position = Vector3(-0.68, 0.78, -0.182)
-metadata/_edit_group_ = true
-
-[node name="Лампа" type="Node3D" parent="Жилое крыло/Кухня" unique_id=396177091]
-position = Vector3(12.17, 3.38, 1.81)
-script = ExtResource("a27_meal_lamp")
-metadata/_edit_group_ = true
-
-[node name="Свет" type="OmniLight3D" parent="Жилое крыло/Кухня/Лампа" unique_id=1326279382]
-position = Vector3(0, -0.734, 0)
-light_color = Color(1, 0.80, 0.57, 1)
-light_energy = 1.65
-omni_range = 3.75
-shadow_enabled = true
-omni_attenuation = 1.63
-light_specular = 0.53
-light_size = 0.15
-shadow_bias = 0.055
-
-
-[node name="Компрессор" type="AudioStreamPlayer3D" parent="Жилое крыло/Кухня/Холодильник"]
-position = Vector3(0.16, 0.23, -0.2)
+[node name="Компрессор" type="AudioStreamPlayer3D" parent="Жилое крыло/Кухня/Холодильник" unique_id=2137839748]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.16, 0.23, -0.2)
 volume_db = -24.0
 unit_size = 2.5
 max_distance = 7.5
 
+[node name="Обеденный стол" type="StaticBody3D" parent="Жилое крыло/Кухня" unique_id=610706882]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 12.17, 0.02, 1.81)
+
+[node name="TableBody" type="StaticBody3D" parent="Жилое крыло/Кухня/Обеденный стол" unique_id=1409706989]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.405, 0)
+
+[node name="Col" type="CollisionShape3D" parent="Жилое крыло/Кухня/Обеденный стол/TableBody" unique_id=136177217]
+shape = SubResource("RoomsTableCol")
+
+[node name="Одна кружка" parent="Жилое крыло/Кухня/Обеденный стол" unique_id=994778881 instance=ExtResource("room_mug")]
+transform = Transform3D(0.7695457, 0, 0.50418204, 0, 0.92, 0, -0.50418204, 0, 0.7695457, 0.184, 0.81, 0.132)
+
+[node name="Стул у стола" type="StaticBody3D" parent="Жилое крыло/Кухня" unique_id=1117655755]
+transform = Transform3D(0.9887711, 0, -0.14943814, 0, 1, 0, 0.14943814, 0, 0.9887711, 12.14, 0.02, 2.49)
+metadata/_edit_group_ = true
+
+[node name="Модель" parent="Жилое крыло/Кухня/Стул у стола" unique_id=649852036 instance=ExtResource("room_kitchen_chair")]
+
+[node name="Коллизия" type="CollisionShape3D" parent="Жилое крыло/Кухня/Стул у стола" unique_id=1113001304]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.455, 0)
+shape = SubResource("kitchen_chair")
+
+[node name="Стол с тостером" parent="Жилое крыло/Кухня" unique_id=1168750681 instance=ExtResource("36_kitchen_routine")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 12.15, 0.02, -2.39)
+
+[node name="Стакан воды" parent="Жилое крыло/Кухня/Стол с тостером" unique_id=1236513571 instance=ExtResource("66_pickup")]
+unique_name_in_owner = true
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.515, 0.845, 0.171)
+prompt_text = "Взять воду"
+requires_active_water_request = false
+
+[node name="Кувшин" type="Node3D" parent="Жилое крыло/Кухня/Стол с тостером" unique_id=1223661690]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.68, 0.78, -0.182)
+metadata/_edit_group_ = true
+
+[node name="Модель кувшина" parent="Жилое крыло/Кухня/Стол с тостером/Кувшин" unique_id=1359961023 instance=ExtResource("room_jug")]
+transform = Transform3D(0.73091125, 0, -0.24221624, 0, 0.77, 0, 0.24221624, 0, 0.73091125, 0, 0, 0)
+
+[node name="Лампа" type="Node3D" parent="Жилое крыло/Кухня" unique_id=396177091]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 12.17, 3.38, 1.81)
+script = ExtResource("a27_meal_lamp")
+metadata/_edit_group_ = true
+
+[node name="Свет" type="OmniLight3D" parent="Жилое крыло/Кухня/Лампа" unique_id=1326279382]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.734, 0)
+light_color = Color(1, 0.8, 0.57, 1)
+light_energy = 1.65
+light_size = 0.15
+light_specular = 0.53
+shadow_enabled = true
+shadow_bias = 0.055
+omni_range = 3.75
+omni_attenuation = 1.63
+
+[node name="Модель светильника" parent="Жилое крыло/Кухня/Лампа" unique_id=1895066866 instance=ExtResource("room_pendant")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.665, 0)
+
 [node name="Кабинет" type="Node3D" parent="Жилое крыло" unique_id=228699862]
 
 [node name="Письменный стол" type="Node3D" parent="Жилое крыло/Кабинет" unique_id=470539923]
-metadata/_edit_group_ = true
 transform = Transform3D(3.1391647e-07, 0, 1, 0, 1, 0, -1, 0, 3.1391647e-07, 6.68, 0.01, -7.65)
+metadata/_edit_group_ = true
 
-[node name="Model" type="Node3D" parent="Жилое крыло/Кабинет/Письменный стол"]
+[node name="Model" type="Node3D" parent="Жилое крыло/Кабинет/Письменный стол" unique_id=433765365]
 script = ExtResource("rectory_desk")
-
-[node name="Стул" type="Node3D" parent="Жилое крыло/Кабинет" unique_id=1229064870]
-metadata/_edit_group_ = true
-transform = Transform3D(-0.1502255, 0, 0.98865175, 0, 1, 0, -0.98865175, 0, -0.1502255, 7.36, 0.01, -7.61)
-
-[node name="Model" parent="Жилое крыло/Кабинет/Стул" instance=ExtResource("room_kitchen_chair")]
-
-[node name="Ризница" type="Node3D" parent="Жилое крыло/Кабинет" unique_id=1834413766]
-metadata/_edit_group_ = true
-transform = Transform3D(3.1391647e-07, 0, -1, 0, 1, 0, 1, 0, 3.1391647e-07, 8.57, 0.01, -7.96)
-
-[node name="Model" parent="Жилое крыло/Кабинет/Ризница" unique_id=1781106097 instance=ExtResource("wing_6")]
-transform = Transform3D(1.0648148, 0, 0, 0, 1.02, 0, 0, 0, 1.0118026, 0, 0, -5.126191e-07)
 
 [node name="Корпус" type="StaticBody3D" parent="Жилое крыло/Кабинет/Письменный стол" unique_id=1296409530]
 transform = Transform3D(3.1391647e-07, 0, -1, 0, 1, 0, 1, 0, 3.1391647e-07, 0, 0.39000002, 0)
@@ -984,11 +974,33 @@ transform = Transform3D(3.1391647e-07, 0, -1, 0, 1, 0, 1, 0, 3.1391647e-07, 0, 0
 [node name="Collision" type="CollisionShape3D" parent="Жилое крыло/Кабинет/Письменный стол/Корпус" unique_id=865097988]
 shape = SubResource("wing_BoxShape3D_01mco")
 
+[node name="Ведомости" parent="Жилое крыло/Кабинет/Письменный стол" unique_id=1890161123 instance=ExtResource("room_books")]
+transform = Transform3D(0.6180967, 0, 0.2584599, 0, 0.78, 0, -0.28347215, 0, 0.56355876, 0.32, 0.778, 0.115)
+
+[node name="Настольная лампа" parent="Жилое крыло/Кабинет/Письменный стол" unique_id=868044050 instance=ExtResource("room_desk_lamp")]
+transform = Transform3D(0.28952053, 0, -0.13630062, 0, 0.33, 0, 0.13630062, 0, 0.28952053, -0.51, 0.776, -0.205)
+
+[node name="Кружка настоятеля" parent="Жилое крыло/Кабинет/Письменный стол" unique_id=247673283 instance=ExtResource("room_mug")]
+transform = Transform3D(-0.37075573, 0, 0.5255226, 0, 0.68, 0, -0.5093527, 0, -0.38252574, 0.07, 0.776, -0.27)
+
+[node name="Стул" type="Node3D" parent="Жилое крыло/Кабинет" unique_id=1229064870]
+transform = Transform3D(-0.1502255, 0, 0.98865175, 0, 1, 0, -0.98865175, 0, -0.1502255, 7.36, 0.01, -7.61)
+metadata/_edit_group_ = true
+
+[node name="Model" parent="Жилое крыло/Кабинет/Стул" unique_id=101648535 instance=ExtResource("room_kitchen_chair")]
+
 [node name="Корпус" type="StaticBody3D" parent="Жилое крыло/Кабинет/Стул" unique_id=387997606]
 transform = Transform3D(0.1502255, 0, 0.98865175, 0, 1, 0, -0.98865175, 0, 0.1502255, 0, 0.44, 0)
 
 [node name="Collision" type="CollisionShape3D" parent="Жилое крыло/Кабинет/Стул/Корпус" unique_id=422059581]
 shape = SubResource("wing_BoxShape3D_rw15i")
+
+[node name="Ризница" type="Node3D" parent="Жилое крыло/Кабинет" unique_id=1834413766]
+transform = Transform3D(3.1391647e-07, 0, -1, 0, 1, 0, 1, 0, 3.1391647e-07, 8.57, 0.01, -7.96)
+metadata/_edit_group_ = true
+
+[node name="Model" parent="Жилое крыло/Кабинет/Ризница" unique_id=1781106097 instance=ExtResource("wing_6")]
+transform = Transform3D(1.0648148, 0, 0, 0, 1.02, 0, 0, 0, 1.0118026, 0, 0, -5.126191e-07)
 
 [node name="Корпус" type="StaticBody3D" parent="Жилое крыло/Кабинет/Ризница" unique_id=994031447]
 transform = Transform3D(3.1391647e-07, 0, 1, 0, 1, 0, -1, 0, 3.1391647e-07, 0, 1.02, 0)
@@ -996,7 +1008,16 @@ transform = Transform3D(3.1391647e-07, 0, 1, 0, 1, 0, -1, 0, 3.1391647e-07, 0, 1
 [node name="Collision" type="CollisionShape3D" parent="Жилое крыло/Кабинет/Ризница/Корпус" unique_id=67190726]
 shape = SubResource("wing_BoxShape3D_0psa2")
 
-[node name="Вход в спальню" type="Node3D" parent="Жилое крыло"]
+[node name="Отблеск лампы" type="OmniLight3D" parent="Жилое крыло/Кабинет" unique_id=1772599499]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 6.52, 1.16, -8.13)
+light_color = Color(1, 0.8, 0.57, 1)
+light_energy = 0.82
+light_volumetric_fog_energy = 0.0
+light_specular = 0.51
+omni_range = 2.08
+omni_attenuation = 1.6
+
+[node name="Вход в спальню" type="Node3D" parent="Жилое крыло" unique_id=438719143]
 
 [node name="Дверь" parent="Жилое крыло/Вход в спальню" unique_id=841423023 instance=ExtResource("wing_2")]
 transform = Transform3D(0, 0, -1, 0, 1.1, 0, 1.2, 0, 0, 9, 0, -5.6)
@@ -1016,136 +1037,74 @@ use_collision = true
 size = Vector3(0.2, 2.5, 1.832)
 material = ExtResource("6_planks")
 
-[node name="Умывальник" type="Node3D" parent="Жилое крыло"]
+[node name="Умывальник" type="Node3D" parent="Жилое крыло" unique_id=218398931]
 
-[node name="Ведро" parent="Жилое крыло/Умывальник" instance=ExtResource("room_bucket")]
-position = Vector3(8.56, 0.01, -3.45)
-rotation = Vector3(0, 0.83, 0)
-scale = Vector3(0.73, 0.76, 0.73)
+[node name="Ведро" parent="Жилое крыло/Умывальник" unique_id=1142976537 instance=ExtResource("room_bucket")]
+transform = Transform3D(0.49265933, 0, 0.5386899, 0, 0.76, 0, -0.5386899, 0, 0.49265933, 8.56, 0.01, -3.45)
 
-[node name="Зеркало" type="Node3D" parent="Жилое крыло/Умывальник"]
-position = Vector3(8.873, 1.30, -3.99)
+[node name="Зеркало" type="Node3D" parent="Жилое крыло/Умывальник" unique_id=1633630526]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 8.873, 1.3, -3.99)
 
-[node name="Раковина" type="Node3D" parent="Жилое крыло/Умывальник"]
-position = Vector3(8.675, 0.435, -3.99)
+[node name="Модель зеркала" parent="Жилое крыло/Умывальник/Зеркало" unique_id=1498020249 instance=ExtResource("room_wash_mirror")]
+transform = Transform3D(-1.4117961e-06, 0, -0.91, 0, 0.55, 0, 0.39, 0, -3.2941912e-06, 0, 0, 0)
 
-[node name="Свет у зеркала" type="OmniLight3D" parent="Жилое крыло/Умывальник"]
-position = Vector3(8.14, 1.97, -3.55)
+[node name="Раковина" type="Node3D" parent="Жилое крыло/Умывальник" unique_id=41479454]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 8.675, 0.435, -3.99)
+
+[node name="Модель мойки" parent="Жилое крыло/Умывальник/Раковина" unique_id=275891218 instance=ExtResource("room_laundry_sink")]
+transform = Transform3D(-3.221791e-06, 0, -0.8, 0, 1.04, 0, 0.89, 0, -2.895992e-06, 0, 0, 0)
+
+[node name="Крепление мойки" type="StaticBody3D" parent="Жилое крыло/Умывальник/Раковина" unique_id=1118771821]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.055, 0.25, 0)
+
+[node name="Col" type="CollisionShape3D" parent="Жилое крыло/Умывальник/Раковина/Крепление мойки" unique_id=1709560989]
+shape = SubResource("RoomsFrontBasin")
+
+[node name="Свет у зеркала" type="OmniLight3D" parent="Жилое крыло/Умывальник" unique_id=871245154]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 8.14, 1.97, -3.55)
 light_color = Color(1, 0.86, 0.68, 1)
 light_energy = 0.53
+light_volumetric_fog_energy = 0.0
+light_specular = 0.6
 omni_range = 1.95
 omni_attenuation = 1.55
-light_volumetric_fog_energy = 0.0
-light_specular = 0.60
 
-
-[node name="Отблеск лампы" type="OmniLight3D" parent="Жилое крыло/Кабинет"]
-position = Vector3(6.52, 1.16, -8.13)
-light_color = Color(1, 0.8, 0.57, 1)
-light_energy = 0.82
-omni_range = 2.08
-omni_attenuation = 1.60
-light_volumetric_fog_energy = 0.0
-light_specular = 0.51
-
-
-[node name="Коридор" type="Node3D" parent="Жилое крыло"]
+[node name="Коридор" type="Node3D" parent="Жилое крыло" unique_id=1497310637]
 
 [node name="Полка" type="Node3D" parent="Жилое крыло/Коридор" unique_id=893269559]
-metadata/_edit_group_ = true
 transform = Transform3D(3.1391647e-07, 0, 1, 0, 1, 0, -1, 0, 3.1391647e-07, 6.132, 1.27, -2.55)
+metadata/_edit_group_ = true
 
-[node name="Model" parent="Жилое крыло/Коридор/Полка" instance=ExtResource("room_shelf")]
-position = Vector3(0, 0, 0.13)
-rotation = Vector3(0, 0, 0)
-scale = Vector3(0.98, 0.89, 0.86)
+[node name="Model" parent="Жилое крыло/Коридор/Полка" unique_id=2086677857 instance=ExtResource("room_shelf")]
+transform = Transform3D(0.98, 0, 0, 0, 0.89, 0, 0, 0, 0.86, 0, 0, 0.13)
+
+[node name="Стекло на полке" parent="Жилое крыло/Коридор/Полка" unique_id=118343297 instance=ExtResource("room_bottles")]
+transform = Transform3D(0.64883035, 0, 0.038976602, 0, 0.65, 0, -0.038976602, 0, 0.64883035, 0, 0.177, 0.176)
 
 [node name="Лампа" type="Node3D" parent="Жилое крыло/Коридор" unique_id=1343615068]
-metadata/_edit_group_ = true
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 7.42, 3.38, 1.26)
+metadata/_edit_group_ = true
 
 [node name="Свет" type="OmniLight3D" parent="Жилое крыло/Коридор/Лампа" unique_id=98128654]
-metadata/_edit_group_ = true
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.585, 0)
 light_color = Color(1, 0.73, 0.47, 1)
 light_energy = 1.05
-omni_range = 4.25
 shadow_enabled = true
+omni_range = 4.25
+metadata/_edit_group_ = true
 
-[node name="Модель кувшина" parent="Жилое крыло/Кухня/Стол с тостером/Кувшин" instance=ExtResource("room_jug")]
-position = Vector3(0, 0, 0)
-rotation = Vector3(0, -0.32, 0)
-scale = Vector3(0.77, 0.77, 0.77)
+[node name="Модель светильника" parent="Жилое крыло/Коридор/Лампа" unique_id=431871988 instance=ExtResource("room_pendant")]
+transform = Transform3D(0.83, 0, 0, 0, 1, 0, 0, 0, 0.83, 0, -0.665, 0)
 
-[node name="Одна кружка" parent="Жилое крыло/Кухня/Обеденный стол" instance=ExtResource("room_mug")]
-position = Vector3(0.184, 0.810, 0.132)
-rotation = Vector3(0, 0.58, 0)
-scale = Vector3(0.92, 0.92, 0.92)
-
-[node name="Модель светильника" parent="Жилое крыло/Кухня/Лампа" instance=ExtResource("room_pendant")]
-position = Vector3(0, -0.665, 0)
-rotation = Vector3(0, 0, 0)
-scale = Vector3(1, 1, 1)
-
-[node name="Модель светильника" parent="Жилое крыло/Коридор/Лампа" instance=ExtResource("room_pendant")]
-position = Vector3(0, -0.665, 0)
-rotation = Vector3(0, 0, 0)
-scale = Vector3(0.83, 1, 0.83)
-
-[node name="Модель мойки" parent="Жилое крыло/Умывальник/Раковина" instance=ExtResource("room_laundry_sink")]
-position = Vector3(0, 0, 0)
-rotation = Vector3(0, -1.5708, 0)
-scale = Vector3(0.89, 1.04, 0.8)
-
-[node name="Крепление мойки" type="StaticBody3D" parent="Жилое крыло/Умывальник/Раковина"]
-position = Vector3(0.055, 0.25, 0)
-
-[node name="Col" type="CollisionShape3D" parent="Жилое крыло/Умывальник/Раковина/Крепление мойки"]
-shape = SubResource("RoomsFrontBasin")
-
-[node name="Модель зеркала" parent="Жилое крыло/Умывальник/Зеркало" instance=ExtResource("room_wash_mirror")]
-position = Vector3(0, 0, 0)
-rotation = Vector3(0, -1.5708, 0)
-scale = Vector3(0.39, 0.55, 0.91)
-
-[node name="Ведомости" parent="Жилое крыло/Кабинет/Письменный стол" instance=ExtResource("room_books")]
-position = Vector3(0.32, 0.778, 0.115)
-rotation = Vector3(0, 0.43, 0)
-scale = Vector3(0.68, 0.78, 0.62)
-
-[node name="Настольная лампа" parent="Жилое крыло/Кабинет/Письменный стол" instance=ExtResource("room_desk_lamp")]
-position = Vector3(-0.51, 0.776, -0.205)
-rotation = Vector3(0, -0.44, 0)
-scale = Vector3(0.32, 0.33, 0.32)
-
-[node name="Кружка настоятеля" parent="Жилое крыло/Кабинет/Письменный стол" instance=ExtResource("room_mug")]
-position = Vector3(0.07, 0.776, -0.27)
-rotation = Vector3(0, 2.2, 0)
-scale = Vector3(0.63, 0.68, 0.65)
-
-[node name="Стекло на полке" parent="Жилое крыло/Коридор/Полка" instance=ExtResource("room_bottles")]
-position = Vector3(0, 0.177, 0.176)
-rotation = Vector3(0, 0.06, 0)
-scale = Vector3(0.65, 0.65, 0.65)
-
-[node name="NorthWindowGuard" type="StaticBody3D" parent="Жилое крыло/Спальня"]
-position = Vector3(12, 1.71, -9)
-
-collision_layer = 4
-collision_mask = 0
-
-[node name="Col" type="CollisionShape3D" parent="Жилое крыло/Спальня/NorthWindowGuard"]
-shape = SubResource("RoomsBedroomPane")
-
-[node name="Художественный проход" type="Node3D" parent="."]
+[node name="Художественный проход" type="Node3D" parent="." unique_id=569465849]
 script = ExtResource("stage6_art")
 
-[node name="Старое кладбище" parent="." instance=ExtResource("north")]
+[node name="Старое кладбище" parent="." unique_id=1356208168 instance=ExtResource("north")]
 
-[node name="Двор" type="Node3D" parent="."]
+[node name="Двор" type="Node3D" parent="." unique_id=1625321304]
 
-[node name="Поклонный крест и скамьи" type="Node3D" parent="Двор"]
-position = Vector3(0,-0.2,0)
+[node name="Поклонный крест и скамьи" type="Node3D" parent="Двор" unique_id=591360119]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.2, 0)
 script = ExtResource("parish_details")
 
 [node name="Земля" type="CSGBox3D" parent="Двор" unique_id=1978454345]
@@ -1154,9 +1113,9 @@ use_collision = true
 size = Vector3(52, 0.5, 72)
 material = ExtResource("8_yard_snow")
 
-[node name="Шахта колодца — День 1" type="CSGCylinder3D" parent="Двор/Земля"]
+[node name="Шахта колодца — День 1" type="CSGCylinder3D" parent="Двор/Земля" unique_id=263878033]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -9.8, 0, 17)
 visible = false
-position = Vector3(-9.8, 0, 17)
 operation = 2
 radius = 0.66
 height = 1.32
@@ -1166,53 +1125,48 @@ script = ExtResource("day1_well_aperture")
 [node name="Ограда" parent="Двор" unique_id=1591387528 instance=ExtResource("29_yard_fence")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.2, 0)
 
-[node name="Леса" parent="Двор" instance=ExtResource("roof_route")]
+[node name="Леса" parent="Двор" unique_id=1987135957 instance=ExtResource("roof_route")]
 
 [node name="Уборка" parent="Двор" unique_id=1060258244 instance=ExtResource("35_yard_cleanup")]
 
-[node name="Ремонтный навес" type="Node3D" parent="Двор"]
-position = Vector3(21.15, -0.2, 9.1)
+[node name="Ремонтный навес" type="Node3D" parent="Двор" unique_id=1296991313]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 21.15, -0.2, 9.1)
 
-[node name="Кровля" type="CSGBox3D" parent="Двор/Ремонтный навес"]
-position = Vector3(0, 2.35, 0)
-rotation = Vector3(0.18, 0, 0)
+[node name="Кровля" type="CSGBox3D" parent="Двор/Ремонтный навес" unique_id=1694354555]
+transform = Transform3D(1, 0, 0, 0, 0.9838437, -0.17902958, 0, 0.17902958, 0.9838437, 0, 2.35, 0)
 size = Vector3(2.55, 0.15, 1.71)
 material = ExtResource("6_planks")
 
-[node name="Отлив" type="CSGBox3D" parent="Двор/Ремонтный навес"]
-position = Vector3(0, 2.237, 0.851)
-rotation = Vector3(0.18, 0, 0)
+[node name="Отлив" type="CSGBox3D" parent="Двор/Ремонтный навес" unique_id=1223188628]
+transform = Transform3D(1, 0, 0, 0, 0.9838437, -0.17902958, 0, 0.17902958, 0.9838437, 0, 2.237, 0.851)
 size = Vector3(2.57, 0.073, 0.059)
 material = ExtResource("shed_eaves")
-use_collision = false
 
-[node name="Стойка A" type="CSGBox3D" parent="Двор/Ремонтный навес"]
-position = Vector3(-1.03, 1.16, 0.63)
+[node name="Стойка A" type="CSGBox3D" parent="Двор/Ремонтный навес" unique_id=1287965518]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.03, 1.16, 0.63)
+use_collision = true
 size = Vector3(0.15, 2.32, 0.15)
 material = ExtResource("6_planks")
-use_collision = true
 
-[node name="Стойка B" type="CSGBox3D" parent="Двор/Ремонтный навес"]
-position = Vector3(1.03, 1.16, 0.63)
+[node name="Стойка B" type="CSGBox3D" parent="Двор/Ремонтный навес" unique_id=1122555972]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.03, 1.16, 0.63)
+use_collision = true
 size = Vector3(0.15, 2.32, 0.15)
 material = ExtResource("6_planks")
-use_collision = true
 
-[node name="Задняя стенка" type="CSGBox3D" parent="Двор/Ремонтный навес"]
-position = Vector3(0, 1.01, -0.63)
+[node name="Задняя стенка" type="CSGBox3D" parent="Двор/Ремонтный навес" unique_id=1024413084]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.01, -0.63)
+use_collision = true
 size = Vector3(2.19, 2.02, 0.14)
 material = ExtResource("6_planks")
-use_collision = true
 
-[node name="Верстак" parent="Двор/Ремонтный навес" instance=ExtResource("room_workbench")]
-position = Vector3(0.2, 0, -0.184)
-rotation = Vector3(0, 0, 0)
-scale = Vector3(0.642, 0.89, 0.715)
+[node name="Верстак" parent="Двор/Ремонтный навес" unique_id=503745270 instance=ExtResource("room_workbench")]
+transform = Transform3D(0.642, 0, 0, 0, 0.89, 0, 0, 0, 0.715, 0.2, 0, -0.184)
 
-[node name="WorkbenchBody" type="StaticBody3D" parent="Двор/Ремонтный навес"]
-position = Vector3(0.2, 0.438, -0.184)
+[node name="WorkbenchBody" type="StaticBody3D" parent="Двор/Ремонтный навес" unique_id=1773417365]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.2, 0.438, -0.184)
 
-[node name="Col" type="CollisionShape3D" parent="Двор/Ремонтный навес/WorkbenchBody"]
+[node name="Col" type="CollisionShape3D" parent="Двор/Ремонтный навес/WorkbenchBody" unique_id=1262357643]
 shape = SubResource("RoomsWorkCol")
 
 [node name="Баня" parent="Двор" unique_id=193749655 instance=ExtResource("46_sauna")]
@@ -1229,11 +1183,11 @@ destination = NodePath("../../Сруб/Выход из бани")
 [node name="Col" type="CollisionShape3D" parent="Двор/Баня/SaunaExitPortal" unique_id=1997736673]
 shape = SubResource("Shape_sauna_exit")
 
-[node name="Сруб" type="Node3D" parent="Двор"]
-position = Vector3(11.78, -0.2, -20)
+[node name="Сруб" type="Node3D" parent="Двор" unique_id=1050764659]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 11.78, -0.2, -20)
 
 [node name="Изба" parent="Двор/Сруб" unique_id=515201525 instance=ExtResource("47_izba")]
-transform = Transform3D(-0.8, 0, 0, 0, 0.8, 0, 0, 0, -0.8, -1.01, 0, -3.6)
+transform = Transform3D(-0.8, 0, 0, 0, 0.8, 0, 0, 0, -0.8, -1.0100002, 0, -3.6000004)
 script = ExtResource("48_hide_cabins")
 
 [node name="CabinWalls" type="StaticBody3D" parent="Двор/Сруб/Изба" unique_id=1560398870]
@@ -1244,47 +1198,34 @@ shape = SubResource("Shape_cabin")
 
 [node name="Фонарь" type="OmniLight3D" parent="Двор/Сруб" unique_id=1651787974]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.45, 2.3, 0.85)
-light_color = Color(1, 0.78, 0.50, 1)
+light_color = Color(1, 0.78, 0.5, 1)
 light_energy = 2.6
+light_specular = 0.22
 omni_range = 10.0
 omni_attenuation = 1.22
-light_specular = 0.22
 
-[node name="Отражение неба на ступенях" type="SpotLight3D" parent="Двор/Сруб"]
-position = Vector3(1.38, 2.08, 0.42)
-rotation = Vector3(-1.06, -0.83, 0)
+[node name="Отражение неба на ступенях" type="SpotLight3D" parent="Двор/Сруб" unique_id=1447252600]
+transform = Transform3D(0.6748758, 0.64373845, -0.3607541, 0, 0.48887214, 0.87235546, 0.7379314, -0.5887316, 0.32992798, 1.38, 2.08, 0.42)
 visible = false
 light_color = Color(0.73, 0.82, 1, 1)
 light_energy = 0.0
-light_specular = 0.0
 light_volumetric_fog_energy = 0.0
+light_specular = 0.0
 spot_range = 3.44
 spot_attenuation = 1.33
 spot_angle = 34.0
 spot_angle_attenuation = 1.31
 
-[node name="Отблеск могильной свечи" type="OmniLight3D" parent="Двор"]
-position = Vector3(-22., -5.595, -127.8)
-visible = false
-light_color = Color(1.0, 0.69, 0.42, 1)
-light_energy = 0.0
-light_specular = 0.11
-light_volumetric_fog_energy = 0.0
-omni_range = 3.18
-omni_attenuation = 1.22
-
 [node name="Топор и пень" parent="Двор/Сруб" unique_id=711394122 instance=ExtResource("50_axe_stump")]
 transform = Transform3D(1.15, 0, 0, 0, 1.15, 0, 0, 0, 1.15, 5.8, 0, -1)
 
-[node name="Крыльцо" parent="Двор/Сруб" instance=ExtResource("porch")]
-position = Vector3(0, 0, 0)
+[node name="Крыльцо" parent="Двор/Сруб" unique_id=294431000 instance=ExtResource("porch")]
 
-[node name="Дровник" parent="Двор/Сруб/Крыльцо" instance=ExtResource("woodpile")]
-position = Vector3(5.7, 0, -3.4)
-rotation = Vector3(0, 1.5708, 0)
+[node name="Дровник" parent="Двор/Сруб/Крыльцо" unique_id=65622122 instance=ExtResource("woodpile")]
+transform = Transform3D(-3.6199901e-06, 0, 1, 0, 1, 0, -1, 0, -3.6199901e-06, 5.7, 0, -3.4)
 
 [node name="Вход в баню" type="StaticBody3D" parent="Двор/Сруб/Крыльцо" unique_id=1464426860]
-position = Vector3(0, 1.12, 0)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.12, 0)
 collision_layer = 2
 collision_mask = 0
 script = ExtResource("49_portal")
@@ -1294,89 +1235,93 @@ destination = NodePath("../../../Баня/Предбанник")
 transform = Transform3D(0.99999344, 0, 2.682209e-07, 0, 1, 0, -2.682209e-07, 0, 0.99999344, 0.226, 0.31, -0.031)
 shape = SubResource("Shape_sauna_portal")
 
-[node name="Door" parent="Двор/Сруб/Крыльцо/Вход в баню" instance=ExtResource("room_cabin_door")]
-position = Vector3(0.226, -0.682, -0.15)
-scale = Vector3(1.176, 1.037, 0.92)
+[node name="Door" parent="Двор/Сруб/Крыльцо/Вход в баню" unique_id=106755895 instance=ExtResource("room_cabin_door")]
+transform = Transform3D(1.176, 0, 0, 0, 1.037, 0, 0, 0, 0.92, 0.226, -0.682, -0.15)
 script = ExtResource("fixture_finish")
 shade = Color(0.91, 0.83, 0.71, 1)
 timber_skin = true
 psx_door_detail = 1
 
-[node name="Handle" type="Marker3D" parent="Двор/Сруб/Крыльцо/Вход в баню"]
-position = Vector3(0.56219, 0.36458, -0.108)
+[node name="Handle" type="Marker3D" parent="Двор/Сруб/Крыльцо/Вход в баню" unique_id=148970359]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.56219, 0.36458, -0.108)
 
-[node name="Силуэт у порога" type="Marker3D" parent="Двор/Сруб"]
-position = Vector3(0.22, 1.85, 0.56)
+[node name="Силуэт у порога" type="Marker3D" parent="Двор/Сруб" unique_id=381560383]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.22, 1.85, 0.56)
 
-[node name="Выход из бани" type="Marker3D" parent="Двор/Сруб"]
-position = Vector3(0.22, 0.06, 1.45)
-rotation = Vector3(0, -2.78, 0)
+[node name="Выход из бани" type="Marker3D" parent="Двор/Сруб" unique_id=1891256802]
+transform = Transform3D(-0.93533456, 0, -0.35376438, 0, 1, 0, 0.35376438, 0, -0.93533456, 0.22, 0.06, 1.45)
+
+[node name="Отблеск могильной свечи" type="OmniLight3D" parent="Двор" unique_id=1415646516]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -22, -5.595, -127.8)
+visible = false
+light_color = Color(1, 0.69, 0.42, 1)
+light_energy = 0.0
+light_volumetric_fog_energy = 0.0
+light_specular = 0.11
+omni_range = 3.18
+omni_attenuation = 1.22
 
 [node name="Игрок" parent="." unique_id=1721414568 instance=ExtResource("1_player")]
 unique_name_in_owner = true
-use_personal_post = false
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.1, 33)
-
 collision_mask = 5
 
-[node name="Точки" type="Node3D" parent="."]
+[node name="Точки" type="Node3D" parent="." unique_id=1923889997]
 
-[node name="Пробуждение" type="Marker3D" parent="Точки"]
-position = Vector3(11.87, 0.07, -5.1)
+[node name="Пробуждение" type="Marker3D" parent="Точки" unique_id=1057126543]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 11.87, 0.07, -5.1)
 
-[node name="День 1 — подушка" type="Marker3D" parent="Точки"]
-position = Vector3(13.45, 0.79, -5.19)
-rotation = Vector3(-0.23, 2.97, -0.04)
+[node name="День 1 — подушка" type="Marker3D" parent="Точки" unique_id=1215644602]
+transform = Transform3D(-0.9829692, -0.07829849, 0.16625528, -0.03893627, 0.9728875, 0.22797753, -0.17959799, 0.21762154, -0.95936716, 13.45, 0.79, -5.19)
 
-[node name="У окна" type="Marker3D" parent="Точки"]
-position = Vector3(12, 0.07, -8.24)
+[node name="У окна" type="Marker3D" parent="Точки" unique_id=1216863579]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 12, 0.07, -8.24)
 
-[node name="За углом" type="Marker3D" parent="Точки"]
-position = Vector3(16.7, -0.14, -10.5)
+[node name="За углом" type="Marker3D" parent="Точки" unique_id=831627638]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 16.7, -0.14, -10.5)
 
-[node name="Ночной стук" type="Marker3D" parent="Точки"]
-position = Vector3(6.2, 1, 1.5)
+[node name="Ночной стук" type="Marker3D" parent="Точки" unique_id=1233018297]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 6.2, 1, 1.5)
 
-[node name="Возвращение в храм" type="Area3D" parent="Точки"]
+[node name="Возвращение в храм" type="Area3D" parent="Точки" unique_id=241846873]
 collision_layer = 0
-collision_mask = 1
 monitorable = false
 
-[node name="Зал" type="CollisionShape3D" parent="Точки/Возвращение в храм"]
-position = Vector3(0, 1.25, 0)
+[node name="Зал" type="CollisionShape3D" parent="Точки/Возвращение в храм" unique_id=1677196752]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.25, 0)
 shape = SubResource("ReturnNave")
 
-[node name="Крыло" type="CollisionShape3D" parent="Точки/Возвращение в храм"]
-position = Vector3(10.3, 1.25, -2.65)
+[node name="Крыло" type="CollisionShape3D" parent="Точки/Возвращение в храм" unique_id=1600034788]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 10.3, 1.25, -2.65)
 shape = SubResource("ReturnWing")
 
-[node name="События двора" type="Node3D" parent="."]
+[node name="События двора" type="Node3D" parent="." unique_id=1982125944]
 script = ExtResource("yard_beats")
 
-[node name="PorchFigure" type="Sprite3D" parent="События двора"]
+[node name="PorchFigure" type="Sprite3D" parent="События двора" unique_id=875176842]
 visible = false
+modulate = Color(0.095, 0.076, 0.079, 1)
 billboard = 2
 texture_filter = 0
-modulate = Color(0.095, 0.076, 0.079, 1)
 texture = ExtResource("porch_demon")
 
-[node name="PassingLight" type="OmniLight3D" parent="События двора"]
+[node name="PassingLight" type="OmniLight3D" parent="События двора" unique_id=363438158]
 visible = false
 light_color = Color(0.69, 0.82, 0.97, 1)
 omni_range = 4.2
 
-[node name="DoorDark" type="MeshInstance3D" parent="События двора"]
+[node name="DoorDark" type="MeshInstance3D" parent="События двора" unique_id=1877751321]
 visible = false
 mesh = SubResource("DoorDark")
 
-[node name="BareTracks" type="Node3D" parent="События двора"]
+[node name="BareTracks" type="Node3D" parent="События двора" unique_id=1868121406]
 visible = false
 
-[node name="Дни" type="Node3D" parent="."]
+[node name="Дни" type="Node3D" parent="." unique_id=1005885986]
 unique_name_in_owner = true
 script = ExtResource("stage_director_script")
 
-[node name="День 0" type="Node3D" parent="Дни"]
+[node name="День 0" type="Node3D" parent="Дни" unique_id=732536358]
 script = ExtResource("event_stage")
 day = 0
 
@@ -1550,6 +1495,7 @@ layer = 26
 script = ExtResource("53_1mjrx")
 
 [node name="Parishioner" type="Node3D" parent="Дни/День 0/Вступление" unique_id=1248533178]
+visible = false
 script = ExtResource("55_msiu2")
 
 [node name="Silhouette" type="Sprite3D" parent="Дни/День 0/Вступление/Parishioner" unique_id=1256907686]
@@ -1583,86 +1529,85 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.02, -7.6)
 [node name="End" type="Node3D" parent="Дни/День 0/Вступление/WetTrail" unique_id=374361179]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.02, 11.4)
 
-[node name="День" type="Node3D" parent="Дни/День 0"]
+[node name="День" type="Node3D" parent="Дни/День 0" unique_id=1251594996]
 script = ExtResource("event_stage")
 phase = 0
 
-[node name="Вечер" type="Node3D" parent="Дни/День 0"]
+[node name="Вечер" type="Node3D" parent="Дни/День 0" unique_id=2040219673]
 script = ExtResource("event_stage")
 phase = 1
 
-[node name="Ночь" type="Node3D" parent="Дни/День 0"]
+[node name="Ночь" type="Node3D" parent="Дни/День 0" unique_id=1672151274]
 script = ExtResource("event_stage")
 phase = 2
 
-[node name="День 1" type="Node3D" parent="Дни"]
+[node name="День 1" type="Node3D" parent="Дни" unique_id=924605453]
 script = ExtResource("event_stage")
 day = 1
 
-[node name="День" type="Node3D" parent="Дни/День 1"]
+[node name="День" type="Node3D" parent="Дни/День 1" unique_id=511685795]
 script = ExtResource("event_stage")
 phase = 0
 
-[node name="MorningRoutine" type="Node3D" parent="Дни/День 1/День"]
+[node name="MorningRoutine" type="Node3D" parent="Дни/День 1/День" unique_id=424644858]
 script = ExtResource("day1_morning")
 
-[node name="YardRoutine" type="Node3D" parent="Дни/День 1/День"]
+[node name="YardRoutine" type="Node3D" parent="Дни/День 1/День" unique_id=333528332]
 script = ExtResource("day1_yard")
 
-[node name="YardArt" parent="Дни/День 1" instance=ExtResource("day1_yard_art")]
+[node name="YardArt" parent="Дни/День 1" unique_id=980676125 instance=ExtResource("day1_yard_art")]
 
-[node name="WaterArt" parent="Дни/День 1" instance=ExtResource("day1_water_art")]
+[node name="WaterArt" parent="Дни/День 1" unique_id=1417124480 instance=ExtResource("day1_water_art")]
 
-[node name="MorningArt" parent="Дни/День 1" node_paths=PackedStringArray("decorative_mug") instance=ExtResource("day1_morning_art")]
+[node name="MorningArt" parent="Дни/День 1" unique_id=997432722 node_paths=PackedStringArray("decorative_mug") instance=ExtResource("day1_morning_art")]
 decorative_mug = NodePath("../../../Жилое крыло/Кухня/Обеденный стол/Одна кружка")
 
-
-[node name="Вечер" type="Node3D" parent="Дни/День 1"]
+[node name="Вечер" type="Node3D" parent="Дни/День 1" unique_id=1583116885]
 script = ExtResource("event_stage")
 phase = 1
 
-[node name="Ночь" type="Node3D" parent="Дни/День 1"]
+[node name="Ночь" type="Node3D" parent="Дни/День 1" unique_id=162323127]
 script = ExtResource("event_stage")
 phase = 2
 
-[node name="День 2" type="Node3D" parent="Дни"]
+[node name="День 2" type="Node3D" parent="Дни" unique_id=1870320756]
 script = ExtResource("event_stage")
 day = 2
 
-[node name="День" type="Node3D" parent="Дни/День 2"]
+[node name="День" type="Node3D" parent="Дни/День 2" unique_id=955310363]
 script = ExtResource("event_stage")
 phase = 0
 
-[node name="Вечер" type="Node3D" parent="Дни/День 2"]
+[node name="Вечер" type="Node3D" parent="Дни/День 2" unique_id=688697095]
 script = ExtResource("event_stage")
 phase = 1
 
-[node name="Ночь" type="Node3D" parent="Дни/День 2"]
+[node name="Ночь" type="Node3D" parent="Дни/День 2" unique_id=1056894972]
 script = ExtResource("event_stage")
 phase = 2
 
-[node name="День 3" type="Node3D" parent="Дни"]
+[node name="День 3" type="Node3D" parent="Дни" unique_id=198706984]
 script = ExtResource("event_stage")
 day = 3
 
-[node name="День" type="Node3D" parent="Дни/День 3"]
+[node name="День" type="Node3D" parent="Дни/День 3" unique_id=192209364]
 script = ExtResource("event_stage")
 phase = 0
 
-[node name="Вечер" type="Node3D" parent="Дни/День 3"]
+[node name="Вечер" type="Node3D" parent="Дни/День 3" unique_id=394198445]
 script = ExtResource("event_stage")
 phase = 1
 
-[node name="Ночь" type="Node3D" parent="Дни/День 3"]
+[node name="Ночь" type="Node3D" parent="Дни/День 3" unique_id=177007217]
 script = ExtResource("event_stage")
 phase = 2
 
 [node name="Финал" parent="Дни/День 3/Ночь" unique_id=1640834758 instance=ExtResource("39_night3")]
 
-[node name="Третьи сутки" type="Node3D" parent="."]
+[node name="Третьи сутки" type="Node3D" parent="." unique_id=644610305]
 script = ExtResource("day3_story_flow")
 
-[node name="Системы" type="Node3D" parent="."]
+[node name="Системы" type="Node3D" parent="." unique_id=1930561771]
 
 [node name="Эффекты экрана" type="CanvasLayer" parent="Системы" unique_id=873629659]
 unique_name_in_owner = true
@@ -1682,23 +1627,22 @@ mouse_filter = 2
 layer = 24
 script = ExtResource("54_6hgxc")
 
-[node name="Пауза" parent="Системы" instance=ExtResource("runtime_pause")]
+[node name="Пауза" parent="Системы" unique_id=139857609 instance=ExtResource("runtime_pause")]
 
-[node name="Общий свет и звук" type="Node3D" parent="Системы"]
+[node name="Общий свет и звук" type="Node3D" parent="Системы" unique_id=263648886]
 unique_name_in_owner = true
 
 [node name="BedroomLamp" type="OmniLight3D" parent="Системы/Общий свет и звук" unique_id=487067168]
-position = Vector3(14.36, 0.818, -5.855)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 14.36, 0.818, -5.855)
 visible = false
 light_color = Color(1, 0.78, 0.55, 1)
 light_energy = 0.0
-omni_range = 3.48
-omni_attenuation = 1.6
+light_size = 0.1
+light_specular = 0.32
 shadow_enabled = true
 shadow_bias = 0.045
-light_specular = 0.32
-light_size = 0.10
-
+omni_range = 3.48
+omni_attenuation = 1.6
 
 [node name="DoorColdLight" type="OmniLight3D" parent="Системы/Общий свет и звук" unique_id=396341440]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2, 11.2)
@@ -1714,7 +1658,7 @@ volume_db = -3.0
 unit_size = 5.0
 max_distance = 30.0
 
-[node name="Смена дня" type="Node" node_paths=PackedStringArray("morning_spawn", "day1_pillow", "night_beat_point", "return_zone") parent="Системы" unique_id=1846372910]
+[node name="Смена дня" type="Node" parent="Системы" unique_id=1846372910 node_paths=PackedStringArray("morning_spawn", "day1_pillow", "return_zone", "night_beat_point")]
 unique_name_in_owner = true
 script = ExtResource("60_dayflow")
 morning_spawn = NodePath("../../Точки/Пробуждение")
@@ -1722,6 +1666,5 @@ day1_pillow = NodePath("../../Точки/День 1 — подушка")
 return_zone = NodePath("../../Точки/Возвращение в храм")
 night_beat_point = NodePath("../../Точки/Ночной стук")
 
-
-[node name="WorldPracticalAir" type="Node3D" parent="."]
+[node name="WorldPracticalAir" type="Node3D" parent="." unique_id=643715090]
 script = ExtResource("world_practical_air")

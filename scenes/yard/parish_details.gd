@@ -1,12 +1,11 @@
 @tool
 extends Node3D
-## Freestanding roadside shrine and snow-covered rest areas.
+## Freestanding roadside shrine and roadside spruce trees.
 const WOOD := preload("res://assets/materials/finish_library/porch_timber.tres")
 const IRON := preload("res://assets/materials/finish_library/forged_iron.tres")
 const BRASS := preload("res://assets/materials/finish_library/patinated_bronze.tres")
 const SNOW := preload("res://assets/materials/grounds/snow.tres")
 const SPRUCE := preload("res://scenes/props/spruce_b.tscn")
-const BENCH := preload("res://assets/world_rework_art/final_rooms/bench.glb")
 
 func _ready() -> void:
 	var shrine := _fixture(Vector3(-5.15,0,17.6),.55,Vector3(1.4,2.42,.76))
@@ -36,10 +35,6 @@ func _ready() -> void:
 	glow.light_energy = 1.78
 	glow.omni_range = 2.7
 	shrine.add_child(glow)
-	for spot in [Vector3(6.3,-.89,18.7),Vector3(-8.45,1.41,11.8),Vector3(-16.7,1.54,-4.1)]:
-		var rest := _fixture(Vector3(spot.x,0,spot.z),spot.y,Vector3(1.9,.8,.53))
-		rest.add_child(BENCH.instantiate())
-		_beam(rest,Vector3(-.48,.497,.005),Vector3(.78,.041,.35),SNOW)
 	# Keep the walking lane from the western approach to the main doors
 	# clear. These trees and their bodies sit together on the inner shoulder.
 	for spot in [Vector3(-6.65,.37,14.33),Vector3(-5.96,.2,14.55),Vector3(7.65,.31,18.35),Vector3(-17.6,.46,-6.),Vector3(20.7,.39,-13.8)]:
