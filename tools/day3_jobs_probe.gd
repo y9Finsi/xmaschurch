@@ -158,15 +158,21 @@ func decorate()->void:
 		must(fir.carried==-1,"hung ornament")
 	must(d.data.toys.size()==6,"six distinct toys")
 	fir.get_node("WireReel").interact(p)
-	place_fixture_at_hook(fir,fir.get_node("WireClip0"));fir.get_node("WireClip0").interact(p)
+	place_fixture_at_hook(fir,fir.get_node("GarlandTier0"));fir.get_node("GarlandTier0").interact(p)
 	if index==0 and full:
 		await pause_probe("wire")
 		must(fir.wiring and int(d.data.wire)==1,"E/ESC cannot restart wired span")
-	place_fixture_at_hook(fir,fir.get_node("WireClip1"));fir.get_node("WireClip1").interact(p)
+	place_fixture_at_hook(fir,fir.get_node("GarlandTier1"));fir.get_node("GarlandTier1").interact(p)
 	p.global_position+=Vector3(5,0,2);await wait_(.1)
-	must(not fir.wiring and d.data.wire==2,"leaving preserves clipped span")
-	p.global_position=fir.global_position+Vector3(.9,0,.6);await wait_(.1);fir.get_node("WireReel").interact(p)
-	place_fixture_at_hook(fir,fir.get_node("WireClip2"));fir.get_node("WireClip2").interact(p);place_fixture_at_hook(fir,fir.get_node("WireClip3"));fir.get_node("WireClip3").interact(p);await wait_(1.56)
+	must(fir.wiring and d.data.wire == 2, "walking away preserves the clipped tiers and keeps the reel in hand")
+	p.global_position=fir.global_position+Vector3(.9,0,.6)
+	await wait_(.1)
+	for j in range(2, fir.SPANS):
+		var tier := fir.get_node("GarlandTier%d" % j) as Node3D
+		if not must(is_instance_valid(tier), "garland tier exists"): return
+		place_fixture_at_hook(fir, tier)
+		tier.interact(p)
+	await wait_(1.56)
 	must(GameState.current_tasks.decorate_tree and d.data.tree_done and fir._light.light_energy>.65,"plug and warm lighting")
 func grab_world(world_:Node, player_:Node)->void:
 	w=world_;p=player_;d=w.get_node("Третьи сутки")
@@ -368,7 +374,7 @@ func rebuild_probe()->void:
 	var score:=Vector2i(GameState.temptation,GameState.faith)
 	var toys:Dictionary=d.data.toys.duplicate()
 	await reopen_church()
-	if not must(d.data.cross_straight and d.data.toys==toys and int(d.data.wire)==4 and not d.data.get("red_read",false) and d.data.get("white_read",false) and d.tree_job._light.light_energy>.60,"new world keeps the tree, repairs and independent paper states"):return
+	if not must(d.data.cross_straight and d.data.toys==toys and int(d.data.wire)==d.tree_job.SPANS and not d.data.get("red_read",false) and d.data.get("white_read",false) and d.tree_job._light.light_energy>.60,"new world keeps the tree, repairs and independent paper states"):return
 	var cross:Node=w.find_child("CrossRepairInteract",true,false)
 	p.global_position=Vector3(0,18.37,3.76);await wait_(.12)
 	if not must(cross.get_prompt()=="[E] Оглянуться" and not d.visit.locked,"fixed cross has one recoverable roof visit"):return

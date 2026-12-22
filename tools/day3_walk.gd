@@ -297,8 +297,8 @@ func decorate_live()->bool:
 		if not await act(t.get_node("Branch%d"%i)):return false
 		if not must(t.carried<0 and d.data.toys.size()==i+1,"toy #"+str(i)):return false
 	if not await act(t.get_node("WireReel")):return false
-	for i in 4:
-		if not await act(t.get_node("WireClip%d"%i)):return false
+	for i in t.SPANS:
+		if not await act(t.get_node("GarlandTier%d"%i)):return false
 	await wait_(1.58)
 	await photo("decorated_tree")
 	return must(GameState.current_tasks.decorate_tree,"tree decorated around the trunk")
