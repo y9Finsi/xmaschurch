@@ -1,0 +1,12 @@
+[gd_resource type="Resource" script_class="ConfessionData" format=3 uid="uid://o2g04od4cs10"]
+
+[ext_resource type="Script" uid="uid://b40d5oife6x0v" path="res://scripts/confession_data.gd" id="1_script"]
+[ext_resource type="Resource" uid="uid://bpuylw4d6ddd6" path="res://data/dialogues/night0_test.dialogue" id="2_dialogue"]
+[ext_resource type="Texture2D" path="res://assets/characters/parishioners/day0_silhouette/base.png" id="3_tex"]
+
+[resource]
+script = ExtResource("1_script")
+id = "night0_test"
+penitent_name = "Путник в снегу"
+silhouette_texture = ExtResource("3_tex")
+dialogue = ExtResource("2_dialogue")

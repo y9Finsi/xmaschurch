@@ -1,0 +1,26 @@
+[gd_resource type="Resource" script_class="ConfessionData" format=3]
+
+[ext_resource type="Resource" path="res://data/dialogues/day1_02_man.dialogue" id="1_dialogue"]
+[ext_resource type="Script" path="res://scripts/confession_data.gd" id="2_script"]
+[ext_resource type="Texture2D" path="res://assets/characters/parishioners/day1_02_man/base.png" id="3_base"]
+[ext_resource type="Resource" path="res://assets/characters/parishioners/day1_02_man/day1_02_man.character.tres" id="4_art"]
+
+[resource]
+script = ExtResource("2_script")
+id = "day1_02_man"
+penitent_name = "Мужчина"
+day = 1
+order = 2
+silhouette_texture = ExtResource("3_base")
+dialogue = ExtResource("1_dialogue")
+manual_dialogue_source = true
+performance = ExtResource("4_art")
+voice_pitch = 0.85
+walk_speed = 1.39
+height = 1.82
+animation = "breathing"
+verdicts = Array[Dictionary]([
+{"id": "forgiven", "label": "Возьми дрова на заднем дворе. Часть себе оставь, часть соседу верни. И прощения попроси.", "verdict_key": "forgiven", "faith_delta": 1, "requires_blessing": false},
+{"id": "shelter", "label": "Воровство — это тяжёлый грех. Ступай к соседу и признайся во всём.", "verdict_key": "shelter", "faith_delta": 0, "requires_blessing": false}
+])
+requests = Array[Dictionary]([{"id": "log", "kind": "log", "condition": "placed", "prompt": "Положите полено на отмеченное место возле аналоя", "required": true, "faith_delta": 0}])

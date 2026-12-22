@@ -1,0 +1,99 @@
+[gd_resource type="Resource" script_class="ConfessionData" format=3]
+
+[ext_resource type="Resource" path="res://data/dialogues/day1_05_knows.dialogue" id="1_75p05"]
+[ext_resource type="Script" path="res://scripts/confession_data.gd" id="2_1qqkw"]
+[ext_resource type="Texture2D" path="res://assets/characters/parishioners/day1_05_knows/base.png" id="3_3ianw"]
+
+[resource]
+script = ExtResource("2_1qqkw")
+id = "day1_05_knows"
+penitent_name = "Тот, кто знает лишнее"
+day = 1
+order = 5
+silhouette_texture = ExtResource("3_3ianw")
+dialogue = ExtResource("1_75p05")
+voice_pitch = 0.95
+anomaly = "knows_too_much"
+height = 1.84
+greet_lines = Array[String](["Благослови, отче. Хотя... кого я благословляю?"])
+listen_lines = Array[Dictionary]([{
+"pause_after": 1.9,
+"condition": "fix_fence",
+"text": "Сегодня вы чинили ограду. Я видел вас сквозь щель.",
+"fallback": "Вы только что звонили в колокольчик. Я слышал."
+}, {
+"pause_after": 1.9,
+"text": "А теперь прикройте входную дверь, отче. Оттуда тоже слышно."
+}, {
+"pause_after": 2.2,
+"text": "Вы стояли и смотрели в пустоту. Долго. Так не молятся."
+}, {
+"pause_after": 2.1,
+"text": "Скажите, отче, вы помните, что было вчера? Всё помните?"
+}, {
+"pause_after": 2.2,
+"text": "Или только делаете вид, что вы тот, за кого себя выдаёте?"
+}])
+question_after_line = 2
+question_options = Array[Dictionary]([{
+"answer_lines": Array[Dictionary]([{
+"pause_after": 1.6,
+"text": "Что здесь не всё так, как кажется. И вы это знаете лучше меня."
+}, {
+"pause_after": 1.6,
+"text": "Вы ведь тоже видели ту ёлку. И того, кто под ней лежал."
+}]),
+"faith_delta": 1,
+"player_line": "Что ты хочешь сказать?",
+"temptation_delta": 0
+}, {
+"answer_lines": Array[Dictionary]([{
+"pause_after": 1.6,
+"text": "Не следил. Просто смотрел из окна."
+}, {
+"pause_after": 1.6,
+"text": "Я живу напротив. И я не первый год смотрю на этот храм."
+}]),
+"faith_delta": 1,
+"player_line": "Ты следил за мной?",
+"temptation_delta": 0
+}])
+verdicts = Array[Dictionary]([{
+"faith_delta": 1,
+"id": "forgive",
+"label": "Ты пришёл говорить о себе. Я слушаю.",
+"requires_blessing": true,
+"response_lines": Array[Dictionary]([{
+"pause_after": 1.5,
+"text": "Ну что ж. Может, вы и правда тот, за кого себя выдаёте."
+}, {
+"pause_after": 1.5,
+"text": "Только смотрите, отче. Я вернусь."
+}]),
+"temptation_delta": 0,
+"verdict_key": "forgiven"
+}, {
+"faith_delta": 0,
+"id": "condemn",
+"label": "Ступай. Оставь меня в покое.",
+"requires_blessing": true,
+"response_lines": Array[Dictionary]([{
+"pause_after": 1.5,
+"text": "Я так и думал. Вам нечего сказать."
+}, {
+"pause_after": 1.5,
+"text": "Ничего. Скоро все всё увидят."
+}]),
+"temptation_delta": 1,
+"verdict_key": "condemned"
+}])
+requests = Array[Dictionary]([{
+"id": "door",
+"kind": "door",
+"after_line": 1,
+"condition": "closed",
+"move_to": "Lectern",
+"required": true,
+"prompt": "Прикройте входную дверь и вернитесь к аналою",
+"response_lines": [{"text": "Так лучше. Теперь нас только двое.", "pause_after": 1.8}]
+}])

@@ -1,0 +1,16 @@
+[remap]
+
+importer="dialogue_manager"
+importer_version=18
+type="Resource"
+uid="uid://xgr7ccaemnw4"
+path="res://.godot/imported/dream_1_garage.dialogue-6dd37ed1906fb0a5e7d7596c04e6a427.tres"
+
+[deps]
+
+source_file="res://data/dialogues/dream_1_garage.dialogue"
+dest_files=["res://.godot/imported/dream_1_garage.dialogue-6dd37ed1906fb0a5e7d7596c04e6a427.tres"]
+
+[params]
+
+defaults=true

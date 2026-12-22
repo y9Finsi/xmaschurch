@@ -1,0 +1,26 @@
+[gd_resource type="Resource" script_class="ConfessionData" format=3]
+
+[ext_resource type="Resource" path="res://data/dialogues/day1_03_boy.dialogue" id="1_dialogue"]
+[ext_resource type="Script" path="res://scripts/confession_data.gd" id="2_script"]
+[ext_resource type="Texture2D" path="res://assets/characters/parishioners/day1_03_boy/base.png" id="3_base"]
+[ext_resource type="Resource" path="res://assets/characters/parishioners/day1_03_boy/day1_03_boy.character.tres" id="4_art"]
+
+[resource]
+script = ExtResource("2_script")
+id = "day1_03_boy"
+penitent_name = "Мальчик"
+day = 1
+order = 3
+silhouette_texture = ExtResource("3_base")
+dialogue = ExtResource("1_dialogue")
+manual_dialogue_source = true
+performance = ExtResource("4_art")
+voice_pitch = 1.2
+walk_speed = 1.43
+height = 1.28
+animation = "breathing"
+verdicts = Array[Dictionary]([
+{"id": "forgiven", "label": "Ты ни в чём не виноват. Слышишь? Ни в чём.", "verdict_key": "forgiven", "faith_delta": 1, "requires_blessing": false},
+{"id": "comfort", "label": "Я не знаю, малыш. Но могу за него помолиться.", "verdict_key": "comfort", "faith_delta": 0, "requires_blessing": false}
+])
+requests = Array[Dictionary]([{"id": "water", "kind": "water", "condition": "delivered", "prompt": "Возьмите стакан воды на кухне и подайте мальчику у аналоя", "required": true, "faith_delta": 1}])

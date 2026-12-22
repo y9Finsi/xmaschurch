@@ -1,0 +1,16 @@
+[remap]
+
+importer="dialogue_manager"
+importer_version=18
+type="Resource"
+uid="uid://danfsn2mhdt8v"
+path="res://.godot/imported/day1_breakfast_v2.dialogue-d34df1262c3c159d465e57c0c99f833c.tres"
+
+[deps]
+
+source_file="res://data/dialogues/day1_breakfast_v2.dialogue"
+dest_files=["res://.godot/imported/day1_breakfast_v2.dialogue-d34df1262c3c159d465e57c0c99f833c.tres"]
+
+[params]
+
+defaults=true

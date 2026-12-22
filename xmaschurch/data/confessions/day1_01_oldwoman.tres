@@ -1,0 +1,26 @@
+[gd_resource type="Resource" script_class="ConfessionData" format=3]
+
+[ext_resource type="Resource" path="res://data/dialogues/day1_01_oldwoman.dialogue" id="1_dialogue"]
+[ext_resource type="Script" path="res://scripts/confession_data.gd" id="2_script"]
+[ext_resource type="Texture2D" path="res://assets/characters/parishioners/day1_01_oldwoman/base.png" id="3_base"]
+[ext_resource type="Resource" path="res://assets/characters/parishioners/day1_01_oldwoman/day1_01_oldwoman.character.tres" id="4_art"]
+
+[resource]
+script = ExtResource("2_script")
+id = "day1_01_oldwoman"
+penitent_name = "Старушка"
+day = 1
+order = 1
+silhouette_texture = ExtResource("3_base")
+dialogue = ExtResource("1_dialogue")
+manual_dialogue_source = true
+performance = ExtResource("4_art")
+voice_pitch = 0.92
+walk_speed = 1.25
+height = 1.56
+animation = "breathing"
+verdicts = Array[Dictionary]([
+{"id": "forgiven", "label": "Домой придёшь, зажги свечу и помолись.", "verdict_key": "forgiven", "faith_delta": 1, "requires_blessing": false},
+{"id": "speak", "label": "Всё будет хорошо. Найдётся ваш муж.", "verdict_key": "speak", "faith_delta": 0, "requires_blessing": false}
+])
+requests = Array[Dictionary]([{"id": "candle", "kind": "candle", "condition": "lit", "prompt": "Зажгите свечу за здравие на столе у боковой скамьи", "required": true, "faith_delta": 1}])
