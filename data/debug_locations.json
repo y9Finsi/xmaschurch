@@ -7,6 +7,7 @@
     {"id": "cemetery_angels", "cemetery_tour": true, "group": "Кладбище  ·  F2 назад  /  F3 дальше", "title": "Аллея ангелов · ночь", "scene": "res://main.tscn", "day": 1, "phase": "night", "pos": [-14, -6, -120], "yaw": 0},
     {"id": "cemetery_crypt", "cemetery_tour": true, "group": "Кладбище  ·  F2 назад  /  F3 дальше", "title": "Склепы · сумерки", "scene": "res://main.tscn", "day": 1, "phase": "evening", "pos": [-14, -6, -138], "yaw": 0},
     {"id": "cemetery_postern", "cemetery_tour": true, "group": "Кладбище  ·  F2 назад  /  F3 дальше", "title": "Пролом в ограде", "scene": "res://main.tscn", "day": 1, "phase": "evening", "pos": [1, -6, -125], "yaw": -1.5708},
+    {"id": "day2_pilgrimage", "group":"День 2 · Заупокойная лития", "title":"День 2 · Путь после молебна", "scene":"res://main.tscn", "reset_progress":true, "day":2, "phase":"night","day2_pilgrimage":true,"pos":[-14,0,-26],"yaw":0},
     {"id": "cemetery_outside", "group": "День 0  ·  Ночной обход", "title": "День 0 · после прихожанина", "scene": "res://main.tscn", "day": 0, "phase": "night", "pos": [0, 0.1, 9], "yaw": 3.1416, "day0_stage": "outside", "done_tasks": ["altar"]},
     {"id": "cemetery_back_gate", "group": "День 0  ·  Ночной обход", "title": "День 0 · вой за храмом", "scene": "res://main.tscn", "day": 0, "phase": "night", "pos": [-16, 0, -8], "yaw": -0.1, "day0_stage": "back_gate", "done_tasks": ["altar"]},
     {"id": "cemetery_watchman", "group": "День 0  ·  Ночной обход", "title": "День 0 · встреча со сторожем", "scene": "res://main.tscn", "day": 0, "phase": "night", "pos": [0, 0, 19], "yaw": 3.1416, "day0_stage": "watchman", "done_tasks": ["altar"]},
@@ -222,6 +223,16 @@
       "spawn_node": "Выход из бани"
     },
     {
+      "id": "day3_morning_desk",
+      "group": "Храм и двор",
+      "title": "День 3 · Утро у двух записок",
+      "scene": "res://main.tscn",
+      "day": 3,
+      "phase": "day",
+      "reset_progress": true,
+      "spawn_node": "Пробуждение"
+    },
+    {
       "id": "church_scaffold",
       "group": "Храм и двор",
       "title": "Лестница — нижняя ступень",
@@ -230,9 +241,11 @@
       "phase": "day",
       "spawn_node": "ScaffoldFoot",
       "yaw": 3.14159,
+      "day3_roof_jobs": true,
       "done_tasks": [
-        "cook",
-        "clean_yard"
+        "clean_yard",
+        "chop_wood",
+        "decorate_tree"
       ]
     },
     {
@@ -244,9 +257,11 @@
       "phase": "day",
       "spawn_node": "ScaffoldOverlook",
       "yaw": -0.94,
+      "day3_roof_jobs": true,
       "done_tasks": [
-        "cook",
-        "clean_yard"
+        "clean_yard",
+        "chop_wood",
+        "decorate_tree"
       ]
     },
     {
@@ -258,9 +273,11 @@
       "phase": "day",
       "spawn_node": "CrossWorkPoint",
       "yaw": 3.14159,
+      "day3_roof_jobs": true,
       "done_tasks": [
-        "cook",
-        "clean_yard"
+        "clean_yard",
+        "chop_wood",
+        "decorate_tree"
       ]
     },
     {
@@ -272,9 +289,11 @@
       "phase": "day",
       "spawn_node": "За углом",
       "yaw": 3.14159,
+      "day3_roof_jobs": true,
       "done_tasks": [
-        "cook",
-        "clean_yard"
+        "clean_yard",
+        "chop_wood",
+        "decorate_tree"
       ]
     },
     {
@@ -354,6 +373,24 @@
       "scene": "res://scenes/dreams/dream_3.tscn",
       "day": 2,
       "phase": "night"
+    },
+    {
+      "id": "dream_4",
+      "group": "Сны",
+      "title": "Сон 3 — Снежная дорога",
+      "scene": "res://scenes/dreams/dream_4.tscn",
+      "day": 3,
+      "phase": "night",
+      "flags": {"Dream3Story": {"debug_red_room": 1}}
+    },
+    {
+      "id": "dream_4_trust_demon",
+      "group": "Сны",
+      "title": "Сон 3 — Снежная дорога · доверие Демонице",
+      "scene": "res://scenes/dreams/dream_4.tscn",
+      "day": 3,
+      "phase": "night",
+      "flags": {"Dream3Story": {"debug_red_room": 2}}
     },
     {
       "id": "ending_angel",

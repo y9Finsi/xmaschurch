@@ -31,6 +31,7 @@ func _ready() -> void:
 	if action_kind == "wash":
 		GameState.state_changed.connect(_check_phase)
 		var figure := $"../SaunaScareSprite" as Sprite3D
+		preload("res://addons/sprite_rig/live/cutout.gd").attach(figure, .55, preload("res://scenes/characters/profiles/apparition.tres"))
 		figure.pixel_size = 1.25 / figure.texture.get_height()
 
 
@@ -39,7 +40,14 @@ func _check_phase() -> void:
 		cancel_wash()
 
 
+func _night_story() -> Node:
+	var story := get_tree().get_first_node_in_group("day2_evening")
+	return story if story and story.active() else null
+
+
 func get_prompt() -> String:
+	var scene := _night_story()
+	if scene: return scene.bath_prompt(action_kind)
 	if _choice_ui:
 		return ""
 	if _at_glass:
@@ -50,6 +58,7 @@ func get_prompt() -> String:
 
 
 func requires_hold() -> bool:
+	if _night_story(): return action_kind == "wash" and GameState.day2_bath in [GameState.Day2Bath.LOCKED,GameState.Day2Bath.SECOND_LADLE]
 	return action_kind in ["relax", "wash"] and not _at_glass
 
 
@@ -58,6 +67,10 @@ func get_hold_duration() -> float:
 
 
 func interact(player: Node = null) -> void:
+	var scene := _night_story()
+	if scene:
+		scene.bath_action(action_kind)
+		return
 	if _at_glass and player and not _choice_ui and GameState.needs_wash():
 		_show_choice(player)
 	elif action_kind == "undress":
@@ -69,6 +82,7 @@ func interact(player: Node = null) -> void:
 
 
 func begin_hold() -> void:
+	if _night_story(): return
 	if action_kind == "wash" and not _at_glass:
 		_water = _foley(WASH, -9.5, "ShowerWater")
 
@@ -81,6 +95,10 @@ func end_hold() -> void:
 
 
 func hold_interact() -> void:
+	var scene := _night_story()
+	if scene:
+		scene.bath_action(action_kind)
+		return
 	var player := get_tree().get_first_node_in_group("player")
 	if action_kind == "relax":
 		_foley(REST, -14.0, "BenchSteam")

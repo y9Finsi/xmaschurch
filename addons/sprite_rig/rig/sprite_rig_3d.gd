@@ -11,7 +11,14 @@ extends Node3D
 @export var rig_def: SpriteRigDef:
 	set(v):
 		rig_def = v
-		_rebuild_if_ready()
+		if v and v.motion_profile and not motion_profile:
+			motion_profile = v.motion_profile
+		else:
+			_rebuild_if_ready()
+
+const LayersType = preload("res://addons/sprite_rig/live/layers.gd")
+
+const AtmosphereType = preload("res://addons/sprite_rig/live/atmosphere.gd")
 
 @export_group("Size")
 ## Высота персонажа в метрах (по высоте холста). Меняй прямо в инспекторе/скрипте.
@@ -53,7 +60,7 @@ extends Node3D
 	set(v):
 		parallax_depth = v
 		if _rig != null:
-			_rig.depth_scale = v
+			_rig.depth_scale = v * (motion_profile.parallax if motion_profile else 1.0)
 ## Смотреть на камеру: сдвиг слоёв и взгляд персонажа зависят от положения камеры.
 @export var camera_parallax: bool = true
 ## Дистанция (в метрах) от центра персонажа до камеры, на которой взгляд достигает ±1.
@@ -81,12 +88,12 @@ extends Node3D
 	set(v):
 		breath_speed = v
 		if _rig != null:
-			_rig.breath_speed = v
+			_rig.breath_speed = v * (motion_profile.tempo if motion_profile else 1.0)
 @export_range(0.2, 2.0, 0.05) var breath_depth: float = 1.0:
 	set(v):
 		breath_depth = v
 		if _rig != null:
-			_rig.breath_depth = v
+			_rig.breath_depth = v * (motion_profile.breathing if motion_profile else 1.0)
 @export_range(0.0, 2.0, 0.05) var sway_amount: float = 1.0:
 	set(v):
 		sway_amount = v
@@ -106,11 +113,236 @@ var _external_look_active: bool = false
 var _external_look: Vector2 = Vector2.ZERO
 
 
+const LiveProfile = preload("res://addons/sprite_rig/live/profile.gd")
+const LiveMotion = preload("res://addons/sprite_rig/live/motion.gd")
+const LIVE_FINISH = preload("res://addons/sprite_rig/live/finish.gdshader")
+@export_group("Live painting")
+@export var motion_profile: LiveProfile:
+	set(value):
+		motion_profile = value
+		_rebuild_if_ready()
+
+@export_tool_button("Создать свой профиль") var new_profile = _new_profile
+
+func _new_profile() -> void:
+	if motion_profile:
+		motion_profile = motion_profile.duplicate(false)
+	else:
+		var fresh := LiveProfile.new()
+		fresh.moving_normals = true
+		if rig_def:
+			for layer in rig_def.layers:
+				if layer.key == "upper":
+					fresh.driver = "upper"
+				if layer.key == "head":
+					fresh.head_pivot = layer.pivot / Vector2(rig_def.canvas_size)
+				if layer.key == "torso":
+					fresh.center = layer.pivot / Vector2(rig_def.canvas_size) - Vector2(0,.11)
+				if layer.key == "eyes":
+					fresh.gaze_layer = layer.key
+					var middle := layer.pivot / Vector2(rig_def.canvas_size)
+					fresh.left_eye = middle - Vector2(.06,0)
+					fresh.right_eye = middle + Vector2(.06,0)
+		motion_profile = fresh
+	notify_property_list_changed()
+
+var _motion := LiveMotion.new()
+var _live_material: ShaderMaterial
+var _elapsed := 0.0
+var _impulse := 0.0
+var _damping := 1.0
+
+var _foot: MeshInstance3D
+var _eyes: ShaderMaterial
+var _accent := 0.0
+var _still := 0.0
+var _paint_elapsed := 0.0
+
+var _layers: LayersType
+var _atmosphere: AtmosphereType
+
+func _bind_surface_layers() -> void:
+	if not motion_profile or Engine.is_editor_hint():
+		return
+	if (motion_profile.moving_normals or motion_profile.layer_fields) and lit:
+		if not _layers:
+			_layers = preload("res://addons/sprite_rig/live/layers.gd").new()
+			add_child(_layers)
+		_layers.bind(_rig, motion_profile)
+	if not _atmosphere and (motion_profile.heat > 0 or motion_profile.echo > 0):
+		_atmosphere = preload("res://addons/sprite_rig/live/atmosphere.gd").new()
+		add_child(_atmosphere)
+		_atmosphere.setup(_viewport)
+
+
+func _live_eye_shader() -> Shader:
+	return preload("res://addons/sprite_rig/live/eyes.gdshader")
+
+
+## Call after replacing a pose in the existing viewport.
+func bind_live_layers() -> void:
+	_bind_surface_layers()
+	var profile := motion_profile
+	if not profile or profile.gaze_layer.is_empty() or not _rig:
+		return
+	var bone: Node2D = _rig._bones.get(profile.gaze_layer)
+	if not bone:
+		return
+	var sprite := bone.get_node_or_null("Sprite") as Sprite2D
+	if not sprite or sprite.material:
+		return
+	_eyes = ShaderMaterial.new()
+	_eyes.shader = _live_eye_shader()
+	_eyes.set_shader_parameter("eye_left", profile.left_eye)
+	_eyes.set_shader_parameter("eye_right", profile.right_eye)
+	_eyes.set_shader_parameter("eye_radius", profile.eye_radius)
+	sprite.material = _eyes
+
+func _make_contact() -> void:
+	if not motion_profile or not motion_profile.feet:
+		return
+	_foot = MeshInstance3D.new()
+	_foot.name = "Contact"
+	_foot.mesh = PlaneMesh.new()
+	_foot.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+	_foot.position.y = 0.008
+	var mat := ShaderMaterial.new()
+	mat.shader = preload("res://addons/sprite_rig/live/foot.gdshader")
+	_foot.material_override = mat
+	add_child(_foot)
+
+## Horror cues are triggered by the story, never on an autonomous timer.
+func live_accent(amount: float, hold_seconds := 0.0) -> void:
+	_accent = clampf(amount, 0.0, 1.0)
+	if motion_profile:
+		_still = hold_seconds * motion_profile.stillness
+
+
+func motion_cue(strength := 1.0, damping := 1.0) -> void:
+	_impulse = clampf(strength, -1.0, 1.0)
+	_damping = clampf(damping, 0.0, 1.0)
+
+## Only an explicitly staged actor may use live surface lighting with its
+## world-space card exposed. Preview, portrait and legacy actors stay as-is.
+func _authored_live_orientation() -> bool:
+	return false
+
+
+func _live_gaze_vector() -> Vector2:
+	if _external_look_active:
+		return _external_look
+	return _motion.look if motion_profile.follow and camera_parallax else Vector2.ZERO
+
+
+func _configure_finish() -> void:
+	var fixed_card := billboard_mode == 2 and _authored_live_orientation()
+	if motion_profile == null or not lit or (billboard_mode != 0 and not fixed_card):
+		_mesh.material_override = _material
+		return
+	if _live_material == null:
+		_live_material = ShaderMaterial.new()
+		_live_material.shader = LIVE_FINISH
+	_live_material.render_priority = render_priority
+	_live_material.set_shader_parameter("facing_mode", 2 if fixed_card else 0)
+	_live_material.set_shader_parameter("use_stack", _layers != null)
+	if _layers:
+		_live_material.set_shader_parameter("stack", _layers.get_texture())
+	_live_material.set_shader_parameter("live_albedo", _viewport.get_texture())
+	_live_material.set_shader_parameter("relief_map", _material.normal_texture)
+	_live_material.set_shader_parameter("relief_depth", normal_strength * motion_profile.relief if _material.normal_enabled or _layers else 0.0)
+	_live_material.set_shader_parameter("readable_fill", self_illumination)
+	_live_material.set_shader_parameter("sheet_size", (_mesh.mesh as QuadMesh).size)
+	_live_material.set_shader_parameter("tint", _material.albedo_color)
+	_mesh.material_override = _live_material
+	_paint_elapsed = 1.0
+
+func _update_live(dt: float) -> void:
+	var profile := motion_profile
+	var surface := _mesh.material_override as ShaderMaterial
+	if surface == null or profile == null:
+		return
+	var cam := get_viewport().get_camera_3d()
+	if cam == null:
+		return
+	var relative := global_transform.affine_inverse() * cam.global_position
+	var distance := relative.length()
+	var detail := 1.0 - smoothstep(4.0, 12.0, distance) if profile.lod else 1.0
+	_still = maxf(0.0, _still - dt)
+	_rig.playing = playing and _still <= 0.0
+	_elapsed += dt
+	if surface == _live_material:
+		surface.set_shader_parameter("tint", _material.albedo_color)
+		if profile.paint_fps > 0:
+			_paint_elapsed += dt
+			var interval := 1.0 / profile.paint_fps
+			if profile.lod:
+				interval = maxf(interval, (1.0 - detail) / 12.0)
+			if _paint_elapsed >= interval:
+				_paint_elapsed = fmod(_paint_elapsed, interval)
+				if cam.is_position_in_frustum(_mesh.global_position) or distance < world_height * 1.6 or _viewport.render_target_update_mode == SubViewport.UPDATE_WHEN_VISIBLE:
+					_viewport.render_target_update_mode = SubViewport.UPDATE_ONCE
+		elif _viewport.render_target_update_mode == SubViewport.UPDATE_DISABLED:
+			_viewport.render_target_update_mode = SubViewport.UPDATE_WHEN_VISIBLE
+	if _foot:
+		_foot.rotation.y = _motion.facing
+		_foot.material_override.set_shader_parameter("opacity", _material.albedo_color.a)
+	if _elapsed < lerpf(0.083, 0.0, detail) and surface != _live_material:
+		return
+	dt = _elapsed
+	_elapsed = 0.0
+	_motion.track(relative, world_height, dt)
+	if profile.follow and camera_parallax and not _external_look_active:
+		_rig.pointer_look = (_motion.delay * profile.gaze * detail).clamp(Vector2(-1,-1), Vector2.ONE)
+	if _eyes:
+		var gaze := _live_gaze_vector()
+		_eyes.set_shader_parameter("glance", (gaze * profile.gaze * detail).clamp(Vector2(-1,-1),Vector2.ONE))
+		_eyes.set_shader_parameter("glow", _accent * profile.glow)
+	if _rig.playing:
+		_accent = maxf(0.0, _accent - dt * 1.5)
+		_motion.phase += dt * profile.tempo
+		_impulse *= exp(-6.0 * dt)
+	var phase := _motion.phase
+	if profile.cadence > 0:
+		phase = floorf(phase * profile.cadence) / profile.cadence
+	var target := Vector2(sin(phase * 0.84) * 0.003 * sway_amount, -0.0025 * sin(phase * 2.15) * breath_depth)
+	if _rig.visible and _rig._bones.has(profile.driver):
+		var joint: Node2D = _rig._bones[profile.driver]
+		var anchor: Vector2 = _rig._base_pos[profile.driver]
+		target += (joint.position - anchor) / Vector2(rig_def.canvas_size)
+	target.y -= 0.005 * _impulse
+	var spring := _motion.step(target, dt if _rig.playing else 0.0)
+	spring = (spring * profile.inertia * _damping * detail).limit_length(0.00335)
+	var zone := Vector4(profile.center.x, profile.center.y, profile.radius.x, profile.radius.y)
+	surface.set_shader_parameter("live_zone", zone)
+	surface.set_shader_parameter("live_bounce",profile.bounce)
+	surface.set_shader_parameter("anatomy",Vector4(profile.head_pivot.x,profile.head_pivot.y,profile.hair_span.x,profile.hair_span.y))
+	surface.set_shader_parameter("live_style",Vector4(profile.rim,profile.contact,profile.highlights,profile.cel)*detail)
+	if _atmosphere:
+		var strength := _accent * _material.albedo_color.a * detail
+		_atmosphere.update_cue(dt, world_height, (_mesh.mesh as QuadMesh).size.x, _motion.facing, phase, profile.heat*strength, profile.echo*strength)
+	surface.set_shader_parameter("live_motion", Vector4(spring.x, spring.y, phase, (profile.line + profile.mood * _accent * 0.45) * detail))
+	if surface == _live_material:
+		var pitch := clampf(atan2(world_height * 0.89 - relative.y, maxf(0.2, Vector2(relative.x,relative.z).length())), -0.6, 0.65)
+		var hair := (sin(phase*2.7)*0.004 - _motion.airflow*0.007) * profile.hair * detail
+		surface.set_shader_parameter("live_pose", Vector4(_motion.facing if profile.follow else atan2(relative.x,relative.z), pitch*0.73 if profile.follow else 0.0, hair, 0.026*detail*profile.curvature))
+		var near := 1.0 - smoothstep(world_height*.32, world_height*.89, Vector2(relative.x,relative.z).length())
+		var shift := sin(phase*.84)*profile.weight*.006*detail
+		surface.set_shader_parameter("live_body", Vector4(shift, near*profile.approach, _accent*profile.heat, _motion.delay.x))
+
+
 func _ready() -> void:
 	rebuild()
 
 
-func _process(_delta: float) -> void:
+func _process(delta: float) -> void:
+	if _rig == null or not is_visible_in_tree():
+		return
+	_update_pointer()
+	if not Engine.is_editor_hint():
+		_update_live(delta)
+
+
+func _update_pointer() -> void:
 	if _rig == null:
 		return
 	if Engine.is_editor_hint():
@@ -185,12 +417,20 @@ func rebuild() -> void:
 	_rig.sway_amount = sway_amount
 	_rig.depth_scale = parallax_depth
 	_rig.playing = playing
+	if motion_profile:
+		_rig.blink_rate = motion_profile.blink_rate
+		_rig.breath_speed *= motion_profile.tempo
+		_rig.breath_depth *= motion_profile.breathing
+		_rig.depth_scale *= motion_profile.parallax
 	_viewport.add_child(_rig)
 	var center_local := canvas * 0.5 - feet
 	_rig.set_rig_transform(Vector2(vp_size) * 0.5 - center_local * render_scale, render_scale)
 
 	# 2. Квад-билборд. Низ квада = линия стоп (feet_pivot).
 	var quad := QuadMesh.new()
+	if motion_profile:
+		quad.subdivide_width = 14
+		quad.subdivide_depth = 32
 	_mesh = MeshInstance3D.new()
 	_mesh.name = "Quad"
 	_mesh.mesh = quad
@@ -204,14 +444,24 @@ func rebuild() -> void:
 	_material.cull_mode = BaseMaterial3D.CULL_DISABLED
 	_material.texture_filter = BaseMaterial3D.TEXTURE_FILTER_LINEAR_WITH_MIPMAPS
 	_mesh.material_override = _material
-
+	bind_live_layers()
+	_make_contact()
 	_apply_world_size()
 	_apply_material()
 
 
 func _clear_built() -> void:
-	for child in get_children():
-		child.queue_free()
+	# Only generated nodes belong to this builder. Keep markers, lights and gameplay children.
+	for child in [_layers, _atmosphere, _foot, _mesh, _viewport]:
+		if is_instance_valid(child):
+			remove_child(child)
+			child.queue_free()
+	_live_material = null
+	_motion = LiveMotion.new()
+	_layers = null
+	_atmosphere = null
+	_foot = null
+	_eyes = null
 	_viewport = null
 	_rig = null
 	_mesh = null
@@ -229,6 +479,8 @@ func _apply_world_size() -> void:
 		return
 	var canvas := Vector2(rig_def.canvas_size)
 	var feet := rig_def.feet_pivot
+	if _foot:
+		(_foot.mesh as PlaneMesh).size = Vector2(.39,.23)*world_height
 	var width := world_height * (canvas.x / canvas.y) * width_scale
 	var quad := _mesh.mesh as QuadMesh
 	if quad != null:
@@ -238,6 +490,8 @@ func _apply_world_size() -> void:
 		(canvas.x * 0.5 - feet.x) / canvas.x * width,
 		(feet.y / canvas.y - 0.5) * world_height,
 		0.0)
+	if _live_material:
+		_live_material.set_shader_parameter("sheet_size", quad.size)
 	_mesh.extra_cull_margin = maxf(width, world_height) * 0.5
 
 
@@ -271,6 +525,7 @@ func _apply_material() -> void:
 		_:
 			_material.billboard_mode = BaseMaterial3D.BILLBOARD_DISABLED
 	_material.billboard_keep_scale = true
+	_configure_finish()
 
 
 ## Внутренний 2D-риг (для прямого доступа к параметрам дыхания/взгляда).

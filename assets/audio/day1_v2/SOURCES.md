@@ -15,3 +15,5 @@
 - `dawn_birds.ogg`: короткий фильтрованный фрагмент «Grassy Field Loop», фон за окном.
 - `cook_hum.wav`: тихий, обрезанный и фильтрованный вокальный фрагмент «Ghost Cantata», без музыкальной дорожки.
 
+
+`forest_crow.ogg`: Oona Räisänen (Mysid), [Corvus cornix.ogg](https://commons.wikimedia.org/wiki/File:Corvus_cornix.ogg), собственная полевая запись серой вороны, передана автором в общественное достояние по всему миру. Короткая обрезка, ослабление НЧ и ВЧ, фейды, Vorbis mono 22,05 кГц.

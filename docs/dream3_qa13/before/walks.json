@@ -1,0 +1,186 @@
+{
+  "family": {
+    "signals": {
+      "cube_fall": [
+        19362,
+        464896
+      ],
+      "cube_rest": [
+        20283,
+        486912
+      ],
+      "swing_empty": [
+        61957,
+        1487104
+      ],
+      "tea_sip": [
+        107855,
+        2588672
+      ],
+      "new_year_flash": [
+        152262,
+        3654400
+      ],
+      "new_year_garland": [
+        152481,
+        3659520
+      ],
+      "garages_start": [
+        287892,
+        6909440
+      ],
+      "garage_voice_7": [
+        327520,
+        7860480
+      ],
+      "garages_slam": [
+        331795,
+        7963136
+      ],
+      "garages_contact": [
+        332181,
+        7972352
+      ],
+      "bottle_reveal": [
+        336297,
+        8071168
+      ],
+      "glass_touch": [
+        348158,
+        8354560
+      ],
+      "bottle_guilt": [
+        354563,
+        8508416
+      ],
+      "father_offer": [
+        466284,
+        11189760
+      ],
+      "family_ending": [
+        502515,
+        12059136
+      ]
+    },
+    "rate": 24000,
+    "duration_s": 509.024,
+    "whole_peak_dbfs": -13.33,
+    "garage_strike_to_reveal_s": 4.117,
+    "garage_signal_levels": {
+      "pre": {
+        "rms_dbfs": -31.86,
+        "peak_dbfs": -23.12
+      },
+      "strike": {
+        "rms_dbfs": -32.66,
+        "peak_dbfs": -22.29
+      },
+      "after": {
+        "rms_dbfs": -37.65,
+        "peak_dbfs": -26.94
+      }
+    },
+    "captions": [
+      61,
+      61
+    ],
+    "smoke_count": 0,
+    "mixer_discarded": 0,
+    "errors": []
+  },
+  "father": {
+    "signals": {
+      "cube_fall": [
+        27414,
+        657920
+      ],
+      "cube_rest": [
+        28327,
+        679936
+      ],
+      "swing_empty": [
+        70406,
+        1689856
+      ],
+      "tea_sip": [
+        126148,
+        3027456
+      ],
+      "new_year_flash": [
+        168972,
+        4055296
+      ],
+      "new_year_garland": [
+        169183,
+        4060416
+      ],
+      "garages_start": [
+        306623,
+        7358976
+      ],
+      "garage_voice_7": [
+        349051,
+        8376320
+      ],
+      "garages_slam": [
+        353284,
+        8477952
+      ],
+      "garages_contact": [
+        353775,
+        8489728
+      ],
+      "bottle_reveal": [
+        357876,
+        8588288
+      ],
+      "glass_touch": [
+        368879,
+        8852224
+      ],
+      "bottle_guilt": [
+        374303,
+        8982528
+      ],
+      "father_offer": [
+        488899,
+        11732736
+      ],
+      "father_ending": [
+        566001,
+        13583104
+      ],
+      "father_path_walk": [
+        570274,
+        13685760
+      ]
+    },
+    "rate": 24000,
+    "duration_s": 585.877,
+    "whole_peak_dbfs": -15.37,
+    "garage_strike_to_reveal_s": 4.107,
+    "garage_signal_levels": {
+      "pre": {
+        "rms_dbfs": -35.53,
+        "peak_dbfs": -25.36
+      },
+      "strike": {
+        "rms_dbfs": -32.67,
+        "peak_dbfs": -21.94
+      },
+      "after": {
+        "rms_dbfs": -35.53,
+        "peak_dbfs": -23.88
+      }
+    },
+    "captions": [
+      67,
+      67
+    ],
+    "smoke_count": 0,
+    "mixer_discarded": 0,
+    "errors": [
+      "WARNING: 'res://assets/models/wrad_arms/arms.glb': In external resource #0, invalid UID: 'uid://cvetxevwu3mdm' - using text path instead: 'res://assets/models/wrad_arms/arms_arm_albedo_pale.png'."
+    ]
+  }
+}

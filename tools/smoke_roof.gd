@@ -45,13 +45,12 @@ func _run(east: bool) -> void:
 	var cross = world.find_child("CrossRepairInteract", true, false)
 	cross.interact(player)
 	assert(not cross._playing)
-	var first := "cook" if east else "clean_yard"
-	var second := "clean_yard" if east else "cook"
-	GameState.complete_task(first)
-	assert(not GameState.roof_work_open())
-	GameState.complete_task(second)
-	await get_tree().create_timer(0.3).timeout
-	assert(GameState.roof_work_open() and scaffold.get_node("Gate/Stop").disabled)
+	var route=preload("res://tools/day3_jobs_probe.gd").new()
+	route.standalone=false;add_child(route);route.grab_world(world,player)
+	await route.jobs("cdw" if east else "cwd",east)
+	assert(route.bad==0 and GameState.roof_work_open() and scaffold.get_node("Gate/Stop").disabled)
+	player.global_position=scaffold.get_node("ScaffoldFoot").global_position;player.velocity=Vector3.ZERO
+	await get_tree().create_timer(.15).timeout
 	assert(await use_ladder(scaffold, false, east))
 	if not await walk(PATH):
 		return
@@ -60,23 +59,9 @@ func _run(east: bool) -> void:
 	await get_tree().physics_frame
 	player.raycast.force_raycast_update()
 	assert(player.raycast.get_collider() == cross, str(player.raycast.get_collider()))
-	cross.interact(player)
-	for i in range(3):
-		while cross._progress < 0.4 or cross._progress > 0.6 or cross._attempt_sweep == cross._sweep:
-			await get_tree().process_frame
-		cross.interact(player)
-		if i == 0:
-			var first_sweep: int = cross._sweep
-			cross.interact(player)
-			assert(cross._hits == 1 and cross._sweep == first_sweep, "One correction per sweep")
-	assert(cross._staging_choice and not cross._choice_ui and not player.can_move)
-	await get_tree().create_timer(2.1).timeout
-	assert(cross._choice_ui and not GameState.current_tasks.fix_cross)
-	await get_tree().create_timer(2.2).timeout
-	assert(GameState.phase == GameState.Phase.DAY)
-	cross._choose(east)
-	cross._choose(not east)
-	assert(GameState.current_tasks.fix_cross and GameState.temptation == int(east) and GameState.faith == int(not east))
+	await route.repair(east)
+	assert(not route.bad and GameState.current_tasks.fix_cross)
+	route.queue_free()
 	await get_tree().create_timer(2.2).timeout
 	assert(GameState.phase == GameState.Phase.DAY)
 	var descent := PATH.duplicate()

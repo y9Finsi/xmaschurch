@@ -1,0 +1,4 @@
+location	median_gpu_before_ms	median_gpu_after_ms	median_render_cpu_after_ms	median_draws_after
+Cemetery	9.357	7.819	0.969	1394.0
+Cemetery_no_crowd	9.043	7.419	1.084	1345.0
+Cemetery_repeated	8.568	8.225	0.916	1394.0

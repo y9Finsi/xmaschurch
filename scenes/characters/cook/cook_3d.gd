@@ -34,6 +34,7 @@ func _create_rig() -> SpriteRig:
 
 
 func play_greeting() -> void:
+	motion_cue(0.65)
 	var puppet := get_rig() as CookPose
 	if puppet:
 		puppet.play_greeting()
@@ -56,7 +57,7 @@ func _apply_material() -> void:
 	_finish_material.set_shader_parameter("live_albedo", _viewport.get_texture())
 	_finish_material.set_shader_parameter("relief_map", _material.normal_texture)
 	_finish_material.set_shader_parameter("surface_masks", MASKS)
-	_finish_material.set_shader_parameter("relief_depth", normal_strength)
+	_finish_material.set_shader_parameter("relief_depth", normal_strength * (motion_profile.relief if motion_profile else 1.0))
 	_finish_material.set_shader_parameter("readable_fill", self_illumination)
 	_finish_material.set_shader_parameter("facing_mode", billboard_mode)
 	_mesh.material_override = _finish_material

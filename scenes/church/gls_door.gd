@@ -67,6 +67,30 @@ func open_slowly(duration: float = 1.3) -> void:
 		_tween.tween_property(node, "rotation:y", base_y + angle_rad * dir, duration).set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_IN_OUT)
 
 
+## Rock already-open leaves around their actual hinges after a story passage.
+## The existing interaction state, locked flag and collision layers stay owned
+## by the door. A player input cancels this tween via the normal door code.
+func rock_open_leaves() -> void:
+	if not is_open or _leaves.is_empty():
+		return
+	if _tween and _tween.is_running():
+		_tween.finished.connect(rock_open_leaves, CONNECT_ONE_SHOT)
+		return
+	_tween = create_tween().set_parallel(true).set_process_mode(Tween.TWEEN_PROCESS_PHYSICS)
+	_tween.set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_IN_OUT)
+	for i in _leaves.size():
+		var leaf := _leaves[i]
+		var node := leaf["node"] as Node3D
+		var rest := node.rotation.y
+		var sign_y := signf(rest - float(leaf["base_rot_y"]))
+		var sway := deg_to_rad(7.5 if i == 0 else 4.5) * sign_y
+		var delay := float(i) * .09
+		_tween.tween_property(node, "rotation:y", rest - sway, .26).set_delay(delay)
+		_tween.tween_property(node, "rotation:y", rest + sway * .52, .34).from(rest - sway).set_delay(.26 + delay)
+		_tween.tween_property(node, "rotation:y", rest - sway * .18, .30).from(rest + sway * .52).set_delay(.60 + delay)
+		_tween.tween_property(node, "rotation:y", rest, .29).from(rest - sway * .18).set_delay(.90 + delay)
+
+
 ## Приоткрыть дверь на заданный угол (катсцены Дня 0). angle_deg <= 0 — закрыть.
 func set_ajar(angle_deg: float, duration: float = 0.8, inward := false) -> void:
 	if _tween and _tween.is_running():
@@ -102,6 +126,7 @@ func get_prompt() -> String:
 		return story_interact_prompt if not story_interact_prompt.is_empty() else "[E] Толкнуть дверь"
 	if is_locked:
 		return locked_prompt
+	if not is_open and get_meta(&"day3_offer_open",false):return "[E] Оставить двери храма открытыми"
 	return "[E] Закрыть дверь" if is_open else "[E] Открыть дверь"
 
 

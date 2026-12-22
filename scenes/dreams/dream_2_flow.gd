@@ -18,7 +18,8 @@ const Laugh := preload("res://assets/audio/dream_2/handset_laugh.ogg")
 const DarkLaugh := preload("res://assets/audio/sfx/it_laughs_at_you.wav")
 const Apartment := preload("res://assets/audio/dream_2/handset_apartment.ogg")
 const Drop := preload("res://assets/audio/foley_b/wind_gust.ogg")
-const FaceArt := preload("res://assets/characters/demon_girl/reference.png")
+const FacePeek := preload("res://assets/textures/dream_2_directing/peek.png")
+const FaceGrin := preload("res://assets/textures/dream_2_directing/grin.png")
 const WomanShape := preload("res://assets/characters/demon/base.png")
 const Drapes := preload("res://scenes/dreams/red_room_curtain.gd")
 const CurtainSurface := preload("res://assets/materials/finish_library/red_room_cloth.tres")
@@ -29,10 +30,19 @@ const RING_LIMIT := 5
 const STARTED_KEY := "dream1_ring_started_msec"
 const RESULT_KEY := "dream1_phone_answered"
 const PORTAL_Z := 2.64
-const BEHIND_FACE := Vector3(.66, 1.61, 7.13)
+const FACE_POINTS := [Vector3(.66, 1.69, 6.98),Vector3(-.95, 1.69, -6.98)]
+const WEST_SLIT := Vector3(-5.49,1.18,-.024)
 const SEAT_EYE := 1.17
+const STANDING_EYE := 1.70
+const SLIT_CLOSED := Color("#0a0307")
+const SLIT_OPEN := Color("#331319")
+const INTRO_READ_TIME := 1.46
+const LOOK_WINDOW := 4.6
+var _handset_hold := Transform3D(Basis.from_euler(Vector3(-.35,.05,-1.13)),Vector3(.42,-.28,-.42))
 
-enum Stage { FIRST_RING, FAMILY_CALL, ANGEL_REVEAL, CHAIR, QUESTION_MENU, TOPIC, WARNING,
+enum Sighting { NONE, DAY, NIGHT, BOTH }
+enum Seam { CLOSED, EYE, OPEN, GRIN, SLAM, DARK }
+enum Stage { FIRST_RING, FAMILY_CALL, ANGEL_REVEAL, CHAIR, SEATING, QUESTION_MENU, TOPIC, WARNING,
 	SECOND_RING, STRANGER_CALL, TURN, IGNORE, DEPARTURE }
 
 var stage := Stage.FIRST_RING
@@ -53,13 +63,27 @@ var _band_audio: AudioStreamPlayer3D
 var _family_audio: AudioStreamPlayer3D
 var _curtain_cover: ColorRect
 var _drop_streaks: ColorRect
-var _turn_start := Vector3.ZERO
+var _turn_start_yaw := 0.
+var _turn_caption_closed := false
+var _face_beat_done := false
+var _seam_beat := Seam.CLOSED
+var _seam_black: ColorRect
+var _intro_started := false
+var _intro_readable := 0.
 var _angel_speaking := false
 var _clock := 0.
 var _passing := false
 var _curtains: Array[MeshInstance3D] = []
 var _slit_face: Sprite3D
+var _faces: Array[Sprite3D] = []
+var _face_lips: Dictionary = {}
+var _face_backings: Dictionary = {}
+var _seat_exception := false
+var _angel_pose: Tween
 var _slit_shadow: Sprite3D
+var _west_lip: MeshInstance3D
+var _west_backing: StandardMaterial3D
+var _shadow_anchor: Marker3D
 var _game_camera: Camera3D
 var _head: Node3D
 var _ring_started_msec := 0
@@ -72,7 +96,9 @@ var _answered := false
 @onready var _angel: SeatedAngel = $AngelChair/Angelessa
 @onready var _angel_voice: Marker3D = $AngelChair/VoiceAnchor
 @onready var _key: SpotLight3D = $TableSet/PhonePractical
-@onready var _angel_key: OmniLight3D = $AngelChair/AngelFill
+@onready var _angel_lighting: Node3D = $AngelChair/AngelLighting
+@onready var _seat_center: Marker3D = $HeroChair/SeatCenter
+@onready var _seat_apron: Marker3D = $HeroChair/SeatApron
 
 
 func _ready() -> void:
@@ -89,7 +115,11 @@ func _ready() -> void:
 	_game_camera.make_current()
 	_game_camera.fov = 68.
 	_angel.hide()
-	_angel_key.hide()
+	_angel_lighting.hide()
+	# Keep the bright table practical/general rake off the actor card, while
+	# retaining the shared environment, existing chair and local red bounce.
+	var angel_card := _angel.get_node("Quad") as MeshInstance3D
+	angel_card.layers = 2
 	_prepare_ui()
 	_prepare_curtains()
 	_prepare_audio()
@@ -105,8 +135,22 @@ func _ready() -> void:
 func _start_caption() -> void:
 	while SceneHandoff.busy and is_inside_tree():
 		await get_tree().process_frame
-	if is_inside_tree() and stage == Stage.FIRST_RING:
-		say(Copy.INTRO,3.6)
+	if is_inside_tree():
+		_ensure_intro()
+
+
+func _ensure_intro() -> void:
+	if _intro_started or stage not in [Stage.FIRST_RING,Stage.FAMILY_CALL]:
+		return
+	_intro_started = true
+	say(Copy.INTRO,3.6)
+
+
+func _leave_intro_room_to_read() -> void:
+	# Accept E and start the whole lift/reception beat immediately. Only the
+	# first new caption has to wait, and only if the thought was still typing.
+	while _player.has_active_hint() and _intro_readable < INTRO_READ_TIME:
+		await get_tree().process_frame
 
 
 func _prepare_audio() -> void:
@@ -149,15 +193,48 @@ func _play(player: AudioStreamPlayer3D, sample: AudioStream, level: float, repea
 	player.play()
 
 
-func _room_cue(parent: Node3D, sample: AudioStream, level: float, reach := 8., shift := 1.) -> void:
+func _room_cue(parent: Node3D, sample: AudioStream, level: float, reach := 8., shift := 1.) -> AudioStreamPlayer3D:
 	var cue := _emitter("Foley",parent,Vector3.ZERO,1.5,reach,level)
 	cue.stream = sample
 	cue.pitch_scale = shift
 	cue.finished.connect(cue.queue_free,CONNECT_ONE_SHOT)
 	cue.play()
+	return cue
+
+
+func _fade_out(sound: Node, seconds: float) -> void:
+	if not is_instance_valid(sound) or not sound.playing:
+		return
+	var t := create_tween().set_trans(Tween.TRANS_SINE)
+	t.tween_property(sound,"volume_db",-60.,seconds)
+	await t.finished
+	if is_instance_valid(sound):
+		sound.stop()
+
+
+func _tail(sample: AudioStream, level: float, pitch := 1.) -> AudioStreamPlayer:
+	var sound := AudioStreamPlayer.new()
+	sound.stream = sample
+	sound.volume_db = level
+	sound.pitch_scale = pitch
+	add_child(sound)
+	sound.play()
+	return sound
 
 
 func _prepare_ui() -> void:
+	# A turn during typing may finish before the player dismisses the line.
+	# Drop the set to black *below* the player's caption layer in that case.
+	var seam_layer := CanvasLayer.new()
+	seam_layer.name = "CurtainBlackBelowCaptions"
+	seam_layer.layer = 0
+	add_child(seam_layer)
+	_seam_black = ColorRect.new()
+	_seam_black.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	seam_layer.add_child(_seam_black)
+	_seam_black.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+	_seam_black.color = Color.BLACK
+	_seam_black.hide()
 	var layer := CanvasLayer.new()
 	layer.name = "DreamPhoneCovers"
 	layer.layer = 21
@@ -200,41 +277,53 @@ func _prepare_curtains() -> void:
 		_cloth_strip("PassageOuter",Vector3(x,0,PORTAL_Z+.76),y_turn,.95,4.5)
 		_seam_dark(Vector3(side*5.31,2.56,PORTAL_Z),y_turn,.59,5.12)
 
-	_cloth_strip("ReturnSlitLeft",Vector3(BEHIND_FACE.x-.45,0,7.08),PI,.78,.41)
-	_cloth_strip("ReturnSlitRight",Vector3(BEHIND_FACE.x+.44,0,7.08),PI,.77,2.21)
-	_seam_dark(Vector3(BEHIND_FACE.x,2.60,7.52),PI,.29,5.20)
-	# Read only fragments of the same established woman. No named reveal.
-	_slit_face = Sprite3D.new()
-	_slit_face.name = "FaceBetweenCurtains"
-	_slit_face.position = BEHIND_FACE
-	_slit_face.rotation.y = PI
-	_slit_face.pixel_size = .0027
-	_slit_face.shaded = false
-	_slit_face.texture = FaceArt
-	_slit_face.region_enabled = true
-	_slit_face.region_rect = Rect2(146,48,104,116)
-	_slit_face.modulate = Color(.41,.30,.32,.0)
-	_slit_face.hide()
-	add_child(_slit_face)
+	# Whichever side the caller approached, the second handset cue uses
+	# the more distant eyeline. Both openings are part of the room.
+	for i in FACE_POINTS.size():
+		var mouth: Vector3 = FACE_POINTS[i]
+		var wall_sign := signf(mouth.z)
+		var yaw := PI if wall_sign > 0. else 0.
+		var lip_z := mouth.z-wall_sign*.055
+		var left := _cloth_strip("FaceSlitLeft",Vector3(mouth.x-.595,0,lip_z),yaw,1.2,.41)
+		var right := _cloth_strip("FaceSlitRight",Vector3(mouth.x+.595,0,lip_z),yaw,1.2,2.21)
+		var backing := _seam_dark(Vector3(mouth.x,2.60,mouth.z+wall_sign*.21),yaw,1.93,5.20)
+		var face := Sprite3D.new()
+		face.name = "FaceBetweenCurtains"
+		face.position = mouth
+		face.rotation.y = yaw
+		face.pixel_size = .00385
+		face.shaded = false
+		face.texture = FacePeek
+		preload("res://addons/sprite_rig/live/cutout.gd").attach(face, .38, preload("res://scenes/characters/profiles/apparition.tres"))
+		face.modulate = Color(.72,.47,.43,.98)
+		face.hide()
+		add_child(face,true)
+		_faces.append(face)
+		_face_lips[face] = [left,right]
+		_face_backings[face] = backing
+	_slit_face = _faces[0]
 
-	# The wider opening is across from the protagonist's chair, in the same
-	# eyeline as Angelessa. The front cloth occludes most of the silhouette.
-	_cloth_strip("WestSlitLeft",Vector3(-5.45,0,-.60),PI*.5,.78,4.6)
-	_cloth_strip("WestSlitRight",Vector3(-5.45,0,.55),PI*.5,.78,6.1)
-	_seam_dark(Vector3(-5.58,2.60,-.024),PI*.5,.43,5.20)
+	# Keep the rim light and passing figure physically behind the west seam.
+	_cloth_strip("WestSlitLeft",Vector3(-5.40,0,-.66),PI*.5,.90,4.6)
+	_west_lip = _cloth_strip("WestSlitRight",Vector3(-5.40,0,.64),PI*.5,.91,6.1)
+	_west_backing = _seam_dark(Vector3(-5.61,2.60,-.024),PI*.5,.76,5.20)
+	_shadow_anchor = Marker3D.new()
+	_shadow_anchor.name = "WestCurtainVoice"
+	_shadow_anchor.position = WEST_SLIT
+	add_child(_shadow_anchor)
 	_slit_shadow = Sprite3D.new()
 	_slit_shadow.name = "FigureBehindCurtain"
-	_slit_shadow.position = Vector3(-5.50,.99,-.52)
+	_slit_shadow.position = Vector3(-5.50,1.09,-.91)
 	_slit_shadow.rotation.y = PI*.5
 	_slit_shadow.pixel_size = .0201
 	_slit_shadow.texture_filter = BaseMaterial3D.TEXTURE_FILTER_NEAREST
 	_slit_shadow.texture = WomanShape
-	_slit_shadow.modulate = Color(.25,.14,.18,.82)
+	preload("res://addons/sprite_rig/live/cutout.gd").attach(_slit_shadow, .48, preload("res://scenes/characters/profiles/apparition.tres"))
+	_slit_shadow.modulate = Color(.27,.20,.22,.92)
 	_slit_shadow.hide()
 	add_child(_slit_shadow)
 
-
-func _cloth_strip(label: String, at: Vector3, yaw: float, width: float, folds: float) -> void:
+func _cloth_strip(label: String, at: Vector3, yaw: float, width: float, folds: float) -> MeshInstance3D:
 	var c := Drapes.new() as MeshInstance3D
 	c.name = label
 	c.position = at
@@ -243,9 +332,10 @@ func _cloth_strip(label: String, at: Vector3, yaw: float, width: float, folds: f
 	c.set("fold_phase", folds)
 	c.material_override = CurtainSurface
 	add_child(c,true)
+	return c
 
 
-func _seam_dark(at: Vector3, yaw: float, width: float, height: float) -> void:
+func _seam_dark(at: Vector3, yaw: float, width: float, height: float) -> StandardMaterial3D:
 	var panel := MeshInstance3D.new()
 	panel.name = "UnlitClothOverlap"
 	var quad := QuadMesh.new()
@@ -258,12 +348,17 @@ func _seam_dark(at: Vector3, yaw: float, width: float, height: float) -> void:
 	panel.position = at
 	panel.rotation.y = yaw
 	add_child(panel,true)
+	return mat
 
 
 func _process(delta: float) -> void:
 	_clock += delta
 	if _closing:
 		return
+	if _intro_started and _intro_readable < INTRO_READ_TIME and _player.has_active_hint():
+		var intro: Label = _player.hint_label
+		if intro.visible and intro.visible_ratio >= 1.:
+			_intro_readable += delta
 	# Slow cloth breath moves along its own normal without changing the weave
 	# or the existing backing geometry.
 	for i in range(_curtains.size()):
@@ -275,6 +370,8 @@ func _process(delta: float) -> void:
 
 
 func _physics_process(delta: float) -> void:
+	if _seat_exception and _player.can_move and _clear_of_chair():
+		_ignore_only_hero_chair(false)
 	if stage == Stage.SECOND_RING:
 		_decision_elapsed += delta
 		second_ring_count = mini(RING_LIMIT,floori((_decision_elapsed+.0001)/RING_SECONDS))
@@ -282,16 +379,7 @@ func _physics_process(delta: float) -> void:
 			stage = Stage.IGNORE
 			_ignore_call.call_deferred()
 	if stage == Stage.TURN:
-		_turn_elapsed += delta
-		var gaze := -_head.global_basis.z.normalized()
-		var to_face := (_slit_face.global_position-_head.global_position).normalized()
-		if not face_seen and gaze.dot(_turn_start) < .30 and gaze.dot(to_face) > .85:
-			face_seen = true
-			stage = Stage.STRANGER_CALL
-			_face_after_turn.call_deferred()
-		elif _turn_elapsed >= 4.4:
-			stage = Stage.DEPARTURE
-			_end_dream.call_deferred(true,false)
+		_update_turn(delta)
 	if stage in [Stage.FIRST_RING,Stage.CHAIR,Stage.SECOND_RING] and not _passing and _player.can_move:
 		var p: Vector3 = _player.global_position
 		var v: Vector3 = _player.velocity
@@ -325,10 +413,15 @@ func _cover(alpha: float, seconds: float) -> void:
 func interaction_prompt(kind: String) -> String:
 	if _passing:
 		return ""
-	if kind == "phone" and stage in [Stage.FIRST_RING,Stage.SECOND_RING] 			and _head.global_position.distance_to(phone.receiver.global_position) < 2.30:
+	if kind == "phone" and stage in [Stage.FIRST_RING,Stage.SECOND_RING] \
+			and _head.global_position.distance_to(phone.receiver.global_position) < 2.30:
 		return "[E] Снять трубку"
-	if kind == "chair" and stage == Stage.CHAIR 			and _head.global_position.distance_to(chair_target.global_position+Vector3.UP*.68) < 2.2:
-		return "[E] Сесть"
+	if kind == "chair" and stage == Stage.CHAIR:
+		# Front, left diagonal or right diagonal; the rear/arms aren't an
+		# entrance. The normal Player ray must already hit the fixture.
+		var here := chair_target.to_local(_player.global_position)
+		if absf(here.x) < 1.11 and here.z >= .34 and here.z < 1.39 and absf(here.y) < .10:
+			return "[E] Сесть"
 	return ""
 
 
@@ -337,7 +430,7 @@ func use_fixture(kind: String) -> void:
 		return
 	_player.lock_interact_until_released()
 	if kind == "chair":
-		stage = Stage.TOPIC
+		stage = Stage.SEATING
 		_take_seat.call_deferred()
 	elif stage == Stage.FIRST_RING:
 		stage = Stage.FAMILY_CALL
@@ -361,46 +454,89 @@ func _delay(seconds: float) -> void:
 	await get_tree().create_timer(seconds,false,true).timeout
 
 
-func _frame(foot: Vector3, eye: float, target: Vector3, time: float) -> void:
-	var offset := target - (foot + Vector3.UP*eye)
-	var yaw := atan2(-offset.x,-offset.z)
-	var pitch := atan2(offset.y,Vector2(offset.x,offset.z).length())
-	var t := create_tween().set_parallel(true).set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_IN_OUT)
-	t.tween_property(_player,"global_position",foot,time)
-	t.tween_property(_player,"rotation:y",_player.rotation.y+angle_difference(_player.rotation.y,yaw),time)
-	t.tween_property(_head,"rotation:x",pitch,time)
-	t.tween_property(_head,"position:y",eye,time)
-	await t.finished
+func _look_reaches(target: Vector3, cone: float) -> bool:
+	var eye := _head.global_position
+	if (-_head.global_basis.z).dot((target-eye).normalized()) < cone:
+		return false
+	var actor := _player as CharacterBody3D
+	var query := PhysicsRayQueryParameters3D.create(eye,target,1,[actor.get_rid()])
+	return get_world_3d().direct_space_state.intersect_ray(query).is_empty()
 
 
-func _look_to(target: Vector3,seconds: float) -> void:
-	await _frame(_player.global_position,_head.position.y,target,seconds)
-
-
-func _lift(first: bool) -> void:
-	_controls(false,false,false)
-	_player.clear_temp_hint()
-	_phone_audio.stop()
-	var at := phone.global_position+Vector3(0,.145,0)
-	if first:
-		await _frame(Vector3(-.68,.012,.62),1.61,at,.53)
-	else:
-		await _frame(Vector3(.40,.012,.99),1.60,at,.48)
+func _lift() -> void:
+	_controls(false,true,false)
+	_fade_out(_phone_audio,.09)
 	_room_cue(phone,Click,-7.5,4.)
-	# Head-relative receiver is held by the side of the frame, not attached
-	# to a static sound on the table. It follows a later free player turn.
-	var in_hand := Transform3D(Basis.from_euler(Vector3(-.35,.05,-1.13)),Vector3(.42,-.28,-.42))
-	await phone.ease_receiver_to(_head.global_transform * in_hand,.32)
-	phone.receiver.reparent(_head,true)
-	# Raise the listening posture a little without snapping the frame.
-	var level := phone.global_position + Vector3.UP*.38
-	await _look_to(level,.34)
+	# Only the prop moves. The capsule and player's look stay where the
+	# ordinary raycast accepted E, even on the far side of the table.
+	await phone.lift_to(_head,_handset_hold)
 
 
 func _rest_receiver() -> void:
 	phone.receiver.reparent(phone,true)
 	await phone.put_down()
 	_room_cue(phone,Click,-12.,4.,.9)
+
+
+func _at_foot_height(marker: Marker3D) -> Vector3:
+	var result := marker.global_position
+	result.y = _player.global_position.y
+	return result
+
+
+func _seat_leg(goal: Vector3, seconds: float, eye_height: float, face_angel: bool) -> bool:
+	var actor := _player as CharacterBody3D
+	var from := actor.global_position
+	var from_eye := _head.position.y
+	var from_yaw := actor.rotation.y
+	var from_pitch := _head.rotation.x
+	var offset := _angel_voice.global_position - (goal + Vector3.UP*eye_height)
+	var end_yaw := atan2(-offset.x,-offset.z)
+	var end_pitch := atan2(offset.y,Vector2(offset.x,offset.z).length())
+	var motion := create_tween().set_process_mode(Tween.TWEEN_PROCESS_PHYSICS)
+	motion.set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_IN_OUT)
+	motion.tween_method(func(t: float):
+		# Move the real capsule through physical sweeps rather than teleporting
+		# or animating an independent camera. All other fixtures stay solid.
+		var step := from.lerp(goal,t)-actor.global_position
+		if step.length_squared() > .00000004:
+			actor.move_and_collide(step,false,.001)
+		_head.position.y = lerpf(from_eye,eye_height,t)
+		if face_angel:
+			actor.rotation.y = lerp_angle(from_yaw,end_yaw,t)
+			_head.rotation.x = lerpf(from_pitch,end_pitch,t)
+	,0.,1.,seconds)
+	await motion.finished
+	return actor.global_position.distance_to(goal) < .016
+
+
+func _ignore_only_hero_chair(ignore: bool) -> void:
+	if ignore == _seat_exception:
+		return
+	if ignore:
+		_player.add_collision_exception_with(chair_target)
+	else:
+		_player.remove_collision_exception_with(chair_target)
+	_seat_exception = ignore
+
+
+func _clear_of_chair() -> bool:
+	# Chair half-extents plus standing player radius and a small margin.
+	var here := chair_target.to_local(_player.global_position)
+	return absf(here.x) > .75 or absf(here.z) > .72
+
+
+func _leave_seat() -> void:
+	# The reserve apron remains empty while this menu owns all movement.
+	# Restore normal chair collision only after clearing the box and capsule.
+	var apron := _at_foot_height(_seat_apron)
+	if not await _seat_leg(apron,.54,STANDING_EYE,false):
+		await _seat_leg(apron,.32,STANDING_EYE,false)
+	# If a later level edit obstructs the apron, never re-enable a collider
+	# around the avatar. Let them stand up and step free around the arm.
+	if _clear_of_chair():
+		_ignore_only_hero_chair(false)
+	_player.lock_interact_until_released()
 
 
 func _line(line: Array) -> void:
@@ -415,7 +551,8 @@ func _lines(lines: Array) -> void:
 
 
 func _first_call() -> void:
-	await _lift(true)
+	_ensure_intro()
+	await _lift()
 	_play(_band_audio,Line,-20.,true)
 	await _delay(.40)
 	_play(_family_audio,Apartment,-45.,true)
@@ -424,43 +561,47 @@ func _first_call() -> void:
 	reception.tween_property(_band_audio,"volume_db",-34.,1.45)
 	reception.tween_property(_family_audio,"volume_db",-4.,1.55)
 	await reception.finished
+	await _leave_intro_room_to_read()
 	for i in range(Copy.FAMILY.size()):
 		if i == 6:
 			await _delay(.56)
 		await _line(Copy.FAMILY[i])
-	_family_audio.stop()
+	_fade_out(_family_audio,.26)
+	await _fade_out(_band_audio,.13)
 	_room_cue(phone.receiver,Click,-8.,3.,1.15)
 	_play(_band_audio,Busy,-11.5,true)
 	await _delay(.86)
 	await _lines(Copy.DISCONNECTED)
-	_band_audio.stop()
 	stage = Stage.ANGEL_REVEAL
 	_angel.show()
 	_angel.set_arrival(1.)
-	_angel_key.show()
-	_room_cue(_angel_voice,Arrival,-23.,5.)
-	# She speaks from the chair while the player is still facing the set.
-	# Do not reveal her with a forced cut before the line.
+	_angel_lighting.show()
+	_fade_out(_band_audio,.24)
+	_room_cue(_angel_voice,Arrival,-21.,8.)
+	# Her voice sits at the actual chair. Let the player notice or turn
+	# during the line, not after the camera has already shown them the answer.
 	await _line(Copy.BEHIND)
 	await _rest_receiver()
 	create_tween().tween_property(_room_audio,"volume_db",-23.,.9)
-	_controls(false,true,false)
+	_controls(true,true,false)
 	var elapsed := 0.
-	while elapsed < 3.25:
-		var aim := -_head.global_basis.z
-		var toward := (_angel_voice.global_position-_head.global_position).normalized()
-		if aim.dot(toward) > .73:
-			break
-		await _delay(.10)
-		elapsed += .10
-	_controls(false,false,false)
-	await _look_to(_angel_voice.global_position,.63)
+	var visible_time := 0.
+	while elapsed < 3.4 and visible_time < .30:
+		await get_tree().physics_frame
+		var tick := get_physics_process_delta_time()
+		elapsed += tick
+		if _look_reaches(_angel_voice.global_position,.84):
+			visible_time += tick
+		else:
+			visible_time = 0.
+		if elapsed >= 1.3 and elapsed < 1.3 + tick and visible_time == 0.:
+			_room_cue(_angel_voice,Cloth,-18.,8.)
+	# If they still choose not to look, the conversation continues off-screen.
 	await _lines(Copy.ARRIVAL)
 	_invite()
 	stage = Stage.CHAIR
 	_player.lock_interact_until_released()
 	_controls(true,true,true)
-
 
 func _invite() -> void:
 	var t := create_tween().set_trans(Tween.TRANS_SINE)
@@ -470,11 +611,32 @@ func _invite() -> void:
 
 func _take_seat() -> void:
 	_controls(false,false,false)
-	var point := chair_target.global_position
+	var local := chair_target.to_local(_player.global_position)
+	var apron := _at_foot_height(_seat_apron)
+	# Back out in the same outside lane if we approached near an arm. Align
+	# ahead of the apron first; the diagonal won't clip the table or arm.
+	var outer := chair_target.to_global(Vector3(local.x,local.y,maxf(local.z,_seat_apron.position.z)))
+	if _player.global_position.distance_to(outer) > .03:
+		if not await _seat_leg(outer,.21,STANDING_EYE,false):
+			_cancel_seat()
+			return
+	if _player.global_position.distance_to(apron) > .03:
+		if not await _seat_leg(apron,.31,STANDING_EYE,false):
+			_cancel_seat()
+			return
+	_ignore_only_hero_chair(true)
 	_room_cue(chair_target,SeatCreak,-13.,4.)
-	await _frame(point+Vector3(-.29,.016,.09),1.48,_angel_voice.global_position,.34)
-	await _frame(point+Vector3(-.02,.016,.05),SEAT_EYE,_angel_voice.global_position,.54)
+	if not await _seat_leg(_at_foot_height(_seat_center),.63,SEAT_EYE,true):
+		await _leave_seat()
+		_cancel_seat()
+		return
 	_show_topics()
+
+
+func _cancel_seat() -> void:
+	stage = Stage.CHAIR
+	_player.lock_interact_until_released()
+	_controls(true,true,true)
 
 
 func _show_topics() -> void:
@@ -500,7 +662,7 @@ func _show_topics() -> void:
 	for key in Copy.TOPICS:
 		if not asked_topics.has(key):
 			order.append(_make_topic(list,key,Copy.TOPICS[key][0]))
-	order.append(_make_topic(list,"continue",Copy.CONTINUE_TOPIC))
+	order.append(_make_topic(list,"continue",warning_option(GameState.day1_routine)))
 	UI.vertical_navigation(order)
 	_choice_panel.show()
 	order[0].grab_focus()
@@ -529,50 +691,79 @@ func _choose_topic(key: String) -> void:
 		_speak_topic.call_deferred(key)
 
 
+func _angel_react(rotation: Vector3, lean: Vector3, duration: float) -> void:
+	if _angel_pose and _angel_pose.is_running():
+		_angel_pose.kill()
+	_angel_pose = create_tween().set_parallel(true).set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_IN_OUT)
+	_angel_pose.tween_property(_angel,"rotation",rotation,duration)
+	_angel_pose.tween_property(_angel,"position",Vector3(.039,.012,.559)+lean,duration)
+
+
 func _speak_topic(key: String) -> void:
 	if key == "why":
 		_angel.relax_to_cheek()
+	if key in ["body","search"]:
+		# Don't use a faked mouth/expression frame; the original hand-to-cheek
+		# rig has a real joint shift. Her shoulders turn and close in afterward.
+		_angel.relax_to_cheek()
+		_angel_react(Vector3(-.09,.10,.087),Vector3(-.042,.0,.041),.42)
 	for word in Copy.TOPICS[key][1]:
 		if key == "search" and word[1] == "Я не знаю.":
-			var shift := create_tween().set_trans(Tween.TRANS_SINE)
-			shift.tween_property(_angel,"rotation:x",-.29,.46)
+			_angel_react(Vector3(-.32,-.19,-.079),Vector3(.039,-.011,-.055),.50)
 			await _delay(.52)
 		await _line(word)
-	if key == "search":
-		create_tween().tween_property(_angel,"rotation:x",-.20,.45)
+	if key in ["body","search"]:
+		_angel_react(Vector3(-.20,0.,0.),Vector3.ZERO,.45)
 	_show_topics()
 
 
-static func warning_detail(flags: Dictionary) -> String:
-	var day_seen := bool(flags.get("woman_kitchen_seen",false)) or bool(flags.get("woman_yard_seen",false))
-	if not day_seen:
-		return Copy.WARN_BED
-	return Copy.WARN_DAY_AND_BED if flags.get("woman_bedroom_seen",false) else Copy.WARN_DAY
+static func sighting(flags: Dictionary) -> Sighting:
+	# These keys require actual visibility in their source beat. A completed
+	# investigation, a closed curtain, and any generic task do not count.
+	var day_seen := bool(flags.get("woman_kitchen_seen",false)) or bool(flags.get("woman_forest_seen",false)) \
+			or bool(flags.get("woman_yard_seen",false))
+	var night_seen := bool(flags.get("woman_bedroom_distant_seen",false)) or bool(flags.get("woman_bedroom_seen",false))
+	if day_seen:
+		return Sighting.BOTH if night_seen else Sighting.DAY
+	return Sighting.NIGHT if night_seen else Sighting.NONE
+
+
+static func warning_option(flags: Dictionary) -> String:
+	match sighting(flags):
+		Sighting.BOTH: return Copy.CONTINUE_TOPIC
+		Sighting.DAY: return Copy.WARN_DAY
+		Sighting.NIGHT: return Copy.WARN_BED
+	return Copy.CONTINUE_NEUTRAL
+
+
+static func warning_lines(flags: Dictionary) -> Array:
+	match sighting(flags):
+		Sighting.BOTH: return [[Copy.HERO,Copy.CONTINUE_TOPIC],[Copy.HERO,Copy.WARN_DAY_AND_BED]]+Copy.WARNING
+		Sighting.DAY: return [[Copy.HERO,Copy.WARN_DAY]]+Copy.WARNING
+		Sighting.NIGHT: return [[Copy.HERO,Copy.WARN_BED]]+Copy.WARNING_NIGHT_START+Copy.WARNING.slice(4)
+	return Copy.WARNING_UNSEEN
 
 
 func _warning() -> void:
 	stage = Stage.WARNING
-	await _line([Copy.HERO,Copy.CONTINUE_TOPIC])
-	await _line([Copy.HERO,warning_detail(GameState.day1_routine)])
+	_angel.relax_to_cheek()
 	_angel.set_mouth_open(0.)
-	var serious := create_tween().set_parallel(true).set_trans(Tween.TRANS_SINE)
-	serious.tween_property(_angel,"rotation:z",.05,.49)
-	serious.tween_property(_angel,"rotation:y",.19,.49)
-	for i in range(Copy.WARNING.size()):
-		if i == 4:
-			create_tween().tween_property(_angel,"rotation:y",-.32,.46)
-			await _delay(.50)
-		await _line(Copy.WARNING[i])
-	_room_audio.stop()
-	await _delay(.64)
+	_angel_react(Vector3(-.09,.13,.073),Vector3(-.037,.0,.038),.48)
+	for row in warning_lines(GameState.day1_routine):
+		if row[0] == Copy.ANGEL and row[1].contains("ничего ей не обещай"):
+			_angel_react(Vector3(-.23,-.24,-.086),Vector3(.033,-.008,.02),.47)
+			await _delay(.48)
+		await _line(row)
+	await _fade_out(_room_audio,.52)
+	await _delay(.38)
 	_play(_phone_audio,Ring,-5.)
 	await _delay(.20)
 	for i in range(Copy.DONT_ANSWER.size()):
 		if i == 3:
 			await _delay(.55)
 		await _line(Copy.DONT_ANSWER[i])
-	var next := chair_target.global_position+Vector3(-.82,.014,.01)
-	await _frame(next,1.70,phone.global_position+Vector3.UP*.14,.59)
+	await _leave_seat()
+	await _fade_out(_phone_audio,.10)
 	# Five complete repeating 2.40s cycles, counted only once control returns.
 	# Holding the final caption's E cannot become an answer at the fixture.
 	_decision_elapsed = 0.
@@ -585,49 +776,157 @@ func _warning() -> void:
 
 func _second_call() -> void:
 	_answered = true
-	await _lift(false)
+	await _lift()
 	_play(_band_audio,Line,-31.,true)
 	_play(_answer_audio,Breath,-1.)
 	await _delay(1.02)
 	await _line(Copy.STRANGER[0])
+	await _fade_out(_answer_audio,.13)
 	_play(_answer_audio,Chuckle,-3.5)
-	await _delay(.34)
-	await _delay(.54)
+	await _delay(.88)
 	await _line(Copy.STRANGER[1])
+	await _fade_out(_answer_audio,.13)
 	_play(_answer_audio,Laugh,-.8)
 	await _delay(.71)
-	_turn_start = -_head.global_basis.z.normalized()
-	_controls(false,true,false)
-	await _line(Copy.STRANGER[2])
-	stage = Stage.TURN
+
+	# Arm the detector before the very first printed glyph. The post-caption
+	# timer is a separate beat and never consumes the player's reading time.
+	_turn_start_yaw = _player.rotation.y
+	_slit_face = _faces[0]
+	var gaze := -_head.global_basis.z
+	for face in _faces:
+		if gaze.dot((_head.global_position.direction_to(face.global_position))) \
+				< gaze.dot(_head.global_position.direction_to(_slit_face.global_position)):
+			_slit_face = face
 	_turn_elapsed = 0.
+	_turn_caption_closed = false
+	_face_beat_done = false
+	stage = Stage.TURN
+	_room_cue(_slit_face,Cloth,-20.,13.,.82)
+	var turn: Array = Copy.STRANGER[2]
+	_player.show_manual_caption(turn[1],turn[0])
+	await _player.wait_for_manual_caption()
+	_turn_caption_closed = true
+
+
+func _update_turn(delta: float) -> void:
+	if not face_seen:
+		var yaw := absf(angle_difference(_turn_start_yaw,_player.rotation.y))
+		if yaw >= deg_to_rad(24.) and _look_reaches(_slit_face.global_position,.92):
+			face_seen = true
+			_face_after_turn.call_deferred()
+	if not _turn_caption_closed:
+		return
+	if face_seen:
+		if _face_beat_done:
+			stage = Stage.DEPARTURE
+			_end_dream.call_deferred(true,true)
+	else:
+		_turn_elapsed += delta
+		if _turn_elapsed >= LOOK_WINDOW:
+			stage = Stage.DEPARTURE
+			_end_dream.call_deferred(true,false)
 
 
 func _face_after_turn() -> void:
-	_controls(false,false,false)
-	_slit_face.show()
-	_slit_face.modulate.a = .91
-	_room_cue(_slit_face,Cloth,-15.,8.,.83)
-	await _delay(.83)
-	await _end_dream(true,true)
+	var face := _slit_face
+	var center := face.position
+	var world_right := face.basis.x
+	var lips: Array = _face_lips[face]
+	var left := lips[0] as MeshInstance3D
+	var right := lips[1] as MeshInstance3D
+	var left_home := left.position.x
+	var right_home := right.position.x
+	var backing := _face_backings[face] as StandardMaterial3D
+	# Place her nearer eye in the narrow opening first. The artwork moves
+	# back to its center as the cloth parts; the camera never follows it.
+	face.position = center + world_right*.315
+	face.texture = FacePeek
+	face.show()
+	_seam_beat = Seam.EYE
+	_room_cue(face,Cloth,-14.,12.,.88)
+	_fade_out(_answer_audio,.40)
+	_fade_out(_band_audio,.22)
+	var eye := create_tween().set_parallel(true).set_trans(Tween.TRANS_SINE)
+	eye.tween_property(left,"position:x",left_home-.09,.14)
+	eye.tween_property(right,"position:x",right_home+.09,.14)
+	await eye.finished
+	await _delay(.27)
+
+	_seam_beat = Seam.OPEN
+	var split := create_tween().set_parallel(true).set_trans(Tween.TRANS_SINE)
+	split.tween_property(left,"position:x",left_home-.55,.24)
+	split.tween_property(right,"position:x",right_home+.55,.24)
+	split.tween_property(face,"position",center,.24)
+	split.tween_property(backing,"albedo_color",SLIT_OPEN,.24)
+	await split.finished
+	await _delay(.13)
+
+	_seam_beat = Seam.GRIN
+	face.texture = FaceGrin
+	var tilt := create_tween().set_trans(Tween.TRANS_SINE)
+	tilt.tween_property(face,"rotation:z",.055,.24)
+	await tilt.finished
+	await _delay(.34)
+
+	_seam_beat = Seam.SLAM
+	_room_cue(face,Cloth,-8.,12.,.71)
+	var slam := create_tween().set_parallel(true).set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_IN)
+	slam.tween_property(left,"position:x",left_home,.10)
+	slam.tween_property(right,"position:x",right_home,.10)
+	slam.tween_property(backing,"albedo_color",SLIT_CLOSED,.10)
+	await slam.finished
+	face.hide()
+	_seam_black.show()
+	_seam_beat = Seam.DARK
+	_face_beat_done = true
 
 
 func _ignore_call() -> void:
-	_phone_audio.stop()
+	_fade_out(_phone_audio,.09)
 	_answered = false
-	_controls(false,false,false)
-	await _delay(.64)
-	_slit_shadow.show()
-	silhouette_played = true
-	var passage := create_tween().set_trans(Tween.TRANS_LINEAR)
-	passage.tween_property(_slit_shadow,"position:z",.54,1.18)
-	passage.tween_callback(_slit_shadow.hide)
-	_room_cue(_slit_shadow,Cloth,-17.,7.)
-	# Keep camera's existing eyeline on the room, then come back to her.
-	if _head.global_position.distance_to(_angel_voice.global_position) > .50:
-		await _look_to(_angel_voice.global_position,.55)
+	_controls(true,true,false)
+	await _delay(.45)
+	_room_cue(_shadow_anchor,Cloth,-13.,16.,.82)
+	var elapsed := 0.
+	var watched := 0.
+	while elapsed < 3.2:
+		await get_tree().physics_frame
+		var tick := get_physics_process_delta_time()
+		elapsed += tick
+		if _look_reaches(_shadow_anchor.global_position,.85):
+			watched += tick
+			if watched >= .16:
+				await _shadow_passage()
+				break
+		else:
+			watched = 0.
+	# Off-axis players can follow the cloth cue or miss her altogether.
+	# Either way the Angel speaks from her chair; there is no camera snap.
+	_room_cue(_angel_voice,Cloth,-19.,12.,.93)
 	await _lines(Copy.WAKE)
 	await _end_dream(false,false)
+
+
+func _shadow_passage() -> void:
+	var lip_home := _west_lip.position.z
+	var rim := create_tween().set_parallel(true).set_trans(Tween.TRANS_SINE)
+	rim.tween_property(_west_lip,"position:z",lip_home+.16,.30)
+	rim.tween_property(_west_backing,"albedo_color",Color("#5b2834"),.33)
+	await rim.finished
+	_slit_shadow.show()
+	silhouette_played = true
+	_room_cue(_shadow_anchor,Cloth,-17.,11.,.88)
+	var passage := create_tween().set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_IN_OUT)
+	passage.tween_property(_slit_shadow,"position:z",.02,.59)
+	passage.tween_interval(.32)
+	passage.tween_property(_slit_shadow,"position:z",.96,.58)
+	await passage.finished
+	_slit_shadow.hide()
+	var close := create_tween().set_parallel(true).set_trans(Tween.TRANS_SINE)
+	close.tween_property(_west_lip,"position:z",lip_home,.32)
+	close.tween_property(_west_backing,"albedo_color",Color("#0a0307"),.32)
+	await close.finished
 
 
 func _end_dream(answered: bool, saw_face: bool) -> void:
@@ -638,22 +937,20 @@ func _end_dream(answered: bool, saw_face: bool) -> void:
 	stage = Stage.DEPARTURE
 	_controls(false,false,false)
 	_player.clear_temp_hint()
-	for sound in [_phone_audio,_answer_audio,_band_audio,_family_audio,_room_audio]:
-		sound.stop()
 	if answered:
-		# The no-turn branch also cuts in place: it does not force the camera
-		# around or surface the face after the player refused.
-		if saw_face:
-			_slit_face.hide()
-		_curtain_cover.color = Color.BLACK
-		await _delay(.48)
+		# The cut for seeing her stays sharp; its audio edge is short but
+		# not a waveform jump. The no-look cut is held and fades in place.
+		var cut := .12 if saw_face else .31
+		for sound in [_answer_audio,_band_audio,_room_audio]:
+			_fade_out(sound,cut)
+		await _cover(1.,cut)
+		await _delay(.53 if saw_face else .66)
 	else:
 		await _fall()
 	await _depart()
 
-
 func _fall() -> void:
-	for lamp in [$ReturnHemRake,$LinenRake,$CoolFloorBounce,$StrobeLight,_key,_angel_key]:
+	for lamp in [$ReturnHemRake,$LinenRake,$CoolFloorBounce,$StrobeLight,_key,_angel_lighting]:
 		lamp.hide()
 	var env: WorldEnvironment = $WorldEnvironment
 	env.environment = env.environment.duplicate()
@@ -667,7 +964,7 @@ func _fall() -> void:
 	fall.global_transform = _head.global_transform
 	fall.make_current()
 	_drop_streaks.show()
-	_room_cue(fall,Drop,-8.,4.,.78)
+	var wind := _tail(Drop,-10.,.78)
 	var t := create_tween().set_parallel(true)
 	var mat := _drop_streaks.material as ShaderMaterial
 	t.tween_property(fall,"position:y",-5.50,.91).set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_IN)
@@ -678,8 +975,13 @@ func _fall() -> void:
 	t.tween_property(_curtain_cover,"color:a",1.,.67)
 	await t.finished
 	_drop_streaks.hide()
-	_room_cue(fall,DarkLaugh,-14.,5.,.91)
-	await _delay(1.05)
+	# Laughter begins in complete darkness, under the receding fall.
+	# Let the source's decay finish before freeing the room on handoff.
+	_fade_out(wind,.48)
+	var laugh := _tail(DarkLaugh,-14.,.97)
+	var end := DarkLaugh.get_length()/laugh.pitch_scale
+	await _delay(maxf(.12,end-.34))
+	await _fade_out(laugh,.29)
 
 
 func _depart() -> void:

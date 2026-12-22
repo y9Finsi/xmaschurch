@@ -22,6 +22,7 @@ func _ready() -> void:
 
 
 func available_today() -> bool:
+	if GameState.day == 3: return false # A distinct set of delivery debris.
 	if GameState.day2_waiting_for_breakfast():
 		return false
 	return GameState.day != 1 and GameState.day >= min_day and (max_day < 0 or GameState.day <= max_day)

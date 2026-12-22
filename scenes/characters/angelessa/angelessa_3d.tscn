@@ -3,8 +3,11 @@
 [ext_resource type="Script" path="res://scenes/characters/angelessa/angelessa_3d.gd" id="1_actor"]
 [ext_resource type="Resource" path="res://scenes/characters/angelessa/angelessa.rig.tres" id="2_pose"]
 
+[ext_resource type="Resource" path="res://scenes/characters/angelessa/angelessa_live.tres" id="live"]
+
 [node name="Angelessa" type="Node3D"]
 script = ExtResource("1_actor")
+motion_profile = ExtResource("live")
 rig_def = ExtResource("2_pose")
 world_height = 1.36
 billboard_mode = 2

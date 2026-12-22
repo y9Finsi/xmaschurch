@@ -1,0 +1,32 @@
+{
+  "captures": [
+    {
+      "busy": true,
+      "fov": 55.0,
+      "gate": "first_destination_draw",
+      "opaque": true,
+      "pillow_delta": 0.0,
+      "pos": "(13.45, 0.79, -5.19)"
+    },
+    {
+      "effective_can_move": true,
+      "fov": 75.0,
+      "gate": "destination_revealed"
+    }
+  ],
+  "discarded": 0,
+  "drawn": 1,
+  "midcut_sound": [
+    "foley:SnowExhale",
+    "foley:",
+    "foley:Day4RoomTone",
+    "foley:Day4RoomTone+Day4Linen"
+  ],
+  "peak_linear": 0.192772507667542,
+  "reveals": 1,
+  "slow_actual_ms": 0,
+  "slow_requested": false,
+  "stereo_frames": 10819072,
+  "stereo_hz": 48000.0,
+  "unique_choice_commits": 1
+}

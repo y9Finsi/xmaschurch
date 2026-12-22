@@ -1320,6 +1320,8 @@ func _on_add_rig(path: String, as_3d: bool) -> void:
 		node = Node2D.new()
 		node.set_script(load(RIG_2D_SCRIPT))
 	node.set("rig_def", load(path))
+	if as_3d and not node.get("motion_profile"):
+		node.call("_new_profile")
 	var def := load(path) as Resource
 	var def_name := str(def.get("id")) if def != null else ""
 	if def_name == "":

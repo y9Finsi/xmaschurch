@@ -80,20 +80,33 @@ func _ready() -> void:
 	_draw_cord()
 
 
-func ease_receiver_to(target: Transform3D, seconds: float) -> void:
+func lift_to(ear: Node3D, hold: Transform3D) -> void:
 	rested = false
+	var cradle := receiver.global_transform
+	var over_cradle := cradle.translated(Vector3.UP*.19)
+	# Lift above the cradle first. Then track the moving look anchor while
+	# swinging toward the ear, rather than finishing at a stale point in space.
 	var t := create_tween().set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_IN_OUT)
-	t.tween_property(receiver,"global_transform",target,seconds)
+	t.tween_property(receiver,"global_transform",over_cradle,.13)
+	t.tween_method(func(weight: float):
+		var pose := over_cradle.interpolate_with(ear.global_transform*hold,weight)
+		pose.origin.y += sin(PI*weight)*.11
+		receiver.global_transform = pose
+	,0.,1.,.30)
 	await t.finished
+	receiver.reparent(ear,true)
+	receiver.transform = hold
 
 
 func put_down() -> void:
 	var home := global_transform * Transform3D(Basis.IDENTITY,REST)
-	await ease_receiver_to(home,.30)
+	var t := create_tween().set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_IN_OUT)
+	t.tween_property(receiver,"global_transform",home.translated(Vector3.UP*.19),.33)
+	t.tween_property(receiver,"global_transform",home,.15)
+	await t.finished
 	receiver.transform = Transform3D(Basis.IDENTITY,REST)
 	rested = true
 	_draw_cord()
-
 
 func _process(_delta: float) -> void:
 	if not rested:

@@ -8,6 +8,8 @@ extends Resource
 ##   3) (опц.) карты нормалей: tools/gen_normal_maps.py <папка персонажа>.
 
 @export var id: String = ""
+const LiveProfile = preload("res://addons/sprite_rig/live/profile.gd")
+@export var motion_profile: LiveProfile
 @export var display_name: String = ""
 @export var canvas_size: Vector2i = Vector2i(1344, 2985)
 ## Точка стоп — origin узла SpriteRig / SpriteRig3D.

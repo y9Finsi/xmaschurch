@@ -31,7 +31,7 @@ void fragment(){
 	float edge = dist + .55*chalk + grit*.16;
 	float trodden = (1.-smoothstep(1.05,1.85,edge))*smoothstep(4.,9.,UV2.y);
 	// Wind has covered most of the boot prints in the woods.
-	if(UV.y>-10. && UV.y<47. && UV.x>2.2) {
+	if(UV.y>-10. && UV.y<(UV.x<0.?61.:47.) && abs(UV.x)>2.2) {
 		float step_id = floor(UV.y/.69);
 		float side = mod(step_id,2.)-.5;
 		vec2 foot = vec2((UV2.x-.29*side)*12.,(fract(UV.y/.69)-.5)*4.6);

@@ -4,8 +4,12 @@ uniform sampler2D art : source_color, filter_linear_mipmap, repeat_disable;
 uniform float clock = 0.0;
 uniform float activity = 1.0;
 
+#include "res://addons/sprite_rig/live/paint.gdshaderinc"
+#include "res://addons/sprite_rig/live/paper.gdshaderinc"
+#include "res://addons/sprite_rig/live/light.gdshaderinc"
+uniform float sheet_relief = .6;
 void fragment() {
-	vec2 p = UV;
+	vec2 p = painted_uv(UV,vec4(0.,live_motion.y*sin(clock*1.48-.55),clock,live_motion.w),live_zone);
 	float shift_arm = exp(-dot((p - vec2(.88,.38))*vec2(7.6,10.0),(p - vec2(.88,.38))*vec2(7.6,10.0)));
 	float shoulder = exp(-dot((p - vec2(.63,.23))*vec2(5.4,7.4),(p - vec2(.63,.23))*vec2(5.4,7.4)));
 	float head = 1.0 - smoothstep(.10,.26,p.y);
@@ -19,6 +23,9 @@ void fragment() {
 	if (!FRONT_FACING) {
 		NORMAL = -NORMAL;
 	}
+	NORMAL_MAP=paper_normal(art,p,live_zone.xy,sheet_relief);
+	light_coord=p;
+	surface_response=vec3(.16,1.-texture(art,p+vec2(.003,.002)).a,0.);
 	ALBEDO = painted.rgb;
 	ROUGHNESS = .964;
 	SPECULAR = .13;

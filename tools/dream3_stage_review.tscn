@@ -1,0 +1,4 @@
+[gd_scene format=3]
+[ext_resource type="Script" path="res://tools/dream3_stage_review.gd" id="1"]
+[node name="Dream3StageReview" type="Node"]
+script=ExtResource("1")

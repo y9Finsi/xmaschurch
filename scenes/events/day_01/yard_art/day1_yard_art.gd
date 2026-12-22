@@ -89,7 +89,7 @@ func _ready() -> void:
 
 func _sync_old() -> void:
 	if is_instance_valid(old_axe_and_stump):
-		old_axe_and_stump.visible = GameState.day != 1
+		old_axe_and_stump.visible = GameState.day not in [1,3]
 
 func _obj(parent: Node, scene: PackedScene, at: Vector3, sz: Vector3, yaw := 0.0, mat: Material = null) -> Node3D:
 	var o := scene.instantiate() as Node3D

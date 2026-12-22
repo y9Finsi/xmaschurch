@@ -3,7 +3,10 @@
 [ext_resource type="Script" path="res://scenes/characters/demon_girl_3d.gd" id="1_rig3d"]
 [ext_resource type="Resource" uid="uid://cnu444vww4ftt" path="res://assets/characters/demon_girl/demon_girl.rig.tres" id="2_def"]
 
+[ext_resource type="Resource" path="res://scenes/characters/demon_live.tres" id="live"]
+
 [node name="DemonGirl3D" type="Node3D" unique_id=1829516702]
 script = ExtResource("1_rig3d")
+motion_profile = ExtResource("live")
 rig_def = ExtResource("2_def")
 parallax_depth = 1.15

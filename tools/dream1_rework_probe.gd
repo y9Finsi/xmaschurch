@@ -668,15 +668,18 @@ func _check_wake_focus() -> void:
 
 func _check_day1_chapter(hero: CharacterBody3D) -> bool:
 	var flow := get_tree().current_scene.get_node("Системы/Смена дня")
-	var card := flow.get_node_or_null("Day1ChapterUI/TitleCard") as VBoxContainer
+	var card := flow.get_node_or_null("MorningChapterUI/TitleCard") as VBoxContainer
 	assert(card and card.is_visible_in_tree(), "missing Day 1 title at end of wake flight")
 	assert((card.get_node("Title") as Label).text == "ДЕНЬ 1")
-	assert((card.get_node("Subtitle") as Label).text == "Знакомство")
+	assert((card.get_node("Subtitle") as Label).text == "Новый пастырь")
 	assert(not SceneHandoff.busy and _wake_camera_gap(hero) < .12)
 	assert(not hero.can_move and not hero.hint_label.visible)
+	var quiet_seconds := 0.0
 	var frame := 0
 	while card.modulate.a < .96 and frame < 150:
+		assert(not hero.hint_label.visible and not hero.has_active_hint())
 		await get_tree().process_frame
+		quiet_seconds += get_process_delta_time()
 		frame += 1
 	assert(card.modulate.a >= .96 and not hero.hint_label.visible)
 	if "chapter-shot" in OS.get_cmdline_user_args():
@@ -694,12 +697,19 @@ func _check_day1_chapter(hero: CharacterBody3D) -> bool:
 	var deadline := Time.get_ticks_msec() + 5000
 	while is_instance_valid(card) and Time.get_ticks_msec() < deadline:
 		if card.is_visible_in_tree():
-			assert(not hero.hint_label.visible, "morning thought overlaps the chapter card")
+			assert(not hero.hint_label.visible and not hero.has_active_hint(), "morning thought overlaps the chapter card")
 		await get_tree().process_frame
+		quiet_seconds += get_process_delta_time()
 	assert(not is_instance_valid(card) and hero.can_move)
 	if get_tree().get_first_node_in_group("day1_morning"):
+		assert(quiet_seconds >= 1.5, "chapter did not leave a quiet reading interval")
+		var wait_frames := 0
+		while not hero.has_active_hint() and wait_frames < 180:
+			await get_tree().physics_frame
+			wait_frames += 1
 		assert(GameState.day1_routine.get("morning_step") == "intro")
-		assert(hero.hint_label.visible and hero.hint_label.text == "Так вот что это за место...")
+		# Check the authored line bound to the typewriter, not a partial visual prefix.
+		assert(hero.hint_label.visible and hero.has_active_hint() and hero.get("_hint_full_text") == "Так вот что это за место…")
 	print("DREAM1_QA TITLE: after visible wake; no thought overlap; released movement")
 	return true
 
@@ -711,7 +721,7 @@ func _check_day1_reload() -> bool:
 	var flow := tree.current_scene.get_node("Системы/Смена дня")
 	var elapsed := 0.0
 	while elapsed < 3.9:
-		assert(not flow.has_node("Day1ChapterUI"), "Day 1 chapter replayed on scene reload")
+		assert(not flow.has_node("MorningChapterUI"), "Day 1 chapter replayed on scene reload")
 		await tree.process_frame
 		elapsed += get_process_delta_time()
 	assert(GameState.day == 1 and tree.current_scene.get_node("Игрок").can_move)
@@ -757,7 +767,11 @@ func _check_angelessa_finish(angel: SpriteRig3D) -> void:
 		assert(normal.get_width() == 296 and normal.get_height() == 516)
 		assert(masks != null and masks.get_width() == 296 and masks.get_height() == 516)
 	assert(finish.get_shader_parameter("live_albedo") == angel.get_node("RigViewport").get_texture())
-	assert(is_equal_approx(float(finish.get_shader_parameter("relief_depth")), .72))
+	# Both cels retain the authored base normal strength; their live motion profile
+	# contributes a separate relief multiplier to the actual material.
+	assert(is_equal_approx(angel.normal_strength, .72) and angel.motion_profile != null)
+	assert(is_equal_approx(angel.motion_profile.relief, .93))
+	assert(is_equal_approx(float(finish.get_shader_parameter("relief_depth")), .72 * .93))
 	if DisplayServer.get_name() != "headless" and not normal.resource_path.contains("/pose2/"):
 		var data := normal.get_image()
 		assert(data != null and data.has_mipmaps())

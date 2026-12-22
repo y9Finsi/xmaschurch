@@ -3,9 +3,10 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://nicrk55nupdd"
-path="res://.godot/imported/dimon_wolf_psx_hatchet_2_hatchet.png-9d30645ab3665f974a1cdf3375b7842e.ctex"
+path.s3tc="res://.godot/imported/dimon_wolf_psx_hatchet_2_hatchet.png-9d30645ab3665f974a1cdf3375b7842e.s3tc.ctex"
 metadata={
-"vram_texture": false
+"imported_formats": ["s3tc_bptc"],
+"vram_texture": true
 }
 generator_parameters={
 "md5": "0f00a0322fc87a982e306e870b083c49"
@@ -14,11 +15,11 @@ generator_parameters={
 [deps]
 
 source_file="res://assets/world_rework_art/dream_1/dimon_wolf_psx_hatchet_2_hatchet.png"
-dest_files=["res://.godot/imported/dimon_wolf_psx_hatchet_2_hatchet.png-9d30645ab3665f974a1cdf3375b7842e.ctex"]
+dest_files=["res://.godot/imported/dimon_wolf_psx_hatchet_2_hatchet.png-9d30645ab3665f974a1cdf3375b7842e.s3tc.ctex"]
 
 [params]
 
-compress/mode=0
+compress/mode=2
 compress/high_quality=false
 compress/high_quality_mode=0
 compress/lossy_quality=0.7
@@ -43,4 +44,4 @@ process/normal_map_invert_y=false
 process/hdr_as_srgb=false
 process/hdr_clamp_exposure=false
 process/size_limit=0
-detect_3d/compress_to=1
+detect_3d/compress_to=0

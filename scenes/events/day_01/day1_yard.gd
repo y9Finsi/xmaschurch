@@ -1,5 +1,6 @@
 extends Node3D
 
+const Stranger := preload("res://scenes/events/day_01/day1_stranger.gd")
 const Cues := preload("res://scripts/game_cues.gd")
 ## The three Day 1 jobs are independent. Physics, camera and held cargo have a
 ## single owner. The yard and kitchen art never award progress.
@@ -18,11 +19,15 @@ const AXE_FOLEY := [
 	preload("res://assets/audio/story_a/tree_axe_1.wav"),
 	preload("res://assets/audio/story_a/tree_axe_2.wav"),
 ]
-const FALL_MEMORY := preload("res://assets/audio/story_a/tree_falling.wav")
 const BREATH_MEMORY := preload("res://assets/audio/story_a/intro_breath.ogg")
 const LAUGH_FOLEY := preload("res://assets/audio/sfx/it_laughs_at_you.wav")
 const FOREST_RUSTLE := preload("res://assets/audio/foley_b/branch_lift.ogg")
-const FOREST_WINGS := preload("res://assets/audio/foley_b/wind_gust.ogg")
+# Fixed in the east windbreak, not behind whichever way the player is facing.
+const FOREST_FAR := Vector3(32.3, 2.35, -26.4)
+const FOREST_NEAR := Vector3(26.2, .82, -22.35)
+const FOREST_WOMAN := Vector3(26.87, -.2, -23.27)
+const FOREST_COVER := Vector3(28.42, -.25, -24.53)
+const FOREST_CROW_PATH := "res://assets/audio/day1_v2/forest_crow.ogg"
 const Flash := preload("res://scenes/events/day_01/day1_axe_memory.gd")
 const WOOD_FOLEY := preload("res://assets/audio/foley_b/stool_move.ogg")
 const TARGETS := {
@@ -87,13 +92,24 @@ var _old_pcam: PhantomCamera3D
 var _old_tween := 0.0
 var _returning_camera := false
 var _crank: AudioStreamPlayer3D
-var _cook_state := 0 # 0 none, 1 poised, 2 speaking, 3 waiting, 4 taking
+enum CookBeat { NONE, POISED, APPROACHING, WAITING, TAKING, COMPOSED, SPEAKING }
+var _cook_state := CookBeat.NONE
 var _cook: Node3D
 var _cook_threshold: Node3D
 var _cook_reveal: Node3D
 var _cook_wait: Node3D
+var _east_fence: StaticBody3D
+var _forest_woman: Sprite3D
+var _forest_view := 0.0
+var _forest_clock := 0.0
 var _talk: ConfessionBalloon
 var _axe_memory_running := false
+var _thought_queue: Array[Dictionary] = []
+var _active_yard_thought := ""
+var _wood_reply_due := false
+var _cook_view := 0.0
+var _yard_story_time := 0.0
+var _forest_quiet_at := 0.0
 
 
 func _ready() -> void:
@@ -112,6 +128,10 @@ func _bind() -> void:
 	_cook_threshold = _marker(_water_art, ^"WaterThreshold")
 	_cook_reveal = _marker(_water_art, ^"CookReveal")
 	_cook_wait = _marker(_water_art, ^"CookStepBack")
+	_east_fence = _player.get_parent().get_node_or_null("Двор/Ограда/Colliders") as StaticBody3D if _player else null
+	_forest_woman = Stranger.figure("DemonessInWindbreak")
+	add_child(_forest_woman)
+	_forest_woman.rotation.y = -1.26
 	_well_eye = _marker(_art, ^"Well/Aim")
 	_well_bottom = _marker(_art, ^"Well/Bottom")
 	_well_rim = _marker(_art, ^"Well/Rim")
@@ -178,7 +198,19 @@ func _on_state_changed() -> void:
 		if _was_day:
 			_token += 1
 			_well_mode = 0
-			_cook_state = 0
+			_cook_state = CookBeat.NONE
+			_cook_view = 0.0
+			if _axe_memory_running and is_instance_valid(_player):
+				_player.mask_world_hud(false, get_instance_id())
+			_axe_memory_running = false
+			_yard_story_time = 0.0
+			_forest_quiet_at = 0.0
+			_forest_woman.hide()
+			_forest_clock = 0.0
+			_forest_view = 0.0
+			_thought_queue.clear()
+			_active_yard_thought = ""
+			_wood_reply_due = false
 			if is_instance_valid(_talk):
 				_talk.queue_free()
 			_water_call(&"reset_encounter")
@@ -192,12 +224,16 @@ func _on_state_changed() -> void:
 			_was_day = true
 			_state.erase("split_pending")
 			_state.erase("bucket_delivering")
-			_cook_state = 0
+			_cook_state = CookBeat.NONE
 			if flag("encounter_seen") and not GameState.current_tasks.get("deliver_water", false):
-				_cook_state = 3
+				_cook_state = CookBeat.WAITING
 				_water_call(&"restore_waiting")
 			if flag("bucket_full"):
 				_well_progress = 1.0
+			if _count("split") == 4 and not _task_done("chop_wood"):
+				# Restore the final thought if saved after the split but before
+				# the line finished; the four physical logs are already gone.
+				_queue_wood_reply()
 	_refresh()
 
 
@@ -238,6 +274,14 @@ func _cargo_key() -> StringName:
 	if is_instance_valid(_cargo):
 		return _cargo.source
 	return &""
+
+
+func show_bucket_drop_prompt() -> bool:
+	# At the jamb the generic belt/cargo prompt is misleading and
+	# obscures the reveal; the separate real Cook target still shows E.
+	# Only the hint changes. Holding E still uses the same drop action.
+	return not is_instance_valid(_player) or not is_instance_valid(_cook_threshold) \
+		or _player.global_position.distance_squared_to(_cook_threshold.global_position) > 3.6 * 3.6
 
 
 func _has_hands() -> bool:
@@ -353,7 +397,7 @@ func fixture_prompt(id: StringName) -> String:
 				return "[Удерживать E] Поднять ведро"
 			return "[E] Взять полное ведро" if flag("bucket_full") else "[Удерживать E] Набрать воды"
 		&"Cook":
-			return "[E] Передать воду" if cargo == &"Bucket" and _cook_state == 3 else ""
+			return "[E] Передать воду" if cargo == &"Bucket" and _cook_state == CookBeat.WAITING else ""
 	return ""
 
 
@@ -495,7 +539,8 @@ func _split_log() -> void:
 	_state.erase("split_pending")
 	if _valid_token(token) and _count("split") == 4:
 		_equip_tool(&"")
-		GameState.complete_task("chop_wood")
+		# Award the task only when the story thought has fully played.
+		_wood_reply_due = true
 	_refresh()
 
 
@@ -523,8 +568,10 @@ func restore_cargo(id: StringName, carrier: Node3D) -> void:
 	if _cargo != carrier:
 		return
 	_cargo = null
-	if id == &"Bucket" and _cook_state == 1:
-		_cook_state = 0
+	if id == &"Bucket" and _cook_state in [CookBeat.POISED, CookBeat.APPROACHING, CookBeat.COMPOSED]:
+		# Before a single line was spoken, stop the retreat/pause if water
+		# was set down. The next pickup returns to the same concealed mark.
+		_cook_state = CookBeat.NONE
 		_water_call(&"reset_encounter")
 	_refresh()
 
@@ -567,12 +614,15 @@ func _physics_process(delta: float) -> void:
 		_update_well_view()
 	if not _active():
 		return
+	_yard_story_time += delta
 	_present_tool = maxf(0.0, _present_tool - delta)
-	if _cook_state == 1 and _cargo_key() == &"Bucket" and _player.can_move and _see_cook():
-		_water_scare()
+	_update_forest_woman(delta)
+	_update_cook(delta)
 	if not _locked:
 		_update_objective_and_tools()
-		_do_proximity_thoughts()
+		_update_story_thoughts()
+		if _thought_queue.is_empty() and not _wood_reply_due and _cook_state != CookBeat.POISED:
+			_do_proximity_thoughts()
 
 
 func _update_objective_and_tools() -> void:
@@ -633,12 +683,35 @@ func _do_proximity_thoughts() -> void:
 		_thought_once("wood_thought", "Сколько ещё пахать... Нужно взять топор", 2.33)
 
 
-func _thought_once(key: String, words: String, duration: float, _immediate := false) -> bool:
+func _thought_once(key: String, words: String, duration: float) -> bool:
 	if flag(key) or not is_instance_valid(_player) or _player.has_active_hint() or _player.is_world_hud_masked() or GameState.day1_routine.get("reading_feedback", false):
 		return false
 	_state[key] = true
 	_player.show_temp_hint(words, duration)
 	return true
+
+
+func _queue_wood_reply() -> void:
+	_wood_reply_due = true
+	_thought_queue.append({"key": "wood_reply", "text": "Эй! Есть кто?", "duration": 2.65})
+
+
+func _update_story_thoughts() -> void:
+	if _player.has_active_hint() or _player.is_world_hud_masked() or not _player.can_move or _player.is_fading or GameState.day1_routine.get("reading_feedback", false):
+		return
+	if _active_yard_thought == "wood_reply":
+		_active_yard_thought = ""
+		_wood_reply_due = false
+		_qa_mark("wood-reply-finished")
+		GameState.complete_task("chop_wood")
+		return
+	_active_yard_thought = ""
+	if _thought_queue.is_empty():
+		return
+	var line: Dictionary = _thought_queue.pop_front()
+	_active_yard_thought = line.key
+	_player.show_temp_hint(line.text, line.duration)
+	_qa_mark(line.key)
 
 
 func _goal(text: String) -> void:
@@ -674,6 +747,7 @@ func _fixture_position(id: StringName) -> Vector3:
 
 
 func _start_well() -> void:
+	_qa_mark("well-controls")
 	if not is_instance_valid(_well_eye) or not is_instance_valid(_well_bottom) or not is_instance_valid(_well_rim) or not _has_hands():
 		return
 	_well_mode = 1
@@ -683,7 +757,6 @@ func _start_well() -> void:
 	_well_laugh_played = false
 	_set_well_progress(0)
 	_update_well_view()
-	_water_call(&"return_through_side_door")
 	_well_camera.force_update_transform()
 	_well_camera.priority = 29
 	var crank_path := "res://assets/audio/day1_v2/crank.ogg"
@@ -740,6 +813,7 @@ func _end_well(raised: bool) -> void:
 	_restore_control()
 	if raised:
 		_take_cargo(&"Bucket")
+		_qa_mark("well-bucket-raised")
 		_arm_cook()
 	else:
 		_refresh()
@@ -770,80 +844,134 @@ func _stop_crank() -> void:
 
 
 func _arm_cook() -> void:
-	if _cook_state != 0 or not is_instance_valid(_cook) or flag("encounter_seen") or _cargo_key() != &"Bucket":
+	if _cook_state != CookBeat.NONE or not is_instance_valid(_cook) or flag("encounter_seen") or _cargo_key() != &"Bucket":
 		return
-	# The acquisition point is out of sight & far from this doorway. For a
-	# future alternate path, never move the leaf through a nearby player.
-	if is_instance_valid(_kitchen_door) and _kitchen_door.is_open and _player.global_position.distance_to(_kitchen_door.global_position) > 4.2:
-		_kitchen_door.set_open_immediate(false)
-	_cook_state = 1
+	# Do not move a door or the player for the scene. An already-open or
+	# backward entrance uses the same physical jamb and an alternate timing.
+	_cook_state = CookBeat.POISED
 	_water_call(&"prepare_encounter")
 
 
-func _see_cook() -> bool:
-	if not is_instance_valid(_cook) or not is_instance_valid(_cook_threshold) or not _cook.is_visible_in_tree():
+func _update_cook(delta: float) -> void:
+	if not is_instance_valid(_cook) or not _player.can_move or _cargo_key() != &"Bucket":
+		return
+	if _cook_state == CookBeat.POISED:
+		var feet: Vector3 = _player.global_position
+		if not is_instance_valid(_cook_threshold) or feet.distance_to(_cook_threshold.global_position) > 3.45 or absf(feet.y) > .42:
+			_cook_view = 0.0
+			return
+		var hall_side := feet.x < 8.96
+		# A cold resume, or closing the door from inside, may put the
+		# player in the kitchen with the leaf shut behind them.
+		if hall_side and (not is_instance_valid(_kitchen_door) or not _kitchen_door.is_open):
+			_cook_view = 0.0
+			return
+		# On the normal entrance, watch the empty aperture for a beat. An
+		# inside/sideways arrival gets her step out, not a forced jump cut.
+		var at := _cook_threshold.global_position + Vector3(.93, 1.51, 0.0)
+		var camera := get_viewport().get_camera_3d()
+		var target := _cook_wait.global_position + Vector3.UP * 1.44 if not hall_side else at
+		if hall_side and (not Stranger.gazing(camera, target, .67) or not _clear_cook_ray(target)):
+			_cook_view = 0.0
+			return
+		if not _path_clear_for_cook(feet):
+			_cook_view = 0.0
+			return
+		if _cook_view == 0.0:
+			_qa_mark("cook-empty-doorway")
+		_cook_view += delta
+		if _cook_view >= (.23 if hall_side else .16):
+			_stage_cook(hall_side)
+	elif _cook_state == CookBeat.COMPOSED and not _player.has_active_hint() and not _player.is_world_hud_masked():
+		var face := _cook.global_position + Vector3.UP * 1.45
+		if _player.global_position.distance_to(_cook.global_position) < 3.0 and _clear_cook_ray(face) \
+				and Stranger.gazing(get_viewport().get_camera_3d(), face, .66):
+			_speak_with_cook()
+
+
+func _path_clear_for_cook(feet: Vector3) -> bool:
+	if not is_instance_valid(_cook_reveal) or not is_instance_valid(_cook_wait):
 		return false
-	if _player.global_position.distance_to(_cook_threshold.global_position) > 2.7:
-		return false
-	if is_instance_valid(_kitchen_door) and not _kitchen_door.is_open and _player.global_position.x < _kitchen_door.global_position.x:
-		return false
+	var a := _cook.global_position
+	var b := _cook_reveal.global_position
+	var c := _cook_wait.global_position
+	feet.y = a.y
+	return Geometry3D.get_closest_point_to_segment(feet, a, b).distance_to(feet) > .47 and \
+		Geometry3D.get_closest_point_to_segment(feet, b, c).distance_to(feet) > .47
+
+
+func _clear_cook_ray(center: Vector3) -> bool:
 	var camera := get_viewport().get_camera_3d()
 	if not camera:
 		return false
-	var face := _marker(_cook, ^"Face")
-	var center := face.global_position if face else _cook.global_position + Vector3.UP * 1.60
-	if camera.is_position_behind(center):
-		return false
-	var screen := camera.unproject_position(center)
-	var screen_rect := get_viewport().get_visible_rect().grow(-12.0)
-	if not screen_rect.has_point(screen):
-		return false
-	var ray := PhysicsRayQueryParameters3D.create(camera.global_position, center, 1, [_player.get_rid()])
-	var hit := get_world_3d().direct_space_state.intersect_ray(ray)
-	return hit.is_empty()
+	var query := PhysicsRayQueryParameters3D.create(camera.global_position, center, 1, [_player.get_rid()])
+	return get_world_3d().direct_space_state.intersect_ray(query).is_empty()
 
 
-func _water_scare() -> void:
-	if _cook_state != 1 or flag("encounter_seen"):
+func _stage_cook(peek: bool) -> void:
+	_cook_state = CookBeat.APPROACHING
+	var token := _token
+	_qa_mark("cook-reveal")
+	_water_call(&"peek_from_jamb")
+	await _wait(.30)
+	if not _valid_token(token) or _cook_state != CookBeat.APPROACHING:
 		return
-	_state["encounter_seen"] = true
-	_cook_state = 2
+	var face := _cook.global_position + Vector3.UP * 1.51
+	if peek and _player.global_position.distance_to(_cook.global_position) < 1.95 \
+			and Stranger.gazing(get_viewport().get_camera_3d(), face, .71) and _clear_cook_ray(face):
+		Cues.scare(self, .70)
+		_sfx(FRIGHT_FOLEY, face, -17.0, .98)
+		_qa_mark("cook-stinger")
+		water_face_visible.emit()
+	_water_call(&"recoil_and_retreat")
+	_qa_mark("cook-recoil")
+	await _wait(.76)
+	if not _valid_token(token) or _cook_state != CookBeat.APPROACHING:
+		return
+	_cook_state = CookBeat.COMPOSED
+	_qa_mark("cook-composed")
+
+
+func _speak_with_cook() -> void:
+	_cook_state = CookBeat.SPEAKING
 	_lock_control(true)
-	Cues.scare(self,1.06)
-	_sfx(FRIGHT_FOLEY, _cook.global_position + Vector3.UP * 1.34, -14., .91)
-	water_face_visible.emit()
 	var token := _token
 	var balloon := Balloon.instantiate() as ConfessionBalloon
 	balloon.name = "WaterDialogue"
 	_talk = balloon
 	add_child(balloon)
+	_qa_mark("cook-line")
 	balloon.start(Dialogue, "water", [self])
 	await balloon.tree_exited
 	_talk = null
 	if not _valid_token(token):
 		return
-	if is_instance_valid(_water_art) and _water_art.has_method("step_back_cook"):
-		await _water_art.step_back_cook()
-	if not _valid_token(token):
-		return
-	_cook_state = 3
+	_state["encounter_seen"] = true
+	_cook_state = CookBeat.WAITING
 	_restore_control()
 	_refresh()
 
 
 func _transfer_water() -> void:
-	if _cook_state != 3 or _cargo_key() != &"Bucket":
+	if _cook_state != CookBeat.WAITING or _cargo_key() != &"Bucket":
 		return
-	_cook_state = 4
+	_cook_state = CookBeat.TAKING
 	_lock_control(true)
-	_put_down_cargo()
-	# The well cannot duplicate water even if a callback yields during handoff.
+	# Preserve the exact bucket while the player's carry socket empties.
 	_state["bucket_delivering"] = true
+	var bucket: Node3D = _cargo.get_child(0) as Node3D if _cargo.get_child_count() > 0 else null
+	var staged: bool = is_instance_valid(bucket) and is_instance_valid(_water_art) and _water_art.has_method("finish_water")
+	if staged:
+		bucket.reparent(_water_art, true)
+	_put_down_cargo()
 	_refresh()
-	_sfx(WATER_FOLEY, _fixture_position(&"Cook"), -17.0, 1.12)
 	var token := _token
-	if is_instance_valid(_water_art) and _water_art.has_method("finish_water"):
-		await _water_art.finish_water()
+	if staged:
+		_qa_mark("cook-bucket-transfer")
+		_sfx(WATER_FOLEY, _fixture_position(&"Cook"), -21.0, 1.12)
+		await _water_art.finish_water(bucket)
+	elif is_instance_valid(_water_art):
+		_water_call(&"resume_cooking")
 	if not _valid_token(token):
 		return
 	if GameState.day1_routine.get("woman_kitchen_seen", false) or woman_seen_in_yard():
@@ -858,14 +986,14 @@ func _transfer_water() -> void:
 			return
 	_water_call(&"resume_cooking")
 	_state.erase("bucket_delivering")
-	_cook_state = 0
+	_cook_state = CookBeat.NONE
 	_restore_control()
 	GameState.complete_task("deliver_water")
 	_refresh()
 
 
 func woman_seen_in_yard() -> bool:
-	return bool(GameState.day1_routine.get("woman_yard_seen", false))
+	return bool(GameState.day1_routine.get("woman_yard_seen", false)) or bool(GameState.day1_routine.get("woman_forest_seen", false))
 
 
 func shrug_cook() -> void:
@@ -878,6 +1006,9 @@ func _flashback() -> void:
 	_state["axe_taken"] = true
 	_axe_memory_running = true
 	_lock_control(true)
+	# Pause an already visible thought behind this full-screen insert,
+	# then let it finish before the thought about the axe is shown.
+	_player.mask_world_hud(true, get_instance_id())
 	var token := _token
 	var exterior := get_tree().get_nodes_in_group("world_wind")
 	var wind: AudioStreamPlayer3D = exterior.front() if not exterior.is_empty() else get_node_or_null("%Ветер") as AudioStreamPlayer3D
@@ -886,37 +1017,95 @@ func _flashback() -> void:
 		wind.volume_db = original - 22.0
 	var memory := Flash.new()
 	add_child(memory)
-	var origin: Vector3 = _player.head.global_position
-	_sfx(FALL_MEMORY, origin + Vector3.UP * .75, -9.0, 1.04)
 	await memory.play()
-	if wind:
+	if is_instance_valid(_player):
+		_player.mask_world_hud(false, get_instance_id())
+	if is_instance_valid(wind):
 		var swell := create_tween()
 		swell.tween_property(wind, "volume_db", original, .4)
 	if not _valid_token(token):
 		return
-	_sfx(BREATH_MEMORY, origin, -12.0, 1.0)
+	_axe_return_breath()
 	_axe_memory_running = false
 	_restore_control()
-	_player.show_temp_hint("Этот топор…", 2.25)
+	_thought_queue.append({"key": "axe_memory", "text": "Этот топор…", "duration": 2.25})
 	_refresh()
+
+
+func _axe_return_breath() -> void:
+	# A sharp intake from the first portion of the existing CC0 human
+	# breath recording; not the full inhale/exhale used on waking.
+	var gasp := AudioStreamPlayer.new()
+	gasp.name = "AxeMemorySharpInhale"
+	gasp.stream = BREATH_MEMORY
+	gasp.volume_db = -10.0
+	gasp.pitch_scale = 1.29
+	add_child(gasp)
+	gasp.play(.068)
+	_qa_mark("axe-memory-inhale")
+	var short := gasp.create_tween()
+	short.tween_interval(.45)
+	short.tween_property(gasp, "volume_db", -44.0, .13)
+	short.tween_callback(gasp.queue_free)
 
 
 func _forest_answer(near: bool) -> void:
 	var token := _token
-	await _wait(.45 if near else .57)
+	if not near:
+		# Leave a clean pause even if the player stages and hits the final
+		# log immediately. Keep both replies in the same eastern woods.
+		_forest_quiet_at = _yard_story_time + 2.44
+	await _wait(maxf(.45, _forest_quiet_at - _yard_story_time + .31) if near else .57)
 	if not _valid_token(token):
 		return
-	var away: Vector3 = _fixture_position(&"ChopBlock") + Vector3(7.5, .28, -5.9)
-	if near:
-		var camera := get_viewport().get_camera_3d()
-		away = _player.global_position + (camera.global_basis.z if camera else Vector3.BACK) * 4.6 + Vector3.UP * .42
-	else:
-		_sfx(FOREST_WINGS, away + Vector3.UP * 2.7, -13.0, 1.18, 24.0)
-	_sfx(FOREST_RUSTLE, away, -12.0 if near else -15.0, .94 if near else 1.13, 22.0)
+	var source := FOREST_NEAR if near else FOREST_FAR
+	if near and not GameState.day1_routine.get("woman_forest_seen", false):
+		_forest_clock = .001
+		_forest_view = 0.0
+		_forest_woman.global_position = FOREST_WOMAN
+		_forest_woman.show()
+		_qa_mark("forest-woman-visible")
+	var db := -7.0 if near else -10.0
+	# Geometry between the player and woods softens the sound. Don't
+	# teleport it onto the listener side of buildings/fence obstructions.
+	var ray := PhysicsRayQueryParameters3D.create(_player.head.global_position, source, 1, [_player.get_rid()])
+	var occluded := not get_world_3d().direct_space_state.intersect_ray(ray).is_empty()
+	if occluded:
+		db -= 4.0
+	if not near and ResourceLoader.exists(FOREST_CROW_PATH):
+		var crow := load(FOREST_CROW_PATH) as AudioStream
+		if crow:
+			_sfx(crow, source + Vector3.UP * 2.7, db + 3.0, 1.04, 32.0)
+			_qa_mark("forest-far-crows")
+	_qa_mark("forest-near-reply" if near else "forest-far-rustle")
+	_sfx(FOREST_RUSTLE, source, db, .94 if near else 1.13, 30.0)
 	if near:
 		await _wait(.63)
 		if _valid_token(token):
-			_player.show_temp_hint("Эй! Есть кто?", 2.65)
+			_queue_wood_reply()
+
+
+func _update_forest_woman(delta: float) -> void:
+	if not _forest_woman.visible:
+		return
+	_forest_clock += delta
+	if _forest_clock >= 2.8:
+		var step := smoothstep(2.8, 4.02, _forest_clock)
+		_forest_woman.global_position = FOREST_WOMAN.lerp(FOREST_COVER, step)
+		_forest_woman.rotation.y = lerpf(-1.26, -.57, step)
+		if _forest_clock >= 4.02:
+			_forest_woman.hide()
+		return
+	var camera := get_viewport().get_camera_3d()
+	var at := _forest_woman.global_position + Vector3.UP * 1.26
+	if _player.can_move and not _player.is_fading and _player.global_position.distance_to(at) < 19.0 \
+			and Stranger.gazing(camera, at) and Stranger.visible_from(get_world_3d(), camera.global_position, at, _player.get_rid(), _east_fence):
+		_forest_view += delta
+		if _forest_view >= .31 and not GameState.day1_routine.get("woman_forest_seen", false):
+			GameState.day1_routine["woman_forest_seen"] = true
+			_qa_mark("forest-woman-seen")
+	else:
+		_forest_view = 0.0
 
 
 func _lock_control(hide_prompt: bool) -> void:
@@ -981,3 +1170,8 @@ func _sfx(stream: AudioStream, where: Vector3, volume: float, pitch := 1.0, reac
 
 func _wait(seconds: float) -> void:
 	await get_tree().create_timer(seconds, false).timeout
+
+
+func _qa_mark(label: String) -> void:
+	if OS.get_environment("XMAS_QA_CAPTURE") == "1":
+		print("QA_MARK ", Engine.get_process_frames(), " ", label)

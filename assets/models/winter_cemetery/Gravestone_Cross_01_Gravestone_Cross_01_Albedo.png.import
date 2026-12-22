@@ -3,9 +3,10 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://dlujdmtjff854"
-path="res://.godot/imported/Gravestone_Cross_01_Gravestone_Cross_01_Albedo.png-e97f49fdab1bd2a01f22955e9c07d659.ctex"
+path.s3tc="res://.godot/imported/Gravestone_Cross_01_Gravestone_Cross_01_Albedo.png-e97f49fdab1bd2a01f22955e9c07d659.s3tc.ctex"
 metadata={
-"vram_texture": false
+"imported_formats": ["s3tc_bptc"],
+"vram_texture": true
 }
 generator_parameters={
 "md5": "c48b757a01d44b107984706b2055903c"
@@ -14,11 +15,11 @@ generator_parameters={
 [deps]
 
 source_file="res://assets/models/winter_cemetery/Gravestone_Cross_01_Gravestone_Cross_01_Albedo.png"
-dest_files=["res://.godot/imported/Gravestone_Cross_01_Gravestone_Cross_01_Albedo.png-e97f49fdab1bd2a01f22955e9c07d659.ctex"]
+dest_files=["res://.godot/imported/Gravestone_Cross_01_Gravestone_Cross_01_Albedo.png-e97f49fdab1bd2a01f22955e9c07d659.s3tc.ctex"]
 
 [params]
 
-compress/mode=0
+compress/mode=2
 compress/high_quality=false
 compress/high_quality_mode=0
 compress/lossy_quality=0.7
@@ -43,4 +44,4 @@ process/normal_map_invert_y=false
 process/hdr_as_srgb=false
 process/hdr_clamp_exposure=false
 process/size_limit=0
-detect_3d/compress_to=1
+detect_3d/compress_to=0

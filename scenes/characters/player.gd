@@ -3,6 +3,7 @@ extends CharacterBody3D
 const UI := preload("res://scenes/ui/tape_ui.gd")
 const ObjectiveHUD := preload("res://scenes/ui/objective_hud.gd")
 const TextReveal := preload("res://scenes/ui/tape_text_reveal.gd")
+const StepMix := preload("res://scripts/player_step_mix.gd")
 
 @export var speed: float = 3.5
 @export var jump_velocity: float = 4.5
@@ -40,6 +41,9 @@ func _enter_tree() -> void:
 
 
 func _ready() -> void:
+	# RayCast3D's default exclude_parent skips Head, not this capsule.
+	# A fast re-aim after restoring may otherwise hit our own body first.
+	raycast.add_exception(self)
 	var screen := get_node_or_null("WorldOptics/ColorRect") as ColorRect
 	if screen:
 		screen.visible = use_personal_post
@@ -49,7 +53,8 @@ func _ready() -> void:
 	_step_player.unit_size = 2.8
 	_step_player.max_distance = 9.0
 	_step_player.position = Vector3(0.0, 0.10, 0.0)
-	_step_player.volume_db = -15.0
+	_step_player.volume_db = StepMix.WALK_DB
+	_footstep_wind = get_parent().get_node_or_null("Окружение/Ветер") as AudioStreamPlayer3D
 	add_child(_step_player)
 	GameState.state_changed.connect(_update_hud)
 	UI.prompt(prompt_label)
@@ -211,10 +216,9 @@ func _check_phase_thought() -> void:
 	_last_thought_phase_key = key
 	var thoughts := {
 		"2_0": "Мне показалось, или ночью кто-то стоял за дверью?",
-		"3_0": "Сначала двор и кухня. Потом поднимусь к кресту.",
+		"3_0": "За дверью шелестит бумага.",
 		"2_1": "У аналоя пусто. Только трубы скрипят.",
 		"3_1": "Последний вечер. Выдержу.",
-		"2_2": "Отмою воск в бане за храмом и сразу обратно.",
 		"3_2": "Почти всё закончилось.",
 	}
 	if thoughts.has(key):
@@ -363,6 +367,8 @@ var held_item: Node = null
 var _step_timer: float = 0.0
 enum FootSurface {SNOW, WOOD, STONE}
 var _step_player: AudioStreamPlayer3D
+var _footstep_wind: AudioStreamPlayer3D
+var _step_scene_trim_db := 0.0
 var _last_step := [-1, -1, -1]
 const FOOTSTEPS := [
 	[preload("res://assets/audio/foley_b/step_snow_01.ogg"), preload("res://assets/audio/foley_b/step_snow_02.ogg"), preload("res://assets/audio/foley_b/step_snow_03.ogg"), preload("res://assets/audio/foley_b/step_snow_04.ogg")],
@@ -377,6 +383,7 @@ var _hint_reveal := TextReveal.new()
 var _hint_uses_reveal := false
 var _hint_full_text: String = ""
 var _hint_chars: float = 0.0
+var _hint_chars_per_second := TextReveal.HINT_CHARACTERS_PER_SECOND
 var _last_thought_phase_key: String = ""
 var _hud_suppressed: bool = false
 var _interaction_hidden: bool = false
@@ -510,7 +517,10 @@ func show_temp_hint(text: String, duration: float = 2.8, spoken := false, speake
 		_hint_timer = reveal_seconds + hold + (_hint_fade_seconds if thought else 0.0)
 	else:
 		_hint_fade_seconds = .45
-		_hint_timer = duration + float(text.length()) / TextReveal.HINT_CHARACTERS_PER_SECOND
+		# Match the speed chosen for ordinary text without changing how
+		# speaker-less feedback is styled or handled by input.
+		_hint_chars_per_second = TextReveal.HINT_CHARACTERS_PER_SECOND * (1.0 if manual else TapePreferences.text_speed)
+		_hint_timer = duration + float(text.length()) / _hint_chars_per_second
 
 
 func _call_interact(target: Node) -> void:
@@ -547,6 +557,10 @@ func _foot_surface() -> int:
 	return FootSurface.STONE
 
 
+func set_footstep_scene_trim(db: float) -> void:
+	_step_scene_trim_db = minf(0.0,db)
+
+
 func _play_ground_step() -> void:
 	if not _step_player:
 		return
@@ -557,6 +571,13 @@ func _play_ground_step() -> void:
 	if previous >= 0:
 		idx = (previous + randi_range(1, choices.size() - 1)) % choices.size()
 	_last_step[surface] = idx
+	_step_player.volume_db = StepMix.WALK_DB + _step_scene_trim_db
+	if surface == FootSurface.SNOW:
+		_step_player.volume_db += StepMix.SNOW_TRIM_DB
+	if _dream_local and _dream_inside:
+		_step_player.volume_db += StepMix.DREAM_INTERIOR_TRIM_DB
+	elif is_instance_valid(_footstep_wind) and _footstep_wind.has_method("get_acoustic_cover"):
+		_step_player.volume_db += float(_footstep_wind.call("get_acoustic_cover")) * StepMix.COVER_TRIM_DB
 	_step_player.stream = choices[idx]
 	_step_player.pitch_scale = randf_range(0.964, 1.045)
 	_step_player.play()
@@ -690,7 +711,7 @@ func _update_hint(delta: float) -> void:
 			if before != hint_label.visible_characters:
 				_place_hint_speaker()
 	elif _hint_chars < _hint_full_text.length():
-		_hint_chars = minf(_hint_chars + TextReveal.HINT_CHARACTERS_PER_SECOND * delta, float(_hint_full_text.length()))
+		_hint_chars = minf(_hint_chars + _hint_chars_per_second * delta, float(_hint_full_text.length()))
 		hint_label.visible_characters = int(_hint_chars)
 		_place_hint_speaker()
 	if _hint_manual:

@@ -1,24 +1,18 @@
 extends StaticBody3D
 
-const UI := preload("res://scenes/ui/tape_ui.gd")
+const SNOW_ROAD := "res://scenes/dreams/dream_4.tscn"
 const DemonGirl = preload("res://scenes/characters/demon_girl_3d.gd")
 const DEMON_SCENE = preload("res://scenes/characters/demon_girl_3d.tscn")
 
 const NEAREST_STAGE_DISTANCE := 1.8
 const PLAYER_FACING_OFFSET := 0.65
 
-## Финальная исповедь Демоницы №3 у алтаря (мини-катсцена в 3 акта):
-## 1. Подсвечивается багровым светом, игрок заблокирован и сфокусирован на ней.
-## 2. Три давящие реплики о жене, ёлке и сугробе — Демоница медленно приближается.
-## 3. Финальный выбор с вспышкой (белой для Ангела / кровавой для Демона) и переходом к концовке.
+## Встреча Демоницы №3 у алтаря. Три прежние реплики остаются
+## частью Ночи 3; после них камера уходит в Сон 3. Решение — только у бутылки.
 
 var _available: bool = false
-var _choice_ui: CanvasLayer = null
-var _choice_mouse_before := Input.MOUSE_MODE_CAPTURED
 var _demon_light: OmniLight3D = null
 var _face_light: OmniLight3D = null
-var _flash_layer: CanvasLayer = null
-var _flash_rect: ColorRect = null
 
 var sprite: DemonGirl
 var _pose_textures: Array[Texture2D] = []
@@ -165,7 +159,16 @@ func _run_final_cutscene(player: Node) -> void:
 		warmth.tween_property(_demon_light, "light_energy", 1.34, 0.55)
 	await _say_and_wait(player, "«Здесь тебя никто не осуждает. Останься моим пастырем.»")
 
-	_show_final_choice(player)
+	await get_tree().create_timer(.65, false).timeout
+	var result := await SceneHandoff.go(SNOW_ROAD)
+	if result != OK and is_inside_tree():
+		set_available(true)
+		if is_instance_valid(player):
+			player.can_move = true
+			player.set_look_enabled(true)
+			player.set_interaction_hidden(false)
+			player.crosshair.visible = TapePreferences.aim
+		Input.mouse_mode = Input.MOUSE_MODE_CAPTURED
 
 
 func _frame_actor(body: Node3D, head: Node3D, from_yaw: float, from_pitch: float, weight: float) -> void:
@@ -173,58 +176,6 @@ func _frame_actor(body: Node3D, head: Node3D, from_yaw: float, from_pitch: float
 	var dir := head.global_position.direction_to(gaze)
 	body.rotation.y = lerp_angle(from_yaw, atan2(-dir.x, -dir.z), weight)
 	head.rotation.x = lerpf(from_pitch, atan2(dir.y, Vector2(dir.x, dir.z).length()), weight)
-
-
-func _show_final_choice(player: Node) -> void:
-	if is_instance_valid(_choice_ui):
-		return
-	_choice_mouse_before = Input.mouse_mode
-	Input.mouse_mode = Input.MOUSE_MODE_VISIBLE
-	if is_instance_valid(player):
-		player.hint_label.hide()
-		player.mask_world_hud(true)
-	_choice_ui = UI.choices(self, "«Кем ты останешься?»", [
-		["Отвергнуть тьму и вернуться к семье", _finish.bind(false, player)],
-		["Принять её предложение", _finish.bind(true, player)],
-	], true, "Демоница")
-
-
-func _finish(accepted: bool, player: Node) -> void:
-	if not _choice_ui:
-		return
-	_choice_ui.hide()
-	_choice_ui.queue_free()
-	_choice_ui = null
-	Input.mouse_mode = _choice_mouse_before
-	if is_instance_valid(player):
-		player.mask_world_hud(false)
-	if accepted:
-		GameState.temptation += 1
-	else:
-		GameState.faith += 1
-
-	var go_demon := accepted and (GameState.temptation >= 3 or GameState.temptation > GameState.faith)
-	_flash_layer = CanvasLayer.new()
-	_flash_layer.layer = 18
-	add_child(_flash_layer)
-	_flash_rect = ColorRect.new()
-	_flash_rect.set_anchors_preset(Control.PRESET_FULL_RECT)
-	_flash_rect.color = Color(0.65, 0.02, 0.03, 0.0) if go_demon else Color(1.0, 0.96, 0.85, 0.0)
-	_flash_layer.add_child(_flash_rect)
-
-	if go_demon:
-		_play_score(preload("res://assets/audio/story_a/altar_demon.wav"), -8.0, "AltarDemon")
-		await _say_and_wait(player, "«Добро пожаловать домой, пастырь.»")
-	else:
-		_play_score(preload("res://assets/audio/story_a/altar_home.wav"), -10.0, "AltarHome")
-		var farewell := "«Я всё ещё слышу их. Мне домой.»" if accepted else "«Дальше ты сам.»"
-		await _say_and_wait(player, farewell, "ГГ" if accepted else "Ангел")
-
-	var tw := create_tween()
-	tw.tween_property(_flash_rect, "color:a", 1.0, 1.6)
-	await tw.finished
-	await get_tree().create_timer(0.6).timeout
-	GameState.trigger_ending("demon" if go_demon else "angel")
 
 
 func _say_and_wait(player: Node, text: String, speaker := "Демоница") -> void:

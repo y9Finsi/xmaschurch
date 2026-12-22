@@ -2,6 +2,8 @@
 
 [ext_resource type="Script" path="res://scenes/events/day_01/yard_art/day1_yard_art.gd" id="1"]
 
+[ext_resource type="PackedScene" path="res://scenes/props/spruce_b.tscn" id="story_spruce"]
+
 [node name="YardArt" type="Node3D"]
 script = ExtResource("1")
 
@@ -85,3 +87,9 @@ position = Vector3(0.13, -2.62, 0)
 
 [node name="Shaft" type="Node3D" parent="Well"]
 position = Vector3(0, 0, 0)
+
+[node name="ForestScreen" parent="." instance=ExtResource("story_spruce")]
+position = Vector3(27.85, -0.2, -24.25)
+rotation = Vector3(0, 0.72, 0)
+scale = Vector3(0.49, 0.53, 0.49)
+cast_shadow = 0

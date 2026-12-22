@@ -53,6 +53,10 @@ func _process(delta: float) -> void:
 		_last_volume = volume_db
 
 
+func get_acoustic_cover() -> float:
+	return _cover
+
+
 func _acoustic_cover(location: Vector3) -> float:
 	var p := _temple.to_local(location)
 	var cover := maxf(_blend_room(p, MAIN_ROOM), maxf(_blend_room(p, ORGAN_WING), _blend_room(p, RECTORY)))

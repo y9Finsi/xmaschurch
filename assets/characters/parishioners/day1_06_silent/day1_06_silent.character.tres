@@ -7,8 +7,13 @@
 [ext_resource type="Texture2D" path="res://assets/characters/parishioners/day1_06_silent/expressions/tilt_2.png" id="tilt_2"]
 [ext_resource type="Texture2D" path="res://assets/characters/parishioners/day1_06_silent/expressions/tilt_3.png" id="tilt_3"]
 
+[ext_resource type="Texture2D" path="res://assets/characters/parishioners/day1_06_silent/expressions/distorted_close.png" id="distorted_close"]
+
+[ext_resource type="Resource" path="res://scenes/characters/profiles/day1_06_silent.tres" id="live"]
+
 [resource]
 script = ExtResource("1_def")
+motion_profile = ExtResource("live")
 id = "day1_06_silent"
 display_name = "Молчащий"
 category = "parishioner"
@@ -18,7 +23,8 @@ expressions = {
 "head_down": ExtResource("head_down"),
 "tilt_1": ExtResource("tilt_1"),
 "tilt_2": ExtResource("tilt_2"),
-"tilt_3": ExtResource("tilt_3")
+"tilt_3": ExtResource("tilt_3"),
+"distorted_close": ExtResource("distorted_close")
 }
 height = 1.92
 animation = "none"
@@ -28,6 +34,7 @@ poses = {
 "head_down": {"emotion": "head_down", "animation": "none", "animation_speed": 1, "animation_amount": 0, "pitch_deg": 0.0, "lean_deg": 0.0},
 "tilt_1": {"emotion": "tilt_1", "animation": "none", "animation_speed": 0.8, "animation_amount": 0.0, "pitch_deg": 0.0, "lean_deg": 0.0},
 "tilt_2": {"emotion": "tilt_2", "animation": "none", "animation_speed": 0.8, "animation_amount": 0.0, "pitch_deg": 0.0, "lean_deg": 0.0},
-"tilt_3": {"emotion": "tilt_3", "animation": "none", "animation_speed": 0.8, "animation_amount": 0.0, "pitch_deg": 0.0, "lean_deg": 0.0}
+"tilt_3": {"emotion": "tilt_3", "animation": "none", "animation_speed": 0.8, "animation_amount": 0.0, "pitch_deg": 0.0, "lean_deg": 0.0},
+"distorted_close": {"emotion": "distorted_close", "animation": "none", "animation_speed": 1.0, "animation_amount": 0.0, "pitch_deg": 3.0, "lean_deg": -5.0}
 }
 default_pose = "head_down"

@@ -3,9 +3,10 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://ci2ualg441q34"
-path="res://.godot/imported/randombug_closed_garage_row_0.jpg-e785a31265851bb119baad6161ff8794.ctex"
+path.s3tc="res://.godot/imported/randombug_closed_garage_row_0.jpg-e785a31265851bb119baad6161ff8794.s3tc.ctex"
 metadata={
-"vram_texture": false
+"imported_formats": ["s3tc_bptc"],
+"vram_texture": true
 }
 generator_parameters={
 "md5": "7cd31277937f3c7fc56cf4fcc5cfb022"
@@ -14,11 +15,11 @@ generator_parameters={
 [deps]
 
 source_file="res://assets/world_rework_art/dream_1/randombug_closed_garage_row_0.jpg"
-dest_files=["res://.godot/imported/randombug_closed_garage_row_0.jpg-e785a31265851bb119baad6161ff8794.ctex"]
+dest_files=["res://.godot/imported/randombug_closed_garage_row_0.jpg-e785a31265851bb119baad6161ff8794.s3tc.ctex"]
 
 [params]
 
-compress/mode=0
+compress/mode=2
 compress/high_quality=false
 compress/high_quality_mode=0
 compress/lossy_quality=0.7
@@ -43,4 +44,4 @@ process/normal_map_invert_y=false
 process/hdr_as_srgb=false
 process/hdr_clamp_exposure=false
 process/size_limit=0
-detect_3d/compress_to=1
+detect_3d/compress_to=0

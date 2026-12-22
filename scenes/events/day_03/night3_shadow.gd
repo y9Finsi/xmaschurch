@@ -26,6 +26,7 @@ func _ready() -> void:
 	collision_mask = 0
 	if sprite:
 		_base_scale = sprite.scale
+		preload("res://addons/sprite_rig/live/cutout.gd").attach(sprite, .85, preload("res://scenes/characters/profiles/apparition.tres"))
 
 
 func spawn(player: Node, speed: float, bounds: Rect2) -> void:

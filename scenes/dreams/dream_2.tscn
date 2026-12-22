@@ -53,6 +53,26 @@ size = Vector3(0.47, 0.25, 0.35)
 height = 0.74
 radius = 0.39
 
+[sub_resource type="Shader" id="Shader_contact"]
+code = "shader_type spatial;
+render_mode unshaded, blend_mix, cull_disabled, depth_draw_never, shadows_disabled;
+void fragment() {
+	vec2 p = UV * 2.0 - 1.0;
+	float rim = 1.0 - smoothstep(.15, .98, length(p));
+	ALBEDO = vec3(.013, .005, .009);
+	ALPHA = rim * rim * .66;
+}
+"
+
+[sub_resource type="ShaderMaterial" id="Mat_angel_contact"]
+shader = SubResource("Shader_contact")
+
+[sub_resource type="QuadMesh" id="Quad_cushion_contact"]
+size = Vector2(0.52, 0.34)
+
+[sub_resource type="QuadMesh" id="Quad_floor_contact"]
+size = Vector2(0.48, 0.37)
+
 [node name="Dream2" type="Node3D"]
 script = ExtResource("1_base")
 
@@ -121,6 +141,7 @@ fold_phase = 2.31
 [node name="ReturnHemRake" type="SpotLight3D" parent="."]
 position = Vector3(-3.55, 2.90, 6.44)
 rotation = Vector3(-0.262, -2.014, 0)
+light_cull_mask = 1
 light_color = Color(0.62, 0.38, 0.45, 1)
 light_energy = 0.42
 light_specular = 0.10
@@ -131,6 +152,7 @@ spot_attenuation = 1.65
 
 [node name="LinenRake" type="OmniLight3D" parent="."]
 position = Vector3(-3.1, 3.7, -5.66)
+light_cull_mask = 1
 light_color = Color(0.94,0.61,0.55,1)
 light_energy = 1.32
 light_specular = 0.16
@@ -139,6 +161,7 @@ omni_attenuation = 1.38
 
 [node name="CoolFloorBounce" type="OmniLight3D" parent="."]
 position = Vector3(3.2, 2.7, 2.7)
+light_cull_mask = 1
 light_color = Color(0.59, 0.66, 0.77, 1)
 light_energy = 0.81
 light_specular = 0.16
@@ -147,6 +170,7 @@ omni_attenuation = 1.28
 
 [node name="StrobeLight" type="OmniLight3D" parent="."]
 position = Vector3(0, 3.15, -1.60)
+light_cull_mask = 1
 light_color = Color(1, 0.84, 0.69, 1)
 light_energy = 1.24
 light_specular = 0.20
@@ -166,12 +190,13 @@ position = Vector3(0, 0.37, 0)
 shape = SubResource("Shape_table")
 
 [node name="DeskLamp" parent="TableSet" instance=ExtResource("10_lamp")]
-position = Vector3(0.083, 0.739, -0.212)
+position = Vector3(0.304, 0.739, 0.116)
 scale = Vector3(0.33, 0.33, 0.33)
 
 [node name="PhonePractical" type="SpotLight3D" parent="TableSet"]
-position = Vector3(0.08, 1.14, -0.16)
-rotation = Vector3(-0.639, 3.23, 0)
+position = Vector3(0.282, 1.14, 0.14)
+rotation = Vector3(-0.885, 1.629, 0)
+light_cull_mask = 1
 light_color = Color(1, 0.81, 0.60, 1)
 light_energy = 5.1
 light_specular = 0.72
@@ -209,17 +234,47 @@ visible = false
 position = Vector3(0.039, 0.012, 0.559)
 rotation = Vector3(-0.2, 0, 0)
 start_with_hands_on_lap = true
+self_illumination = 0.025
 
 [node name="VoiceAnchor" type="Marker3D" parent="AngelChair"]
 position = Vector3(0.032, 1.13, 0.294)
 
-[node name="AngelFill" type="OmniLight3D" parent="AngelChair"]
+[node name="AngelLighting" type="Node3D" parent="AngelChair"]
 visible = false
-position = Vector3(0, 1.37, 1.00)
-light_color = Color(1, 0.79, 0.64, 1)
-light_energy = 1.65
-omni_range = 2.55
-omni_attenuation = 1.75
+
+[node name="SoftLocalKey" type="OmniLight3D" parent="AngelChair/AngelLighting"]
+position = Vector3(-0.31, 1.49, 0.92)
+light_color = Color(0.93, 0.76, 0.67, 1)
+light_energy = 0.58
+light_specular = 0.10
+light_size = 0.26
+light_cull_mask = 3
+omni_range = 2.76
+omni_attenuation = 1.24
+
+[node name="CurtainBounce" type="OmniLight3D" parent="AngelChair/AngelLighting"]
+position = Vector3(0.66, 1.25, 0.41)
+light_color = Color(0.66, 0.29, 0.34, 1)
+light_energy = 0.32
+light_specular = 0.04
+light_size = 0.19
+light_cull_mask = 3
+omni_range = 2.45
+omni_attenuation = 1.06
+
+[node name="CushionContact" type="MeshInstance3D" parent="AngelChair/AngelLighting"]
+position = Vector3(0.025, 0.478, 0.128)
+rotation = Vector3(-1.5508, 0, 0)
+mesh = SubResource("Quad_cushion_contact")
+material_override = SubResource("Mat_angel_contact")
+cast_shadow = 0
+
+[node name="FootContact" type="MeshInstance3D" parent="AngelChair/AngelLighting"]
+position = Vector3(0.04, 0.005, 0.52)
+rotation = Vector3(-1.5708, 0, 0)
+mesh = SubResource("Quad_floor_contact")
+material_override = SubResource("Mat_angel_contact")
+cast_shadow = 0
 
 [node name="HeroChair" type="StaticBody3D" parent="."]
 position = Vector3(1.74, 0, -0.39)
@@ -233,6 +288,12 @@ room = NodePath("..")
 [node name="Shape" type="CollisionShape3D" parent="HeroChair"]
 position = Vector3(0, 0.42, 0)
 shape = SubResource("Shape_chair")
+
+[node name="SeatCenter" type="Marker3D" parent="HeroChair"]
+position = Vector3(0, 0, 0.065)
+
+[node name="SeatApron" type="Marker3D" parent="HeroChair"]
+position = Vector3(0, 0, 0.91)
 
 [node name="Player" parent="." instance=ExtResource("3_player")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.1, 4.0)

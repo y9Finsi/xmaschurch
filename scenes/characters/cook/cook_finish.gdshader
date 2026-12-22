@@ -26,9 +26,13 @@ void vertex() {
 	}
 }
 
+#include "res://addons/sprite_rig/live/paint.gdshaderinc"
+
+#include "res://addons/sprite_rig/live/light.gdshaderinc"
 void fragment() {
-	vec4 painted = texture(live_albedo, UV);
-	vec2 src = cook_original_uv(UV);
+	vec2 painted_coord = live_uv(UV);
+	vec4 painted = texture(live_albedo, painted_coord);
+	vec2 src = cook_original_uv(painted_coord);
 	vec4 surface = texture(surface_masks, src);
 	float textile = surface.r;
 	float cross_metal = surface.g;
@@ -42,5 +46,8 @@ void fragment() {
 	SPECULAR = .16 - .045 * skin + .11 * cross_metal;
 	METALLIC = .23 * cross_metal;
 	EMISSION = ALBEDO * (readable_fill * .56);
+	float contour=1.-texture(live_albedo,painted_coord+vec2(.002,-.001)).a;
+	light_coord=painted_coord;
+	surface_response=vec3((.11+.67*cross_metal+.14*skin),contour,0.);
 	ALPHA = painted.a;
 }

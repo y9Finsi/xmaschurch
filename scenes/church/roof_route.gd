@@ -3,6 +3,7 @@ extends Node3D
 enum Stage { IDLE, MOUNT, REVEAL, CLIMB, DISMOUNT, DESCEND }
 
 const UI := preload("res://scenes/ui/tape_ui.gd")
+const StepMix := preload("res://scripts/player_step_mix.gd")
 const BOARD_CREAK := preload("res://assets/audio/foley_b/roof_beam.ogg")
 const RUNG_RISE := 1.42
 const STEP_GAP := .18
@@ -259,5 +260,5 @@ func _sound(p: Vector3, pitch: float, volume := -17.0, stream: AudioStream = BOA
 	_ladder_sound.stream = stream
 	_ladder_sound.global_position = p
 	_ladder_sound.pitch_scale = pitch
-	_ladder_sound.volume_db = volume
+	_ladder_sound.volume_db = volume + StepMix.SCRIPTED_TRIM_DB
 	_ladder_sound.play()

@@ -9,7 +9,12 @@ static func run(world: Node, east_exit_open := true) -> int:
 	query.collision_mask = 1
 	var paths = [
 		[Vector2(11.87,-5.1), Vector2(10.7,-5.6), Vector2(7.5,-5.6), Vector2(7.5,4.95),Vector2(16.7,4.95),Vector2(16.7,-10.5),Vector2(12,-18.55)],
-		[Vector2(7.5,1.5), Vector2(4.53,1.5),Vector2(4.53,3.25),Vector2(0,3.25), Vector2(0,15),Vector2(-11,15),Vector2(-11,-14),Vector2(1,-16),Vector2(2,-24),Vector2(2,-27.5),Vector2(20,-27.5),Vector2(20,-17),Vector2(12,-18.55)]
+		# The small western fir now occupies the old straight z=15
+		# segment. Cross in front of its real trunk and the shrine,
+		# still through the main entrance, not the blocked east door.
+		[Vector2(7.5,1.5), Vector2(4.53,1.5),Vector2(4.53,3.25),Vector2(0,3.25),
+			Vector2(0,15),Vector2(0,15.75),Vector2(-11,15.75),Vector2(-11,-14),
+			Vector2(1,-16),Vector2(2,-24),Vector2(2,-27.5),Vector2(20,-27.5),Vector2(20,-17),Vector2(12,-18.55)]
 	]
 	if not east_exit_open:
 		paths.pop_front()

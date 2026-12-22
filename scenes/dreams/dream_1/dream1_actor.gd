@@ -29,6 +29,7 @@ func _ready() -> void:
 	_sprite.alpha_scissor_threshold = .42
 	_sprite.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
 	add_child(_sprite)
+	preload("res://addons/sprite_rig/live/cutout.gd").attach(_sprite, 1.0, preload("res://scenes/characters/profiles/dream.tres"))
 	for pose in POSES:
 		var image := Image.new()
 		if image.load_svg_from_string(_draw_pose(pose)) != OK:
@@ -88,7 +89,12 @@ func _eyes(x: int,y: int,spacing: int) -> String:
 func _draw_pose(frame: int) -> String:
 	var edge: String = EDGES[role]
 	var coat: String = COATS[role]
-	var svg := '<svg xmlns="http://www.w3.org/2000/svg" width="160" height="204" viewBox="0 0 160 204">'
+	# Only these two adult cels swing beyond the original transparent canvas.
+	# Symmetrical overscan keeps the same 80px art center, floor and scale.
+	# In particular the Day 2 child subtype still uses its original canvas.
+	var margin := 16 if role in [Role.WIFE, Role.VASYA] else 0
+	var width := 160+2*margin
+	var svg := '<svg xmlns="http://www.w3.org/2000/svg" width="%d" height="204" viewBox="%d 0 %d 204">' % [width,-margin,width]
 	if role == Role.CHILD:
 		svg += _child(frame)
 	else:

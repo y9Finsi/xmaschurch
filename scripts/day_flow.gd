@@ -1,5 +1,8 @@
 extends Node
 
+const StepMix := preload("res://scripts/player_step_mix.gd")
+const SnowWake := preload("res://scenes/dreams/snow_road/dream3_wake_profile.gd")
+
 ## DayFlow — оркестратор дня (Дни 1–3): спавн в спальне после сна, fade-in,
 ## автопереходы фаз (DAY → EVENING по задачам, EVENING → NIGHT по очереди
 ## исповедей), свет/ветер/лампа по фазе и одноразовый ночной бит у двери.
@@ -151,6 +154,10 @@ func _begin_morning() -> void:
 		return
 	var through_cover := SceneHandoff.covering(CHURCH)
 	var waking_from_dream1 := SceneHandoff.dream_dawn_arrival()
+	if GameState.day == 4 and through_cover and SceneHandoff.snow_road_arrival():
+		await _wake_from_snow_road(player)
+		_morning_running = false
+		return
 	# A fresh Day 1 arrival from the dream, not a load/resume or debug spawn.
 	# Source is independent of the optional wake shader.
 	var show_day1_title := GameState.day == 1 and through_cover and SceneHandoff.coming_from(DREAM_1)
@@ -218,6 +225,34 @@ func _begin_morning() -> void:
 			routine.begin_after_dawn()
 
 
+func _wake_from_snow_road(player: Node) -> void:
+	# SceneHandoff holds both old and new players. This scene owns only the
+	# pillow camera and the HUD while that one handoff is in progress.
+	SceneHandoff.snow_road_rise_begin(player)
+	player.set_hud_suppressed(true)
+	player.set_interaction_hidden(true)
+	player.set_look_enabled(false)
+	var fade: ColorRect = player.get("fade_rect")
+	if fade:
+		fade.color.a = 0.0
+	if morning_spawn:
+		_teleport_player(player, morning_spawn.global_position, morning_spawn.global_rotation.y)
+	await _rise_from_pillow(player, false, true)
+	if not is_instance_valid(player):
+		return
+	SceneHandoff.snow_road_rise_finished(player)
+	if SceneHandoff.covering(CHURCH):
+		await SceneHandoff.destination_revealed
+	if not is_instance_valid(player):
+		return
+	player.lock_interact_until_released()
+	player.set_interaction_hidden(false)
+	player.set_hud_suppressed(false)
+	player.set_look_enabled(true)
+	if Input.mouse_mode != Input.MOUSE_MODE_VISIBLE:
+		Input.mouse_mode = Input.MOUSE_MODE_CAPTURED
+
+
 func _fade_player_cover(fade: ColorRect, hold: float, duration: float) -> void:
 	var fade_tween := create_tween().set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_IN_OUT)
 	fade_tween.tween_interval(hold)
@@ -239,7 +274,7 @@ func _wake_foley(player: Node3D, first: bool) -> void:
 		if ResourceLoader.exists(birds_path):
 			await get_tree().create_timer(1.13, false).timeout
 			_story_voice("BirdsOutsideBedroom", load(birds_path) as AudioStream, Vector3(12.0, 1.8, -9.5), -15.0, 14.0)
-		_story_voice("BedroomsWood", preload("res://assets/audio/foley_b/step_wood_03.ogg"), near - Vector3.UP * .72, -21.0, 7.0)
+		_story_voice("BedroomsWood", preload("res://assets/audio/foley_b/step_wood_03.ogg"), near - Vector3.UP * .72, -21.0 + StepMix.SCRIPTED_TRIM_DB, 7.0)
 	else:
 		var clock := _story_voice("MorningClock", CLOCK, near + Vector3(-.65, .36, 0), -14.0, 4.2)
 		await get_tree().create_timer(.82, false).timeout
@@ -251,13 +286,18 @@ func _wake_foley(player: Node3D, first: bool) -> void:
 			clock.queue_free()
 
 
-func _rise_from_pillow(player: Node, stylized: bool) -> void:
+func _rise_from_pillow(player: Node, stylized: bool, from_snow := false) -> void:
 	var tracker := player.get_node_or_null("Head/PlayerPhantomCamera") as Node3D
 	var camera := player.get_node_or_null("Camera3D") as Camera3D
 	if day1_pillow == null or tracker == null or camera == null:
 		return
 	var standing := tracker.transform
-	var supine := tracker.get_parent_node_3d().global_transform.affine_inverse() * day1_pillow.global_transform
+	var pillow := day1_pillow.global_transform
+	if from_snow:
+		# The first reflected light stays right of center, now from the
+		# actual north window. Preserve the other days' pillow orientation.
+		pillow.basis = Basis.from_euler(Vector3(.16, .64, -.045))
+	var supine := tracker.get_parent_node_3d().global_transform.affine_inverse() * pillow
 	# Set the Phantom tracker and its output before the covered render fence.
 	# The physical actor is already at the clear marker beside the bed.
 	tracker.transform = supine
@@ -269,17 +309,24 @@ func _rise_from_pillow(player: Node, stylized: bool) -> void:
 		host.set_interpolation_mode(PhantomCameraHost.InterpolationMode.MANUAL)
 	camera.global_transform = tracker.global_transform
 	camera.reset_physics_interpolation()
+	var standing_fov := camera.fov
+	if from_snow:
+		camera.fov = minf(standing_fov, 55.)
 	if stylized:
 		await SceneHandoff.start_dawn_flight
 	else:
 		await SceneHandoff.destination_drawn
 	if not is_instance_valid(tracker):
 		return
-	var lens := camera.fov
+	var lens := standing_fov if from_snow else camera.fov
+	var pillow_fov := minf(lens, 55.) if from_snow else lens
 	var wake := create_tween()
+	if from_snow:
+		wake.set_parallel()
+		wake.tween_callback(SceneHandoff.snow_road_linen).set_delay(.64)
 	wake.tween_method(func(t: float) -> void:
 		# Sit up, catch a breath, then shift weight onto the floor.
-		var sit := smoothstep(.065,.485,t)
+		var sit := smoothstep(.16 if from_snow else .065, .485, t)
 		var stand := smoothstep(.53,.96,t)
 		var breath := sin(PI*smoothstep(.30,.71,t))
 		var pose := supine.interpolate_with(standing,.58*sit+.42*stand)
@@ -289,8 +336,8 @@ func _rise_from_pillow(player: Node, stylized: bool) -> void:
 		pose.basis *= Basis.from_euler(Vector3(-.09*breath,.078*breath,-.049*sin(PI*sit)+.026*sin(PI*stand)))
 		tracker.transform = pose
 		camera.global_transform = tracker.global_transform
-		camera.fov = lens-4.5*sin(PI*t)+1.1*sin(PI*stand),
-		0.,1.,DreamDawnEffect.WAKE_SECONDS if stylized else 2.45)
+		camera.fov = lerpf(pillow_fov, lens, .59 * sit + .41 * stand) - 4.5 * sin(PI * t) + 1.1 * sin(PI * stand),
+		0., 1., SnowWake.RISE if from_snow else (DreamDawnEffect.WAKE_SECONDS if stylized else 2.45))
 	await wake.finished
 	if is_instance_valid(tracker):
 		tracker.transform = standing
@@ -432,6 +479,9 @@ func _on_queue_finished() -> void:
 
 
 func _transition_to_night() -> void:
+	# Both sheets stay accessible after the roof; ending the work day is an explicit action.
+	if GameState.day == 3 and not GameState.day3_routine.get("end_day",false):
+		return
 	if GameState.day2_cemetery_pending():
 		return
 	_transition_token += 1
@@ -441,9 +491,11 @@ func _transition_to_night() -> void:
 		return
 	if GameState.day < 1 or GameState.phase != GameState.Phase.EVENING or GameState.day2_cemetery_pending():
 		return
-	# Direct debug phase jumps can bypass the repair. A normal day 3 always resumes inside.
-	if GameState.day == 3 and GameState.completed_repairs.has("fix_cross") and not _inside_church():
-		return
+	# Day 3 already required a return to the nave to start evening. The desk is in
+	# the living wing, outside that trigger: do not strand somebody who used its book.
+	if GameState.day == 3:
+		var pastor := get_tree().get_first_node_in_group("day3_director")
+		if pastor and pastor.has_method("commit_night_route"): pastor.commit_night_route()
 	GameState.set_phase(GameState.Phase.NIGHT)
 	GameState.notify_confessions_finished()
 
@@ -494,7 +546,10 @@ func _apply_phase_visuals(phase: int, instant: bool) -> void:
 			continue
 		var target: float = float(entry["base"]) * factor
 		if GameState.day == 3 and phase == GameState.Phase.NIGHT:
-			target = 0.0
+			# Candlelight belongs to the real wicks. The kitchen/cell and hall lamps
+			# stay on in the invitation branch, instead of killing the whole circuit.
+			if GameState.day3_routine.get("route","old") != "gates" or l.name in [&"SanctuaryLight_Warm",&"NaveLight_Warm",&"NarthexLight_Warm",&"CrownFront",&"CrownRear"]:
+				target = 0.0
 		_fade_light(l, target)
 	if _lamp:
 		var lamp_on := phase == GameState.Phase.NIGHT
@@ -539,6 +594,12 @@ func _trigger_night_beat() -> void:
 	var day := GameState.day
 	GameState.night_beat_day = day
 	set_process(false)
+	# Night 2 has its own outdoor silent apparitions. The only knock is later at the glass.
+	if day == 2 and GameState.day2_story_active:
+		var scene := get_tree().get_first_node_in_group("day2_evening")
+		if scene and scene.has_method("on_bath_approach"):
+			scene.on_bath_approach()
+		return
 	# Не трогаем створки и общий проигрыватель стука из вступления.
 	if not is_instance_valid(_knock):
 		return

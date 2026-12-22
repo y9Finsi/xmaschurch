@@ -51,6 +51,7 @@ var _bones: Dictionary = {}
 var _base_pos: Dictionary = {}
 var _layers: Dictionary = {}
 var _keys: Array[String] = []
+var blink_rate := 1.0
 var _time: float = 0.0
 var _blink_timer: float = 2.4
 var _blink_phase: float = 0.0
@@ -358,7 +359,7 @@ func _update_blink(delta: float) -> float:
 				_blink_phase = 0.0
 				_blink_timer = randf_range(2.6, 5.4)
 	else:
-		_blink_timer -= delta
+		_blink_timer -= delta * blink_rate
 		if _blink_timer <= 0.0:
 			_blink_phase = 0.01
 			_double_blink = randf() < 0.25

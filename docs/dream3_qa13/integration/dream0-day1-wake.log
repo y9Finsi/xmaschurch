@@ -1,0 +1,32 @@
+Godot Engine v4.8.stable.official.6b1d9928d - https://godotengine.org
+
+[MCPRuntimeServer] port 7939 (pinned via GODOT_MCP_RUNTIME_PORT)
+[MCPRuntimeServer] listening on 127.0.0.1:7939
+[MCPRegistry] runtime port 7939 registered for /users/bogdan/desktop/проекты/xmaschurch/xmaschurch
+QA13_ISOLATION ["/private/tmp/d3-qa13-integration/old-dawn-current","/private/tmp/d3-qa13-integration/old-dawn-current/home/Library/Application Support/Godot/app_userdata/xmaschurch","headless","Dummy"]
+QA13_RUNTIME {"auth":true,"live_node":true,"mode":"priorwake","port":"7939"}
+DREAM1_QA STAGE AXE
+DREAM1_QA STAGE CHOP
+DREAM1_QA STAGE FALL
+DREAM1_QA STAGE MEMORY
+DREAM1_QA HINT Пальцев не чувствую… Сколько я здесь пролежал?
+DREAM1_QA FLASH forest
+DREAM1_QA STAGE ANGEL
+DREAM1_QA FLASH transfer
+DREAM1_QA STAGE VOID_WALK
+DREAM1_QA chair fitted height 0.90999936684966m; backrest faces +Z
+DREAM1_QA STAGE SEATED
+DREAM1_QA FLASH seat
+DREAM1_QA ANGEL seat: six opaque pose landmarks visible, no chair geometry in front
+DREAM1_QA ANGEL finish: live alpha+colour, pose-specific relief/masks; matte shader active
+DREAM1_QA ANGEL finish: live alpha+colour, pose-specific relief/masks; matte shader active
+DREAM1_QA ANGEL two poses: first two unique NPC lines, natural read; one shift, real lips and stable camera
+DREAM1_QA STAGE FINAL_DROP
+DREAM1_QA late fall cached=false, elapsed ms 63
+DREAM1_QA STAGE END
+DREAM1_QA bell after handoff: true, handoff took 1055 ms from drop proof
+DREAM1_QA COVER: first destination draw opaque res://main.tscn at 2955
+DREAM1_QA PILLOW: rise under wake diffusion; initial 1.86m, opening 1.39m
+DREAM1_QA TITLE: after visible wake; no thought overlap; released movement
+DREAM1_QA TITLE: does not replay on Day 1 reload
+DREAM1_QA PASS branch=0 question=0 edge=false goals=["Возьмите топор у пня", "Срубите ёлку"] pauses=0 day=1 faith=0 failures=0

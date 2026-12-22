@@ -1,0 +1,34 @@
+Godot Engine v4.8.stable.official.6b1d9928d - https://godotengine.org
+
+[MCPRuntimeServer] port 7930 (pinned via GODOT_MCP_RUNTIME_PORT)
+[MCPRuntimeServer] listening on 127.0.0.1:7930
+[MCPRegistry] runtime port 7930 registered for /users/bogdan/desktop/проекты/xmaschurch/xmaschurch
+QA13_ISOLATION ["/private/tmp/d3-qa13-integration/pre-campaign-1","/private/tmp/d3-qa13-integration/pre-campaign-1/home/Library/Application Support/Godot/app_userdata/xmaschurch","headless","Dummy"]
+QA13_RUNTIME {"auth":true,"live_node":true,"mode":"campaign","port":"7930"}
+ERROR: Parameter "material" is null.
+   at: material_get_instance_shader_parameters (servers/rendering/dummy/storage/material_storage.cpp:264)
+ERROR: Parameter "material" is null.
+   at: material_get_instance_shader_parameters (servers/rendering/dummy/storage/material_storage.cpp:264)
+D3_CLOCKOUT pending=false phase=1 end prompt=[E] Закончить день p=(7.5, 0.010937, 1.7)
+ERROR: Parameter "material" is null.
+   at: material_get_instance_shader_parameters (servers/rendering/dummy/storage/material_storage.cpp:264)
+ERROR: Parameter "material" is null.
+   at: material_get_instance_shader_parameters (servers/rendering/dummy/storage/material_storage.cpp:264)
+DREAM3_CAMPAIGN answer=1 destination=res://scenes/dreams/dream_4.tscn day=3
+ERROR: Parameter "material" is null.
+   at: material_get_instance_shader_parameters (servers/rendering/dummy/storage/material_storage.cpp:264)
+ERROR: Parameter "material" is null.
+   at: material_get_instance_shader_parameters (servers/rendering/dummy/storage/material_storage.cpp:264)
+D3_CLOCKOUT pending=false phase=1 end prompt=[E] Закончить день p=(7.5, 0.010937, 1.7)
+D3_BED_REAL /root/Мир/Жилое крыло/Спальня/Кровать
+ERROR: Parameter "material" is null.
+   at: material_get_instance_shader_parameters (servers/rendering/dummy/storage/material_storage.cpp:264)
+ERROR: Parameter "material" is null.
+   at: material_get_instance_shader_parameters (servers/rendering/dummy/storage/material_storage.cpp:264)
+DREAM3_CAMPAIGN answer=2 alternative=red-sheet bed destination=res://scenes/dreams/dream_4.tscn
+DREAM3_SMOKE count=0 issues=[]
+WARNING: 8 ObjectDB instances were leaked at exit (run with `--verbose` for details).
+   at: cleanup (core/object/object.cpp:2609)
+ERROR: 3 resources still in use at exit (run with --verbose for details).
+   at: clear (core/io/resource.cpp:822)
+ERROR: 1 RID allocations of type 'N13RendererDummy15MaterialStorage11DummyShaderE' were leaked at exit.

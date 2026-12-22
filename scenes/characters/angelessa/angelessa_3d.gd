@@ -58,6 +58,7 @@ func _create_rig() -> SpriteRig:
 
 
 func relax_to_cheek() -> void:
+	motion_cue(0.65)
 	if not is_opening_pose:
 		return
 	var phase := _opening.animation_clock()
@@ -91,7 +92,11 @@ func _apply_material() -> void:
 	_finish_material.set_shader_parameter("live_albedo", _viewport.get_texture())
 	_finish_material.set_shader_parameter("relief_map", normal)
 	_finish_material.set_shader_parameter("surface_masks", OPENING_MASKS if is_opening_pose else SURFACE_ZONES)
-	_finish_material.set_shader_parameter("relief_depth", normal_strength)
+	_finish_material.set_shader_parameter("relief_depth", normal_strength * (motion_profile.relief if motion_profile else 1.0))
+	_finish_material.set_shader_parameter("use_stack", _layers != null)
+	if _layers:
+		_layers.bind(_opening if is_opening_pose else _rig, motion_profile, normal)
+		_finish_material.set_shader_parameter("stack",_layers.get_texture())
 	_finish_material.set_shader_parameter("readable_fill", self_illumination)
 	_mesh.material_override = _finish_material
 

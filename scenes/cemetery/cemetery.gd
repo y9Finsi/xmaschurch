@@ -5,11 +5,13 @@ extends Node3D
 const GATE := -48
 const SENTINEL := preload("sentinel.gd")
 const DAY2_STORY := preload("res://scenes/events/day_02/day2_cemetery_story.gd")
-const ALT_GAP := 43
+const ALT_GAP := 61 # west, past the family crypts
+const BREACHES := [{"station":61,"side":-1.,"label":"Дальний ивовый угол"},{"station":47,"side":1.,"label":"Восточная лампадка"}]
 var _alt_closed: StaticBody3D
 var _main_closed: StaticBody3D
 var _alt_breach: Node3D
 var _active_gap: int = GAP
+var _east_marks: Node3D
 const CANOPY := preload("res://scenes/environment/winter_canopy.gd")
 var _angels: Array[StaticBody3D] = []
 var _armed := false
@@ -87,7 +89,7 @@ func _woodline(d: float) -> float:
 
 
 func _terrain_bank(d: float, x: float) -> float:
-	var branch := absf(x-_woodline(d)) if d>=JUNCTION-3 else 100.
+	var branch := minf(absf(x-_woodline(d)),absf(x-west_track(d))) if d>=JUNCTION-3 else 100.
 	return smoothstep(2,6,minf(absf(x),branch))*smoothstep(GATE+4,GATE+12,d)*(1.-smoothstep(30,36,d))
 
 
@@ -107,7 +109,7 @@ func _terrain() -> void:
 			var p := _terrain_vertex(d,x,bank)
 			st.set_color(Color.WHITE*(1.-bank*.34))
 			st.set_uv(Vector2(x,d))
-			st.set_uv2(Vector2(x-_woodline(d),d-GATE))
+			st.set_uv2(Vector2(x-(west_track(d) if x<0 else _woodline(d)),d-GATE))
 			st.add_vertex(p)
 			if d>GATE+2 and x>-34:
 				var i := (d-GATE-2)*69+x+34
@@ -121,86 +123,103 @@ func _terrain() -> void:
 	view.create_trimesh_collision()
 
 
+func west_track(d: float) -> float:
+	return -2.24 - 17.52*smoothstep(JUNCTION-1.,35.,d) - .92*sin(d*.16)*smoothstep(0.,25.,d)
+
+
 func day2_breach_station() -> int:
 	return _active_gap
 
 
+func day2_breach_info(id: int = -1) -> Dictionary:
+	var index := (0 if _active_gap == ALT_GAP else 1) if id < 0 else clampi(id,0,1)
+	var desc: Dictionary = BREACHES[index]
+	return {"id":index,"station":desc.station,"side":desc.side,"label":desc.label,
+		"interior":_point(desc.station,desc.side*17.15),"outside":_point(desc.station,desc.side*19.25)}
+
+
 func set_day2_breach(alternate: bool) -> void:
-	var next := ALT_GAP if alternate else GAP
-	if _active_gap == next or not is_instance_valid(_alt_closed):
-		return
-	_active_gap = next
+	if not is_instance_valid(_alt_closed): return
+	_active_gap = ALT_GAP if alternate else GAP
 	_alt_closed.visible = not alternate
 	_alt_closed.set_deferred("collision_layer", 0 if alternate else 1)
 	_main_closed.visible = alternate
 	_main_closed.set_deferred("collision_layer", 1 if alternate else 0)
 	_alt_breach.visible = alternate
+	_east_marks.visible = not alternate
 
 
 func _prepare_day2_breaches() -> void:
-	_alt_closed = _breach_panel(ALT_GAP, true)
-	_main_closed = _breach_panel(GAP, false)
-	_alt_breach = Node3D.new()
-	_alt_breach.name = "Запасной пролом"
-	_alt_breach.position = _point(ALT_GAP,18.)
-	add_child(_alt_breach)
-	for side: float in [-1.,1.]:
-		var gap_end := MeshInstance3D.new()
-		var piece := BoxMesh.new()
-		piece.size = Vector3(.064,.83,.064)
-		gap_end.mesh = piece
-		gap_end.material_override = preload("res://assets/materials/finish_library/forged_iron.tres")
-		gap_end.position = Vector3(.07,.44,.95*side)
-		gap_end.rotation = Vector3(.30*side,0.,-.62)
-		_alt_breach.add_child(gap_end)
-	# Small votives mark a diagonal between existing graves, not a straight
-	# line through their collision. The side breach itself hasn't moved scenery.
-	for mark in [Vector2(42.05,5.1),Vector2(42.06,10.2),Vector2(43.,15.3)]:
+	for i in 2:
+		var gate := day2_breach_info(i)
+		var side: float = gate.side
+		var station: int = gate.station
+		var panel := StaticBody3D.new()
+		panel.name = "Секция у пролома %s" % station
+		panel.position = _point(station,side*18.)
+		panel.collision_mask = 0
+		add_child(panel)
+		var block := BoxShape3D.new()
+		block.size = Vector3(.31,2.45,2.04)
+		var collision := CollisionShape3D.new()
+		collision.shape = block
+		collision.position.y = 1.22
+		panel.add_child(collision)
+		var intact := FENCE.instantiate() as Node3D
+		intact.rotation.y = PI*.5
+		panel.add_child(intact)
+		var marks := Node3D.new()
+		marks.name = gate.label
+		marks.position = panel.position
+		add_child(marks)
+		var loose := FENCE.instantiate() as Node3D
+		loose.position = Vector3(side*1.72,.04,1.18)
+		loose.rotation = Vector3(-PI*.49,.19*side,0)
+		marks.add_child(loose)
+		var iron := preload("res://assets/materials/finish_library/forged_iron.tres")
+		for edge: float in [-1.,1.]:
+			for h: float in [.36,.84]:
+				var bar := MeshInstance3D.new()
+				var mesh := BoxMesh.new()
+				mesh.size = Vector3(.05,.055,.39)
+				mesh.material = iron
+				bar.mesh = mesh
+				bar.position = Vector3(side*.08,h,edge*.94)
+				bar.rotation = Vector3(edge*.34,side*edge*.52,.2)
+				marks.add_child(bar)
+		var glow := OmniLight3D.new()
+		glow.name = "Свет удалённой лампадки"
+		glow.position = Vector3(-side*.47,.38,.94)
+		glow.light_color = Color("ef9b58")
+		glow.light_energy = .90
+		glow.omni_range = 3.3
+		marks.add_child(glow)
 		var glass := CylinderMesh.new()
-		glass.top_radius = .075
-		glass.bottom_radius = .084
-		glass.height = .18
-		glass.radial_segments = 8
-		var material := StandardMaterial3D.new()
-		material.albedo_color = Color("9c4436")
-		material.emission_enabled = true
-		material.emission = Color("bf3f1a")
-		material.emission_energy_multiplier = .40
-		glass.material = material
-		var votive := MeshInstance3D.new()
-		votive.mesh = glass
-		votive.position = _point(mark.x,mark.y)-_alt_breach.position+Vector3.UP*.10
-		_alt_breach.add_child(votive)
-	var glow := OmniLight3D.new()
-	glow.position = Vector3(-.36,.3,.85)
-	glow.omni_range = 2.8
-	glow.light_energy = .95
-	glow.light_color = Color("c99461")
-	_alt_breach.add_child(glow)
-	_alt_breach.hide()
-
-
-func _breach_panel(station: int, closed: bool) -> StaticBody3D:
-	var panel := StaticBody3D.new()
-	panel.name = "Ограда у пролома %s" % station
-	panel.position = _point(station,18.)
-	panel.collision_layer = int(closed)
-	panel.collision_mask = 0
-	panel.visible = closed
-	add_child(panel)
-	var shape := CollisionShape3D.new()
-	var box := BoxShape3D.new()
-	box.size = Vector3(.29,2.45,2.00)
-	shape.shape = box
-	shape.position.y = 1.22
-	panel.add_child(shape)
-	var mesh := FENCE.instantiate() as Node3D
-	mesh.rotation.y = PI*.5
-	if station == GAP:
-		mesh.position.x = -.12
-		mesh.rotation.z = -.14
-	panel.add_child(mesh)
-	return panel
+		glass.height = .20
+		glass.top_radius = .068
+		glass.bottom_radius = .081
+		var mat := StandardMaterial3D.new()
+		mat.albedo_color = Color("883522")
+		mat.emission_enabled = true
+		mat.emission = Color("d8511d")
+		mat.emission_energy_multiplier = .54
+		glass.material = mat
+		var lamp := MeshInstance3D.new()
+		lamp.name = "Качающаяся лампадка"
+		lamp.mesh = glass
+		lamp.position = glow.position
+		marks.add_child(lamp)
+		if not Engine.is_editor_hint():
+			var swing := lamp.create_tween().set_loops().set_trans(Tween.TRANS_SINE)
+			swing.tween_property(lamp,"rotation:z",.13,1.14)
+			swing.tween_property(lamp,"rotation:z",-.13,1.06)
+		if i == 0:
+			_alt_closed = panel
+			_alt_breach = marks
+		else:
+			_main_closed = panel
+			_east_marks = marks
+	set_day2_breach(false)
 
 func _block(p: Vector3, size: Vector3, yaw := 0.) -> void:
 	var col := CollisionShape3D.new()
@@ -232,6 +251,15 @@ func _forest() -> void:
 			if d%2:
 				_conifer(_point(d,side*24.5)-Vector3.UP*1.4,_rng.randf_range(12.,18.))
 	_escape_woods()
+	# An entirely separate western route leads from the far crypt to the original
+	# descent at its left-hand timber opening; the shelf never reaches the world edge.
+	for d in range(JUNCTION,ALT_GAP+1,2):
+		var left := _point(d,west_track(d)-2.55)
+		var next := _point(d+2,west_track(d+2)-2.55)
+		var edge := next-left
+		_block((next+left)*.5-Vector3.UP*.4,Vector3(.35,3.3,edge.length()+.14),atan2(edge.x,edge.z))
+		if d%6 == 1: _conifer(left-Vector3(.55,0.,0.),8.8)
+	_block(_point(ALT_GAP+1.5,-20.25),Vector3(4.7,2.5,.32))
 	for x in range(-20,21,3):
 		_conifer(_point(_rng.randf_range(71.4,73.),x),_rng.randf_range(7.,13.))
 		if x%2:
@@ -339,6 +367,9 @@ func _put_rock_on_snow(source: PackedScene, point: Vector3, scale_by: float, yaw
 
 
 func _conifer(at: Vector3, height: float) -> void:
+	var d := GATE - 30. - at.z
+	if d >= JUNCTION-3 and d <= ALT_GAP+1 and absf(at.x - _point(d,west_track(d)).x) < 1.38:
+		return
 	var kind := PINE if height>12. and _rng.randf()<.53 else (SPRUCE_A if _rng.randf()<.5 else SPRUCE_B)
 	var mesh: Mesh = _trees[kind]
 	var h := height/mesh.get_aabb().size.y
@@ -404,8 +435,7 @@ func _descent_shoulder(d: float, x: float) -> Vector3:
 	# These tight groups are away from the sculpted outer edge, so they need
 	# the same bank rise (but not the distant falloff) as the snow vertices.
 	var p := _point(d, x)
-	var branch := absf(x - _woodline(d)) if d >= JUNCTION - 3 else 100.
-	var bank := smoothstep(2, 6, minf(absf(x), branch)) * smoothstep(GATE + 4, GATE + 12, d) * (1. - smoothstep(30, 36, d))
+	var bank := _terrain_bank(d, x)
 	p.y += bank * (1.2 + .6 * sin(d * .43 + x * .18))
 	return p
 
@@ -425,7 +455,7 @@ func _pass() -> void:
 	_batches[wood] = []
 	for side: float in [-1.,1.]:
 		for d in range(GATE,36,2):
-			if side>0 and d>=JUNCTION-3 and d<JUNCTION+3:
+			if d>=JUNCTION-3 and d<JUNCTION+3:
 				continue
 			var a := _point(d,side*2.24)
 			var b := _point(d+2,side*2.24)
@@ -448,19 +478,13 @@ func _pass() -> void:
 				var at := _descent_shoulder(d, shoulder) - Vector3.UP * .37
 				_put(rock, at, scale_by, yaw)
 		for d in range(36,70,2):
-			if side>0 and d+1 in [ALT_GAP,GAP]:
-				continue
-			_put(FENCE,_point(d+1,side*18),1,PI*.5)
-		if side<0:
-			_block(_point(53,-18),Vector3(.27,2.45,34.3))
-		else:
-			_block(_point(39,18),Vector3(.27,2.45,6.05))
-			_block(_point(45,18),Vector3(.27,2.45,2.05))
-			_block(_point(59,18),Vector3(.27,2.45,22.05))
+			var opening := (side < 0 and d+1 == ALT_GAP) or (side > 0 and d+1 == GAP)
+			if not opening:
+				_put(FENCE,_point(d+1,side*18),1,PI*.5)
+				_block(_point(d+1,side*18),Vector3(.27,2.45,2.02))
 		_block(_point(36,side*10),Vector3(16.2,2.45,.28))
 		for x in range(3,18,2):
 			_put(FENCE,_point(36,side*x))
-	_breach(iron)
 	_gateposts(iron)
 	_lamp(_point(37.2,-1.55), 1.0, 1.0, true)
 	_block(_point(70),Vector3(36,2.45,.3))

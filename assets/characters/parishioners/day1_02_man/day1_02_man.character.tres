@@ -12,8 +12,11 @@
 [ext_resource type="Texture2D" path="res://assets/characters/parishioners/day1_02_man/expressions/waiting.png" id="waiting"]
 [ext_resource type="Texture2D" path="res://assets/characters/parishioners/day1_02_man/expressions/winded.png" id="winded"]
 
+[ext_resource type="Resource" path="res://scenes/characters/profiles/day1_02_man.tres" id="live"]
+
 [resource]
 script = ExtResource("1_def")
+motion_profile = ExtResource("live")
 id = "day1_02_man"
 display_name = "Мужчина"
 category = "parishioner"
