@@ -1,0 +1,67 @@
+[gd_resource type="Resource" script_class="SpriteRigDef" format=3 uid="uid://drnpeiec7stxh"]
+
+[ext_resource type="Script" uid="uid://ceqbwdose1fxr" path="res://addons/sprite_rig/rig/sprite_rig_def.gd" id="1"]
+[ext_resource type="Script" uid="uid://cpxd56barirma" path="res://addons/sprite_rig/rig/sprite_rig_layer.gd" id="2"]
+[ext_resource type="Resource" path="res://scenes/characters/angel/angel_live.tres" id="3"]
+
+[sub_resource type="Resource" id="wing_l"]
+script = ExtResource("2")
+key = "wing_l"
+parent = "torso"
+pivot = Vector2(215, 390)
+parallax = Vector2(10, 3)
+texture_path = "res://assets/characters/angel/rig/hair_touch/wing_l.png"
+normal_path = "res://assets/characters/angel/rig/hair_touch/normal.png"
+
+[sub_resource type="Resource" id="wing_r"]
+script = ExtResource("2")
+key = "wing_r"
+parent = "torso"
+pivot = Vector2(455, 390)
+z_index = 1
+parallax = Vector2(11, 3)
+depth = 0.02
+texture_path = "res://assets/characters/angel/rig/hair_touch/wing_r.png"
+normal_path = "res://assets/characters/angel/rig/hair_touch/normal.png"
+
+[sub_resource type="Resource" id="legs"]
+script = ExtResource("2")
+key = "legs"
+pivot = Vector2(323.5, 1475)
+z_index = 2
+depth = 0.12
+texture_path = "res://assets/characters/angel/rig/hair_touch/legs.png"
+normal_path = "res://assets/characters/angel/rig/hair_touch/normal.png"
+
+[sub_resource type="Resource" id="torso"]
+script = ExtResource("2")
+key = "torso"
+parent = "legs"
+pivot = Vector2(336, 690)
+z_index = 3
+depth = 0.24
+texture_path = "res://assets/characters/angel/rig/hair_touch/torso.png"
+normal_path = "res://assets/characters/angel/rig/hair_touch/normal.png"
+
+[sub_resource type="Resource" id="head"]
+script = ExtResource("2")
+key = "head"
+parent = "torso"
+pivot = Vector2(336, 310)
+z_index = 4
+parallax = Vector2(5, 2)
+depth = 0.36
+texture_path = "res://assets/characters/angel/rig/hair_touch/head.png"
+normal_path = "res://assets/characters/angel/rig/hair_touch/normal.png"
+
+[resource]
+script = ExtResource("1")
+id = "angel_hair_touch"
+motion_profile = ExtResource("3")
+display_name = "Ангел (hair_touch)"
+canvas_size = Vector2i(672, 1492)
+feet_pivot = Vector2(323.5, 1475)
+ground_pivot = Vector2(323.5, 1475)
+layers = Array[ExtResource("2")]([SubResource("wing_l"), SubResource("wing_r"), SubResource("legs"), SubResource("torso"), SubResource("head")])
+reference_texture = "res://assets/characters/angel/rig/hair_touch/drawing.png"
+composite_normal = "res://assets/characters/angel/rig/hair_touch/normal.png"
