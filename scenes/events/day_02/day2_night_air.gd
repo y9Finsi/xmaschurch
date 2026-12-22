@@ -56,22 +56,23 @@ func bind_spruce(model: Node3D) -> void:
 func drive(player: Node3D, station:float, story_stage:int, delta:float, gap_position:Vector3) -> void:
 	_t += delta
 	var pilgrimage := story_stage == GameState.Day2Stage.PILGRIMAGE
+	var litia := story_stage == GameState.Day2Stage.LITIA
 	var searching := story_stage == GameState.Day2Stage.SEARCH
-	var wind := smoothstep(-38.,-24.,station)*(1.-smoothstep(-17.,-8.,station)) if pilgrimage else 0.
+	var wind := smoothstep(-44.,-28.,station) if (pilgrimage or litia) else 0.
 	if searching:
-		wind = (1.-smoothstep(2.,12.,player.global_position.distance_to(gap_position)))*.65
+		wind = lerpf(.58, .88, 1.-smoothstep(2.,16.,player.global_position.distance_to(gap_position)))
 	_weight = move_toward(_weight,wind,delta*.98)
 	if not snow: return
-	var gust := .38+.62*pow(.5+.5*sin(_t*1.37),2.)
+	var gust := .46+.54*pow(.5+.5*sin(_t*1.62),2.)
 	snow.emitting = _weight > .015
 	if _weight > .015:
-		var anchor := gap_position if searching else player.global_position
+		var anchor := player.global_position if (pilgrimage or litia) else gap_position.lerp(player.global_position,.65)
 		snow.global_position = anchor+Vector3(-2.,1.2,-1.)
 		sound.global_position = anchor+Vector3(-3.,1.55,-2.)
-		snow.scale_amount_min = lerpf(.23,.69,_weight*gust)
-		snow.scale_amount_max = lerpf(.48,1.31,_weight*gust)
+		snow.scale_amount_min = lerpf(.32,.80,_weight*gust)
+		snow.scale_amount_max = lerpf(.62,1.45,_weight*gust)
 		if not sound.playing: sound.play()
-		sound.volume_db = lerpf(-42.,-14.5,_weight*gust)
+		sound.volume_db = lerpf(-38.,-12.5,_weight*gust)
 	elif sound.playing: sound.stop()
 	if is_instance_valid(sprig):
 		sprig.rotation = _base + Vector3(.014*sin(_t*1.37),0.,-.035*gust)*_weight
