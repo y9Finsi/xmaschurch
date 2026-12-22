@@ -1,40 +1,45 @@
 [gd_scene format=3]
 
-[ext_resource type="Texture2D" path="res://assets/textures/characters/watchman/watchman.png" id="coat"]
+[ext_resource type="Texture2D" path="res://assets/textures/characters/watchman/watchman_hooded.png" id="coat"]
+[ext_resource type="Texture2D" path="res://assets/textures/characters/watchman/watchman_hooded_n.png" id="relief"]
+[ext_resource type="Texture2D" path="res://assets/textures/characters/watchman/watchman_hooded_mask.png" id="masks"]
 [ext_resource type="Shader" path="res://scenes/characters/watchman/watchman.gdshader" id="breath"]
-
 [ext_resource type="Script" path="res://scenes/characters/watchman/watchman_live.gd" id="motion"]
 
 [sub_resource type="ShaderMaterial" id="paint"]
 resource_local_to_scene = true
 shader = ExtResource("breath")
 shader_parameter/painting = ExtResource("coat")
+shader_parameter/relief_map = ExtResource("relief")
+shader_parameter/surface_masks = ExtResource("masks")
+shader_parameter/relief_depth = 0.92
+shader_parameter/readable_fill = 0.14
 
 [sub_resource type="QuadMesh" id="figure"]
-size = Vector2(0.754, 1.84)
+size = Vector2(1.846, 2.154)
 subdivide_width = 12
 subdivide_depth = 48
 
 [sub_resource type="CapsuleShape3D" id="body"]
-radius = 0.29
-height = 1.8
+radius = 0.30
+height = 1.84
 
 [node name="Сторож" type="StaticBody3D"]
 
 [node name="Body" type="CollisionShape3D" parent="."]
-position = Vector3(0, 0.9, 0)
+position = Vector3(0, 0.92, 0)
 shape = SubResource("body")
 
 [node name="Figure" type="MeshInstance3D" parent="."]
-position = Vector3(0, 0.92, 0)
+position = Vector3(0, 0.909, 0)
 script = ExtResource("motion")
 mesh = SubResource("figure")
 material_override = SubResource("paint")
 cast_shadow = 0
 
 [node name="Lantern" type="OmniLight3D" parent="."]
-position = Vector3(-0.27, 0.75, -0.29)
+position = Vector3(-0.34, 1.13, -0.29)
 light_color = Color(1, 0.64, 0.31, 1)
-light_energy = 1.85
-omni_range = 4.5
-omni_attenuation = 1.65
+light_energy = 1.95
+omni_range = 4.8
+omni_attenuation = 1.62

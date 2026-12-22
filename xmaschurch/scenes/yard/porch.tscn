@@ -1,74 +1,89 @@
-[gd_scene format=3]
+[gd_scene format=4 uid="uid://djaffx1cw2h6u"]
 
 [ext_resource type="Material" path="res://assets/materials/gls_wood_planks_tri.tres" id="1_dwkc3"]
-
+[ext_resource type="Shader" uid="uid://leaq2ue6bskg" path="res://assets/materials/finish_library/metric_finish_relief.gdshader" id="4_61mkk"]
+[ext_resource type="Texture2D" uid="uid://cumsb7ediarvn" path="res://assets/textures/finish_library/wood.png" id="5_nclpy"]
+[ext_resource type="Texture2D" uid="uid://do1gfg8a5fb0" path="res://assets/textures/final_world/dark_wood_n.png" id="6_hu4qt"]
 [ext_resource type="Material" path="res://assets/materials/gls_wall_brick_tri.tres" id="brick"]
-[ext_resource type="PackedScene" path="res://assets/models/psx_props/lantern_hand.glb" id="lantern"]
-
-[ext_resource type="PackedScene" path="res://assets/world_rework_art/final_rooms/bench.glb" id="room_bench"]
-[ext_resource type="PackedScene" path="res://assets/world_rework_art/final_rooms/bucket.glb" id="room_bucket"]
-
+[ext_resource type="PackedScene" uid="uid://dvrkoqlxshddg" path="res://assets/models/psx_props/lantern_hand.glb" id="lantern"]
 [ext_resource type="Material" path="res://assets/materials/finish_library/porch_timber.tres" id="porch_trim"]
+[ext_resource type="PackedScene" uid="uid://01wij3k4se53" path="res://assets/world_rework_art/final_rooms/bench.glb" id="room_bench"]
+[ext_resource type="PackedScene" uid="uid://dbfq8egnpxjb6" path="res://assets/world_rework_art/final_rooms/bucket.glb" id="room_bucket"]
+[ext_resource type="Shader" uid="uid://0mj45ik3s734" path="res://scenes/environment/atmosphere_reset/vapor_volume.gdshader" id="smoke_volume"]
+[ext_resource type="Script" uid="uid://cq2w4oyjogx4v" path="res://scenes/yard/porch_treads.gd" id="treads"]
 
-[ext_resource type="Script" path="res://scenes/yard/porch_treads.gd" id="treads"]
-
-[ext_resource type="Shader" path="res://scenes/environment/atmosphere_reset/vapor_volume.gdshader" id="smoke_volume"]
-
-[sub_resource type="StandardMaterial3D" id="PorchBenchHidden"]
-transparency = 2
-alpha_scissor_threshold = 0.5
-albedo_color = Color(0, 0, 0, 0)
-
-[sub_resource type="ShaderMaterial" id="Mist"]
-shader = ExtResource("smoke_volume")
-shader_parameter/vapor_color = Color(0.45, 0.468, 0.50, 1)
-shader_parameter/density = 0.25
-shader_parameter/ambient_air = 0.020
-
-[sub_resource type="SphereMesh" id="Smoke"]
-material = SubResource("Mist")
-radial_segments = 12
-rings = 5
-
-[sub_resource type="Gradient" id="Fade"]
-offsets = PackedFloat32Array(0, 0.13, 0.58, 1)
-colors = PackedColorArray(1,1,1,0, 1,1,1,0.7, 1,1,1,0.45, 1,1,1,0)
+[sub_resource type="BoxMesh" id="FacadeJoint"]
+material = ExtResource("porch_trim")
+size = Vector3(0.283, 2.23, 0.05)
 
 [sub_resource type="BoxMesh" id="BoxMesh_7yjop"]
 material = ExtResource("1_dwkc3")
 size = Vector3(0.87, 0.26, 0.044)
 
-[sub_resource type="BoxMesh" id="BoxMesh_5wvc1"]
-material = ExtResource("1_dwkc3")
-size = Vector3(1.42, 0.125, 0.265)
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_b5v82"]
+resource_name = "porch_timber"
+render_priority = 0
+shader = ExtResource("4_61mkk")
+shader_parameter/relief_map = ExtResource("6_hu4qt")
+shader_parameter/relief_strength = 0.18
+shader_parameter/finish_map = ExtResource("5_nclpy")
+shader_parameter/tint = Color(0.89, 0.87, 0.81, 1)
+shader_parameter/repeats_per_metre = Vector2(0.98, 1.33)
+shader_parameter/finish_metallic = 0.0
+shader_parameter/finish_specular = 0.27
+shader_parameter/wood_grain = true
+shader_parameter/grain_axis = 1
+shader_parameter/roughness_floor = 0.0
+shader_parameter/varied_instances = true
 
-[sub_resource type="BoxMesh" id="BoxMesh_cnkbu"]
-material = ExtResource("1_dwkc3")
-size = Vector3(1.42, 0.125, 0.265)
+[sub_resource type="ArrayMesh" id="ArrayMesh_d4dsy"]
+_surfaces = [{
+"aabb": AABB(-0.71, -0.0625, -0.1325, 1.42, 0.125, 0.265),
+"format": 34359738375,
+"material": SubResource("ShaderMaterial_b5v82"),
+"primitive": 3,
+"uv_scale": Vector4(0, 0, 0, 0),
+"vertex_count": 60,
+"vertex_data": PackedByteArray("j8I1vwAAgL0Urge+j8I1v/CnRj0Urge+j8I1v/CnRj0Urgc+j8I1vwAAgL0Urge+j8I1v/CnRj0Urgc+j8I1vwAAgL0Urgc+j8I1v/CnRj0Urge+Di0yvwAAgD0gsPK9Di0yvwAAgD0gsPI9j8I1v/CnRj0Urge+Di0yvwAAgD0gsPI9j8I1v/CnRj0Urgc+j8I1vwAAgL0Urgc+j8I1v/CnRj0Urgc+j8I1P/CnRj0Urgc+j8I1vwAAgL0Urgc+j8I1P/CnRj0Urgc+j8I1PwAAgL0Urgc+j8I1v/CnRj0Urgc+Di0yvwAAgD0gsPI9Di0yPwAAgD0gsPI9j8I1v/CnRj0Urgc+Di0yPwAAgD0gsPI9j8I1P/CnRj0Urgc+j8I1PwAAgL0Urgc+j8I1P/CnRj0Urgc+j8I1P/CnRj0Urge+j8I1PwAAgL0Urgc+j8I1P/CnRj0Urge+j8I1PwAAgL0Urge+j8I1P/CnRj0Urgc+Di0yPwAAgD0gsPI9Di0yPwAAgD0gsPK9j8I1P/CnRj0Urgc+Di0yPwAAgD0gsPK9j8I1P/CnRj0Urge+j8I1PwAAgL0Urge+j8I1P/CnRj0Urge+j8I1v/CnRj0Urge+j8I1PwAAgL0Urge+j8I1v/CnRj0Urge+j8I1vwAAgL0Urge+j8I1P/CnRj0Urge+Di0yPwAAgD0gsPK9Di0yvwAAgD0gsPK9j8I1P/CnRj0Urge+Di0yvwAAgD0gsPK9j8I1v/CnRj0Urge+Di0yvwAAgD0gsPK9Di0yPwAAgD0gsPK9Di0yPwAAgD0gsPI9Di0yvwAAgD0gsPK9Di0yPwAAgD0gsPI9Di0yvwAAgD0gsPI9j8I1vwAAgL0Urge+j8I1vwAAgL0Urgc+j8I1PwAAgL0Urgc+j8I1vwAAgL0Urge+j8I1PwAAgL0Urgc+j8I1PwAAgL0Urge+AAD/f/9//78AAP9//3//vwAA/3//f/+/AAD/f/9//78AAP9//3//vwAA/3//f/+//z//v1RVqar/P/+/VFWpqv8//79UVamq/z//v1RVqar/P/+/VFWpqv8//79UVamq/3//f/9/AID/f/9//38AgP9//3//fwCA/3//f/9/AID/f/9//38AgP9//3//fwCA/3//v1RVqar/f/+/VFWpqv9//79UVamq/3//v1RVqar/f/+/VFWpqv9//79UVamq////f/9//7////9//3//v////3//f/+/////f/9//7////9//3//v////3//f/+//7//v1RVVNX/v/+/VFVU1f+//79UVVTV/7//v1RVVNX/v/+/VFVU1f+//79UVVTV//////9/AID//////38AgP//////fwCA//////9/AID//////38AgP//////fwCA/7///6oqVJX/v///qipUlf+///+qKlSV/7///6oqVJX/v///qipUlf+///+qKlSV/3///wAA/7//f///AAD/v/9///8AAP+//3///wAA/7//f///AAD/v/9///8AAP+//38AAAAA/7//fwAAAAD/v/9/AAAAAP+//38AAAAA/7//fwAAAAD/v/9/AAAAAP+/")
+}]
 
-[sub_resource type="BoxMesh" id="BoxMesh_nv6e8"]
-material = ExtResource("1_dwkc3")
-size = Vector3(1.42, 0.125, 0.265)
+[sub_resource type="ArrayMesh" id="ArrayMesh_10ver"]
+_surfaces = [{
+"aabb": AABB(-0.71, -0.0625, -0.1325, 1.42, 0.125, 0.265),
+"format": 34359738375,
+"material": SubResource("ShaderMaterial_b5v82"),
+"primitive": 3,
+"uv_scale": Vector4(0, 0, 0, 0),
+"vertex_count": 60,
+"vertex_data": PackedByteArray("j8I1vwAAgL0Urge+j8I1v/CnRj0Urge+j8I1v/CnRj0Urgc+j8I1vwAAgL0Urge+j8I1v/CnRj0Urgc+j8I1vwAAgL0Urgc+j8I1v/CnRj0Urge+Di0yvwAAgD0gsPK9Di0yvwAAgD0gsPI9j8I1v/CnRj0Urge+Di0yvwAAgD0gsPI9j8I1v/CnRj0Urgc+j8I1vwAAgL0Urgc+j8I1v/CnRj0Urgc+j8I1P/CnRj0Urgc+j8I1vwAAgL0Urgc+j8I1P/CnRj0Urgc+j8I1PwAAgL0Urgc+j8I1v/CnRj0Urgc+Di0yvwAAgD0gsPI9Di0yPwAAgD0gsPI9j8I1v/CnRj0Urgc+Di0yPwAAgD0gsPI9j8I1P/CnRj0Urgc+j8I1PwAAgL0Urgc+j8I1P/CnRj0Urgc+j8I1P/CnRj0Urge+j8I1PwAAgL0Urgc+j8I1P/CnRj0Urge+j8I1PwAAgL0Urge+j8I1P/CnRj0Urgc+Di0yPwAAgD0gsPI9Di0yPwAAgD0gsPK9j8I1P/CnRj0Urgc+Di0yPwAAgD0gsPK9j8I1P/CnRj0Urge+j8I1PwAAgL0Urge+j8I1P/CnRj0Urge+j8I1v/CnRj0Urge+j8I1PwAAgL0Urge+j8I1v/CnRj0Urge+j8I1vwAAgL0Urge+j8I1P/CnRj0Urge+Di0yPwAAgD0gsPK9Di0yvwAAgD0gsPK9j8I1P/CnRj0Urge+Di0yvwAAgD0gsPK9j8I1v/CnRj0Urge+Di0yvwAAgD0gsPK9Di0yPwAAgD0gsPK9Di0yPwAAgD0gsPI9Di0yvwAAgD0gsPK9Di0yPwAAgD0gsPI9Di0yvwAAgD0gsPI9j8I1vwAAgL0Urge+j8I1vwAAgL0Urgc+j8I1PwAAgL0Urgc+j8I1vwAAgL0Urge+j8I1PwAAgL0Urgc+j8I1PwAAgL0Urge+AAD/f/9//78AAP9//3//vwAA/3//f/+/AAD/f/9//78AAP9//3//vwAA/3//f/+//z//v1RVqar/P/+/VFWpqv8//79UVamq/z//v1RVqar/P/+/VFWpqv8//79UVamq/3//f/9/AID/f/9//38AgP9//3//fwCA/3//f/9/AID/f/9//38AgP9//3//fwCA/3//v1RVqar/f/+/VFWpqv9//79UVamq/3//v1RVqar/f/+/VFWpqv9//79UVamq////f/9//7////9//3//v////3//f/+/////f/9//7////9//3//v////3//f/+//7//v1RVVNX/v/+/VFVU1f+//79UVVTV/7//v1RVVNX/v/+/VFVU1f+//79UVVTV//////9/AID//////38AgP//////fwCA//////9/AID//////38AgP//////fwCA/7///6oqVJX/v///qipUlf+///+qKlSV/7///6oqVJX/v///qipUlf+///+qKlSV/3///wAA/7//f///AAD/v/9///8AAP+//3///wAA/7//f///AAD/v/9///8AAP+//38AAAAA/7//fwAAAAD/v/9/AAAAAP+//38AAAAA/7//fwAAAAD/v/9/AAAAAP+/")
+}]
 
-[sub_resource type="BoxMesh" id="FacadeJoint"]
-size = Vector3(0.283, 2.23, 0.050)
-material = ExtResource("porch_trim")
+[sub_resource type="ArrayMesh" id="ArrayMesh_2qh7u"]
+_surfaces = [{
+"aabb": AABB(-0.71, -0.0625, -0.1325, 1.42, 0.125, 0.265),
+"format": 34359738375,
+"material": SubResource("ShaderMaterial_b5v82"),
+"primitive": 3,
+"uv_scale": Vector4(0, 0, 0, 0),
+"vertex_count": 60,
+"vertex_data": PackedByteArray("j8I1vwAAgL0Urge+j8I1v/CnRj0Urge+j8I1v/CnRj0Urgc+j8I1vwAAgL0Urge+j8I1v/CnRj0Urgc+j8I1vwAAgL0Urgc+j8I1v/CnRj0Urge+Di0yvwAAgD0gsPK9Di0yvwAAgD0gsPI9j8I1v/CnRj0Urge+Di0yvwAAgD0gsPI9j8I1v/CnRj0Urgc+j8I1vwAAgL0Urgc+j8I1v/CnRj0Urgc+j8I1P/CnRj0Urgc+j8I1vwAAgL0Urgc+j8I1P/CnRj0Urgc+j8I1PwAAgL0Urgc+j8I1v/CnRj0Urgc+Di0yvwAAgD0gsPI9Di0yPwAAgD0gsPI9j8I1v/CnRj0Urgc+Di0yPwAAgD0gsPI9j8I1P/CnRj0Urgc+j8I1PwAAgL0Urgc+j8I1P/CnRj0Urgc+j8I1P/CnRj0Urge+j8I1PwAAgL0Urgc+j8I1P/CnRj0Urge+j8I1PwAAgL0Urge+j8I1P/CnRj0Urgc+Di0yPwAAgD0gsPI9Di0yPwAAgD0gsPK9j8I1P/CnRj0Urgc+Di0yPwAAgD0gsPK9j8I1P/CnRj0Urge+j8I1PwAAgL0Urge+j8I1P/CnRj0Urge+j8I1v/CnRj0Urge+j8I1PwAAgL0Urge+j8I1v/CnRj0Urge+j8I1vwAAgL0Urge+j8I1P/CnRj0Urge+Di0yPwAAgD0gsPK9Di0yvwAAgD0gsPK9j8I1P/CnRj0Urge+Di0yvwAAgD0gsPK9j8I1v/CnRj0Urge+Di0yvwAAgD0gsPK9Di0yPwAAgD0gsPK9Di0yPwAAgD0gsPI9Di0yvwAAgD0gsPK9Di0yPwAAgD0gsPI9Di0yvwAAgD0gsPI9j8I1vwAAgL0Urge+j8I1vwAAgL0Urgc+j8I1PwAAgL0Urgc+j8I1vwAAgL0Urge+j8I1PwAAgL0Urgc+j8I1PwAAgL0Urge+AAD/f/9//78AAP9//3//vwAA/3//f/+/AAD/f/9//78AAP9//3//vwAA/3//f/+//z//v1RVqar/P/+/VFWpqv8//79UVamq/z//v1RVqar/P/+/VFWpqv8//79UVamq/3//f/9/AID/f/9//38AgP9//3//fwCA/3//f/9/AID/f/9//38AgP9//3//fwCA/3//v1RVqar/f/+/VFWpqv9//79UVamq/3//v1RVqar/f/+/VFWpqv9//79UVamq////f/9//7////9//3//v////3//f/+/////f/9//7////9//3//v////3//f/+//7//v1RVVNX/v/+/VFVU1f+//79UVVTV/7//v1RVVNX/v/+/VFVU1f+//79UVVTV//////9/AID//////38AgP//////fwCA//////9/AID//////38AgP//////fwCA/7///6oqVJX/v///qipUlf+///+qKlSV/7///6oqVJX/v///qipUlf+///+qKlSV/3///wAA/7//f///AAD/v/9///8AAP+//3///wAA/7//f///AAD/v/9///8AAP+//38AAAAA/7//fwAAAAD/v/9/AAAAAP+//38AAAAA/7//fwAAAAD/v/9/AAAAAP+/")
+}]
 
 [sub_resource type="BoxMesh" id="PorchStoneSleeper"]
-size = Vector3(1.50, 0.108, 0.30)
 material = ExtResource("brick")
+size = Vector3(1.5, 0.108, 0.3)
 
 [sub_resource type="BoxMesh" id="PorchRiser"]
-size = Vector3(1.37, 0.267, 0.237)
 material = ExtResource("porch_trim")
+size = Vector3(1.37, 0.267, 0.237)
 
 [sub_resource type="BoxMesh" id="PorchMiddleRiser"]
-size = Vector3(1.35, 0.145, 0.248)
 material = ExtResource("porch_trim")
+size = Vector3(1.35, 0.145, 0.248)
 
 [sub_resource type="BoxMesh" id="PorchDoorSill"]
-size = Vector3(1.02, 0.085, 0.196)
 material = ExtResource("porch_trim")
+size = Vector3(1.02, 0.085, 0.196)
 
 [sub_resource type="ConvexPolygonShape3D" id="PorchApproach"]
 points = PackedVector3Array(-0.49, -0.05, 0.99, 0.93, -0.05, 0.99, -0.49, 0.001, 0.99, 0.93, 0.001, 0.99, -0.49, -0.05, 0.645, 0.93, -0.05, 0.645, -0.49, 0.1345, 0.645, 0.93, 0.1345, 0.645)
@@ -82,12 +97,34 @@ size = Vector3(1.42, 0.25, 0.257)
 [sub_resource type="BoxShape3D" id="PorchFacadeStop"]
 size = Vector3(1.41, 2.25, 0.145)
 
+[sub_resource type="StandardMaterial3D" id="PorchBenchHidden"]
+transparency = 2
+alpha_scissor_threshold = 0.5
+alpha_antialiasing_mode = 0
+albedo_color = Color(0, 0, 0, 0)
+
+[sub_resource type="ShaderMaterial" id="Mist"]
+render_priority = 0
+shader = ExtResource("smoke_volume")
+shader_parameter/vapor_color = Color(0.45, 0.468, 0.5, 1)
+shader_parameter/density = 0.25
+shader_parameter/energy = 1.0
+shader_parameter/ambient_air = 0.02
+
+[sub_resource type="SphereMesh" id="Smoke"]
+material = SubResource("Mist")
+radial_segments = 12
+rings = 5
+
+[sub_resource type="Gradient" id="Fade"]
+offsets = PackedFloat32Array(0, 0.13, 0.58, 1)
+colors = PackedColorArray(1, 1, 1, 0, 1, 1, 1, 0.7, 1, 1, 1, 0.45, 1, 1, 1, 0)
+
 [node name="Крыльцо" type="Node3D" unique_id=807942387]
 script = ExtResource("treads")
 
-[node name="Притвор фасада" type="MeshInstance3D" parent="."]
-position = Vector3(1.333, 1.488, -0.226)
-rotation = Vector3(0, -0.875, 0)
+[node name="Притвор фасада" type="MeshInstance3D" parent="." unique_id=391528]
+transform = Transform3D(0.6409969, 0, -0.7675435, 0, 1, 0, 0.7675435, 0, 0.6409969, 1.333, 1.488, -0.226)
 mesh = SubResource("FacadeJoint")
 
 [node name="Вывеска" type="MeshInstance3D" parent="." unique_id=1246290050]
@@ -103,80 +140,76 @@ font_size = 54
 
 [node name="Ступень 1" type="MeshInstance3D" parent="." unique_id=2052768883]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.22, 0.31, 0.02)
-mesh = SubResource("BoxMesh_5wvc1")
+mesh = SubResource("ArrayMesh_d4dsy")
 
 [node name="Ступень 2" type="MeshInstance3D" parent="." unique_id=1645465611]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.22, 0.191, 0.27)
-mesh = SubResource("BoxMesh_cnkbu")
+mesh = SubResource("ArrayMesh_10ver")
 
 [node name="Ступень 3" type="MeshInstance3D" parent="." unique_id=1750117684]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.22, 0.072, 0.52)
-mesh = SubResource("BoxMesh_nv6e8")
+mesh = SubResource("ArrayMesh_2qh7u")
 
-[node name="Подступенок на камне" type="MeshInstance3D" parent="."]
-position = Vector3(0.22, 0.006, 0.586)
+[node name="Подступенок на камне" type="MeshInstance3D" parent="." unique_id=467650776]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.22, 0.006, 0.586)
 mesh = SubResource("PorchStoneSleeper")
 
-[node name="Подшивка крыльца" type="MeshInstance3D" parent="."]
-position = Vector3(0.22, 0.131, 0.02)
+[node name="Подшивка крыльца" type="MeshInstance3D" parent="." unique_id=197724396]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.22, 0.131, 0.02)
 mesh = SubResource("PorchRiser")
 
-[node name="Опора средней ступени" type="MeshInstance3D" parent="."]
-position = Vector3(0.22, 0.069, 0.262)
+[node name="Опора средней ступени" type="MeshInstance3D" parent="." unique_id=730565198]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.22, 0.069, 0.262)
 mesh = SubResource("PorchMiddleRiser")
 
-[node name="Нижняя притолока" type="MeshInstance3D" parent="."]
-position = Vector3(0.226, 0.391, -0.092)
+[node name="Нижняя притолока" type="MeshInstance3D" parent="." unique_id=1403671581]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.226, 0.391, -0.092)
 mesh = SubResource("PorchDoorSill")
 
-[node name="WalkableTreads" type="StaticBody3D" parent="."]
+[node name="WalkableTreads" type="StaticBody3D" parent="." unique_id=982869582]
 editor_description = "A smooth cap through the three nosings for the stock capsule. The bath entrance remains an interaction portal."
 
-[node name="SnowApproach" type="CollisionShape3D" parent="WalkableTreads"]
+[node name="SnowApproach" type="CollisionShape3D" parent="WalkableTreads" unique_id=472878677]
 shape = SubResource("PorchApproach")
 
-[node name="TreadSlope" type="CollisionShape3D" parent="WalkableTreads"]
+[node name="TreadSlope" type="CollisionShape3D" parent="WalkableTreads" unique_id=274876497]
 shape = SubResource("PorchTreadSlope")
 
-[node name="Landing" type="CollisionShape3D" parent="WalkableTreads"]
-position = Vector3(0.22, 0.2475, 0.0235)
+[node name="Landing" type="CollisionShape3D" parent="WalkableTreads" unique_id=1547820592]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.22, 0.2475, 0.0235)
 shape = SubResource("PorchLanding")
 
-[node name="SolidThresholdBacking" type="CollisionShape3D" parent="WalkableTreads"]
-position = Vector3(0.22, 1.38, -0.223)
+[node name="SolidThresholdBacking" type="CollisionShape3D" parent="WalkableTreads" unique_id=668004720]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.22, 1.38, -0.223)
 shape = SubResource("PorchFacadeStop")
 
-[node name="Лавка" type="CSGBox3D" parent="."]
-position = Vector3(-2, 0.5, 0.45)
-size = Vector3(1.95, 0.1, 0.43)
-material = SubResource("PorchBenchHidden")
+[node name="Лавка" type="CSGBox3D" parent="." unique_id=316805689]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2, 0.5, 0.45)
 cast_shadow = 0
 use_collision = true
+size = Vector3(1.95, 0.1, 0.43)
+material = SubResource("PorchBenchHidden")
 
-[node name="PorchBench" parent="." instance=ExtResource("room_bench")]
-position = Vector3(-2, 0.008, 0.45)
-rotation = Vector3(0, 0, 0)
-scale = Vector3(1.674, 1, 0.89)
+[node name="PorchBench" parent="." unique_id=1129968597 instance=ExtResource("room_bench")]
+transform = Transform3D(1.674, 0, 0, 0, 1, 0, 0, 0, 0.89, -2, 0.008, 0.45)
 
-[node name="Ведро" parent="." instance=ExtResource("room_bucket")]
-position = Vector3(-2.61, 0.491, 0.45)
-rotation = Vector3(0, -0.5, 0)
-scale = Vector3(0.7, 0.75, 0.7)
+[node name="Ведро" parent="." unique_id=782013675 instance=ExtResource("room_bucket")]
+transform = Transform3D(0.61430776, 0, -0.33559787, 0, 0.75, 0, 0.33559787, 0, 0.61430776, -2.61, -0.06865919, 0.80230075)
 
-[node name="Труба" type="CSGBox3D" parent="."]
-position = Vector3(-3.8, 5.15, -2.4)
+[node name="Труба" type="CSGBox3D" parent="." unique_id=1453612040]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3.8, 5.15, -2.4)
 size = Vector3(0.46, 2.1, 0.46)
 material = ExtResource("brick")
 
-[node name="Оголовок" type="CSGBox3D" parent="Труба"]
-position = Vector3(0, 1.02, 0)
+[node name="Оголовок" type="CSGBox3D" parent="Труба" unique_id=1844330241]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.02, 0)
 size = Vector3(0.62, 0.17, 0.62)
 material = ExtResource("brick")
 
-[node name="Дым" type="CPUParticles3D" parent="."]
-position = Vector3(-3.8, 6.25, -2.4)
-amount = 12
+[node name="Дым" type="CPUParticles3D" parent="." unique_id=1817535084]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3.8, 6.25, -2.4)
 cast_shadow = 0
+amount = 12
 lifetime = 3.6
 preprocess = 3.6
 mesh = SubResource("Smoke")
@@ -189,5 +222,5 @@ scale_amount_min = 0.4
 scale_amount_max = 0.85
 color_ramp = SubResource("Fade")
 
-[node name="Корпус фонаря" parent="." instance=ExtResource("lantern")]
-position = Vector3(1.45, 2.18, 0.36)
+[node name="Корпус фонаря" parent="." unique_id=1519197503 instance=ExtResource("lantern")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.45, 2.18, 0.36)

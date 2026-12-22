@@ -121,7 +121,7 @@ func _sync() -> void:
 	_ring.visible = stage == S.RING
 	_tomb_fixture(stage >= S.LITIA)
 	_set_tree(stage >= S.SEARCH)
-	cemetery.set_day2_breach(stage >= S.SEARCH and GameState.day2_retry % 2 == 0)
+	cemetery.set_day2_breach(false)
 	if is_instance_valid(_memorial_ring): _memorial_ring.visible = GameState.day2_ring_placed or stage >= S.SEARCH
 	if _previous_stage != stage:
 		_previous_stage = stage
@@ -298,7 +298,7 @@ func _build() -> void:
 	_grave.add_child(_memorial_ring)
 	_memorial_ring.hide()
 	_gate_target = _target("Засов калитки",to_local(Vector3(-14.,.73,-29.74)),Vector3(.51,.52,.24),
-		func(): return "[E] Закрыть калитку" if _stage(S.YARD_SAFE) and not _locked and not _gate_moving and _player.global_position.z > -29.6 else "",_close_yard_gate,0)
+		func(): return "[E] Закрыть калитку" if _stage(S.YARD_SAFE) and not _locked and not _gate_moving and _player.global_position.z > -30.05 else "",_close_yard_gate,0)
 	_hands = preload("res://scenes/events/day_02/day2_view_hands.gd").new()
 	_hands.name = "Руки героя"
 	add_child(_hands)
@@ -683,7 +683,7 @@ func _consent() -> void:
 	title.add_theme_font_size_override("font_size",24)
 	body.add_child(title)
 	var note := Label.new()
-	note.text = "До конца этой сцены игра измеряет только громкость. Ничего не записывает и не отправляет. Громкие звуки делают ангелов шумнее. Можно отключить клавишей F8."
+	note.text = "До конца этой сцены игра измеряет только громкость (система может запросить доступ к микрофону). Ничего не записывает и не отправляет. Громкие звуки делают ангелов шумнее. Можно отключить клавишей F8."
 	note.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	note.custom_minimum_size.x = 450
 	body.add_child(note)
@@ -872,12 +872,6 @@ func _search_by_statues(camera: Camera3D, delta: float, d: float, x: float) -> v
 		_track_origin = _player.global_position
 		_trail.append(_track_origin)
 		return
-	if GameState.day2_old_breach >= 0 and GameState.day2_last_breach_line != GameState.day2_retry:
-		var old: Dictionary = cemetery.day2_breach_info(GameState.day2_old_breach)
-		var spot: Vector3 = cemetery.to_global(old.interior)+Vector3.UP*.8
-		if camera.global_position.distance_to(spot)<3.7 and camera.is_position_in_frustum(spot) and _line_clear(camera.global_position,spot):
-			GameState.day2_last_breach_line = GameState.day2_retry
-			_player.show_temp_hint("Я точно помню, выход был здесь. Куда он делся?",4.8)
 	if d > 36.5 and d < 48.4 and absf(x)<4.3 and not _search_warned:
 		var gate := to_global(_site(36.0))+Vector3.UP*.8
 		if camera.is_position_in_frustum(gate):
@@ -899,7 +893,9 @@ func _search_by_statues(camera: Camera3D, delta: float, d: float, x: float) -> v
 		if dist < 15.:
 			shadow.show()
 			var cast_tip:=shadow.to_global(Vector3(.08,.03,-1.62))
-			if not _spoken_scare and camera.is_position_in_frustum(cast_tip) and _line_clear(eye,cast_tip+Vector3.UP*.11):
+			var sees_shadow:=camera.is_position_in_frustum(cast_tip) and _line_clear(eye,cast_tip+Vector3.UP*.11)
+			var sees_statue:=dist < 11.5 and camera.is_position_in_frustum(angel.global_position+Vector3.UP*1.4) and _line_clear(eye,angel.global_position+Vector3.UP*1.4)
+			if not _spoken_scare and (sees_shadow or sees_statue):
 				# Do not rotate the mesh in this beat. Let the player actually see
 				# the penumbra move first; the recognisable stone remains still.
 				_spoken_scare=true
@@ -1112,13 +1108,11 @@ func _caught() -> void:
 		return
 	_recovering = true
 	_lock()
-	var had_mic := bool(_mic.consent)
-	_mic.stop()
+	_mic.set_muted(true)
 	var ear := _player.get_node("Head") as Node3D
 	_spatial(ear.global_position+ear.global_basis.x*.25,STONE_STEP,-5.5,.61,4.)
 	await _fade(1.,.21)
 	if _stage(S.CHASE):
-		GameState.day2_old_breach = int(cemetery.day2_breach_info().id)
 		GameState.day2_retry += 1
 		GameState.set_day2_stage(S.SEARCH)
 		_player.velocity = Vector3.ZERO
@@ -1133,11 +1127,25 @@ func _caught() -> void:
 	_recovering = false
 	_unlock()
 	if _stage(S.SEARCH):
-		var thoughts := ["Почему я снова тут?","Господи, знал бы — взял бы крест у алтаря","Да когда этот кошмар закончится?"]
-		_player.show_temp_hint(thoughts[clampi(GameState.day2_retry-1,0,2)],5.0)
-		if had_mic:
-			_mic.consent = true
-			_mic.begin()
+		_mic.set_muted(false)
+		_play_return_thoughts()
+
+
+func _play_return_thoughts() -> void:
+	var thoughts := [
+		"Почему я снова тут?",
+		"Господи, знал бы — взял бы крест у алтаря.",
+		"Да когда этот кошмар закончится?",
+	]
+	if GameState.day2_retry == 1:
+		for i in thoughts.size():
+			if not _stage(S.SEARCH) or _locked:
+				return
+			_player.show_temp_hint(thoughts[i], 3.2)
+			if i < thoughts.size() - 1:
+				await get_tree().create_timer(3.4, false).timeout
+	else:
+		_player.show_temp_hint(thoughts[clampi(GameState.day2_retry - 1, 0, thoughts.size() - 1)], 4.5)
 
 
 func _fade(alpha: float, time: float) -> void:
@@ -1170,7 +1178,7 @@ func _notice_blockade() -> void:
 
 
 func _close_yard_gate() -> void:
-	if not _stage(S.YARD_SAFE) or _gate_moving or _player.global_position.z < -29.60: return
+	if not _stage(S.YARD_SAFE) or _gate_moving or _player.global_position.z < -30.05: return
 	_gate_moving = true
 	var rail := get_tree().get_first_node_in_group("church_railings")
 	if not is_instance_valid(rail):

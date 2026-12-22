@@ -25,8 +25,6 @@ var bath_answer: BathAnswer = BathAnswer.UNSET
 var day2_bath: Day2Bath = Day2Bath.NONE
 var churchyard_latched := false
 var day2_ring_placed := false
-var day2_old_breach := -1
-var day2_last_breach_line := -1
 var day3_routine: Dictionary = {}
 
 # Lives across main-world reloads, like Day 1. No microphone state is serialized.
@@ -110,8 +108,6 @@ func reset_game() -> void:
 	day2_bath = Day2Bath.NONE
 	churchyard_latched = false
 	day2_ring_placed = false
-	day2_old_breach = -1
-	day2_last_breach_line = -1
 	day3_routine.clear()
 	last_ending = ""
 	has_entered_church = false
@@ -294,9 +290,13 @@ func roof_work_open() -> bool:
 
 
 func day3_requests() -> Array:
+	var candle_label := "Погасить все свечи"
+	var total := int(day3_routine.get("candle_total", 0))
+	if total > 0:
+		candle_label = "Погасить все свечи (%d/%d)" % [int(day3_routine.get("candle_out", 0)), total]
 	return [
 		[day3_routine.get("door_stably_open", false), "Оставить входные двери храма открытыми"],
-		[day3_routine.get("all_dark", false), "Погасить все свечи"],
+		[day3_routine.get("all_dark", false), candle_label],
 		[day3_routine.get("both_gates", false), "Ночью открыть главные ворота и калитку"],
 	]
 

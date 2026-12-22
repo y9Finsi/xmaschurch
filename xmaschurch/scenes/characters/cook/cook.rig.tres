@@ -1,7 +1,7 @@
-[gd_resource type="Resource" script_class="SpriteRigDef" format=3]
+[gd_resource type="Resource" script_class="SpriteRigDef" format=3 uid="uid://du2r2sux5okwc"]
 
-[ext_resource type="Script" path="res://addons/sprite_rig/rig/sprite_rig_def.gd" id="1"]
-[ext_resource type="Script" path="res://addons/sprite_rig/rig/sprite_rig_layer.gd" id="2"]
+[ext_resource type="Script" uid="uid://ceqbwdose1fxr" path="res://addons/sprite_rig/rig/sprite_rig_def.gd" id="1"]
+[ext_resource type="Script" uid="uid://cpxd56barirma" path="res://addons/sprite_rig/rig/sprite_rig_layer.gd" id="2"]
 
 [sub_resource type="Resource" id="Pelvis"]
 script = ExtResource("2")

@@ -191,6 +191,11 @@ func debug_start() -> void:
 		return
 	cancel_wash()
 	GameState.day = 2
+	GameState.day2_story_active = false
+	GameState.day2_stage = GameState.Day2Stage.MORNING
+	GameState.day2_bath = GameState.Day2Bath.NONE
+	GameState.bath_answer = GameState.BathAnswer.UNSET
+	GameState.washed_night_two = false
 	GameState.phase = GameState.Phase.NIGHT
 	GameState._load_tasks_for_day(2)
 	GameState.state_changed.emit()

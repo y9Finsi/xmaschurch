@@ -9,6 +9,7 @@
 [ext_resource type="PackedScene" path="res://scenes/props/spruce_b.tscn" id="3_spruce_b"]
 [ext_resource type="Script" path="res://scenes/dreams/dream_1/forest_ground.gd" id="forest_ground"]
 [ext_resource type="Texture2D" path="res://assets/characters/angel/angel.png" id="5_angel"]
+[ext_resource type="PackedScene" path="res://scenes/characters/angel/angel_3d.tscn" id="angel_rig_scene"]
 [ext_resource type="PackedScene" path="res://scenes/environment/snow_particles.tscn" id="6_snowfx"]
 [ext_resource type="Shader" uid="uid://dai3lmfu06u62" path="res://assets/characters/angel/effects/angel_glow.gdshader" id="90_angel_shader"]
 [ext_resource type="Script" path="res://addons/sprite_rig/rig/character_sprite.gd" id="chsp_script"]
@@ -249,16 +250,12 @@ light_color = Color(1, 0.9, 0.72, 1)
 light_energy = 0.0
 omni_range = 14.0
 
-[node name="AngelSprite" type="Sprite3D" parent="." unique_id=1979463093]
-script = ExtResource("chsp_script")
-motion_profile = ExtResource("live_winter")
-transform = Transform3D(0.9252741, -0.006335228, 0.37924644, 0.31077474, 0.5858913, -0.7484322, -0.21745564, 0.81036496, 0.54407877, -0.5696892, 0.6372875, -11.633252)
-material_override = SubResource("Mat_angel_glow")
-modulate = Color(1, 0.97, 0.88, 1)
-pixel_size = 0.0022
-billboard = 2
-texture_filter = 4
-texture = ExtResource("5_angel")
+[node name="AngelSprite" parent="." instance=ExtResource("angel_rig_scene")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.5696892, 0.0, -11.633252)
+visible = false
+current_pose = "idle"
+world_height = 2.05
+glow_strength = 0.9
 
 [node name="Apartment" parent="." instance=ExtResource("apt_scene")]
 position = Vector3(100, 0, 0)

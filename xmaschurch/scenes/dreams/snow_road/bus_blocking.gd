@@ -43,9 +43,14 @@ func setup(host)->void:
 	liza.fit_seat(Vector2(.789,.605),Vector3(.336,BOARD_TOP,-.338),DECK_TOP,.252,true)
 	liza.hide_held_tea=true
 	boy.scarf_external=true;boy.set_scarf(1)
-	var sheet:=PlaneMesh.new();sheet.orientation=PlaneMesh.FACE_Z;sheet.size=Vector2(1,1);sheet.subdivide_depth=8
+	var sheet:=PlaneMesh.new();sheet.orientation=PlaneMesh.FACE_Z;sheet.size=Vector2(0.32,0.42);sheet.subdivide_depth=4
 	transit=MeshInstance3D.new();transit.name="ScarfInTransit";transit.mesh=sheet;stop.add_child(transit)
-	var mat:=ShaderMaterial.new();mat.shader=load(STANDBY);mat.set_shader_parameter("weave",SILK.texture(false));transit.material_override=mat
+	var mat:=StandardMaterial3D.new()
+	mat.albedo_texture=load("res://assets/dream3/scarf_sprite.png")
+	mat.transparency=BaseMaterial3D.TRANSPARENCY_ALPHA
+	mat.cull_mode=BaseMaterial3D.CULL_DISABLED
+	mat.roughness=0.92
+	transit.material_override=mat
 	transit.layers=boy._paper.layers;transit.cast_shadow=GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
 	stage.mobile_thermos.position=SEAT_YOUNG+Vector3(.263,.003,.018)
 	stage.mobile_thermos.rotation.z=-.035
@@ -107,23 +112,22 @@ func _prepare_reach()->void:
 	past=0.
 
 func _step(t:float)->void:
-	phase="step";past=t
-	boy.position=origin.lerp(stance,t)
-	# Two measured steps for each foot. When one sole is planted its world
-	# position remains fixed while the pelvis travels; the other bends/lifts.
-	var pair:=minf(t,.999999)*2.
-	var local:=fposmod(pair,1.);var step_no:=floorf(pair)
-	var left_t:=smoothstep(0.,.5,local);var right_t:=smoothstep(.5,1.,local)
-	var walk:Vector3=boy._paper.global_basis.inverse()*(stop.global_basis*(stance-origin))
-	boy.shoe_left=walk*((step_no+left_t)*.5-t)+Vector3.UP*(sin(PI*left_t)*.046)
-	boy.shoe_right=walk*((step_no+right_t)*.5-t)+Vector3.UP*(sin(PI*right_t)*.046)
-	boy.bus_stance(.041*sin(t*PI),STANDING_LEAN*.32*t,.11*t,LEAN_DEPTH*.12*t)
+	phase="step"
+	# Quantized 2 FPS stop-motion slide toward the bench (no smooth IK or detailed limb animation).
+	var q:float=floorf(t*2.+.001)/2.
+	past=q
+	boy.position=origin.lerp(stance,q)
+	boy.shoe_left=Vector3.ZERO
+	boy.shoe_right=Vector3.ZERO
+	boy.bus_stance(0.,0.,0.,0.)
 	_sync_scarf()
 
 func _offer(t:float)->void:
-	phase="reach";cloth_open=t*.82
-	liza.scarf_receive=smoothstep(.30,.98,t)*.92;liza._process(0.)
-	boy.bus_stance(crouch*t,lerpf(STANDING_LEAN*.32,STANDING_LEAN,t),lerpf(.11,STANDING_ARM,t),lerpf(LEAN_DEPTH*.12,LEAN_DEPTH,t))
+	phase="reach"
+	var q:float=floorf(t*2.+.001)/2.
+	cloth_open=q*.85
+	liza.scarf_receive=0.
+	boy.bus_stance(0.,0.,0.,0.)
 	_sync_scarf()
 
 func _handover()->void:
@@ -136,14 +140,17 @@ func _handover()->void:
 	_sync_scarf()
 
 func _let_wool_fall(t:float)->void:
-	phase="settle";cloth_open=lerpf(.82,1.,t);_sync_scarf()
+	phase="settle"
+	cloth_open=1.0
+	_sync_scarf()
 
-func _back(t:float)->void:
-	phase="release";liza.scarf_receive=lerpf(.92,0.,t);liza._process(0.)
+func _back(_t:float)->void:
+	phase="release"
+	liza.scarf_receive=0.
 	if transit.visible:
 		transit.hide();liza.scarf_external=false;liza.set_scarf(2)
-	boy.bus_stance(crouch*(1.-.49*t),STANDING_LEAN*(1.-t),STANDING_ARM*(1.-t),LEAN_DEPTH*(1.-t))
-	boy.position=stance.lerp(stance+Vector3(-.057,0.,.062),t)
+	boy.bus_stance(0.,0.,0.,0.)
+	boy.position=stance+Vector3(-.057,0.,.062)
 
 func _sit_plan()->void:
 	sit_from=boy.position
@@ -157,10 +164,10 @@ func _sit_plan()->void:
 
 func _lower_to_board(t:float)->void:
 	phase="sitting"
-	# Feet slide back only in the first third; at the bottom the boots are planted.
+	var q:float=floorf(t*2.+.001)/2.
 	var feet_at:=Vector3(SEAT_YOUNG.x,DECK_TOP,SEAT_YOUNG.z+.37)
-	boy.position=sit_from.lerp(feet_at,smoothstep(0.,.65,t))
-	boy.bus_stance(lerpf(crouch*.51,target_sit_drop,t),-.06*sin(t*PI),-.083*sin(t*PI),-.33*t)
+	boy.position=sit_from.lerp(feet_at,q)
+	boy.bus_stance(0.,0.,0.,0.)
 
 func _take_seat()->void:
 	var end_stand:Vector3=boy.paper_pin_world(Vector2(.516,.103))
@@ -175,12 +182,15 @@ func _lift_flask(t:float)->void:
 	phase="flask";taking_thermos=t;sync_drinks()
 
 func _tilt(t:float)->void:
-	phase="pour";pour=t;stage.tea_pour_weight=t
-	boy.gesture_body=.12*t;boy.gesture_arm=-.36*t
-	liza.cup_reach=t*1.18;liza._process(0.);boy._process(0.);sync_drinks()
+	phase="pour"
+	var q:float=floorf(t*2.+.001)/2.
+	pour=q;stage.tea_pour_weight=q
+	boy.gesture_body=0.;boy.gesture_arm=0.
+	liza.cup_reach=0.;sync_drinks()
 
 func _sip(t:float)->void:
-	phase="sip";liza.sip_phase=t;liza._process(0.);sync_drinks()
+	phase="sip"
+	liza.sip_phase=0.;sync_drinks()
 
 func tick()->void:
 	if not stop.is_visible_in_tree():return
@@ -198,8 +208,13 @@ func _sync_scarf()->void:
 	var depth:float=lerpf(.012,.004,p)
 	transit.global_basis=orientation
 	transit.global_position=hand+orientation.z*depth-orientation.y*size.y*.29
-	var mat:ShaderMaterial=transit.material_override;mat.set_shader_parameter("cloth_size",size)
-	mat.set_shader_parameter("hang",clampf(1.-p,0.,1.));mat.set_shader_parameter("swing",sin(past*PI)*.08+sin(p*PI)*.14)
+	if transit.material_override is ShaderMaterial:
+		var mat:ShaderMaterial=transit.material_override
+		mat.set_shader_parameter("cloth_size",size)
+		mat.set_shader_parameter("hang",clampf(1.-p,0.,1.))
+		mat.set_shader_parameter("swing",sin(past*PI)*.08+sin(p*PI)*.14)
+	else:
+		transit.scale=Vector3(lerpf(0.65,1.0,p),lerpf(0.65,1.0,p),1.0)
 
 func sync_drinks()->void:
 	var palm:Vector3=boy.animated_pin_world(Vector2(.561,.516),&"arm")

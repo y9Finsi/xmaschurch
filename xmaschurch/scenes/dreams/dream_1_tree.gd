@@ -106,7 +106,7 @@ var _chop_sway: Tween
 
 # Ноды сцены
 var _dream: Node = null
-var _angel_sprite: Sprite3D = null
+var _angel_sprite: Node3D = null
 var _angel_light: OmniLight3D = null
 var _tree_glow: OmniLight3D = null
 
@@ -137,10 +137,10 @@ var _orig_bg: Color = Color.BLACK
 
 func _ready() -> void:
 	_dream = get_node_or_null(dream_root_path)
-	_angel_sprite = get_node_or_null(angel_sprite_path) as Sprite3D
+	_angel_sprite = get_node_or_null(angel_sprite_path) as Node3D
 	_angel_light = get_node_or_null(angel_light_path) as OmniLight3D
 	_tree_glow = get_node_or_null(tree_glow_path) as OmniLight3D
-	if _angel_sprite and _angel_sprite.material_override is ShaderMaterial:
+	if _angel_sprite and _angel_sprite is Sprite3D and _angel_sprite.material_override is ShaderMaterial:
 		_angel_mat = _angel_sprite.material_override
 	if _tree_glow:
 		# Базовая яркость — та, что выставлена у нода TreeGlow в Инспекторе
@@ -626,6 +626,8 @@ func _set_appear(v: float) -> void:
 func _set_glow(v: float) -> void:
 	if _angel_mat:
 		_angel_mat.set_shader_parameter("glow_strength", v)
+	elif _angel_sprite and _angel_sprite.has_method("set_glow_strength"):
+		_angel_sprite.call("set_glow_strength", v)
 
 
 func _show_angel(dream: Node) -> void:
@@ -648,7 +650,8 @@ func _show_angel(dream: Node) -> void:
 		arrival.tween_property(_angel_light,"light_energy",angel_light_energy,duration*.68)
 	if _angel_sprite:
 		_angel_sprite.visible = true
-		_angel_sprite.modulate = Color(1.,.97,.88,1.)
+		if _angel_sprite is Sprite3D:
+			_angel_sprite.modulate = Color(1.,.97,.88,1.)
 		_angel_sprite.scale = _angel_base_scale*.92
 		arrival.tween_property(_angel_sprite,"scale",_angel_base_scale,duration)
 		arrival.tween_method(_set_appear,0.,1.,duration*.82).set_delay(duration*.18).set_trans(Tween.TRANS_LINEAR)

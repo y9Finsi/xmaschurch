@@ -8,21 +8,21 @@ const GLASS: ShaderMaterial = preload("res://assets/materials/chapel_glass.tres"
 # Cold bounced skylight, a lower warm horizon only at blue hour, and
 # stage-authored amber lights left free to define near-field contrast.
 const PROFILES := [
-	{ "ambient": .27, "ambient_tint": Color(.51,.61,.76), "fog": Color(.39,.46,.55), "density": .007,
+	{ "ambient": .27, "ambient_tint": Color(.51,.61,.76), "fog": Color(.39,.46,.55), "density": .028, "vol_density": .0048,
 	  "top": Color(.14,.25,.42), "horizon": Color(.77,.70,.63), "bottom": Color(.16,.20,.255),
-	  "cloud": .46, "blush": .0, "sun_color": Color(1.0,.84,.67),
+	  "cloud": .46, "blush": .0, "sun_color": Color(1.0,.84,.67), "mountain_tint": Color(.76,.80,.88),
 	  "sun": 1.06, "sun_disc": .0, "sun_blur": 1.75, "glass": Color(.75,.85,1.0), "radiance": 1.95 },
-	{ "ambient": .17, "ambient_tint": Color(.335,.38,.47), "fog": Color(.188,.188,.26), "density": .016,
+	{ "ambient": .17, "ambient_tint": Color(.335,.38,.47), "fog": Color(.215,.225,.30), "density": .034, "vol_density": .0060,
 	  "top": Color(.069,.081,.195), "horizon": Color(.48,.343,.39), "bottom": Color(.074,.084,.13),
-	  "cloud": .66, "blush": .96, "sun_color": Color(1.0,.63,.43),
+	  "cloud": .66, "blush": .96, "sun_color": Color(1.0,.63,.43), "mountain_tint": Color(.52,.47,.58),
 	  "sun": .44, "sun_disc": 1.20, "sun_blur": 1.0, "glass": Color(1.0,.78,.48), "radiance": 2.85 },
-	{ "ambient": .085, "ambient_tint": Color(.31,.36,.47), "fog": Color(.107,.146,.209), "density": .019,
+	{ "ambient": .085, "ambient_tint": Color(.31,.36,.47), "fog": Color(.145,.188,.255), "density": .037, "vol_density": .0070,
 	  "top": Color(.038,.056,.102), "horizon": Color(.18,.265,.36), "bottom": Color(.029,.04,.065),
-	  "cloud": .81, "blush": .0, "sun_color": Color(.655,.76,.94),
+	  "cloud": .81, "blush": .0, "sun_color": Color(.655,.76,.94), "mountain_tint": Color(.28,.35,.46),
 	  "sun": .21, "sun_disc": 1.20, "sun_blur": 1.0, "glass": Color(1.0,.06,.06), "radiance": 1.35 },
-	{ "ambient": .32, "ambient_tint": Color(.49,.555,.675), "fog": Color(.128,.163,.224), "density": .049,
+	{ "ambient": .32, "ambient_tint": Color(.49,.555,.675), "fog": Color(.128,.163,.224), "density": .049, "vol_density": .0075,
 	  "top": Color(.057,.077,.118), "horizon": Color(.174,.205,.267), "bottom": Color(.058,.073,.10),
-	  "cloud": .72, "blush": .0, "sun_color": Color(.70,.80,.96),
+	  "cloud": .72, "blush": .0, "sun_color": Color(.70,.80,.96), "mountain_tint": Color(.24,.30,.40),
 	  "sun": .25, "sun_disc": 1.20, "sun_blur": 1.0, "glass": Color(1.0,.78,.48), "radiance": 2.85 },
 ]
 
@@ -221,6 +221,11 @@ func _apply_sky(p: Dictionary, finale: bool) -> void:
 	_blend(environment, ^"ambient_light_energy", 0.08 if finale else p.ambient)
 	_blend(environment, ^"fog_light_color", p.fog)
 	_blend(environment, ^"fog_density", 0.09 if finale else p.density)
+	_blend(environment, ^"volumetric_fog_density", 0.011 if finale else p.vol_density)
+	_blend(environment, ^"volumetric_fog_albedo", (p.fog as Color).lerp(Color.WHITE, 0.55))
+	var mountain_ring := get_node_or_null("../Дальний план/MountainRing360") as MeshInstance3D
+	if mountain_ring and mountain_ring.material_override is StandardMaterial3D:
+		_blend(mountain_ring.material_override, ^"albedo_color", Color(.16,.20,.28) if finale else p.mountain_tint)
 	if environment.sky and environment.sky.sky_material is ShaderMaterial:
 		var sky := environment.sky.sky_material
 		_blend(sky, ^"shader_parameter/zenith", p.top)

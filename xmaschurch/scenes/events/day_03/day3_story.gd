@@ -13,8 +13,20 @@ const PAPER:=preload("res://assets/audio/foley_b/cloth_layers.ogg")
 ## Three-quarter silhouette from the main door: beside the fir rather than behind its foliage.
 const NAVE_VISIT:=Vector3(-1.90,.022,7.98)
 const IRON:=preload("res://assets/audio/foley_b/cross_metal.ogg")
-const WHITE_TEXT: Array[String]=["Батюшка, сегодня нужно убрать мусор во дворе, нарубить дров и нарядить ёлку.","Её только что привезли в храм. Игрушки в коробке рядом.","Храни вас Господь."]
-const REQUESTS: Array[String]=["Дорогой, оставь входные двери храма открытыми.","Погаси все свечи.","Ночью открой главные ворота и калитку на кладбище.","Я вернусь, как и обещала."]
+const WHITE_TEXT: Array[String]=[
+	"Батюшка, на сегодня",
+	"— Убрать мусор и расчистить снег у ворот.",
+	"— Нарубить дров на колоде во дворе.",
+	"— Нарядить ёлку в храме: игрушки и гирлянда в коробке рядом.",
+	"Храни вас Господь.",
+]
+const REQUESTS: Array[String]=[
+	"Дорогой,",
+	"— Оставь входные двери храма открытыми.",
+	"— Погаси все свечи.",
+	"— Ночью открой главные ворота и калитку на кладбище.",
+	"Я вернусь, как и обещала.",
+]
 var world:Node3D
 var player:Node
 var data:Dictionary
@@ -188,6 +200,8 @@ func _closed()->void:
 	_restore_notes();data[key]=true
 	if first and key=="red_read" and (GameState.phase==GameState.Phase.EVENING or _three_done()):
 		data.late_red=true;data.door_confirmed=false;data.door_stably_open=false;_sfx_age=0.
+		if door and door.is_open:
+			player.show_temp_hint("Двери открыты — закрепи их у деревянного клина на пороге",4.2,false,"")
 	if first and key=="white_read":player.show_temp_hint("Убрать двор · нарубить дров · нарядить ёлку",3.,false,"")
 	updated()
 func jobs_open()->bool:return _boot and GameState.day==3 and GameState.phase==GameState.Phase.DAY and bool(data.get("white_read",false)) and not _reading
@@ -310,15 +324,26 @@ func _sync_goal()->void:
 			goal="Спуститься по лестнице и вернуться в храм" if GameState.current_tasks.get("fix_cross",false) else "Подняться по лесам и починить крест"
 		elif _three_done():goal="Поговорить у входа с прихожанином" if data.get("last_job","")!="decorate_tree" else "Поговорить с кухаркой у ёлки"
 		else:
-			var left:=PackedStringArray()
+			var done_count := 0
+			var next_task := ""
 			for id in ["clean_yard","chop_wood","decorate_tree"]:
-				if not GameState.current_tasks.get(id,false):left.append(GameState.DAY_TASKS[3][id])
-			goal=" • ".join(left)
+				if GameState.current_tasks.get(id,false):
+					done_count += 1
+				elif next_task.is_empty():
+					next_task = str(GameState.DAY_TASKS[3][id])
+			goal = "%s (%d/3)" % [next_task, done_count] if not next_task.is_empty() else ""
 	elif GameState.phase==GameState.Phase.EVENING:
 		goal="Закончить день у записок"
 	elif data.get("praised",false):goal="Вернуться в комнату и лечь спать"
 	elif data.get("route","")=="gates":
-		goal="Вернуться в храм к ёлке" if data.get("both_gates",false) else "Открыть главные ворота и калитку на кладбище"
+		if data.get("both_gates",false):
+			goal="Вернуться в храм к ёлке"
+		elif door and not door.is_open:
+			goal="Открыть входные двери храма"
+		elif candles and not candles.extinguished():
+			goal="Погасить все свечи (%d/%d)" % [candles.out_count(), candles.total_count()]
+		else:
+			goal="Открыть главные ворота и калитку на кладбище"
 	if goal!=_goal:_goal=goal;player.set_routine_objective(goal)
 func _physics_process(dt:float)->void:
 	if not _boot:return

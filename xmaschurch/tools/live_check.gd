@@ -1,6 +1,6 @@
 extends SceneTree
 
-const ACTORS := ["demon_girl_3d","cook/cook_3d","angelessa/angelessa_3d","watchman/watchman","../yard/window_bust/bedroom_demoness"]
+const ACTORS := ["demon_girl_3d","cook/cook_3d","angelessa/angelessa_3d","angel/angel_3d","watchman/watchman","../yard/window_bust/bedroom_demoness"]
 
 func _initialize() -> void:
 	run.call_deferred()
