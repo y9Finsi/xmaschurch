@@ -1,4 +1,6 @@
 extends Node
+
+const FestiveCampaign := preload("res://tools/festive_campaign_driver.gd")
 ## Route regression: optional real GPU and Runtime MCP. Uses the live Player, F1 entries
 ## and destination scenes, without user saves or desktop focus.
 ## godot --headless --audio-driver Dummy --fixed-fps 60 --path . res://tools/smoke_dream3.tscn
@@ -236,10 +238,8 @@ func _run() -> void:
 	get_tree().quit(1 if not _issues.is_empty() else 0)
 
 
-## Set only the initial Day 2 precondition (returned and washed). Use the
-## real bed, Red Room choice UI and subsequent transition. In the old combat
-## segment drive the actual candle/cross/shadow callbacks; only travel to the
-## arena and the altar is teleported to isolate the handoff under test.
+## Seed only the completed bath; drive the real bed and festive audience.
+## Then exercise the live Day 3 task callbacks and the final road handoff.
 func _campaign(accept: bool) -> void:
 	_seconds = 0.0
 	_line = -1
@@ -256,28 +256,11 @@ func _campaign(accept: bool) -> void:
 	var bed := church.find_child("Кровать", true, false)
 	if not _check(is_instance_valid(bed) and bed.can_sleep(), "Day 2 bed is blocked after washing"):
 		return
+	var answer := GameState.red_room_answer
 	bed.interact()
-	await _wait_scene("res://scenes/dreams/dream_3.tscn", 25.0)
-	var room := get_tree().current_scene
-	if not _check(is_instance_valid(room) and room.scene_file_path.ends_with("/dream_3.tscn"), "Day 2 bed did not open the Red Room"):
+	if not _check(await FestiveCampaign.finish(get_tree()), "Day 2 bed and festive audience did not restore Day 3"):
 		return
-	_player = get_tree().get_first_node_in_group("player") as CharacterBody3D
-	var clicked := false
-	var deadline := _seconds + 70.0
-	while is_instance_valid(room) and _seconds < deadline:
-		_caption()
-		var picker := room.find_child("NarrativeChoices", true, false)
-		if not clicked and is_instance_valid(picker) and picker.visible:
-			clicked = _click_option(picker.get_node("ChoiceRoot/BlackBacking/Choices"), 1 if accept else 0)
-		await _qa_frame()
-	_stop_input()
-	var answer: int = GameState.RedRoomAnswer.TRUST_DEMON if accept else GameState.RedRoomAnswer.TRUST_ANGEL
-	if not _check(clicked and GameState.red_room_answer == answer, "Red Room did not remember the actual accepted choice"):
-		return
-	await _wait_scene(CHURCH, 25.0)
 	church = get_tree().current_scene
-	if not _check(is_instance_valid(church) and church.scene_file_path == CHURCH and GameState.day == 3 and GameState.phase == GameState.Phase.DAY, "Red Room did not lead to Day 3 morning"):
-		return
 	_player = get_tree().get_first_node_in_group("player") as CharacterBody3D
 	while not _player.can_move or _player.is_fading:
 		await _qa_frame()
@@ -309,7 +292,7 @@ func _campaign(accept: bool) -> void:
 	var yard := finale.get_node("FrontYard") as Area3D
 	_player.global_position = yard.global_position + Vector3.DOWN * .99
 	_player.velocity = Vector3.ZERO
-	deadline = _seconds + 20.0
+	var deadline := _seconds + 20.0
 	var actor := finale.get_node("DemonFinalInteract") as Node3D
 	while not actor.visible and _seconds < deadline:
 		for shadow in finale.get_node("Shadows").get_children():

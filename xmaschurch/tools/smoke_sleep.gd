@@ -1,5 +1,7 @@
 extends Node
 
+const FestiveCampaign := preload("res://tools/festive_campaign_driver.gd")
+
 const QALifecycle := preload("res://tools/qa_scene_lifecycle.gd")
 
 # Keep the runner alive across real scene changes. Skip only dream gameplay.
@@ -81,20 +83,11 @@ func _cycle(probe: QALifecycle) -> bool:
 		if night == 1:
 			assert(await _drive_red_room(dream, "ignore"))
 		elif night == 2:
-			var controller := dream.get_node("CutsceneController")
-			assert(await _read_manual_caption(dream._player, "Последний день", 4.2))
-			assert(await _read_manual_caption(dream._player, "Она врёт"))
-			var deadline := tree.create_timer(8.0, false)
-			while not controller._choice_ui and deadline.time_left > 0.0:
-				await tree.process_frame
-			if not controller._choice_ui:
-				push_error("Не появился штатный выбор третьего сна")
+			if not await FestiveCampaign.finish(tree):
 				return false
-			controller._choose(dream, false)
-			assert(await _read_manual_caption(dream._player, "Нет. Я дойду"))
 		else:
 			dream.finish_dream()
-		if night != 1:
+		if night == 0:
 			await tree.scene_changed
 		world = tree.current_scene
 		player = world.get_node("Игрок")

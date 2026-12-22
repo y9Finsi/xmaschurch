@@ -158,15 +158,21 @@ func decorate()->void:
 		must(fir.carried==-1,"hung ornament")
 	must(d.data.toys.size()==6,"six distinct toys")
 	fir.get_node("WireReel").interact(p)
-	place_fixture_at_hook(fir,fir.get_node("WireClip0"));fir.get_node("WireClip0").interact(p)
+	place_fixture_at_hook(fir,fir.get_node("GarlandTier0"));fir.get_node("GarlandTier0").interact(p)
 	if index==0 and full:
 		await pause_probe("wire")
 		must(fir.wiring and int(d.data.wire)==1,"E/ESC cannot restart wired span")
-	place_fixture_at_hook(fir,fir.get_node("WireClip1"));fir.get_node("WireClip1").interact(p)
+	place_fixture_at_hook(fir,fir.get_node("GarlandTier1"));fir.get_node("GarlandTier1").interact(p)
 	p.global_position+=Vector3(5,0,2);await wait_(.1)
-	must(not fir.wiring and d.data.wire==2,"leaving preserves clipped span")
-	p.global_position=fir.global_position+Vector3(.9,0,.6);await wait_(.1);fir.get_node("WireReel").interact(p)
-	place_fixture_at_hook(fir,fir.get_node("WireClip2"));fir.get_node("WireClip2").interact(p);place_fixture_at_hook(fir,fir.get_node("WireClip3"));fir.get_node("WireClip3").interact(p);await wait_(1.56)
+	must(fir.wiring and d.data.wire == 2, "walking away preserves the clipped tiers and keeps the reel in hand")
+	p.global_position=fir.global_position+Vector3(.9,0,.6)
+	await wait_(.1)
+	for j in range(2, fir.SPANS):
+		var tier := fir.get_node("GarlandTier%d" % j) as Node3D
+		if not must(is_instance_valid(tier), "garland tier exists"): return
+		place_fixture_at_hook(fir, tier)
+		tier.interact(p)
+	await wait_(1.56)
 	must(GameState.current_tasks.decorate_tree and d.data.tree_done and fir._light.light_energy>.65,"plug and warm lighting")
 func grab_world(world_:Node, player_:Node)->void:
 	w=world_;p=player_;d=w.get_node("Третьи сутки")
@@ -254,6 +260,17 @@ func repair(accept:bool)->void:
 	must(d.data.get("roof_answer","")==("curious" if accept else "refuse") and GameState.all_tasks_done() and GameState.phase==GameState.Phase.DAY,"branch exact, evening cannot begin on roof")
 	must(Vector2i(GameState.temptation,GameState.faith)==oldscore+Vector2i(int(accept),int(not accept)),"one score update")
 	must(p.can_move and p._look_enabled and not p._interaction_hidden and p.get_node("Camera3D").current,"restored input + camera")
+# The candle target enforces physical reach. Fixture tests position the
+# actor for each hold; day3_walk.gd validates the real walking and ray controls.
+func _hold_candle(target: Node3D) -> void:
+	var previous: Vector3 = p.global_position
+	var near: Vector3 = target.global_position
+	p.global_position = Vector3(near.x, previous.y, near.z)
+	p.velocity = Vector3.ZERO
+	if must(not target.get_prompt().is_empty(), "reachable candle hold"):
+		target.hold_interact()
+	p.global_position = previous
+
 func night_setup(full_alt:bool,leave_one:bool=false)->void:
 	if full_alt and not d.data.get("red_read",false):await note(true)
 	d.door.set_open_immediate(false);d.door.interact();await wait_(.25);d.door.interact();await wait_(.12)
@@ -262,12 +279,12 @@ func night_setup(full_alt:bool,leave_one:bool=false)->void:
 		d.door.interact();await wait_(1.24)
 		must(d.data.get("door_stably_open",false),"stable opening")
 		var cs:Node=d.candles;var n:int=cs.targets.size()
-		for i in n-1:cs.targets[i].hold_interact()
+		for i in n-1:_hold_candle(cs.targets[i])
 		must(cs.r.out.size()==n-1 and not cs.extinguished(),"one last lit wick")
 		if not leave_one:
-			cs.targets[n-1].hold_interact();must(cs.extinguished(),"all wicks out")
-			cs.targets[0].hold_interact();must(not cs.extinguished(),"relight cancels request")
-			cs.targets[0].hold_interact();must(cs.extinguished(),"snuff again")
+			_hold_candle(cs.targets[n-1]);must(cs.extinguished(),"all wicks out")
+			_hold_candle(cs.targets[0]);must(not cs.extinguished(),"relight cancels request")
+			_hold_candle(cs.targets[0]);must(cs.extinguished(),"snuff again")
 func clock_out()->void:
 	var altar_gate:Node=w.get_node("%Аналой")
 	print("D3_CLOCKOUT pending=",altar_gate.has_pending_confessions()," phase=",GameState.phase," end prompt=",d._end_prompt()," p=",p.global_position)
@@ -329,7 +346,7 @@ func late()->void:
 		p.global_position=Vector3(.2,-.1,19.);p.velocity=Vector3.ZERO
 		await open_gates(index%3==0)
 		if index==4:
-			var target:Node=d.candles.targets[-1];target.hold_interact();await wait_(.12)
+			var target:Node=d.candles.targets[-1];_hold_candle(target);await wait_(.12)
 			must(d.data.route=="old" and f._stage==f.Stage.LIGHT_CANDLES and f._lit_count==1,"change mind by lighting actual wick")
 		else:await arrival_alt()
 	else:
@@ -368,7 +385,7 @@ func rebuild_probe()->void:
 	var score:=Vector2i(GameState.temptation,GameState.faith)
 	var toys:Dictionary=d.data.toys.duplicate()
 	await reopen_church()
-	if not must(d.data.cross_straight and d.data.toys==toys and int(d.data.wire)==4 and not d.data.get("red_read",false) and d.data.get("white_read",false) and d.tree_job._light.light_energy>.60,"new world keeps the tree, repairs and independent paper states"):return
+	if not must(d.data.cross_straight and d.data.toys==toys and int(d.data.wire)==d.tree_job.SPANS and not d.data.get("red_read",false) and d.data.get("white_read",false) and d.tree_job._light.light_energy>.60,"new world keeps the tree, repairs and independent paper states"):return
 	var cross:Node=w.find_child("CrossRepairInteract",true,false)
 	p.global_position=Vector3(0,18.37,3.76);await wait_(.12)
 	if not must(cross.get_prompt()=="[E] Оглянуться" and not d.visit.locked,"fixed cross has one recoverable roof visit"):return

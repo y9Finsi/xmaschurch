@@ -367,6 +367,14 @@
       "phase": "night"
     },
     {
+      "id": "marusia_festive_dream",
+      "group": "Сны",
+      "title": "Сон 2 — Праздничный сон",
+      "scene": "res://scenes/dreams/marusia_festive_dream/festive_dream.tscn",
+      "day": 2,
+      "phase": "night"
+    },
+    {
       "id": "dream_3",
       "group": "Сны",
       "title": "Сон 2 — Красная комната (Демоница)",

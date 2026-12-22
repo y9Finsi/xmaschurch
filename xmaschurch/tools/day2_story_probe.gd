@@ -1,4 +1,6 @@
 extends Node
+
+const FestiveCampaign := preload("res://tools/festive_campaign_driver.gd")
 ## Regression using the live startup, morning scripts, cooking/minigames,
 ## camera, player capsule and cemetery geometry. Only indoor fixture setup
 ## warps; both outbound/escape segments use actual movement.
@@ -462,17 +464,16 @@ func _night_route() -> void:
 			await _flow_until(S.SEARCH,2400)
 			if GameState.day2_stage != S.SEARCH: return _fail_end("unseen statues did not catch capsule")
 			_check(GameState.day2_retry==attempt+1 and GameState.day2_ring_placed and story._memorial_ring.visible,"caught: appeared by grave; ring and prayer retained")
-			var old:Dictionary=cemetery.day2_breach_info(GameState.day2_old_breach)
-			_check(old.id==gate_info.id and not _physical_gap(old) and cemetery.day2_breach_info().id!=old.id,"old physical opening closes before new search")
-			# Revisit that specific former gap. One reminder, only nearby.
-			if not await _visit_old(old): return _fail_end("real closed former route inspection")
+			var retry_gap: Dictionary = cemetery.day2_breach_info()
+			_check(retry_gap.id == gate_info.id and _physical_gap(retry_gap) and not _physical_gap(cemetery.day2_breach_info(1-int(retry_gap.id))),"same physical opening remains on retry")
 			continue
 		for d in range(station,cement_junction()-1,-1):
 			if not await _walk(d,float(path_x.call(d))): return _fail_end("return lane blocked "+str(d))
 		for d in range(cement_junction()-1,cemetery.GATE-4,-1):
 			var sidefloat:=float(gate_info.side)
 			if not await _walk(d,sidefloat*maxf(0.,(d-cemetery.JUNCTION+3)*.78)): return _fail_end("join main trail "+str(d))
-	if retries>0: _check(arrivals.size()==3 and arrivals[0]!=arrivals[1] and arrivals[0]==arrivals[2],"two catches selected clearly distinct exits")
+	if retries > 0:
+		_check(arrivals.size() == retries + 1 and arrivals.count(arrivals[0]) == arrivals.size(),"consecutive catches preserve the real escape route")
 	if GameState.day2_stage!=S.YARD_SAFE: return _fail_end("actual crossing of yard gate")
 	_check(not story._mic.active and not GameState.churchyard_latched and story._angels.size()==3,"threshold immediately stops chase but keeps three observers")
 	await _evening_route()
@@ -491,19 +492,6 @@ func _exit_graves(desc:Dictionary) -> bool:
 	for x in range(1,21):
 		if not await _walk(float(desc.station),float(x)*float(desc.side)): return false
 	return GameState.day2_stage==S.ESCAPED
-
-
-func _visit_old(desc:Dictionary) -> bool:
-	if not await _walk(49,0.): return false
-	if not await _walk(desc.station,0.): return false
-	for x in range(1,17):
-		if not await _walk(desc.station,float(x)*desc.side): return false
-	_look(cemetery.to_global(desc.interior)+Vector3.UP*.8)
-	await _tick(18)
-	_check(GameState.day2_last_breach_line==GameState.day2_retry,"recognition only when visiting the former opening")
-	for x in range(15,0,-1):
-		if not await _walk(desc.station,float(x)*desc.side):return false
-	return await _walk(desc.station,0.)
 
 
 func cement_junction()->int: return int(cemetery.JUNCTION)
@@ -667,9 +655,7 @@ func _rooms(e:Node)->void:
 	if not is_instance_valid(e.choice):return _fail_end("shower, Demoness, son and agreement prompt")
 	await _press(KEY_ESCAPE)
 	await _tick(5)
-	_check(not is_instance_valid(e.choice) and GameState.day2_bath==B.CHOICE,"cancelling doesn't replay vision or assign answer")
-	if not await _target_e(wash,Vector3.ZERO):return _fail_end("return to pending choice")
-	await _tick(12)
+	_check(is_instance_valid(e.choice) and GameState.day2_bath==B.CHOICE and GameState.bath_answer==GameState.BathAnswer.UNSET and GameState.faith==faith and GameState.temptation==temptation,"Escape keeps the mandatory pact open without choosing or scoring")
 	var btn:=_button(e.choice, "Думаю, я согласен. Что мне нужно делать?" if accepted else "Оставь меня в покое, чёрт!")
 	if not btn:return _fail_end("expected choice button")
 	await _click(btn)
@@ -698,22 +684,22 @@ func _rooms(e:Node)->void:
 		_check(bed.can_sleep(),"campaign reached physical bed after drying, dressing and leaving")
 		return
 	if not await _target_e(bed,Vector3.UP*.14):return _fail_end("use actual bed")
-	for f in 1200:
-		var curr:=get_tree().current_scene
-		if is_instance_valid(curr) and curr.scene_file_path=="res://scenes/dreams/dream_3.tscn":break
-		await get_tree().process_frame
-	var next:=get_tree().current_scene
-	_check(is_instance_valid(next) and next.scene_file_path=="res://scenes/dreams/dream_3.tscn","only actual bed opens Red Room")
-	if OS.get_cmdline_user_args().has("joint") and is_instance_valid(next):
+	var reached_festive: bool = await FestiveCampaign.wait_scene(get_tree(), FestiveCampaign.FESTIVE)
+	_check(reached_festive, "actual bed opens the festive dream")
+	if OS.get_cmdline_user_args().has("joint") and reached_festive:
+		if not await FestiveCampaign.finish(get_tree()):
+			return _fail_end("festival audience and score-neutral Day 3 wake")
 		var jobs:=preload("res://tools/day3_walk.gd").new()
 		jobs.standalone=false
 		add_child(jobs)
 		jobs.m=_mcp
 		jobs.shots=frames_dir
 		jobs.cinematic_recording=is_instance_valid(recorder)
-		var joined:bool=await jobs.resume_red_room(OS.get_cmdline_user_args().has("demon"),OS.get_cmdline_user_args().has("old"),not OS.get_cmdline_user_args().has("reject-roof"))
+		var church := get_tree().current_scene
+		await jobs.run_from_world(church, church.get_node("Игрок"), OS.get_cmdline_user_args().has("old"), not OS.get_cmdline_user_args().has("reject-roof"))
 		var snow:=get_tree().current_scene
-		_check(joined and is_instance_valid(snow) and snow.scene_file_path=="res://scenes/dreams/dream_4.tscn","continuous pilgrimage -> Red Room -> old candle route -> playable Dream 3" if OS.get_cmdline_user_args().has("old") else "one continuous pilgrimage -> actual Red Room -> playable Dream 3")
+		_check(not jobs.bad and is_instance_valid(snow) and snow.scene_file_path=="res://scenes/dreams/dream_4.tscn",
+			"continuous pilgrimage -> festive audience -> playable Dream 3")
 		jobs.queue_free()
 	await _finish()
 

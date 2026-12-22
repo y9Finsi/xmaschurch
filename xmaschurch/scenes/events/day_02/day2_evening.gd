@@ -234,7 +234,8 @@ func can_trigger_bath_approach() -> bool:
 		return false
 	var ray := PhysicsRayQueryParameters3D.create(cam.global_position, FENCE_LOOK, 1, [p.get_rid()])
 	var hit := get_world_3d().direct_space_state.intersect_ray(ray)
-	return hit.is_empty() or hit.position.distance_to(FENCE_LOOK) < 1.6
+	# The iron bars are collision geometry but do not conceal the observers.
+	return hit.is_empty() or hit.position.distance_to(FENCE_LOOK) < 1.6 or (hit.collider is Node and str(hit.collider.get_path()).contains("Ограда"))
 
 
 func on_bath_approach() -> void:
@@ -418,8 +419,10 @@ func _ladle() -> void:
 		var up:=create_tween().set_trans(Tween.TRANS_SINE)
 		up.tween_property(p.get_node("Head"),"position",_seat_head,.56)
 		await up.finished
-		_release_seat()
 	_end()
+	# End the temporary lock first; its snapshot was taken while seated.
+	if second:
+		_release_seat()
 
 func _release_seat() -> void:
 	if not _seated or not is_instance_valid(p): return

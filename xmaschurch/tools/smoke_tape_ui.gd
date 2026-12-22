@@ -258,6 +258,9 @@ func _key(code: Key) -> void:
 		e.pressed = down
 		if code == KEY_E:
 			Input.parse_input_event(e)
+			# Interaction reads the press in the player's physics update.
+			await get_tree().physics_frame
+			await get_tree().physics_frame
 		else:
 			get_viewport().push_input(e, true)
 		await get_tree().process_frame
@@ -441,10 +444,15 @@ func _mono(color: Color) -> bool:
 func _check_roof_prompt() -> void:
 	GameState.day = 3
 	GameState.phase = GameState.Phase.DAY
+	# Start this UI probe after the story conversation unlocks the roof.
+	GameState.day3_routine["white_read"] = true
+	GameState.day3_routine["cross_news"] = true
 	GameState._load_tasks_for_day(3)
-	GameState.complete_task("cook")
-	GameState.complete_task("clean_yard")
+	for task in ["clean_yard", "chop_wood", "decorate_tree"]:
+		GameState.current_tasks[task] = true
+	GameState.state_changed.emit()
 	var roof = _world.get_node("Двор/Леса")
+	_check(roof.is_open(), "roof route is unlocked after the cross warning")
 	var prompt := _actor.get_node("CanvasLayer/LadderClimbPrompt") as Label
 	_actor.can_move = true
 	_actor.set_interaction_hidden(false)
@@ -498,14 +506,29 @@ func _check_roof_prompt() -> void:
 		await _shot("cross")
 		cross._finish_repair()
 		await _frames(4)
-		_check(cross._staging_choice and not cross._choice_ui and _actor.hint_label.visible, "cross has time for its directional caption")
-		await get_tree().create_timer(2.1).timeout
-		_check(cross._choice_ui != null and Input.mouse_mode == Input.MOUSE_MODE_VISIBLE, "cross choice opens mouse")
-		if cross._choice_ui and cross._choice_ui.get_node("ChoiceRoot/BlackBacking/Choices/Response00").disabled:
+		var visit = get_tree().get_first_node_in_group("day3_director").visit
+		_check(cross._staging_choice and visit.locked and not is_instance_valid(visit._choice),
+			"cross stages the encounter before offering a choice")
+		await _advance_roof_dialogue(func() -> bool: return is_instance_valid(visit._choice))
+		var choice_open := is_instance_valid(visit._choice)
+		_check(choice_open and Input.mouse_mode == Input.MOUSE_MODE_VISIBLE, "cross choice opens mouse")
+		if not choice_open:
+			return
+		if visit._choice.get_node("ChoiceRoot/BlackBacking/Choices/Response00").disabled:
 			await _key(KEY_ENTER)
 		await _key(KEY_ENTER)
-		_check(cross._choice_ui == null and Input.mouse_mode == initial_mouse and _actor.can_move,
+		await _advance_roof_dialogue(func() -> bool: return not cross._staging_choice)
+		_check(not is_instance_valid(visit._choice) and Input.mouse_mode == initial_mouse and _actor.can_move,
 			"cross Enter resolves choice and restores capture")
+		_check(GameState.current_tasks.get("fix_cross", false), "cross encounter completes the repair task")
+
+
+func _advance_roof_dialogue(done: Callable) -> void:
+	var deadline := Time.get_ticks_msec() + 12000
+	while not done.call() and Time.get_ticks_msec() < deadline:
+		if _actor._hint_manual and _actor.hint_label.is_visible_in_tree():
+			await _key(KEY_ENTER)
+		await get_tree().create_timer(.1).timeout
 
 
 func _pose_actor(p: Vector3, gaze: Vector3) -> void:

@@ -2,6 +2,15 @@ extends Node
 
 const Cues := preload("res://scripts/game_cues.gd")
 const TAPE_FX := preload("res://assets/shaders/dream_tape_fx.gdshader")
+const FestiveAudience := preload("res://scenes/dreams/festive_red_room.gd")
+const FESTIVE_DREAM := "res://scenes/dreams/marusia_festive_dream/festive_dream.tscn"
+const SHARED_RED_ROOM := "res://scenes/dreams/dream_2.tscn"
+const SHARED_DECOR := [
+	&"WorldEnvironment", &"ZigzagFloor", &"CurtainBack", &"CurtainLeft", &"CurtainRight",
+	&"CurtainReturn", &"PleatsBack", &"PleatsLeft", &"PleatsRight", &"PleatsReturn",
+	&"ReturnHemRake", &"LinenRake", &"CoolFloorBounce", &"StrobeLight",
+	&"TableSet", &"AngelChair", &"HeroChair",
+]
 
 const DemonGirl := preload("res://scenes/characters/demon_girl_3d.gd")
 const UI := preload("res://scenes/ui/tape_ui.gd")
@@ -14,11 +23,14 @@ const UI := preload("res://scenes/ui/tape_ui.gd")
 @onready var _demon: DemonGirl = $"../DemonActor"
 @onready var _face_key: OmniLight3D = $"../DemonFaceKey"
 
+var _from_festive := false
 var _choice_ui: CanvasLayer = null
 var _previous_choice_mouse := Input.MOUSE_MODE_CAPTURED
 
 
 func _ready() -> void:
+	# Capture the handoff source while its persistent curtain is still active.
+	_from_festive = SceneHandoff.coming_from(FESTIVE_DREAM)
 	call_deferred("_run_cutscene")
 
 
@@ -26,6 +38,18 @@ func _run_cutscene() -> void:
 	var dream := get_node_or_null(dream_root_path)
 	if not dream:
 		return
+	if _from_festive:
+		var festive_player := dream.get_node_or_null("Player") as CharacterBody3D
+		if festive_player:
+			var audience := _mount_festive_room(dream as Node3D)
+			if audience:
+				var original_light := get_node_or_null(room_light_path) as OmniLight3D
+				if original_light:
+					original_light.light_energy = .30
+				await audience.play(festive_player, dream.scene_file_path)
+				# This conversation ends in a wake-up, not a choice or a score.
+				await dream.finish_dream()
+				return
 	dream.set_player_locked(true)
 	var player := get_tree().get_first_node_in_group("player")
 	if player:
@@ -69,6 +93,33 @@ func _run_cutscene() -> void:
 	await dream.say_manual("«Она врёт тебе. Ты уже замёрз в том лесу.»", "Демоница")
 	_demon.emotion = DemonGirl.Emotion.ANGRY
 	_show_choice(dream)
+
+
+func _mount_festive_room(dream: Node3D) -> FestiveAudience:
+	var shared := load(SHARED_RED_ROOM) as PackedScene
+	if shared == null:
+		return null
+	var room := shared.instantiate() as Node3D
+	if room == null:
+		return null
+	# Keep the real authored room, seats and table, but never activate its
+	# original flow, separate player, or either telephone trigger.
+	room.set_script(FestiveAudience)
+	room.name = "FestiveAudience"
+	for child in room.get_children():
+		if child.name not in SHARED_DECOR:
+			child.free()
+	for phone_path in ["TableSet/PhoneInteract", "TableSet/Phone"]:
+		var phone := room.get_node_or_null(phone_path)
+		if phone:
+			phone.free()
+	for child in dream.get_children():
+		if child.name in SHARED_DECOR:
+			dream.remove_child(child)
+			child.queue_free()
+	dream.add_child(room)
+	return room as FestiveAudience
+
 
 
 func _reveal_actor() -> void:

@@ -294,7 +294,8 @@ func _sleep_and_play_dream(night: int) -> void:
 	bed.interact()
 	await tree.scene_changed
 	var dream := tree.current_scene
-	assert(dream.scene_file_path.ends_with("dream_%d.tscn" % (night + 1)))
+	assert(dream.scene_file_path == FestiveCampaign.FESTIVE if night == 2 else
+		dream.scene_file_path.ends_with("dream_%d.tscn" % (night + 1)))
 	match night:
 		0:
 			# Dream 1 has a separate actual first-person run from the bed over all
@@ -308,14 +309,7 @@ func _sleep_and_play_dream(night: int) -> void:
 			assert(await _drive_red_room(dream, _red_branch, OS.get_cmdline_user_args().has("all-topics")),
 				"New red room path did not reach Day 2")
 		2:
-			var controller = dream.get_node("CutsceneController")
-			assert(await _read_manual_caption(dream._player, "Последний день"))
-			assert(await _read_manual_caption(dream._player, "Она врёт"))
-			while not controller._choice_ui:
-				await tree.process_frame
-			controller._choose(dream, _skip_optional)
-			assert(await _read_manual_caption(dream._player, "холод будто" if _skip_optional else "Нет. Я дойду"))
-			await tree.scene_changed
+			assert(await FestiveCampaign.finish(tree), "Festive audience did not lead to Day 3")
 	await _bind_arrived_world(night)
 
 
