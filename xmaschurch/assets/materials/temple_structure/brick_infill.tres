@@ -1,0 +1,24 @@
+[gd_resource type="StandardMaterial3D" load_steps=4 format=3]
+
+[ext_resource type="Texture2D" path="res://assets/textures/refboard_world/church_masonry_color.png" id="1_alb"]
+[ext_resource type="Texture2D" path="res://assets/LoafbrrAssets/GothicLikeStructures/textures/Wall_Brick_A/Wall_Brick_A_Normal_1K.png" id="2_nrm"]
+
+[ext_resource type="Texture2D" path="res://assets/LoafbrrAssets/GothicLikeStructures/textures/Wall_Brick_A/Wall_Brick_A_ORM_1k.png" id="stone_orm"]
+
+[resource]
+albedo_texture = ExtResource("1_alb")
+albedo_color = Color(0.96, 0.96, 0.96, 1)
+roughness = 0.97
+roughness_texture = ExtResource("stone_orm")
+roughness_texture_channel = 1
+ao_enabled = true
+ao_light_affect = 0.29
+ao_texture = ExtResource("stone_orm")
+metallic_specular = 0.31
+texture_filter = 3
+normal_enabled = true
+normal_scale = 0.31
+normal_texture = ExtResource("2_nrm")
+uv1_scale = Vector3(0.35, 0.35, 0.35)
+uv1_triplanar = true
+uv1_world_triplanar = true

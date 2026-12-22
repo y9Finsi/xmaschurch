@@ -1,0 +1,20 @@
+[gd_resource type="StandardMaterial3D" format=3]
+
+[ext_resource type="Texture2D" path="res://assets/textures/refboard_pilot/dream_window_paint_color.png" id="paint"]
+[ext_resource type="Texture2D" path="res://assets/textures/refboard_pilot/dream_window_paint_roughness.png" id="roughness"]
+
+[ext_resource type="Texture2D" path="res://assets/textures/normal_pilot/window_painted_wood_n.png" id="normal"]
+
+[resource]
+resource_name = "Dream 1 — worn apartment window enamel"
+albedo_texture = ExtResource("paint")
+metallic_specular = 0.36
+roughness = 1.0
+roughness_texture = ExtResource("roughness")
+normal_enabled = true
+normal_scale = 0.62
+normal_texture = ExtResource("normal")
+texture_filter = 3
+uv1_scale = Vector3(1.37, 1.37, 1.37)
+uv1_triplanar = true
+uv1_triplanar_sharpness = 5.0

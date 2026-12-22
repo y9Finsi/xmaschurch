@@ -1,0 +1,13 @@
+[gd_resource type="ShaderMaterial" format=3]
+
+[ext_resource type="Shader" path="res://assets/materials/refboard_b4/nave_flagstone.gdshader" id="layer"]
+[ext_resource type="Texture2D" path="res://assets/textures/refboard_world/church_nave_pavers_color.png" id="color"]
+[ext_resource type="Texture2D" path="res://assets/LoafbrrAssets/GothicLikeStructures/textures/FloorBricks_A/Floor_Brick_A_Normal_1K.png" id="relief"]
+[ext_resource type="Texture2D" path="res://assets/LoafbrrAssets/GothicLikeStructures/textures/FloorBricks_A/Floor_Brick_A_ORM_%RESOLUTION%.png" id="orm"]
+
+[resource]
+resource_name = "Nave flagstone / honed walkway, matte mortar"
+shader = ExtResource("layer")
+shader_parameter/color_map = ExtResource("color")
+shader_parameter/relief_map = ExtResource("relief")
+shader_parameter/orm_map = ExtResource("orm")

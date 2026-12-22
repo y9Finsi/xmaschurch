@@ -1,0 +1,12 @@
+[gd_resource type="ShaderMaterial" format=3]
+
+[ext_resource type="Shader" path="res://assets/materials/finish_library/porch_slush.gdshader" id="1_slush"]
+[ext_resource type="Texture2D" path="res://assets/textures/finish_library/slush.png" id="2_grain"]
+
+[ext_resource type="Texture2D" path="res://assets/textures/final_world/slush_n.png" id="3_relief"]
+
+[resource]
+resource_name = "porch_slush"
+shader = ExtResource("1_slush")
+shader_parameter/snow_grain = ExtResource("2_grain")
+shader_parameter/relief_map = ExtResource("3_relief")

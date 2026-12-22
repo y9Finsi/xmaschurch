@@ -1,0 +1,16 @@
+[gd_resource type="ShaderMaterial" format=3]
+
+[ext_resource type="Shader" path="res://assets/materials/finish_library/metric_finish.gdshader" id="1_projection"]
+[ext_resource type="Texture2D" path="res://assets/textures/finish_library/paper.png" id="2_finish"]
+
+[resource]
+resource_name = "aged_paper"
+shader = ExtResource("1_projection")
+shader_parameter/finish_map = ExtResource("2_finish")
+shader_parameter/tint = Color(1, 1, 1, 1)
+shader_parameter/repeats_per_metre = Vector2(2.7, 2.7)
+shader_parameter/finish_metallic = 0
+shader_parameter/finish_specular = 0.18
+shader_parameter/wood_grain = false
+shader_parameter/grain_axis = 0
+shader_parameter/varied_instances = true

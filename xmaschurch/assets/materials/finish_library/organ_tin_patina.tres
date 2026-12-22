@@ -1,0 +1,21 @@
+[gd_resource type="ShaderMaterial" format=3]
+
+[ext_resource type="Shader" path="res://assets/materials/finish_library/metric_finish_relief.gdshader" id="1_projection"]
+[ext_resource type="Texture2D" path="res://assets/textures/finish_library/tin.png" id="2_finish"]
+
+[ext_resource type="Texture2D" path="res://assets/textures/final_world/tin_n.png" id="3_relief"]
+
+[resource]
+resource_name = "pipe_tin"
+shader = ExtResource("1_projection")
+shader_parameter/finish_map = ExtResource("2_finish")
+shader_parameter/relief_map = ExtResource("3_relief")
+shader_parameter/relief_strength = 0.073
+shader_parameter/tint = Color(0.75, 0.73, 0.68, 1)
+shader_parameter/repeats_per_metre = Vector2(2.2, 0.44)
+shader_parameter/finish_metallic = 0.4
+shader_parameter/finish_specular = 0.29
+shader_parameter/wood_grain = false
+shader_parameter/grain_axis = 0
+shader_parameter/varied_instances = true
+shader_parameter/roughness_floor = 0.62

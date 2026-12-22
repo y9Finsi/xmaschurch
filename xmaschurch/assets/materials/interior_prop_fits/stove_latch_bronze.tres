@@ -1,0 +1,17 @@
+[gd_resource type="ShaderMaterial" format=3]
+
+[ext_resource type="Shader" path="res://assets/materials/finish_library/metric_finish_relief.gdshader" id="1_projection"]
+[ext_resource type="Texture2D" path="res://assets/textures/finish_library/bronze.png" id="2_finish"]
+[ext_resource type="Texture2D" path="res://assets/textures/final_world/bronze_n.png" id="3_relief"]
+
+[resource]
+resource_name = "stove_latch_bronze"
+shader = ExtResource("1_projection")
+shader_parameter/finish_map = ExtResource("2_finish")
+shader_parameter/relief_map = ExtResource("3_relief")
+shader_parameter/relief_strength = 0.12
+shader_parameter/tint = Color(0.86, 0.81, 0.73, 1)
+shader_parameter/repeats_per_metre = Vector2(3.2, 3.2)
+shader_parameter/finish_metallic = 0.29
+shader_parameter/finish_specular = 0.23
+shader_parameter/roughness_floor = 0.73

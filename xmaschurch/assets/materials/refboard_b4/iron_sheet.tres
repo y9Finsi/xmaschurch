@@ -1,0 +1,10 @@
+[gd_resource type="ShaderMaterial" format=3]
+[ext_resource type="Shader" path="res://assets/materials/refboard_b4/iron_sheet.gdshader" id="shader"]
+[ext_resource type="Texture2D" path="res://assets/textures/refboard_b4/metal_plate_02_diff.png" id="color"]
+[ext_resource type="Texture2D" path="res://assets/textures/refboard_b4/metal_plate_02_nor_gl.png" id="normal"]
+[ext_resource type="Texture2D" path="res://assets/textures/refboard_b4/metal_plate_02_arm.png" id="arm"]
+[resource]
+shader = ExtResource("shader")
+shader_parameter/steel = ExtResource("color")
+shader_parameter/steel_n = ExtResource("normal")
+shader_parameter/steel_arm = ExtResource("arm")

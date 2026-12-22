@@ -1,0 +1,9 @@
+[gd_resource type="ShaderMaterial" format=3]
+
+[ext_resource type="Shader" path="res://assets/shaders/chapel_glass.gdshader" id="1"]
+
+[ext_resource type="Texture2D" path="res://assets/characters/demon_girl/reference.png" id="2_actor"]
+
+[resource]
+shader = ExtResource("1")
+shader_parameter/window_actor_atlas = ExtResource("2_actor")

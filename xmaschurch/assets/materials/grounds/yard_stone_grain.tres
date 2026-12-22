@@ -1,0 +1,19 @@
+[gd_resource type="ShaderMaterial" format=3]
+
+[ext_resource type="Shader" path="res://assets/shaders/yard_surface_finish.gdshader" id="grain"]
+[ext_resource type="Texture2D" path="res://assets/LoafbrrAssets/GothicLikeStructures/textures/Wall_Brick_A/Wall_Brick_A_Diffuse_1K.png" id="stone"]
+[ext_resource type="Texture2D" path="res://assets/LoafbrrAssets/GothicLikeStructures/textures/Wall_Brick_A/Wall_Brick_A_Normal_1K.png" id="relief"]
+
+[resource]
+resource_name = "Weathered yard rocks over snow"
+shader = ExtResource("grain")
+shader_parameter/finish_map = ExtResource("stone")
+shader_parameter/relief_map = ExtResource("relief")
+shader_parameter/tint = Color(0.90, 0.94, 0.98, 1)
+shader_parameter/repeats_per_metre = Vector2(1.82, 1.82)
+shader_parameter/reference_tone = 0.33
+shader_parameter/grain_strength = 0.92
+shader_parameter/relief_strength = 0.15
+shader_parameter/finish_roughness = 0.96
+shader_parameter/sky_bounce = 0.062
+shader_parameter/inherit_vertex_color = true
