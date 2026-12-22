@@ -1,0 +1,4 @@
+[gd_scene format=3]
+[ext_resource type="Script" path="res://tools/cemetery_walk.gd" id="a"]
+[node name="Walk" type="Node"]
+script = ExtResource("a")

@@ -1,0 +1,77 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://tools/live_studio.gd" id="studio"]
+[ext_resource type="PackedScene" path="res://scenes/characters/demon_girl_3d.tscn" id="demon"]
+[ext_resource type="PackedScene" path="res://scenes/characters/cook/cook_3d.tscn" id="cook"]
+[ext_resource type="PackedScene" path="res://scenes/characters/angelessa/angelessa_3d.tscn" id="angel"]
+[ext_resource type="PackedScene" path="res://scenes/characters/watchman/watchman.tscn" id="watch"]
+[ext_resource type="PackedScene" path="res://scenes/yard/window_bust/bedroom_demoness.tscn" id="window"]
+
+[sub_resource type="Environment" id="env"]
+background_mode = 1
+background_color = Color(0.105,0.084,0.135,1)
+ambient_light_source = 2
+ambient_light_color = Color(0.6,0.56,0.68,1)
+ambient_light_energy = 0.56
+
+[sub_resource type="PlaneMesh" id="ground"]
+size = Vector2(12,12)
+
+[sub_resource type="StandardMaterial3D" id="surface"]
+albedo_color = Color(0.18,0.135,0.215,1)
+roughness = 1.0
+
+[node name="LiveStudio" type="Node3D"]
+script = ExtResource("studio")
+actors = Array[PackedScene]([ExtResource("demon"), ExtResource("cook"), ExtResource("angel"), ExtResource("watch"), ExtResource("window")])
+
+[node name="Camera" type="Camera3D" parent="."]
+current = true
+environment = SubResource("env")
+fov = 53.0
+
+[node name="Ground" type="MeshInstance3D" parent="."]
+mesh = SubResource("ground")
+material_override = SubResource("surface")
+
+[node name="Key" type="OmniLight3D" parent="."]
+omni_range = 6.0
+light_color = Color(1.0,0.81,0.69,1)
+light_energy = 4.2
+
+[node name="Fill" type="OmniLight3D" parent="."]
+position = Vector3(-1.6,1.7,0.2)
+omni_range = 4.0
+light_energy = 1.7
+light_color = Color(0.55,0.67,1,1)
+
+[node name="UI" type="CanvasLayer" parent="."]
+
+[node name="Panel" type="VBoxContainer" parent="UI"]
+offset_left = 22.0
+offset_top = 22.0
+offset_right = 262.0
+theme_override_constants/separation = 12
+
+[node name="Caption" type="Label" parent="UI/Panel"]
+text = "СВЕТ И ДВИЖЕНИЕ"
+modulate = Color(1.0,0.79,0.64,1)
+
+[node name="Choose" type="OptionButton" parent="UI/Panel"]
+
+[node name="Action" type="Button" parent="UI/Panel"]
+text = "Сменить позу  ·  Пробел"
+
+[node name="Inertia" type="Label" parent="UI/Panel"]
+
+[node name="Gain" type="HSlider" parent="UI/Panel"]
+max_value = 2.0
+step = 0.01
+
+[node name="Lamp" type="CheckButton" parent="UI/Panel"]
+text = "Движущийся свет"
+button_pressed = true
+
+[node name="Hint" type="Label" parent="UI/Panel"]
+text = "ЛКМ  ·  повернуть камеру\nКолесо  ·  расстояние\nC  ·  присесть\nR  ·  вернуть камеру\n\nНастройки действуют\nтолько в этом просмотре."
+modulate = Color(0.8,0.76,0.84,1)

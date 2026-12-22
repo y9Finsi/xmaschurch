@@ -1,0 +1,6 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://tools/capture_tape_confession.gd" id="1"]
+
+[node name="LiveConfessionCapture" type="Node" process_mode=3]
+script = ExtResource("1")
