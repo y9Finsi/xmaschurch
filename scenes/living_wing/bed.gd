@@ -8,7 +8,7 @@ extends CSGBox3D
 const DREAM_SCENES: Dictionary = {
 	0: "res://scenes/dreams/dream_1.tscn",
 	1: "res://scenes/dreams/dream_2.tscn",
-	2: "res://scenes/dreams/dream_3.tscn",
+	2: "res://scenes/dreams/marusia_festive_dream/festive_dream.tscn",
 	3: "res://scenes/dreams/dream_4.tscn",
 }
 
