@@ -1,4 +1,6 @@
 extends Node
+
+const FestiveCampaign := preload("res://tools/festive_campaign_driver.gd")
 ## Regression using the live startup, morning scripts, cooking/minigames,
 ## camera, player capsule and cemetery geometry. Only indoor fixture setup
 ## warps; both outbound/escape segments use actual movement.
@@ -682,22 +684,22 @@ func _rooms(e:Node)->void:
 		_check(bed.can_sleep(),"campaign reached physical bed after drying, dressing and leaving")
 		return
 	if not await _target_e(bed,Vector3.UP*.14):return _fail_end("use actual bed")
-	for f in 1200:
-		var curr:=get_tree().current_scene
-		if is_instance_valid(curr) and curr.scene_file_path=="res://scenes/dreams/dream_3.tscn":break
-		await get_tree().process_frame
-	var next:=get_tree().current_scene
-	_check(is_instance_valid(next) and next.scene_file_path=="res://scenes/dreams/dream_3.tscn","only actual bed opens Red Room")
-	if OS.get_cmdline_user_args().has("joint") and is_instance_valid(next):
+	var reached_festive: bool = await FestiveCampaign.wait_scene(get_tree(), FestiveCampaign.FESTIVE)
+	_check(reached_festive, "actual bed opens the festive dream")
+	if OS.get_cmdline_user_args().has("joint") and reached_festive:
+		if not await FestiveCampaign.finish(get_tree()):
+			return _fail_end("festival audience and score-neutral Day 3 wake")
 		var jobs:=preload("res://tools/day3_walk.gd").new()
 		jobs.standalone=false
 		add_child(jobs)
 		jobs.m=_mcp
 		jobs.shots=frames_dir
 		jobs.cinematic_recording=is_instance_valid(recorder)
-		var joined:bool=await jobs.resume_red_room(OS.get_cmdline_user_args().has("demon"),OS.get_cmdline_user_args().has("old"),not OS.get_cmdline_user_args().has("reject-roof"))
+		var church := get_tree().current_scene
+		await jobs.run_from_world(church, church.get_node("Игрок"), OS.get_cmdline_user_args().has("old"), not OS.get_cmdline_user_args().has("reject-roof"))
 		var snow:=get_tree().current_scene
-		_check(joined and is_instance_valid(snow) and snow.scene_file_path=="res://scenes/dreams/dream_4.tscn","continuous pilgrimage -> Red Room -> old candle route -> playable Dream 3" if OS.get_cmdline_user_args().has("old") else "one continuous pilgrimage -> actual Red Room -> playable Dream 3")
+		_check(not jobs.bad and is_instance_valid(snow) and snow.scene_file_path=="res://scenes/dreams/dream_4.tscn",
+			"continuous pilgrimage -> festive audience -> playable Dream 3")
 		jobs.queue_free()
 	await _finish()
 

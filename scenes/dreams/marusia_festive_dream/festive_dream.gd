@@ -736,7 +736,7 @@ func _enter_room() -> void:
 	swallow.tween_property(veil, "color:a", 1.0, .64)
 	swallow.tween_property(player, "global_position", threshold.to_global(Vector3(0,.04,-.33)), .76)
 	await swallow.finished
-	# The original red room still performs its dialogue, choice and morning handoff.
+	# The shared Red Room hosts the festive audience and returns to the next morning.
 	var result := await SceneHandoff.go(RED_ROOM, SceneHandoff.NORMAL, Callable(), true)
 	if result != OK and is_inside_tree():
 		player.global_position = threshold.to_global(Vector3(0, .10, 1.1))
