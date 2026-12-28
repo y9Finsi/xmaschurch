@@ -4,14 +4,11 @@ extends CanvasLayer
 signal closed
 
 const UI := preload("res://scenes/ui/tape_ui.gd")
+const Paper := preload("res://scenes/ui/note_paper.gd")
 const FIRST_LINE_DELAY := 0.36
 const LINE_INTERVAL := 0.78
 const MIN_OPEN_TIME := 0.28
-const PAPER := Color("#ede1c4")
-const PAPER_EDGE := Color("#8b795b")
-const NOTE_INK := Color("#272017")
-const NOTE_MUTE := Color("#584b38")
-const RULE := Color("#b5a482")
+
 
 ## Ordinary documents reuse the sheet without the Day 0 warning presentation.
 @export var document_type := "НАЙДЕННАЯ ЗАПИСКА"
@@ -27,6 +24,7 @@ var _kicker: Label
 var _scroll: ScrollContainer
 var _lines_box: VBoxContainer
 var _action: Button
+var _footer: BoxContainer
 var _hint: Label
 var _labels: Array[Label] = []
 var _warning_rule: ColorRect
@@ -36,6 +34,8 @@ var _all_shown := false
 var _open_time := 0.0
 var _closing := false
 var _prior_mouse := Input.MOUSE_MODE_CAPTURED
+var _prior_focus_id := 0
+var _using_gamepad := false
 var _density := 1.0
 var _transition: Tween
 var _shake_tween: Tween
@@ -69,7 +69,7 @@ func _build_ui() -> void:
 	_sheet.name = "Sheet"
 	_sheet.set_anchors_preset(Control.PRESET_CENTER)
 	_sheet.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	_sheet.add_theme_stylebox_override("panel", UI.panel(PAPER, PAPER_EDGE))
+	_sheet.add_theme_stylebox_override("panel", Paper.sheet(Paper.Kind.DRAMATIC if dramatic_reveal else Paper.Kind.NOTE))
 	_root.add_child(_sheet)
 
 	_margin = MarginContainer.new()
@@ -83,22 +83,18 @@ func _build_ui() -> void:
 	_content.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	_margin.add_child(_content)
 
-	_kicker = UI.label(document_type, 15, NOTE_MUTE)
+	_kicker = UI.label(document_type, 15)
 	_kicker.name = "DocumentType"
 	_content.add_child(_kicker)
-	_content.add_child(_make_rule())
+	_content.add_child(Paper.rule())
 
 	_scroll = ScrollContainer.new()
 	_scroll.name = "NoteScroll"
 	_scroll.horizontal_scroll_mode = ScrollContainer.SCROLL_MODE_DISABLED
 	_scroll.size_flags_vertical = Control.SIZE_EXPAND_FILL
 	_scroll.mouse_force_pass_scroll_events = false
-	var bar := _scroll.get_v_scroll_bar()
-	bar.add_theme_stylebox_override("scroll", UI.panel(Color("#d9cbaa"), Color.TRANSPARENT, Vector2(4,0)))
-	bar.add_theme_stylebox_override("grabber", UI.panel(Color("#79684c"), Color.TRANSPARENT, Vector2(4,0)))
-	bar.add_theme_stylebox_override("grabber_highlight", UI.panel(NOTE_INK, Color.TRANSPARENT, Vector2(4,0)))
-	bar.add_theme_stylebox_override("grabber_pressed", UI.panel(NOTE_INK, Color.TRANSPARENT, Vector2(4,0)))
-	bar.changed.connect(_sync_hint)
+	Paper.style_scroll(_scroll)
+	_scroll.get_v_scroll_bar().changed.connect(_sync_hint)
 	_content.add_child(_scroll)
 
 	_lines_box = VBoxContainer.new()
@@ -106,27 +102,25 @@ func _build_ui() -> void:
 	_lines_box.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	_lines_box.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	_scroll.add_child(_lines_box)
-	_content.add_child(_make_rule())
+	_content.add_child(Paper.rule())
 
-	var footer := HBoxContainer.new()
-	footer.name = "Controls"
-	footer.alignment = BoxContainer.ALIGNMENT_BEGIN
-	footer.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	footer.add_theme_constant_override("separation", 12)
-	_content.add_child(footer)
+	_footer = BoxContainer.new()
+	_footer.name = "Controls"
+	_footer.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	_content.add_child(_footer)
 
 	_action = Button.new()
 	_action.name = "ReadAction"
-	_action.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	_action.size_flags_horizontal = Control.SIZE_SHRINK_BEGIN
 	_action.mouse_default_cursor_shape = Control.CURSOR_POINTING_HAND
 	_action.pressed.connect(_read_action)
-	footer.add_child(_action)
-	_hint = UI.label("", 16, NOTE_MUTE)
+	_footer.add_child(_action)
+	_hint = UI.label("", 16)
 	_hint.name = "KeyboardShortcuts"
 	_hint.horizontal_alignment = HORIZONTAL_ALIGNMENT_RIGHT
 	_hint.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
-	_hint.autowrap_mode = TextServer.AUTOWRAP_OFF
-	footer.add_child(_hint)
+	_hint.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	_footer.add_child(_hint)
 
 	_root.resized.connect(_fit)
 	get_viewport().size_changed.connect(_fit)
@@ -138,14 +132,6 @@ func _build_ui() -> void:
 	_add_sfx("knock", Day0Data.SFX_KNOCK)
 
 
-func _make_rule() -> ColorRect:
-	var rule := ColorRect.new()
-	rule.color = RULE
-	rule.custom_minimum_size.y = 1.0
-	rule.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	return rule
-
-
 func _fit() -> void:
 	var viewport_size := _root.size
 	if viewport_size.x < 1.0 or viewport_size.y < 1.0:
@@ -153,43 +139,23 @@ func _fit() -> void:
 	# canvas_items/expand keeps the logical width at 1280 on narrow windows.
 	# Compensate for its downscaling rather than letting the note become tiny.
 	_density = UI.reading_density(_root)
-	var available := (viewport_size - Vector2(40.0, 40.0)).max(Vector2.ZERO)
-	var frame := (Vector2(626.0, 438.0) * _density).min(available)
-	_sheet.offset_left = -frame.x * .5
-	_sheet.offset_right = frame.x * .5
-	_sheet.offset_top = -frame.y * .5
-	_sheet.offset_bottom = frame.y * .5
-	_sheet.pivot_offset = frame * .5
-	for side in ["left","right"]:
-		_margin.add_theme_constant_override("margin_" + side, roundi(34 * _density))
-	for side in ["top","bottom"]:
-		_margin.add_theme_constant_override("margin_" + side, roundi(21 * _density))
-	_content.add_theme_constant_override("separation", roundi(10 * _density))
-	_lines_box.add_theme_constant_override("separation", roundi(8 * _density))
-	UI.type(_kicker, roundi(16 * _density), NOTE_MUTE, true, false)
-	UI.type(_hint, roundi(17 * _density), NOTE_MUTE, false, false)
-	UI.button(_action, roundi(20 * _density))
-	_action.add_theme_constant_override("outline_size", 0)
-	_action.add_theme_color_override("font_color", NOTE_INK)
-	_action.add_theme_color_override("font_focus_color", NOTE_INK)
-	_action.add_theme_color_override("font_hover_color", NOTE_INK)
-	_action.add_theme_color_override("font_pressed_color", NOTE_INK)
-	for state in ["normal", "hover", "pressed"]:
-		var warm := Color("#dfcfaa") if state == "normal" else Color("#cdb88d")
-		_action.add_theme_stylebox_override(state, UI.panel(warm, PAPER_EDGE, Vector2(9, 4)))
-	var focus := UI.panel(Color.TRANSPARENT, NOTE_INK, Vector2(9, 4))
-	focus.set_border_width_all(2)
-	_action.add_theme_stylebox_override("focus", focus)
-	_action.custom_minimum_size.y = roundi(43 * _density)
+	var frame := Paper.size_sheet(_sheet, viewport_size, Paper.NOTE_SIZE, _density)
+	Paper.fit_margins(_margin, frame, Paper.Kind.DRAMATIC if dramatic_reveal else Paper.Kind.NOTE)
+	_content.add_theme_constant_override("separation", roundi(10.0 * _density))
+	_lines_box.add_theme_constant_override("separation", roundi(10.0 * _density))
+	_footer.vertical = frame.x < 520.0 * _density
+	_footer.add_theme_constant_override("separation", roundi(12.0 * _density) if not _footer.vertical else 4)
+	_hint.horizontal_alignment = HORIZONTAL_ALIGNMENT_LEFT if _footer.vertical else HORIZONTAL_ALIGNMENT_RIGHT
+	Paper.type(_kicker, roundi(16.0 * _density), Paper.MUTED, true)
+	Paper.type(_hint, roundi(16.0 * _density), Paper.MUTED)
+	Paper.button(_action, _density, TapePreferences.text_scale)
 	for index in _labels.size():
 		var label := _labels[index]
 		var first := index == 0
 		var last := dramatic_reveal and index == _labels.size() - 1
-		var base_size := 47 if first else 25
-		if last and not first:
-			base_size = 28
-		UI.type(label, roundi(base_size * _density * TapePreferences.text_scale), NOTE_INK, first or last, false)
-		label.add_theme_constant_override("line_spacing", roundi(4 * _density))
+		var base_size := 40 if first else (28 if last else 26)
+		Paper.type(label, roundi(base_size * _density * TapePreferences.text_scale), Paper.INK, first or last)
+		label.add_theme_constant_override("line_spacing", roundi(6.0 * _density))
 
 
 func open(lines: Array[String]) -> void:
@@ -210,7 +176,7 @@ func open(lines: Array[String]) -> void:
 	_warning_rule = null
 	for index in lines.size():
 		if dramatic_reveal and index > 0 and index == lines.size() - 1:
-			_warning_rule = _make_rule()
+			_warning_rule = Paper.rule()
 			_warning_rule.name = "FinalLineRule"
 			_warning_rule.modulate.a = 0.0
 			_lines_box.add_child(_warning_rule)
@@ -221,6 +187,9 @@ func open(lines: Array[String]) -> void:
 		_labels.append(label)
 	_fit()
 	_scroll.scroll_vertical = 0
+	_using_gamepad = not Input.get_connected_joypads().is_empty()
+	var previous_focus := get_viewport().gui_get_focus_owner()
+	_prior_focus_id = previous_focus.get_instance_id() if previous_focus else 0
 	_root.show()
 	_mask_world_hud(true)
 	_prior_mouse = Input.mouse_mode
@@ -273,7 +242,9 @@ func _sync_hint() -> void:
 		return
 	_action.text = "Закрыть" if _all_shown else "Показать целиком"
 	var bar := _scroll.get_v_scroll_bar()
-	var keys := "E / Enter / Esc" if _all_shown else "E / Enter    ·    Esc — закрыть"
+	var keys := "E / Enter / Esc" if _all_shown else "E / Enter · Esc — закрыть"
+	if _using_gamepad:
+		keys = "A / B" if _all_shown else "A · B — закрыть"
 	_hint.text = ("↑ ↓   ·   " if bar.max_value > bar.page + 1.0 else "") + keys
 
 
@@ -292,31 +263,40 @@ func _kill_shake() -> void:
 
 
 func _input(event: InputEvent) -> void:
-	if not is_open or not event is InputEventKey or not event.pressed:
+	if not is_open:
 		return
+	if event is InputEventJoypadButton or event is InputEventJoypadMotion:
+		var back := Paper.is_pad_back(event)
+		var accept := Paper.is_pad_accept(event)
+		if back or accept or Paper.scroll_with(event, _scroll.get_v_scroll_bar(), _density):
+			_using_gamepad = true
+			_sync_hint()
+			get_viewport().set_input_as_handled()
+			if back:
+				close()
+			elif accept:
+				_read_action()
+		return
+	if not event is InputEventKey or not event.pressed:
+		return
+	if _using_gamepad:
+		_using_gamepad = false
+		_sync_hint()
 	# The journal must not be opened under this full-screen reader.
 	if event.keycode == KEY_TAB or event.physical_keycode == KEY_TAB or (InputMap.has_action("diary") and event.is_action("diary")):
 		get_viewport().set_input_as_handled()
 		return
-	var dismiss := event.is_action_pressed("ui_cancel", true) or event.is_action_pressed("pause", true)
+	var dismiss := DebugMenu.is_pause_press(event) or event.is_action_pressed("ui_cancel", true)
 	if dismiss or event.is_action_pressed("interact", true) or event.is_action_pressed("ui_accept", true):
 		get_viewport().set_input_as_handled()
-		if not event.echo and _open_time >= MIN_OPEN_TIME and not _closing:
+		if not event.echo and not _closing:
 			if dismiss:
 				close()
-			else:
+			elif _open_time >= MIN_OPEN_TIME:
 				_read_action()
 		return
-	var bar := _scroll.get_v_scroll_bar()
-	match event.keycode:
-		KEY_UP: bar.value -= 35 * _density
-		KEY_DOWN: bar.value += 35 * _density
-		KEY_PAGEUP: bar.value -= bar.page * .9
-		KEY_PAGEDOWN: bar.value += bar.page * .9
-		KEY_HOME: bar.value = bar.min_value
-		KEY_END: bar.value = bar.max_value - bar.page
-		_: return
-	get_viewport().set_input_as_handled()
+	if Paper.scroll_with(event, _scroll.get_v_scroll_bar(), _density):
+		get_viewport().set_input_as_handled()
 
 
 func _read_action() -> void:
@@ -353,6 +333,9 @@ func close() -> void:
 	_closing = false
 	set_process(false)
 	set_process_input(false)
+	if _prior_focus_id != 0:
+		UI.focus_if_live(_prior_focus_id)
+		_prior_focus_id = 0
 	closed.emit()
 
 

@@ -392,7 +392,11 @@ func _check_house_interactions() -> void:
 	var before := Input.mouse_mode
 	var toaster = _world.get_node("Жилое крыло/Кухня/Стол с тостером/Toaster")
 	await _pose_actor(Vector3(12.38,.04,-1.00), toaster.global_position + Vector3.UP * .12)
-	_actor.give_new_item(toaster.toast_scene.instantiate())
+	var raw := toaster.toast_scene.instantiate() as Node3D
+	if not _actor.give_new_item(raw):
+		raw.free()
+		_check(false, "the real toaster fixture requires free hands for its bread")
+		return
 	toaster.interact(_actor)
 	await get_tree().physics_frame
 	_check(toaster.state == toaster.State.TOASTING and _actor.toast_bar.visible

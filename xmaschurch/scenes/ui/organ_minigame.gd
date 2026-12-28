@@ -54,6 +54,7 @@ var _end_fade: Tween
 
 
 func _ready() -> void:
+	add_to_group(&"local_escape_overlay")
 	_fit_controls()
 	get_viewport().size_changed.connect(_fit_controls)
 	visible = false
@@ -151,7 +152,7 @@ func _input(event: InputEvent) -> void:
 	if not _active:
 		return
 	if event is InputEventKey and event.pressed and not event.echo:
-		if event.keycode == KEY_ESCAPE:
+		if DebugMenu.is_pause_press(event):
 			_close(false)
 			get_viewport().set_input_as_handled()
 			return
