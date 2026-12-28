@@ -6,6 +6,10 @@
 [ext_resource type="Texture2D" path="res://assets/textures/normal_pilot/snow_powder_n.png" id="powder_n"]
 [ext_resource type="Texture2D" path="res://assets/textures/normal_pilot/snow_compacted_n.png" id="grit_n"]
 
+[ext_resource type="Texture2D" path="res://assets/textures/refboard_stone_reset/worn_sandstone_color.png" id="sill_col"]
+[ext_resource type="Texture2D" path="res://assets/textures/refboard_stone_reset/worn_sandstone_gl.png" id="sill_n"]
+[ext_resource type="Texture2D" path="res://assets/textures/refboard_stone_reset/worn_sandstone_arm.png" id="sill_arm"]
+
 [resource]
 resource_name = "Cemetery snow: drifted, compacted and exposed"
 shader = ExtResource("trail")
@@ -13,3 +17,6 @@ shader_parameter/snow_color = ExtResource("powder")
 shader_parameter/grit_color = ExtResource("grit")
 shader_parameter/snow_normal = ExtResource("powder_n")
 shader_parameter/grit_normal = ExtResource("grit_n")
+shader_parameter/sill_color = ExtResource("sill_col")
+shader_parameter/sill_normal = ExtResource("sill_n")
+shader_parameter/sill_arm = ExtResource("sill_arm")

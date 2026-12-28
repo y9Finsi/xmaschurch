@@ -31,30 +31,56 @@ const ROCK := preload("res://assets/retroworld/3D_Retro_World 0.01/GLTF/Rocks/Ro
 const SPRUCE_A := preload("res://scenes/props/spruce_a.tscn")
 const SPRUCE_B := preload("res://scenes/props/spruce_b.tscn")
 const ROCK_B := preload("res://assets/retroworld/3D_Retro_World 0.01/GLTF/Rocks/Rock_03.glb")
-const LAMP := preload(PACK + "Lamp_Post_01.glb")
-const DEAD := preload(PACK + "Tree_Dead_01.glb")
-const FENCE := preload(PACK + "Fence_Iron_2m_01.glb")
-const CRYPT := preload(PACK + "Crypt_01.glb")
-const CROSS := preload(PACK + "Gravestone_Cross_01.glb")
-const SPADE := preload(PACK + "Shovel_Dirt_01.glb")
+const LAMP := preload("res://assets/models/polyhaven_street_lamp_01/street_lamp_01.glb")
+const FENCE_DIR := "res://assets/models/molefay_church_fence/"
+const FENCE := preload(FENCE_DIR + "iron_rail_tall.glb")
+const FENCE_ARCH := preload(FENCE_DIR + "iron_rail_arch.glb")
+const FENCE_PLAIN := preload(FENCE_DIR + "iron_rail_plain.glb")
+const FENCE_STONE := preload(FENCE_DIR + "low_plinth.glb")
+const FENCE_PIER := preload(FENCE_DIR + "masonry_pier.glb")
+const FENCE_ENTRY := preload(FENCE_DIR + "masonry_pier_entry.glb")
+const FENCE_FINISH := preload("res://assets/shaders/yard_atlas_finish.gdshader")
+const FENCE_IRON_TEXTURE := preload("res://assets/textures/finish_library/iron.png")
+const FENCE_IRON_NORMAL := preload("res://assets/textures/final_world/rusty_iron_n.png")
+const FENCE_STONE_TEXTURE := preload("res://assets/textures/refboard_stone_reset/worn_sandstone_color.png")
+const FENCE_STONE_NORMAL := preload("res://assets/textures/refboard_stone_reset/worn_sandstone_gl.png")
+const FENCE_STONE_DATA := preload("res://assets/textures/refboard_stone_reset/worn_sandstone_arm.png")
+const LAMP_SCALE := .73
 const ANGEL := preload(PACK + "angel.glb")
-const BROKEN := preload(PACK + "angel_broken.glb")
-const MEMORIALS := preload("res://scenes/environment/yard_memorials.gd")
-const WATCHER := preload("res://scenes/environment/grave_angel.gd")
+const DEAD_PATH := PACK + "Tree_Dead_01.glb"
+const INTERIOR_PATH := "res://scenes/cemetery/cemetery_interior.gd"
+# World z=-55 lies 59 m before the graveyard gate and several bends before
+# the plots. This fallback covers debug jumps or a very slow disk, never
+# adding a temporary blocking wall or delaying any Day 2 story beat.
+const APPROACH_GUARD_Z := -55.0
 const WINTER_ROCK := preload("res://assets/materials/grounds/winter_rock.tres")
 const RIME := preload("rime.gdshader")
-const DEAD_BARK := preload("dead_bark.gdshader")
-const DEAD_BARK_NORMAL := preload("res://assets/textures/close_finishes/dead_bark_n.png")
-const DEAD_BARK_ROUGH := preload("res://assets/textures/close_finishes/dead_bark_r.png")
+const POST_FINISH := preload("post_finish.tres")
 const LOCAL_AIR := preload("res://scenes/environment/atmosphere_reset/local_scatter.gd")
 const TRAIL := preload("trail_snow.tres")
-const TIMBER := preload("res://assets/materials/grounds/yard_wood.tres")
 var _rng := RandomNumberGenerator.new()
 var _body := StaticBody3D.new()
 var _models := {}
 var _trees := {}
 var _memorial_materials := {}
 var _batches := {}
+var _views := {}
+var _near_gate_statues: Dictionary[int, StaticBody3D] = {}
+var _burial_model_defs: Dictionary = {}
+var _interior_ready := false
+static var _interior_ticket := false
+const CANOPY_CONTACT_CELL := 5.0
+var _canopy_floor: MeshInstance3D
+var _canopy_anchors: Dictionary = {}
+# One local circuit. The hand-held lamps at the story breaches have their own cues.
+var _path_sources: Array[Light3D] = []
+var _path_energy: Array[float] = []
+var _path_haze: Array[MeshInstance3D] = []
+var _path_glass: ShaderMaterial
+var _path_bulb: ShaderMaterial
+var _path_power := 1.0
+var _path_target := -1.0
+var _path_fade: Tween
 
 func _ready() -> void:
 	_rng.seed = 2412
@@ -62,16 +88,81 @@ func _ready() -> void:
 	_terrain()
 	_forest()
 	_pass()
-	_burial_ground()
+	var stream_initial_interior := not Engine.is_editor_hint() and GameState.day == 0
+	if stream_initial_interior:
+		# Keep the real silhouette from the approach; insert these same
+		# instances into the original sentinel array when the rest arrives.
+		for side in [-1, 1]:
+			_near_gate_statues[side] = _make_sentinel(side, 38, ANGEL)
+	else:
+		_install_interior(true, false)
 	_stage_descent()
 	_flush()
 	_grove_layers()
+	_bake_canopy_floor_contact()
 	_prepare_day2_breaches()
 	if not Engine.is_editor_hint():
+		_sync_path_circuit(true)
+		GameState.state_changed.connect(_sync_path_circuit)
+		GameState.state_changed.connect(_ensure_interior_for_story)
 		var story := DAY2_STORY.new()
 		story.name = "Day2CemeteryStory"
 		story.cemetery = self
 		add_child(story)
+
+func _ensure_interior_for_story() -> void:
+	# The original Story reads its six statue references during its first
+	# _sync(), including when debugging into another period without reloading.
+	if GameState.day >= 1 and not _interior_ready:
+		_install_interior(true, true)
+
+
+func _poll_interior() -> void:
+	if _interior_ready or SceneHandoff.busy:
+		return
+	var camera := get_viewport().get_camera_3d()
+	# The intro temporarily owns a different camera. Begin in its revealed
+	# frames too; alternate-camera states must never starve the request.
+	if camera != null and camera.global_position.z <= APPROACH_GUARD_Z:
+		_install_interior(true, true)
+		return
+	if not _interior_ticket:
+		var result := ResourceLoader.load_threaded_request(INTERIOR_PATH, "GDScript")
+		if result == OK:
+			_interior_ticket = true
+		else:
+			_install_interior(true, true)
+		return
+	var status := ResourceLoader.load_threaded_get_status(INTERIOR_PATH)
+	if status != ResourceLoader.THREAD_LOAD_IN_PROGRESS:
+		_install_interior(status != ResourceLoader.THREAD_LOAD_LOADED, true)
+
+
+func _install_interior(allow_blocking: bool, publish_geometry: bool) -> void:
+	if _interior_ready:
+		return
+	var payload: Script
+	if _interior_ticket:
+		var status := ResourceLoader.load_threaded_get_status(INTERIOR_PATH)
+		if status == ResourceLoader.THREAD_LOAD_IN_PROGRESS and not allow_blocking:
+			return
+		if status != ResourceLoader.THREAD_LOAD_INVALID_RESOURCE:
+			payload = ResourceLoader.load_threaded_get(INTERIOR_PATH) as Script
+		_interior_ticket = false
+	if payload == null and allow_blocking:
+		payload = ResourceLoader.load(INTERIOR_PATH, "GDScript") as Script
+	if payload == null:
+		push_error("[Cemetery] Authored burial interior could not be loaded.")
+		return
+	# _stage_descent restores its own RNG state, and canopy layering consumes
+	# none of this generator's draws, so the burial layout remains identical.
+	_burial_model_defs = payload.get_script_constant_map()
+	_burial_ground()
+	_burial_model_defs.clear()
+	_interior_ready = true
+	if publish_geometry:
+		_flush()
+
 
 func _point(d: float, x := 0.) -> Vector3:
 	var travel := d-GATE
@@ -121,6 +212,7 @@ func _terrain() -> void:
 	view.material_override = TRAIL
 	add_child(view)
 	view.create_trimesh_collision()
+	_canopy_floor = view
 
 
 func west_track(d: float) -> float:
@@ -165,17 +257,17 @@ func _prepare_day2_breaches() -> void:
 		collision.shape = block
 		collision.position.y = 1.22
 		panel.add_child(collision)
-		var intact := FENCE.instantiate() as Node3D
-		intact.rotation.y = PI*.5
-		panel.add_child(intact)
+		# The intact escape bay must match the neighboring perimeter. Keep its
+		# visual base within the exact existing collision, not across the breach.
+		var crosswise := Basis(Vector3.UP, PI*.5)
+		_fence_view(panel, "Iron gate infill", FENCE, Vector3.UP*.28, crosswise, Vector3(1.98,2.1,.14))
+		_fence_view(panel, "Stone threshold", FENCE_STONE, Vector3.DOWN*.06, crosswise, Vector3(2.0,.38,.28))
 		var marks := Node3D.new()
 		marks.name = gate.label
 		marks.position = panel.position
 		add_child(marks)
-		var loose := FENCE.instantiate() as Node3D
-		loose.position = Vector3(side*1.72,.04,1.18)
-		loose.rotation = Vector3(-PI*.49,.19*side,0)
-		marks.add_child(loose)
+		_fence_view(marks, "Torn iron bay", FENCE, Vector3(side*1.72,.04,1.18),
+			Basis.from_euler(Vector3(-PI*.49,.19*side,0)), Vector3(1.98,2.1,.14))
 		var iron := preload("res://assets/materials/finish_library/forged_iron.tres")
 		for edge: float in [-1.,1.]:
 			for h: float in [.36,.84]:
@@ -370,6 +462,7 @@ func _conifer(at: Vector3, height: float) -> void:
 	var d := GATE - 30. - at.z
 	if d >= JUNCTION-3 and d <= ALT_GAP+1 and absf(at.x - _point(d,west_track(d)).x) < 1.38:
 		return
+	_add_canopy_anchor(at, height)
 	var kind := PINE if height>12. and _rng.randf()<.53 else (SPRUCE_A if _rng.randf()<.5 else SPRUCE_B)
 	var mesh: Mesh = _trees[kind]
 	var h := height/mesh.get_aabb().size.y
@@ -428,7 +521,47 @@ func _grove_layers() -> void:
 		var x: float = site[1]
 		var root := _descent_shoulder(d, x) - Vector3.UP * .13
 		trees.append([root, site[2], site[3], site[4], site[5]])
-	CANOPY.plant(self, "StagedCemeteryGrove", trees)
+		if int(site[5]) < 3:
+			_add_canopy_anchor(root, float(site[2]))
+	CANOPY.plant(self, "StagedCemeteryGrove", trees, true)
+
+
+func _add_canopy_anchor(foot: Vector3, height: float) -> void:
+	var cell := Vector2i(floori(foot.x / CANOPY_CONTACT_CELL), floori(foot.z / CANOPY_CONTACT_CELL))
+	if not _canopy_anchors.has(cell):
+		_canopy_anchors[cell] = PackedVector3Array()
+	var anchors: PackedVector3Array = _canopy_anchors[cell]
+	anchors.append(Vector3(foot.x, clampf(height * .20, 1.35, 3.8), foot.z))
+	_canopy_anchors[cell] = anchors
+
+
+func _bake_canopy_floor_contact() -> void:
+	if not is_instance_valid(_canopy_floor) or _canopy_floor.mesh == null:
+		return
+	var arrays := _canopy_floor.mesh.surface_get_arrays(0)
+	var vertices: PackedVector3Array = arrays[Mesh.ARRAY_VERTEX]
+	var colors: PackedColorArray = arrays[Mesh.ARRAY_COLOR]
+	for i in vertices.size():
+		var p := vertices[i]
+		var cell := Vector2i(floori(p.x / CANOPY_CONTACT_CELL), floori(p.z / CANOPY_CONTACT_CELL))
+		var contact := 0.0
+		for dx in range(-1, 2):
+			for dz in range(-1, 2):
+				var key := cell + Vector2i(dx, dz)
+				if not _canopy_anchors.has(key):
+					continue
+				for root: Vector3 in _canopy_anchors[key]:
+					var distance := Vector2(p.x - root.x, p.z - root.z).length() / root.y
+					contact = maxf(contact, 1.0 - smoothstep(.22, 1.0, distance))
+		var tint := colors[i]
+		tint.g = tint.r * (1.0 - .27 * contact)
+		colors[i] = tint
+	arrays[Mesh.ARRAY_COLOR] = colors
+	var same_ground := ArrayMesh.new()
+	same_ground.add_surface_from_arrays(Mesh.PRIMITIVE_TRIANGLES, arrays)
+	# Only replace the render mesh: original collision was created before this bake.
+	_canopy_floor.mesh = same_ground
+	_canopy_anchors.clear()
 
 
 func _descent_shoulder(d: float, x: float) -> Vector3:
@@ -441,25 +574,17 @@ func _descent_shoulder(d: float, x: float) -> Vector3:
 
 
 func _pass() -> void:
-	var wood := BoxMesh.new()
-	wood.size = Vector3.ONE
-	var weathered := TIMBER.duplicate() as ShaderMaterial
-	weathered.set_shader_parameter("tint",Color("684e40"))
-	weathered.set_shader_parameter("grain_strength",3.5)
-	weathered.set_shader_parameter("repeats_per_metre",Vector2(.55,1.8))
-	wood.material = weathered
 	var iron := BoxMesh.new()
 	iron.size = Vector3.ONE
 	iron.material = preload("res://assets/materials/finish_library/forged_iron.tres")
 	_batches[iron] = []
-	_batches[wood] = []
 	for side: float in [-1.,1.]:
 		for d in range(GATE,36,2):
 			if d>=JUNCTION-3 and d<JUNCTION+3:
 				continue
 			var a := _point(d,side*2.24)
 			var b := _point(d+2,side*2.24)
-			_rail(a,b,wood,iron,d>=GATE+2)
+			_rail(a,b,d,side,d>=GATE+2)
 			if d>=GATE+6 and (side<0 or d<JUNCTION-5 or d>2):
 				var rock := ROCK if _rng.randf()<.5 else ROCK_B
 				var inset := _rng.randf_range(2.2,3.2)
@@ -480,11 +605,15 @@ func _pass() -> void:
 		for d in range(36,70,2):
 			var opening := (side < 0 and d+1 == ALT_GAP) or (side > 0 and d+1 == GAP)
 			if not opening:
-				_put(FENCE,_point(d+1,side*18),1,PI*.5)
+				_boundary_bay(_point(d+1,side*18),PI*.5, FENCE)
 				_block(_point(d+1,side*18),Vector3(.27,2.45,2.02))
+			if d % 4 == 0 and not (d == 60 and side < 0. or d == 46 and side > 0.):
+				_fence_piece(FENCE_PIER,_point(d,side*18)-Vector3.UP*.06,Basis.IDENTITY,Vector3(.31,2.48,.31))
 		_block(_point(36,side*10),Vector3(16.2,2.45,.28))
 		for x in range(3,18,2):
-			_put(FENCE,_point(36,side*x))
+			_boundary_bay(_point(36,side*x),0.,FENCE_ARCH if x < 6 else FENCE)
+			if x % 4 == 1:
+				_fence_piece(FENCE_PIER,_point(36,side*(x-1))-Vector3.UP*.05,Basis.IDENTITY,Vector3(.36,2.53,.36))
 	_gateposts(iron)
 	_lamp(_point(37.2,-1.55), 1.0, 1.0, true)
 	_block(_point(70),Vector3(36,2.45,.3))
@@ -496,7 +625,9 @@ func _pass() -> void:
 		Vector3(9.40,75.25,.56), Vector3(15.70,76.05,.53),
 	]
 	for x in range(-17,18,2):
-		_put(FENCE,_point(70,x))
+		_boundary_bay(_point(70,x),0.,FENCE)
+		if x % 4 == 3:
+			_fence_piece(FENCE_PIER,_point(70,x+1)-Vector3.UP*.05,Basis.IDENTITY,Vector3(.31,2.47,.31))
 		if x%3 == 0:
 			var site: Vector3 = edge_rocks[int((x+15)/6.0)]
 			_put_rock_on_snow(ROCK,_point(site.y,site.x),1.3*site.z,x)
@@ -507,78 +638,74 @@ func _pass() -> void:
 		var focus := 0.94 if d in [-45,-23,10,60] else (0.65 if d in [-34,1,31,49] else 0.79)
 		_lamp(_point(d,side * 1.68), focus, -side, d == -45)
 
+# All chosen imported modules are normalized to unit width, height and depth.
+# Skew only the rail's span along a bank; vertical pickets stay upright.
+func _fence_piece(source: PackedScene, p: Vector3, basis: Basis, size: Vector3) -> void:
+	var record := _model(source)
+	_batches[record[0]].append(Transform3D(basis.scaled_local(size),p)*record[1])
+
+func _fence_view(parent: Node3D, label: String, source: PackedScene, p: Vector3, basis: Basis, size: Vector3) -> void:
+	var record := _model(source)
+	var view := MeshInstance3D.new()
+	view.name = label
+	view.mesh = record[0]
+	view.transform = Transform3D(basis.scaled_local(size),p)*record[1]
+	view.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+	parent.add_child(view)
+
+func _boundary_bay(p: Vector3, yaw: float, source: PackedScene) -> void:
+	var basis := Basis(Vector3.UP,yaw)
+	_fence_piece(FENCE_STONE,p-Vector3.UP*.06,basis,Vector3(2.01,.38,.28))
+	_fence_piece(source,p+Vector3.UP*.28,basis,Vector3(1.98,2.10,.14))
+
 func _gateposts(iron: Mesh) -> void:
-	# The plinth fills the narrow throat between the masonry uprights.
-	var stone := BoxMesh.new()
-	var masonry := preload("res://assets/materials/grounds/yard_stone_grain.tres").duplicate() as ShaderMaterial
-	# The source albedo is masonry, not the unrelated paving slab atlas used
-	# by the shared yard resource. Match its original OpenGL relief locally.
-	masonry.set_shader_parameter("relief_map", preload("res://assets/LoafbrrAssets/GothicLikeStructures/textures/Wall_Brick_A/Wall_Brick_A_Normal_1K.png"))
-	masonry.set_shader_parameter("relief_strength",.15)
-	masonry.set_shader_parameter("tint",Color("717078"))
-	masonry.set_shader_parameter("grain_strength",2.4)
-	masonry.set_shader_parameter("repeats_per_metre",Vector2(.64,.64))
-	stone.material = masonry
-	var snow := BoxMesh.new()
-	snow.material = preload("res://assets/materials/grounds/snow.tres")
-	_batches[stone] = []
-	_batches[snow] = []
 	for side in [-1.,1.]:
 		var p := _point(36,side*1.64)
 		_block(p,Vector3(.84,2.5,.82))
-		_batches[stone].append(Transform3D(Basis.from_scale(Vector3(.70,1.89,.68)),p+Vector3.UP*.95))
-		_batches[stone].append(Transform3D(Basis.from_scale(Vector3(.84,.32,.82)),p+Vector3.UP*.16))
-		_batches[stone].append(Transform3D(Basis.from_scale(Vector3(.85,.15,.83)),p+Vector3.UP*1.91))
-		_batches[snow].append(Transform3D(Basis.from_scale(Vector3(.87,.061,.845)),p+Vector3.UP*2.01))
-		for high in [.37,1.78]:
-			_batches[iron].append(Transform3D(Basis.from_scale(Vector3(.72,.052,.7)),p+Vector3.UP*high))
+		_fence_piece(FENCE_ENTRY,p-Vector3.UP*.05,Basis.IDENTITY,Vector3(.84,2.12,.82))
+		# Keep the original thin iron crosses atop the entry columns.
 		_batches[iron].append(Transform3D(Basis.from_scale(Vector3(.061,.49,.044)),p+Vector3.UP*2.27))
 		_batches[iron].append(Transform3D(Basis.from_scale(Vector3(.312,.054,.045)),p+Vector3.UP*2.36))
 
-func _breach(iron: Mesh) -> void:
-	# Cut rails are bent outwards. A torn-off panel lies flat in the snow.
-	for side in [-1.,1.]:
-		var base := _point(GAP+side*.94,18.)
-		for h in [.26,1.07]:
-			var bent := Basis.from_euler(Vector3(side*.35,side*.69,.15))
-			_batches[iron].append(Transform3D(bent.scaled_local(Vector3(.058,.06,.63)),base+Vector3(.2,h,side*.22)))
-		var snapped := Basis(Vector3.FORWARD,.49)
-		_batches[iron].append(Transform3D(snapped.scaled_local(Vector3(.068,.85,.068)),base+Vector3(.19,.34,0)))
-	var model := _model(FENCE)
-	var flat := Basis.from_euler(Vector3(-PI*.49,.19,0))
-	_batches[model[0]].append(Transform3D(flat,_point(45.4,19.6)+Vector3.UP*.04)*model[1])
-	# A single guttering votive picks out the torn iron from the graves.
-	var ember := OmniLight3D.new()
-	ember.position = _point(GAP-1.24,17.62)+Vector3.UP*.32
-	ember.omni_range = 3.4
-	ember.light_energy = 1.52
-	ember.light_color = Color("ff7b40")
-	add_child(ember)
-
-func _rail(a: Vector3,b: Vector3,wood: Mesh,iron: Mesh,visible_rail := true) -> void:
+func _rail(a: Vector3,b: Vector3,station: int,_side: float,visible_rail := true) -> void:
 	var mid := a.lerp(b,.5)
 	var along := Vector2(b.x-a.x,b.z-a.z)
 	_block(mid-Vector3.UP,Vector3(.22,4.,along.length()+.22),atan2(along.x,along.y))
-	if visible_rail:
-		_batches[wood].append(Transform3D(Basis.from_scale(Vector3(.15,1.26,.15)),a+Vector3.UP*.49))
-		_batches[iron].append(Transform3D(Basis.from_scale(Vector3(.168,.09,.168)),a+Vector3.UP*1.04))
-		var rail := Basis.looking_at(b-a)*Basis.from_scale(Vector3(.12,.13,a.distance_to(b)+.15))
-		_batches[wood].append(Transform3D(rail,mid+Vector3.UP*.92))
+	if not visible_rail: return
+	var tangent := (b-a).normalized()
+	var crosswise := Vector3(tangent.z,0.,-tangent.x).normalized()
+	var rail_basis := Basis(tangent,Vector3.UP,-crosswise)
+	# Four short arcs at the bends and threshold echo the taller graveyard
+	# entrance. In the straight descent the simpler low iron keeps the view
+	# open. Stone uprights every four metres reinforce the retaining edge.
+	var arch := station in [-40,-38,-26,-24,24,26,32,34]
+	var taller := 1.16 if arch else 1.03
+	_fence_piece(FENCE_ARCH if arch else FENCE_PLAIN,mid+Vector3.UP*.17,rail_basis,Vector3(a.distance_to(b)+.01,taller-.17,.13))
+	_fence_piece(FENCE_STONE,mid-Vector3.UP*.08,rail_basis,Vector3(a.distance_to(b)+.025,.27,.25))
+	if station % 4 == 0 or station in [-6,34]:
+		_fence_piece(FENCE_PIER,a-Vector3.UP*.08,Basis.IDENTITY,Vector3(.29,taller+.17,.30))
+	if station == 34:
+		_fence_piece(FENCE_PIER,b-Vector3.UP*.08,Basis.IDENTITY,Vector3(.29,taller+.17,.30))
 
 func _lamp(p: Vector3, focus: float, inward: float, contact: bool) -> void:
-	_put(LAMP,p)
+	_put(LAMP,p,LAMP_SCALE)
 	_block(p,Vector3(.25,2.5,.25))
 	# The hood stops uplight. The source sits under its lip, clear of the
 	# batched iron housing, so the near snow and rail can receive a soft shadow.
 	var light := SpotLight3D.new()
-	light.position = p + Vector3(inward*.15,2.14,0.)
+	# The cast-iron Poly Haven original (pre-scale) has its actual pane at
+	# x/z ±.174 m and bulb y=3.227–3.302m. Match the outside pane after scale.
+	light.position = p + Vector3(inward*.185,3.264,0.)*LAMP_SCALE
 	light.basis = Basis.looking_at(Vector3(inward*.30,-1.,0.), Vector3.FORWARD)
 	light.light_color = Color("ffd5a0")
-	light.light_energy = 2.5 * focus
+	var pool_energy := 2.24 * focus
+	light.light_energy = pool_energy * _path_power
+	light.light_volumetric_fog_energy = .42
+	light.light_size = .08
 	light.light_specular = .23
 	light.spot_range = 6.45
-	light.spot_angle = 66.
-	light.spot_angle_attenuation = .67
+	light.spot_angle = 65.
+	light.spot_angle_attenuation = .91
 	light.spot_attenuation = 1.19
 	light.shadow_enabled = contact
 	light.shadow_bias = .047
@@ -588,32 +715,82 @@ func _lamp(p: Vector3, focus: float, inward: float, contact: bool) -> void:
 	light.distance_fade_shadow = 12.
 	light.distance_fade_length = 7.
 	add_child(light)
+	_path_sources.append(light)
+	_path_energy.append(pool_energy)
+	light.visible = _path_power > .001
 	if contact or focus > .72:
-		LOCAL_AIR.install(self, &"PathLampAir", light.position-Vector3.UP*.075,
+		var mist := LOCAL_AIR.install(self, &"PathLampAir", light.position-Vector3.UP*.075,
 			light.position-light.basis.z*2.48, Vector2(.09,.10),Vector2(.69,.64),
-			Color(.88,.69,.45),.163*focus,.118,Vector2(15.,28.))
+			Color(.87,.75,.59),.123*focus,.095,Vector2(15.,28.))
+		_path_haze.append(mist)
+		mist.set_instance_shader_parameter(&"strength",_path_power)
+		mist.visible = light.visible
+
+
+func _sync_path_circuit(instant := false) -> void:
+	# Day 0 opens on the authored night. Do not touch the chase beacons,
+	# angel reveal or a story-owned candle when switching the outdoor lamps.
+	var target: float = 1.0 if GameState.day == 0 else [0.0, .66, 1.0][GameState.phase]
+	if is_equal_approx(target, _path_target):
+		return
+	_path_target = target
+	if _path_fade:
+		_path_fade.kill()
+	if instant:
+		_set_path_power(target)
+	else:
+		_path_fade = create_tween().set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_IN_OUT)
+		_path_fade.tween_method(_set_path_power, _path_power, target, 4.0)
+
+
+func _set_path_power(power: float) -> void:
+	_path_power = power
+	var on := power > .001
+	for i in _path_sources.size():
+		_path_sources[i].light_energy = power * _path_energy[i]
+		_path_sources[i].visible = on
+	for mist in _path_haze:
+		mist.set_instance_shader_parameter(&"strength", power)
+		mist.visible = on
+	if _path_glass:
+		_path_glass.set_shader_parameter(&"power", power)
+	if _path_bulb:
+		_path_bulb.set_shader_parameter(&"power", power)
+
+func _make_sentinel(side: int, station: int, source: PackedScene) -> StaticBody3D:
+	var model := _model(source)
+	var angel := SENTINEL.new()
+	angel.name = "Ангел %d %d" % [side, station]
+	angel.position = _point(station, side * (2.96 if station == 38 else 4.1))
+	angel.setup(model[0], model[1], -side * .53)
+	add_child(angel)
+	return angel
+
 
 func _burial_ground() -> void:
-	for side in [-1.,1.]:
+	for side in [-1,1]:
 		for d in [38,52,63]:
-			var p := _point(d,side*(2.96 if d==38 else 4.1))
-			var model := _model(BROKEN if d==52 and side>0 else ANGEL)
-			var angel := SENTINEL.new()
-			angel.name = "Ангел %d %d" % [side,d]
-			angel.position = p
-			angel.setup(model[0],model[1],-side*.53)
-			add_child(angel)
+			var angel: StaticBody3D = _near_gate_statues.get(side) if d == 38 else null
+			if angel == null:
+				var source: PackedScene = _burial_model_defs.BROKEN if d == 52 and side > 0 else ANGEL
+				angel = _make_sentinel(side, d, source)
 			_angels.append(angel)
 		for d in [41,49,58,67]:
 			var tree := _point(d,side*_rng.randf_range(14,16))
-			_put(DEAD,tree,_rng.randf_range(1.4,2.1),d)
+			_put(_burial_model_defs.DEAD,tree,_rng.randf_range(1.4,2.1),d)
 			_block(tree,Vector3(.46,2,.46))
 		for d in [43,54,65]:
 			for x in [11.1,12.9]:
-				_put(CROSS,_point(d,side*x),_rng.randf_range(.8,1.3),_rng.randf_range(-.28,.28))
+				var height := _rng.randf_range(.8,1.3)
+				var yaw := _rng.randf_range(-.28,.28)
+				var marker: PackedScene = [_burial_model_defs.MARKER_ROUND,_burial_model_defs.MARKER_CROSS,_burial_model_defs.MARKER_WORN][posmod(d + int(x) + side*2,3)]
+				# Stagger silhouettes rather than one identical cross per slot.
+				# The memorial position, original collision, viewing lane and
+				# story angel remain exactly fixed.
+				_fence_piece(marker,_point(d,side*x)-Vector3.UP*.025,Basis(Vector3.UP,yaw*.65),Vector3(.48,height*.84,.24))
 				_block(_point(d,side*x),Vector3(.44,1,.25))
 		for d in [41,53,62]:
-			var row := MEMORIALS.new()
+			var row: Node3D = _burial_model_defs.MEMORIALS.new()
 			# Leave a clear aisle to the torn fence.
 			var start: int = 39 if side>0 and d==41 else d
 			row.position = _point(start,side*7.6) + Vector3(16.8,.2,5)
@@ -624,9 +801,10 @@ func _burial_ground() -> void:
 	for x in [-11,0,11]:
 		var p := _point(66,x)
 		var size := 1.78 if x==0 else 1.21
-		_put(CRYPT,p,size)
+		_put(_burial_model_defs.CRYPT,p,size)
 		_block(p,Vector3(2,2.9,2.49)*size)
-	_put(SPADE,_point(47,4.5))
+	_put(_burial_model_defs.SPADE,_point(47,4.5))
+	_near_gate_statues.clear()
 	_lamp(_point(50,-6.1), .79, 1.0, false)
 	# A few red glass votives around the vaults and at the old family plot.
 	var glass := CylinderMesh.new()
@@ -658,13 +836,32 @@ func _burial_ground() -> void:
 	_batches[rim] = []
 	_batches[glass] = []
 	_batches[wick] = []
-	for pos in [_point(GAP-1.26,17.32),_point(49.6,-8.2),_point(63.3,.95),_point(64.,-10.45),_point(64.,11.52),_point(37.,-2.56)]:
+	var family_votives := _point(49.6,-8.2)
+	for pos in [_point(GAP-1.26,17.32),family_votives,_point(63.3,.95),_point(64.,-10.45),_point(64.,11.52),_point(37.,-2.56)]:
 		for i in 3:
 			var base: Vector3 = pos+Vector3(.19*i,.09,.18*sin(i*2.4))
 			_batches[glass].append(Transform3D(Basis.IDENTITY,base))
 			_batches[rim].append(Transform3D(Basis.IDENTITY,base+Vector3.UP*.08))
-			_batches[wick].append(Transform3D(Basis.IDENTITY,base+Vector3.UP*.111))
-	var watcher := WATCHER.new()
+			var flame_at := base+Vector3.UP*.111
+			_batches[wick].append(Transform3D(Basis.IDENTITY,flame_at))
+			if i == 1 and pos == family_votives:
+				# One small pool at the central wick. Descent lanterns still own
+				# the path; nothing follows the camera or spotlights the angel.
+				var pool := OmniLight3D.new()
+				pool.name = "FamilyVotiveWick"
+				pool.position = flame_at
+				pool.light_color = Color("ffc083")
+				pool.light_energy = .41
+				pool.omni_range = 1.26
+				pool.omni_attenuation = 1.30
+				pool.light_size = .035
+				pool.light_specular = .20
+				pool.light_volumetric_fog_energy = .08
+				pool.distance_fade_enabled = true
+				pool.distance_fade_begin = 8.0
+				pool.distance_fade_length = 4.0
+				add_child(pool)
+	var watcher: Node3D = _burial_model_defs.WATCHER.new()
 	watcher.name = "Stone angel at the family plot"
 	watcher.position = _point(59,-3.4)
 	watcher.rotation.y = .65
@@ -685,16 +882,43 @@ func _model(source: PackedScene) -> Array:
 			var original := mesh.surface_get_material(i) as StandardMaterial3D
 			if source in [ROCK,ROCK_B]:
 				mesh.surface_set_material(i,WINTER_ROCK)
+			elif source == LAMP:
+				var finish := POST_FINISH.duplicate() as ShaderMaterial
+				var role := 1 if original and "glass" in original.resource_name.to_lower() else (2 if original and "bulb" in original.resource_name.to_lower() else 0)
+				finish.set_shader_parameter(&"surface_role",role)
+				finish.set_shader_parameter(&"power", _path_power)
+				if role == 1: _path_glass = finish
+				if role == 2: _path_bulb = finish
+				mesh.surface_set_material(i, finish)
+			elif source in [FENCE,FENCE_ARCH,FENCE_PLAIN,FENCE_STONE,FENCE_PIER,FENCE_ENTRY] and original and original.albedo_texture:
+				var is_metal := source in [FENCE,FENCE_ARCH,FENCE_PLAIN]
+				var finish := ShaderMaterial.new()
+				finish.shader = FENCE_FINISH
+				finish.set_shader_parameter(&"source_atlas",original.albedo_texture)
+				finish.set_shader_parameter(&"is_iron",is_metal)
+				finish.set_shader_parameter(&"tint",Color("999b9b") if is_metal else Color("bcb8b5"))
+				finish.set_shader_parameter(&"registered_color",FENCE_IRON_TEXTURE if is_metal else FENCE_STONE_TEXTURE)
+				finish.set_shader_parameter(&"registered_data",FENCE_STONE_DATA)
+				finish.set_shader_parameter(&"registered_grain",.38 if is_metal else .76)
+				finish.set_shader_parameter(&"packed_g_roughness",not is_metal)
+				finish.set_shader_parameter(&"relief_map",FENCE_IRON_NORMAL if is_metal else FENCE_STONE_NORMAL)
+				finish.set_shader_parameter(&"relief_strength",.19 if is_metal else .35)
+				finish.set_shader_parameter(&"metric_grain",2.7 if is_metal else .5)
+				finish.set_shader_parameter(&"finish_roughness",.88 if is_metal else .94)
+				finish.set_shader_parameter(&"metallic_amount",.15 if is_metal else .0)
+				finish.set_shader_parameter(&"frost_amount",.07 if is_metal else .16)
+				finish.set_shader_parameter(&"sky_bounce",.04)
+				finish.set_shader_parameter(&"near_physical_finish",true)
+				mesh.surface_set_material(i, finish)
 			elif original and original.albedo_texture:
 				var mat := ShaderMaterial.new()
-				mat.shader = DEAD_BARK if source == DEAD else RIME
+				mat.shader = _burial_model_defs.DEAD_BARK if source.resource_path == DEAD_PATH else RIME
 				mat.set_shader_parameter("atlas",original.albedo_texture)
-				if source == DEAD:
-					mat.set_shader_parameter("bark_normal", DEAD_BARK_NORMAL)
-					mat.set_shader_parameter("bark_roughness", DEAD_BARK_ROUGH)
+				if source.resource_path == DEAD_PATH:
+					mat.set_shader_parameter("bark_normal", _burial_model_defs.DEAD_BARK_NORMAL)
+					mat.set_shader_parameter("bark_roughness", _burial_model_defs.DEAD_BARK_ROUGH)
 				else:
-					mat.set_shader_parameter("snow",.18 if source in [LAMP,FENCE] else .56)
-					mat.set_shader_parameter("lamp",source==LAMP)
+					mat.set_shader_parameter("snow",.56)
 				mesh.surface_set_material(i,mat)
 		var box := Transform3D(basis,Vector3.ZERO)*mesh.get_aabb()
 		_models[source] = [mesh,Transform3D(basis,Vector3.DOWN*box.position.y)]
@@ -706,23 +930,34 @@ func _flush() -> void:
 	for mesh: Mesh in _batches:
 		if _batches[mesh].is_empty():
 			continue
+		var resident: MultiMeshInstance3D = _views.get(mesh)
+		if resident and resident.multimesh.instance_count == _batches[mesh].size():
+			continue
 		var batch := MultiMesh.new()
 		batch.mesh = mesh
 		batch.transform_format = MultiMesh.TRANSFORM_3D
 		batch.instance_count = _batches[mesh].size()
 		for i in batch.instance_count:
 			batch.set_instance_transform(i,_batches[mesh][i])
+		if resident:
+			resident.multimesh = batch
+			continue
 		var view := MultiMeshInstance3D.new()
 		view.multimesh = batch
+		_views[mesh] = view
 		if _trees.values().has(mesh):
+			view.set_instance_shader_parameter(&"forest_contact_strength", 0.88)
 			view.lod_bias = .26
 			view.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
-		elif mesh in [_models[ROCK][0],_models[ROCK_B][0],_models[FENCE][0]]:
+		elif mesh in [_models[ROCK][0],_models[ROCK_B][0],_models[FENCE][0],_models[FENCE_ARCH][0],_models[FENCE_PLAIN][0],_models[FENCE_STONE][0],_models[FENCE_PIER][0],_models[FENCE_ENTRY][0]]:
 			view.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
 		add_child(view)
 
 func _process(_delta: float) -> void:
-	if Engine.is_editor_hint() or GameState.day<1 or (GameState.day == 2 and GameState.day2_story_active):
+	if Engine.is_editor_hint():
+		return
+	_poll_interior()
+	if not _interior_ready or GameState.day<1 or (GameState.day == 2 and GameState.day2_story_active):
 		return
 	var cam := get_viewport().get_camera_3d()
 	if not cam or not cam.get_parent().is_in_group("player"):
