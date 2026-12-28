@@ -1,20 +1,6 @@
-[gd_scene load_steps=2 format=3]
+[gd_scene format=3 uid="uid://q7fx20jguf4m"]
 
-[ext_resource type="Script" path="res://scenes/yard/window_bust/bedroom_demoness.gd" id="1"]
+[ext_resource type="Script" uid="uid://b50vtblus7e5h" path="res://scenes/yard/window_bust/bedroom_demoness.gd" id="1"]
 
-[node name="DemonessAtNorthGlass" type="Node3D"]
+[node name="DemonessAtNorthGlass" type="Node3D" unique_id=1313414588]
 script = ExtResource("1")
-
-[node name="OutsideActor" type="Node3D" parent="."]
-
-[node name="NeckPivot" type="Node3D" parent="OutsideActor"]
-position = Vector3(0.008, -0.136, -0.152)
-
-[node name="LeftEye" type="Marker3D" parent="OutsideActor/NeckPivot"]
-position = Vector3(-0.125, 0.288, 0.0)
-
-[node name="RightEye" type="Marker3D" parent="OutsideActor/NeckPivot"]
-position = Vector3(0.117, 0.286, 0.0)
-
-[node name="Mouth" type="Marker3D" parent="OutsideActor/NeckPivot"]
-position = Vector3(-0.021, 0.112, 0.0)

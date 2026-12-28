@@ -34,7 +34,7 @@ func _bind_cabin_relief(model: MeshInstance3D) -> void:
 		match current.resource_name:
 			"Log Wall":
 				normal_map = LOG_RELIEF
-				micro_depth = .34
+				micro_depth = .40
 			"Worn Wood":
 				normal_map = WORN_RELIEF
 				micro_depth = .27
@@ -74,6 +74,7 @@ func _bind_cabin_relief(model: MeshInstance3D) -> void:
 		layer.set_shader_parameter("metal", current.metallic)
 		layer.set_shader_parameter("spec", minf(current.metallic_specular,.27))
 		layer.set_shader_parameter("depth", micro_depth)
+		layer.set_shader_parameter("weather_exposed", true)
 		layer.set_shader_parameter("grain_size", grain_size)
 		layer.set_shader_parameter("recover_uv", recover_uv)
 		layer.set_shader_parameter("metric_detail_only", current.resource_name == "Window Hatch")

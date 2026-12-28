@@ -11,6 +11,9 @@ const WINDOW_KNOCK := preload("res://assets/audio/foley_b/knock_bath_01.ogg")
 const LAUGH := preload("res://assets/audio/sfx/it_laughs_at_you.wav")
 const CURTAIN_SOUND := preload("res://assets/audio/foley_b/cloth_layers.ogg")
 const WINDOW_BUST := preload("res://scenes/yard/window_bust/bedroom_demoness.tscn")
+const NightDemoness := preload("res://scenes/yard/window_bust/bedroom_demoness.gd")
+const DemonIdentity := preload("res://scenes/characters/demon_identity.gd")
+const EMPTY_GLASS_BEAT := .29
 const WINDOW_PANE := Vector3(12.0, 1.75, -8.91)
 const YARD_WOMAN := Vector3(27.0, .79, -18.9)
 const TRACKS_AT_FENCE := Vector3(23.15, -.2, -18.92)
@@ -51,14 +54,17 @@ var _empty_window_time := 0.0
 var _close_seen_for := 0.0
 var _close_beat_age := 0.0
 var _heard_knock := false
-var _face_laughed := false
-var _close_face: Node3D
-var _window_impressions: Node3D
+var _scare_played := false
+var _night_demoness: NightDemoness
+var _porch_boots := Vector3.ZERO
+var _clear_glazing: Material
+var _night_glazing: StandardMaterial3D
+var _close_face: NightDemoness
+var _window_condensate: Node3D
 var _curtain_action: CurtainInteract
 var _curtains: Node3D
 var _panels: Array[MeshInstance3D] = []
 var _beam: Light3D
-var _beam_energy := 0.0
 var _closing := false
 var _curtain_tween: Tween
 var _entrance: Node3D
@@ -84,13 +90,30 @@ var _door_tween: Tween
 
 func _ready() -> void:
 	add_to_group("day1_night_beats")
+	# The daytime fence/ladder card is an occluded view of the same art, not
+	# the generic combat spirit that the old scene originally referenced.
+	figure.texture = DemonIdentity.FULL_ART
+	figure.set_meta(&"character_id", DemonIdentity.ID)
 	var crop := figure.texture.get_image().get_used_rect()
 	figure.region_enabled = true
 	figure.region_rect = Rect2(crop)
 	figure.pixel_size = 1.75 / maxf(1.0, crop.size.y)
+	var porch_profile := DemonIdentity.plate_profile(false)
+	porch_profile.inertia = 0.0
+	preload("res://addons/sprite_rig/live/cutout.gd").attach(figure,0.0,porch_profile)
 	figure.global_position = bath.get_node("Силуэт у порога").global_position - Vector3.UP * 0.38
 	_porch_position = figure.global_position
-	$PassingLight.global_position = figure.global_position + Vector3(0.4, 0.22, 0.22)
+	var landing := bath.get_node("Крыльцо/WalkableTreads/Landing") as CollisionShape3D
+	_porch_boots = landing.to_global(Vector3(0.,(landing.shape as BoxShape3D).size.y*.5 + .003,.088))
+	var porch_key := $PassingLight as OmniLight3D
+	porch_key.global_position = _porch_boots + Vector3(.73,1.56,.54)
+	porch_key.light_color = Color(.94,.88,.84)
+	porch_key.light_energy = .66
+	porch_key.light_volumetric_fog_energy = 0.
+	porch_key.light_specular = .07
+	porch_key.light_cull_mask = NightDemoness.NIGHT_ACTOR_LAYER
+	porch_key.omni_range = 2.45
+	_prepare_night_glazing()
 	$DoorDark.global_position = portal.global_position + Vector3(0.225, 0.32, -0.194)
 	_closed_door = portal.get_node("Door").transform
 	_closed_handle = portal.get_node("Handle").transform
@@ -111,7 +134,6 @@ func _ready() -> void:
 	if _entrance:
 		_entrance.open_changed.connect(_entrance_changed)
 	_beam = get_node_or_null("../Жилое крыло/Спальня/Рассеяние от окна") as Light3D
-	_beam_energy = _beam.light_energy if _beam else 0.0
 	_make_curtains()
 	_day_tracks = Node3D.new()
 	_day_tracks.name = "SnowTracksByFence"
@@ -128,6 +150,7 @@ func _sync() -> void:
 	$BareTracks.visible = day == 2 and phase == GameState.Phase.NIGHT and GameState.washed_night_two
 	if _day1_night():
 		if not _last_day1_night:
+			_glass.material_override = _night_glazing
 			_knock_delay = 0.0
 			_sync_night_objective()
 			if GameState.day1_routine.get("night_curtains_closed", false):
@@ -256,21 +279,18 @@ func _observe_window(feet: Vector3, delta: float) -> void:
 		_heard_knock = true
 		_qa_mark("bedroom-first-knock")
 		_window_beat = WindowBeat.WATCHING
+		_show_porch_demoness()
 		_knock_delay = 6.4
 		_sync_night_objective()
 		_refresh_curtains()
 		return
 	if _window_beat == WindowBeat.WATCHING:
-		figure.global_position = _porch_position
-		figure.show()
-		$PassingLight.show()
-		$PassingLight.light_energy = 1.4
 		_knock_delay -= delta
 		if _knock_delay <= 0.0:
 			_knock_delay = 6.4
 			_sound(WINDOW_PANE, WINDOW_KNOCK, 1.09, -7.0, 14.0, 3.3)
-		var far_face := _porch_position + Vector3.UP * .28
-		if _window_visible(camera, far_face, .56) or _window_visible(camera, _porch_position, .56):
+		var far_face := _night_demoness.eye_point()
+		if _window_visible(camera, far_face, .56) or _window_visible(camera, _porch_boots + Vector3.UP * 1.25, .56):
 			_window_glimpse += delta
 		else:
 			_window_glimpse = 0.0
@@ -282,7 +302,7 @@ func _observe_window(feet: Vector3, delta: float) -> void:
 			_qa_mark("bedroom-empty-glass")
 			_window_beat = WindowBeat.EMPTY_GLASS
 			_empty_window_time = 0.0
-			figure.hide()
+			_night_demoness.prepare_reveal()
 			$PassingLight.hide()
 		elif at_window:
 			_near_window_time += delta
@@ -298,7 +318,7 @@ func _observe_window(feet: Vector3, delta: float) -> void:
 	if _window_beat == WindowBeat.EMPTY_GLASS:
 		if at_window and glass_in_view:
 			_empty_window_time += delta
-			if _empty_window_time >= .72:
+			if _empty_window_time >= EMPTY_GLASS_BEAT:
 				_begin_window_face()
 		else:
 			_empty_window_time = 0.0
@@ -312,20 +332,16 @@ func _observe_window(feet: Vector3, delta: float) -> void:
 	if _window_beat == WindowBeat.FACE:
 		_close_beat_age += delta
 		_close_face.play_at(_close_beat_age)
-		# Intention is not observation. Require a visible eye in the live
-		# portrait, through the clear opening, after it actually leans in.
-		var eyes_in_view := _close_beat_age >= .12 and (_window_visible(camera, _close_face.left_eye.global_position, .62)
-			or _window_visible(camera, _close_face.right_eye.global_position, .62))
+		# The synchronized scare is fired once on reveal. Only actual eye
+		# contact, not hearing the sting, records a sighting for the Red Room.
+		var eyes_in_view := _window_visible(camera, _close_face.eye_point(), .60)
 		if at_window and eyes_in_view:
 			_close_seen_for += delta
-			if _close_seen_for >= .22:
+			if _close_seen_for >= .16:
 				GameState.day1_routine["woman_bedroom_seen"] = true
-			if _close_seen_for >= .60 and not _face_laughed:
-				_face_laughed = true
-				_sound(WINDOW_PANE, LAUGH, 1.04, -11.0, 13.0, 3.2)
 		else:
 			_close_seen_for = 0.0
-		if _close_beat_age >= 2.35:
+		if _close_beat_age >= NightDemoness.CLOSE_LENGTH:
 			_finish_window_check()
 
 
@@ -355,20 +371,34 @@ func _reset_window_visit() -> void:
 	_window_glimpse = 0.0
 	_near_window_time = 0.0
 	_heard_knock = false
-	figure.hide()
+	if is_instance_valid(_night_demoness):
+		_night_demoness.conceal()
 	$PassingLight.hide()
 	_refresh_curtains()
 
 
+func _show_porch_demoness() -> void:
+	if not is_instance_valid(_night_demoness):
+		_night_demoness = WINDOW_BUST.instantiate() as NightDemoness
+		add_child(_night_demoness)
+		_night_demoness.global_transform = _glass.global_transform
+	_night_demoness.show_porch(_porch_boots)
+	figure.hide()
+	$PassingLight.show()
+
+
 func _begin_window_face() -> void:
 	_window_beat = WindowBeat.FACE
-	_face_laughed = false
 	_close_beat_age = 0.0
 	_close_seen_for = 0.0
 	_qa_mark("bedroom-close-face")
-	_close_face = WINDOW_BUST.instantiate()
-	add_child(_close_face)
-	_close_face.global_transform = _glass.global_transform
+	_close_face = _night_demoness
+	_close_face.reveal()
+	# The glance has already crossed the same physical aperture; no timed
+	# volume ramp, camera lock or delayed reward if the player looked away.
+	_scare_played = true
+	_sound(WINDOW_PANE, Cues.STING, 1.07, -10.0, 7.0, 2.2)
+	_sound(WINDOW_PANE, LAUGH, 1.05, -14.5, 9.0, 2.7)
 	_refresh_curtains()
 
 
@@ -377,13 +407,28 @@ func _finish_window_check() -> void:
 	_window_beat = WindowBeat.DONE
 	figure.hide()
 	$PassingLight.hide()
-	if is_instance_valid(_close_face):
-		_window_impressions = _close_face
-		_window_impressions.leave_impressions()
+	if is_instance_valid(_close_face) and _close_face._deposit > .003:
+		_window_condensate = _close_face
+		_close_face.leave_breath()
+	elif is_instance_valid(_night_demoness):
+		_night_demoness.conceal()
+		_night_demoness.queue_free()
 	_close_face = null
+	_night_demoness = null
 	GameState.day1_routine["night_window_seen"] = true
 	_refresh_curtains()
 	_sync_night_objective()
+
+
+func _prepare_night_glazing() -> void:
+	# Darken only the bedroom's actual north pane. No sky, weather, bath
+	# lantern, postprocess, or exposure changes are needed for this view.
+	_clear_glazing = _glass.material_override
+	_night_glazing = (_glass.mesh.surface_get_material(0) as StandardMaterial3D).duplicate() as StandardMaterial3D
+	_night_glazing.resource_name = "North bedroom glass at night"
+	_night_glazing.albedo_color = Color(.065,.083,.124,.57)
+	_night_glazing.shading_mode = BaseMaterial3D.SHADING_MODE_UNSHADED
+	_night_glazing.render_priority = 1
 
 
 func _make_curtains() -> void:
@@ -480,8 +525,15 @@ func _set_curtain_progress(t: float) -> void:
 		var side := -1.0 if i == 0 else 1.0
 		_panels[i].position.x = side * lerpf(1.07, .565, t)
 		_panels[i].scale.x = lerpf(.28, 1.15, t)
-	if _beam and t > 0.0:
-		_beam.light_energy = _beam_energy * lerpf(1.0, .12, t)
+	if _beam:
+		# Do not restore the authored daytime peak during a night cutscene.
+		# The phase controller owns the unobstructed sky; curtains only filter it.
+		var previous := float(_beam.get_meta(&"window_curtain_transmission",1.0))
+		var sky := float(_beam.get_meta(&"window_phase_energy",_beam.light_energy/maxf(previous,.001)))
+		var transmission := lerpf(1.0,.10,t)
+		_beam.set_meta(&"window_curtain_transmission",transmission)
+		_beam.light_energy = sky*transmission
+		_beam.visible = _beam.light_energy > .0001
 
 
 func _refresh_curtains() -> void:
@@ -489,17 +541,20 @@ func _refresh_curtains() -> void:
 
 
 func _cleanup_night() -> void:
-	if is_instance_valid(_window_impressions):
-		_window_impressions.queue_free()
-	_window_impressions = null
+	if is_instance_valid(_window_condensate):
+		_window_condensate.queue_free()
+	_window_condensate = null
 	if _curtain_tween:
 		_curtain_tween.kill()
 		_curtain_tween = null
 	_closing = false
 	_set_curtain_progress(0.0)
-	if is_instance_valid(_close_face):
-		_close_face.queue_free()
+	if is_instance_valid(_night_demoness):
+		_night_demoness.queue_free()
+	_night_demoness = null
 	_close_face = null
+	_scare_played = false
+	_glass.material_override = _clear_glazing
 	_window_beat = WindowBeat.WAITING
 	_window_glimpse = 0.0
 	_near_window_time = 0.0
@@ -509,8 +564,6 @@ func _cleanup_night() -> void:
 		_entrance.story_interact_prompt = ""
 	$PassingLight.hide()
 	figure.hide()
-	if _beam and GameState.day != 2:
-		_beam.light_energy = _beam_energy
 
 
 func _update_day_stranger(feet: Vector3, delta: float) -> void:
