@@ -2,7 +2,7 @@ extends RefCounted
 
 # Shallow, softly feathered pockets leave clear air between the camera
 # and the tree line. Positions are local to the set that owns the fog.
-static func bank(parent: Node3D, center: Vector3, extent: Vector3, density: float, moonlit := false) -> void:
+static func bank(parent: Node3D, center: Vector3, extent: Vector3, density: float, moonlit := false) -> FogVolume:
 	var fog := FogVolume.new()
 	fog.shape = RenderingServer.FOG_VOLUME_SHAPE_ELLIPSOID
 	fog.position = center
@@ -14,6 +14,7 @@ static func bank(parent: Node3D, center: Vector3, extent: Vector3, density: floa
 	mist.emission = Color(.235,.34,.48) if moonlit else Color(.026,.053,.088)
 	fog.material = mist
 	parent.add_child(fog)
+	return fog
 
 # A spotlight cookie for the actual west window; shadow maps still
 # occlude the projection on the pews and altar.

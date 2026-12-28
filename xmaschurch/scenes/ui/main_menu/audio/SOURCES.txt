@@ -1,0 +1,17 @@
+Main menu audio sources (non-AI):
+
+- wolf_distant.ogg
+  Source: Wikimedia Commons — File:Wolf_howls.ogg (U.S. Fish and Wildlife Service)
+  URL: https://commons.wikimedia.org/wiki/File:Wolf_howls.ogg
+  License: Public domain
+  Edits: 10s excerpt, highpass 180 Hz, lowpass 2200 Hz, subtle echo, fade-in/out.
+
+- crow_caw.ogg
+  Source: Wikimedia Commons — File:Corvus_brachyrhynchos_call.ogg
+  URL: https://commons.wikimedia.org/wiki/File:Corvus_brachyrhynchos_call.ogg
+  License: Public domain
+  Edits: 6s excerpt, highpass 320 Hz, lowpass 3600 Hz, subtle echo, fade-in/out.
+
+- wind_calm.ogg
+  Source: Project asset assets/audio/atmosphere/window_wind_filtered.ogg
+  Edits: lowpass 620 Hz, highpass 55 Hz, gentle gain reduction for calm loop.

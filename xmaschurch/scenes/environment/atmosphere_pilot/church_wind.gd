@@ -22,6 +22,16 @@ var _last_cover := -1.0
 var _last_volume := INF
 
 
+func _ready() -> void:
+	_start_arrival_wind.call_deferred()
+
+
+func _start_arrival_wind() -> void:
+	var scene := get_tree().current_scene
+	if await SceneHandoff.wait_until_revealed(scene) and not playing:
+		play()
+
+
 func _room_node(path: NodePath) -> Node3D:
 	return _temple.get_node_or_null(path) as Node3D if _temple else null
 

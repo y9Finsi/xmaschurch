@@ -13,9 +13,14 @@ var _panel: PanelContainer
 var _click_guard := false
 var _masked_player: Node
 var _navigation: Array[Control] = []
+var _graphics_rows: VBoxContainer
 
 
 func _ready() -> void:
+	process_mode = Node.PROCESS_MODE_ALWAYS
+	# Above story/choice overlays, below the scene loading cover and F1.
+	layer = 95
+	add_to_group(&"gameplay_pause_menu")
 	hide()
 	_build()
 
@@ -47,35 +52,8 @@ func _build() -> void:
 	contents.add_child(_slot)
 
 
-func _input(event: InputEvent) -> void:
-	if not event.is_action_pressed("pause") or event.is_echo():
-		return
-	if _owns_pause:
-		get_viewport().set_input_as_handled()
-		escape_menu()
-		return
-	# The note owns Escape even when opened by a fixture or script without
-	# going through the player's movement lock first.
-	for reader in get_tree().get_nodes_in_group("reading_modal"):
-		if reader.is_open:
-			return
-	var diary := get_parent().get_node_or_null("Дневник")
-	if diary and diary.is_open:
-		get_viewport().set_input_as_handled()
-		diary.close()
-		return
-	var player := get_tree().get_first_node_in_group("player")
-	# Cinematics and explicit choices own their controls. The ladder is
-	# different: its entire clock runs in pausable physics.
-	var roof := get_parent().get_parent().get_node_or_null("Двор/Леса")
-	var ladder_active: bool = roof != null and roof.stage != roof.Stage.IDLE
-	var scene := get_parent()
-	var local_pause: bool = scene != null and scene.has_method("allows_locked_pause") and scene.allows_locked_pause()
-	local_pause = local_pause or (is_instance_valid(player) and player.has_method("allows_scripted_pause") and player.allows_scripted_pause())
-	if not player or not player.can_process() or (not player.can_move and not ladder_active and not local_pause) or player.is_fading or get_tree().paused:
-		return
-	get_viewport().set_input_as_handled()
-	open_menu()
+func is_pause_open() -> bool:
+	return _owns_pause
 
 
 func open_menu() -> void:
@@ -86,8 +64,8 @@ func open_menu() -> void:
 	var focus: Control = get_viewport().gui_get_focus_owner()
 	_previous_focus_id = focus.get_instance_id() if focus else 0
 	_masked_player = get_tree().get_first_node_in_group("player")
-	if is_instance_valid(_masked_player):
-		_masked_player.mask_world_hud(true)
+	if is_instance_valid(_masked_player) and _masked_player.has_method("mask_world_hud"):
+		_masked_player.mask_world_hud(true, get_instance_id())
 	get_tree().paused = true
 	Input.mouse_mode = Input.MOUSE_MODE_VISIBLE
 	show()
@@ -95,7 +73,9 @@ func open_menu() -> void:
 
 
 func escape_menu() -> void:
-	if _page != "main":
+	if _page == "graphics":
+		_set_page("settings")
+	elif _page != "main":
 		_set_page("main")
 	else:
 		close_menu()
@@ -106,8 +86,8 @@ func close_menu() -> void:
 		return
 	_owns_pause = false
 	hide()
-	if is_instance_valid(_masked_player):
-		_masked_player.mask_world_hud(false)
+	if is_instance_valid(_masked_player) and _masked_player.has_method("mask_world_hud"):
+		_masked_player.mask_world_hud(false, get_instance_id())
 	_masked_player = null
 	get_tree().paused = false
 	Input.mouse_mode = _previous_mouse
@@ -121,6 +101,7 @@ func _set_page(page: String) -> void:
 	_page = page
 	_kicker.text = "XMASCHURCH  /  ДЕНЬ %02d" % GameState.day
 	_navigation.clear()
+	_graphics_rows = null
 	for child in _slot.get_children():
 		_slot.remove_child(child)
 		child.queue_free()
@@ -141,7 +122,91 @@ func _set_page(page: String) -> void:
 				TapePreferences.save()
 				aim.text = "Точка прицела: " + ("вкл." if TapePreferences.aim else "выкл.")
 			)
+			var graphics := _add_button("Графика", _set_page.bind("graphics"))
+			graphics.name = "GraphicsSettings"
 			_add_button("Назад", _set_page.bind("main"))
+		"graphics":
+			_heading.text = "Графика"
+			_slot.add_child(UI.label("PSX-фильтр меняет только вид камеры, не разрешение.", 16, UI.DIM))
+			var scroll := ScrollContainer.new()
+			scroll.name = "GraphicsOptionsScroll"
+			scroll.horizontal_scroll_mode = ScrollContainer.SCROLL_MODE_DISABLED
+			scroll.follow_focus = true
+			scroll.custom_minimum_size.y = clampf(get_viewport().get_visible_rect().size.y * .37, 180.0, 300.0)
+			scroll.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+			_slot.add_child(scroll)
+			_graphics_rows = VBoxContainer.new()
+			_graphics_rows.add_theme_constant_override("separation", 6)
+			_graphics_rows.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+			scroll.add_child(_graphics_rows)
+			var profiles_ok := TapePreferences.supports_render_profiles()
+			var profile := _graphics_option("RenderProfile", "Качество 3D",
+				TapePreferences.render_profile_labels() if profiles_ok else [TapePreferences.RENDER_PROFILE_UNAVAILABLE],
+				TapePreferences.render_profile_choices().find(TapePreferences.render_profile) if profiles_ok else 0, TapePreferences.set_render_profile)
+			profile.disabled = not profiles_ok
+			profile.tooltip_text = TapePreferences.RENDER_PROFILE_HINT if profiles_ok else TapePreferences.RENDER_PROFILE_UNAVAILABLE_HINT
+			if profiles_ok:
+				first = profile
+			else:
+				_navigation.erase(profile)
+			var experiments_ok := TapePreferences.supports_temporal_experiments()
+			var unavailable_hint := TapePreferences.temporal_experiment_unavailable_hint()
+			var temporal := _graphics_option("TemporalAA", "Временное сглаживание",
+				TapePreferences.TEMPORAL_AA_LABELS if experiments_ok else ["Недоступно"],
+				int(TapePreferences.temporal_aa) if experiments_ok else 0, func(index: int):
+					TapePreferences.set_temporal_aa(index == 1))
+			temporal.disabled = not experiments_ok
+			temporal.tooltip_text = TapePreferences.TEMPORAL_AA_HINT if experiments_ok else unavailable_hint
+			var blur := _graphics_option("MotionBlur3D", "Размытие в движении",
+				TapePreferences.MOTION_BLUR_LABELS if experiments_ok else ["Недоступно"],
+				int(TapePreferences.motion_blur_3d) if experiments_ok else 0, func(index: int):
+					TapePreferences.set_motion_blur_3d(index == 1))
+			blur.disabled = not experiments_ok
+			blur.tooltip_text = TapePreferences.MOTION_BLUR_HINT if experiments_ok else unavailable_hint
+			if not experiments_ok:
+				# Explicit focus links must skip unavailable controls.
+				_navigation.erase(temporal)
+				_navigation.erase(blur)
+			var screen := _graphics_option("ScreenMode", "Режим окна", ["Как в игре", "Оконный", "Полноэкранный"],
+				TapePreferences.screen_mode, func(index: int):
+					TapePreferences.set_graphics(index, TapePreferences.vsync_mode, TapePreferences.frame_cap))
+			if first == null:
+				first = screen
+			_graphics_option("VSyncMode", "Вертикальная синхронизация", ["Как в игре", "Включена", "Выключена"],
+				TapePreferences.vsync_mode, func(index: int):
+					TapePreferences.set_graphics(TapePreferences.screen_mode, index, TapePreferences.frame_cap))
+			var fps_labels: Array[String] = ["Как в игре"]
+			for fps: int in TapePreferences.FRAME_CAPS.slice(1):
+				fps_labels.append("%d FPS" % fps)
+			_graphics_option("FrameCap", "Ограничение частоты кадров", fps_labels,
+				TapePreferences.FRAME_CAPS.find(TapePreferences.frame_cap), func(index: int):
+					TapePreferences.set_graphics(TapePreferences.screen_mode, TapePreferences.vsync_mode,
+						TapePreferences.FRAME_CAPS[index]))
+			_graphics_option("ShadowMode", "Тени от источников света", ["Как в сцене", "Выключены"],
+				TapePreferences.shadow_mode, func(index: int):
+					TapePreferences.set_graphics_quality(&"shadow_mode", index))
+			_graphics_option("FogPercent", "Плотность тумана", ["Как в сцене", "125%", "150%", "175%", "200%"],
+				TapePreferences.FOG_LEVELS.find(TapePreferences.fog_percent), func(index: int):
+					TapePreferences.set_graphics_quality(&"fog_percent", TapePreferences.FOG_LEVELS[index]))
+			_graphics_option("CharacterMaterialMode", "Эффекты шейдеров персонажей", ["Как в игре", "Выключены"],
+				TapePreferences.character_material_mode, func(index: int):
+					TapePreferences.set_graphics_quality(&"character_material_mode", index))
+			_graphics_option("PSXCamera", "PSX-фильтр камеры", ["Включён", "Выключен"],
+				0 if TapePreferences.psx_camera_enabled else 1, func(index: int):
+					TapePreferences.set_psx_camera(index == 0))
+			var loading := _graphics_option("SceneLoadingMode", "Загрузка уровней", TapePreferences.LOAD_MODE_LABELS,
+				TapePreferences.scene_loading_mode, TapePreferences.set_scene_loading_mode)
+			loading.tooltip_text = TapePreferences.LOAD_MODE_HINT
+			var tree_textures := _graphics_option("TreeTextureStreaming", "Потоковые текстуры деревьев",
+				TapePreferences.TREE_STREAMING_LABELS, int(TapePreferences.tree_texture_streaming),
+				func(index: int): TapePreferences.set_tree_texture_streaming(index == 1))
+			tree_textures.tooltip_text = TapePreferences.TREE_STREAMING_HINT
+			var reset := _add_button("Восстановить настройки графики", func():
+				TapePreferences.reset_graphics()
+				_set_page("graphics")
+			)
+			reset.name = "ResetGraphics"
+			_add_button("Назад", _set_page.bind("settings"))
 		"controls":
 			_heading.text = "Управление"
 			for text in ["W A S D   Ходить", "Мышь   Смотреть", "E / ЛКМ   Взаимодействовать", "Tab   Дневник", "↑ / ↓ и Enter   Выбор", "Esc   Назад / пауза"]:
@@ -161,6 +226,27 @@ func _set_page(page: String) -> void:
 	UI.vertical_navigation(_navigation)
 	if first:
 		UI.focus_if_live.call_deferred(first.get_instance_id())
+
+
+func _graphics_option(node_name: String, title: String, choices: Array, active: int, callback: Callable) -> OptionButton:
+	var row := HBoxContainer.new()
+	row.add_theme_constant_override("separation", 10)
+	_graphics_rows.add_child(row)
+	var caption := UI.label(title, 18, UI.DIM)
+	caption.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	caption.size_flags_vertical = Control.SIZE_SHRINK_CENTER
+	row.add_child(caption)
+	var option := OptionButton.new()
+	option.name = node_name
+	option.tooltip_text = title
+	UI.button(option, 18)
+	for choice: String in choices:
+		option.add_item(choice)
+	option.select(maxi(active, 0))
+	option.item_selected.connect(callback)
+	row.add_child(option)
+	_navigation.append(option)
+	return option
 
 
 func _add_button(text: String, callback: Callable) -> Button:
@@ -218,4 +304,6 @@ func _quit() -> void:
 
 func _exit_tree() -> void:
 	if _owns_pause and get_tree():
+		if is_instance_valid(_masked_player) and _masked_player.has_method("mask_world_hud"):
+			_masked_player.mask_world_hud(false, get_instance_id())
 		get_tree().paused = false
