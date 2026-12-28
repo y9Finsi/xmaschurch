@@ -1,0 +1,255 @@
+{
+  "fields_out": "res://scenes/characters/angelessa/angelessa_fields.res",
+  "fields": {
+    "res://assets/textures/characters/angelessa/wing_l.png": {
+      "field_path": "res://assets/characters/angelessa_opt/fields/angelessa_wing_l_f.png",
+      "bounds": [
+        52,
+        104,
+        262,
+        742
+      ]
+    },
+    "res://assets/textures/characters/angelessa/wing_r.png": {
+      "field_path": "res://assets/characters/angelessa_opt/fields/angelessa_wing_r_f.png",
+      "bounds": [
+        304,
+        58,
+        264,
+        798
+      ]
+    },
+    "res://assets/textures/characters/angelessa/legs.png": {
+      "field_path": "res://assets/characters/angelessa_opt/fields/angelessa_legs_f.png",
+      "bounds": [
+        28,
+        402,
+        434,
+        626
+      ]
+    },
+    "res://assets/textures/characters/angelessa/torso_exact.png": {
+      "field_path": "res://assets/characters/angelessa_opt/fields/angelessa_torso_exact_f.png",
+      "bounds": [
+        76,
+        8,
+        406,
+        948
+      ]
+    },
+    "res://assets/textures/characters/angelessa/neckline.png": {
+      "field_path": "res://assets/characters/angelessa_opt/fields/angelessa_neckline_f.png",
+      "bounds": [
+        312,
+        240,
+        62,
+        116
+      ]
+    },
+    "res://assets/textures/characters/angelessa/pose2/core.png": {
+      "field_path": "res://assets/characters/angelessa_opt/fields/angelessa_pose2_core_f.png",
+      "bounds": [
+        78,
+        16,
+        500,
+        1004
+      ]
+    },
+    "res://assets/textures/characters/angelessa/pose2/wing_l.png": {
+      "field_path": "res://assets/characters/angelessa_opt/fields/angelessa_pose2_wing_l_f.png",
+      "bounds": [
+        78,
+        120,
+        216,
+        722
+      ]
+    },
+    "res://assets/textures/characters/angelessa/pose2/wing_r.png": {
+      "field_path": "res://assets/characters/angelessa_opt/fields/angelessa_pose2_wing_r_f.png",
+      "bounds": [
+        346,
+        118,
+        230,
+        770
+      ]
+    }
+  },
+  "layers": {
+    "res://assets/textures/characters/angelessa/wing_l.png": {
+      "source": "res://assets/textures/characters/angelessa/wing_l.png",
+      "packed": "res://assets/characters/angelessa_opt/angelessa/wing_l.png",
+      "content_offset": [
+        52,
+        104
+      ],
+      "content_size": [
+        262,
+        742
+      ],
+      "pixel_bbox": [
+        52,
+        104,
+        262,
+        742
+      ],
+      "orig_size": [
+        592,
+        1032
+      ]
+    },
+    "res://assets/textures/characters/angelessa/wing_r.png": {
+      "source": "res://assets/textures/characters/angelessa/wing_r.png",
+      "packed": "res://assets/characters/angelessa_opt/angelessa/wing_r.png",
+      "content_offset": [
+        304,
+        58
+      ],
+      "content_size": [
+        264,
+        798
+      ],
+      "pixel_bbox": [
+        304,
+        58,
+        264,
+        798
+      ],
+      "orig_size": [
+        592,
+        1032
+      ]
+    },
+    "res://assets/textures/characters/angelessa/legs.png": {
+      "source": "res://assets/textures/characters/angelessa/legs.png",
+      "packed": "res://assets/characters/angelessa_opt/angelessa/legs.png",
+      "content_offset": [
+        28,
+        402
+      ],
+      "content_size": [
+        434,
+        626
+      ],
+      "pixel_bbox": [
+        28,
+        402,
+        434,
+        626
+      ],
+      "orig_size": [
+        592,
+        1032
+      ]
+    },
+    "res://assets/textures/characters/angelessa/torso_exact.png": {
+      "source": "res://assets/textures/characters/angelessa/torso_exact.png",
+      "packed": "res://assets/characters/angelessa_opt/angelessa/torso_exact.png",
+      "content_offset": [
+        76,
+        8
+      ],
+      "content_size": [
+        406,
+        948
+      ],
+      "pixel_bbox": [
+        76,
+        8,
+        406,
+        948
+      ],
+      "orig_size": [
+        592,
+        1032
+      ]
+    },
+    "res://assets/textures/characters/angelessa/neckline.png": {
+      "source": "res://assets/textures/characters/angelessa/neckline.png",
+      "packed": "res://assets/characters/angelessa_opt/angelessa/neckline.png",
+      "content_offset": [
+        312,
+        240
+      ],
+      "content_size": [
+        62,
+        116
+      ],
+      "pixel_bbox": [
+        312,
+        240,
+        62,
+        116
+      ],
+      "orig_size": [
+        592,
+        1032
+      ]
+    },
+    "res://assets/textures/characters/angelessa/pose2/core.png": {
+      "source": "res://assets/textures/characters/angelessa/pose2/core.png",
+      "packed": "res://assets/characters/angelessa_opt/angelessa_pose2/core.png",
+      "content_offset": [
+        78,
+        16
+      ],
+      "content_size": [
+        500,
+        1004
+      ],
+      "pixel_bbox": [
+        78,
+        16,
+        500,
+        1004
+      ],
+      "orig_size": [
+        592,
+        1032
+      ]
+    },
+    "res://assets/textures/characters/angelessa/pose2/wing_l.png": {
+      "source": "res://assets/textures/characters/angelessa/pose2/wing_l.png",
+      "packed": "res://assets/characters/angelessa_opt/angelessa_pose2/wing_l.png",
+      "content_offset": [
+        78,
+        120
+      ],
+      "content_size": [
+        216,
+        722
+      ],
+      "pixel_bbox": [
+        78,
+        120,
+        216,
+        722
+      ],
+      "orig_size": [
+        592,
+        1032
+      ]
+    },
+    "res://assets/textures/characters/angelessa/pose2/wing_r.png": {
+      "source": "res://assets/textures/characters/angelessa/pose2/wing_r.png",
+      "packed": "res://assets/characters/angelessa_opt/angelessa_pose2/wing_r.png",
+      "content_offset": [
+        346,
+        118
+      ],
+      "content_size": [
+        230,
+        770
+      ],
+      "pixel_bbox": [
+        346,
+        118,
+        230,
+        770
+      ],
+      "orig_size": [
+        592,
+        1032
+      ]
+    }
+  }
+}

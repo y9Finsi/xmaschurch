@@ -1,0 +1,231 @@
+{
+  "fields_out": "res://scenes/characters/cook/cook_rig_v2_fields.res",
+  "fields": {
+    "res://assets/textures/characters/cook/sliced/rig_v2/legs.png": {
+      "field_path": "res://assets/characters/cook_rig_v2_opt/fields/cook_legs_f.png",
+      "bounds": [
+        230,
+        1662,
+        468,
+        398
+      ]
+    },
+    "res://assets/textures/characters/cook/sliced/rig_v2/hem.png": {
+      "field_path": "res://assets/characters/cook_rig_v2_opt/fields/cook_hem_f.png",
+      "bounds": [
+        132,
+        1044,
+        640,
+        670
+      ]
+    },
+    "res://assets/textures/characters/cook/sliced/rig_v2/upper.png": {
+      "field_path": "res://assets/characters/cook_rig_v2_opt/fields/cook_upper_f.png",
+      "bounds": [
+        122,
+        340,
+        638,
+        810
+      ]
+    },
+    "res://assets/textures/characters/cook/sliced/rig_v2/head.png": {
+      "field_path": "res://assets/characters/cook_rig_v2_opt/fields/cook_head_f.png",
+      "bounds": [
+        198,
+        40,
+        470,
+        442
+      ]
+    },
+    "res://assets/textures/characters/cook/sliced/rig_v2/arm_left.png": {
+      "field_path": "res://assets/characters/cook_rig_v2_opt/fields/cook_arm_left_f.png",
+      "bounds": [
+        46,
+        448,
+        306,
+        472
+      ]
+    },
+    "res://assets/textures/characters/cook/sliced/rig_v2/arm_right.png": {
+      "field_path": "res://assets/characters/cook_rig_v2_opt/fields/cook_arm_right_f.png",
+      "bounds": [
+        532,
+        436,
+        302,
+        476
+      ]
+    },
+    "res://assets/textures/characters/cook/sliced/rig_v2/hands.png": {
+      "field_path": "res://assets/characters/cook_rig_v2_opt/fields/cook_hands_f.png",
+      "bounds": [
+        298,
+        704,
+        290,
+        210
+      ]
+    }
+  },
+  "layers": {
+    "res://assets/textures/characters/cook/sliced/rig_v2/legs.png": {
+      "source": "res://assets/textures/characters/cook/sliced/rig_v2/legs.png",
+      "packed": "res://assets/characters/cook_rig_v2_opt/cook/legs.png",
+      "content_offset": [
+        230,
+        1662
+      ],
+      "content_size": [
+        468,
+        398
+      ],
+      "pixel_bbox": [
+        230,
+        1662,
+        468,
+        398
+      ],
+      "orig_size": [
+        880,
+        2096
+      ],
+      "normal_packed": "res://assets/characters/cook_rig_v2_opt/cook/normals/legs_n.png"
+    },
+    "res://assets/textures/characters/cook/sliced/rig_v2/hem.png": {
+      "source": "res://assets/textures/characters/cook/sliced/rig_v2/hem.png",
+      "packed": "res://assets/characters/cook_rig_v2_opt/cook/hem.png",
+      "content_offset": [
+        132,
+        1044
+      ],
+      "content_size": [
+        640,
+        670
+      ],
+      "pixel_bbox": [
+        132,
+        1044,
+        640,
+        670
+      ],
+      "orig_size": [
+        880,
+        2096
+      ],
+      "normal_packed": "res://assets/characters/cook_rig_v2_opt/cook/normals/hem_n.png"
+    },
+    "res://assets/textures/characters/cook/sliced/rig_v2/upper.png": {
+      "source": "res://assets/textures/characters/cook/sliced/rig_v2/upper.png",
+      "packed": "res://assets/characters/cook_rig_v2_opt/cook/upper.png",
+      "content_offset": [
+        122,
+        340
+      ],
+      "content_size": [
+        638,
+        810
+      ],
+      "pixel_bbox": [
+        122,
+        340,
+        638,
+        810
+      ],
+      "orig_size": [
+        880,
+        2096
+      ],
+      "normal_packed": "res://assets/characters/cook_rig_v2_opt/cook/normals/upper_n.png"
+    },
+    "res://assets/textures/characters/cook/sliced/rig_v2/head.png": {
+      "source": "res://assets/textures/characters/cook/sliced/rig_v2/head.png",
+      "packed": "res://assets/characters/cook_rig_v2_opt/cook/head.png",
+      "content_offset": [
+        198,
+        40
+      ],
+      "content_size": [
+        470,
+        442
+      ],
+      "pixel_bbox": [
+        198,
+        40,
+        470,
+        442
+      ],
+      "orig_size": [
+        880,
+        2096
+      ],
+      "normal_packed": "res://assets/characters/cook_rig_v2_opt/cook/normals/head_n.png"
+    },
+    "res://assets/textures/characters/cook/sliced/rig_v2/arm_left.png": {
+      "source": "res://assets/textures/characters/cook/sliced/rig_v2/arm_left.png",
+      "packed": "res://assets/characters/cook_rig_v2_opt/cook/arm_left.png",
+      "content_offset": [
+        46,
+        448
+      ],
+      "content_size": [
+        306,
+        472
+      ],
+      "pixel_bbox": [
+        46,
+        448,
+        306,
+        472
+      ],
+      "orig_size": [
+        880,
+        2096
+      ],
+      "normal_packed": "res://assets/characters/cook_rig_v2_opt/cook/normals/arm_left_n.png"
+    },
+    "res://assets/textures/characters/cook/sliced/rig_v2/arm_right.png": {
+      "source": "res://assets/textures/characters/cook/sliced/rig_v2/arm_right.png",
+      "packed": "res://assets/characters/cook_rig_v2_opt/cook/arm_right.png",
+      "content_offset": [
+        532,
+        436
+      ],
+      "content_size": [
+        302,
+        476
+      ],
+      "pixel_bbox": [
+        532,
+        436,
+        302,
+        476
+      ],
+      "orig_size": [
+        880,
+        2096
+      ],
+      "normal_packed": "res://assets/characters/cook_rig_v2_opt/cook/normals/arm_right_n.png"
+    },
+    "res://assets/textures/characters/cook/sliced/rig_v2/hands.png": {
+      "source": "res://assets/textures/characters/cook/sliced/rig_v2/hands.png",
+      "packed": "res://assets/characters/cook_rig_v2_opt/cook/hands.png",
+      "content_offset": [
+        298,
+        704
+      ],
+      "content_size": [
+        290,
+        210
+      ],
+      "pixel_bbox": [
+        298,
+        704,
+        290,
+        210
+      ],
+      "orig_size": [
+        880,
+        2096
+      ],
+      "normal_packed": "res://assets/characters/cook_rig_v2_opt/cook/normals/hands_n.png"
+    }
+  }
+}

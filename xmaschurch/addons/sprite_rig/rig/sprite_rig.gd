@@ -169,7 +169,7 @@ func _build_bones() -> void:
 		var spr := Sprite2D.new()
 		spr.name = "Sprite"
 		spr.centered = false
-		spr.offset = -layer.pivot
+		spr.offset = _sprite_offset(layer)
 		spr.texture_filter = CanvasItem.TEXTURE_FILTER_LINEAR_WITH_MIPMAPS
 		spr.texture = _load_layer_texture(layer)
 		bone.add_child(spr)
@@ -178,12 +178,74 @@ func _build_bones() -> void:
 		_base_pos[key] = bone.position
 
 
+func _sprite_offset(layer: SpriteRigLayer) -> Vector2:
+	var has_packed := not layer.packed_texture_path.is_empty() and ResourceLoader.exists(layer.packed_texture_path)
+	return (layer.content_offset if has_packed else Vector2.ZERO) - layer.pivot
+
+
+## Переиспользовать существующие кости и Sprite2D при смене позы с тем же набором ключей.
+func reuse_pose(pose: SpriteRigDef) -> void:
+	rig_def = pose
+	_canvas_size = Vector2(rig_def.canvas_size)
+	_feet_pivot = rig_def.feet_pivot
+	var old_keys := _keys.duplicate()
+	var old_bones := _bones.duplicate()
+	_layers.clear()
+	_keys.clear()
+	_bones.clear()
+	_base_pos.clear()
+	for layer in _topo_order():
+		_layers[layer.key] = layer
+		_keys.append(layer.key)
+	for key in _keys:
+		var layer: SpriteRigLayer = _layers[key]
+		var parent_bone: Node2D = self
+		if layer.parent != "" and _bones.has(layer.parent):
+			parent_bone = _bones[layer.parent]
+		var bone: Node2D = old_bones.get(key)
+		if is_instance_valid(bone):
+			old_bones.erase(key)
+			if bone.get_parent() != parent_bone:
+				bone.reparent(parent_bone, false)
+			bone.visible = true
+		else:
+			bone = Node2D.new()
+			bone.name = layer.node_name if layer.node_name != "" else key.capitalize()
+			bone.z_as_relative = false
+			parent_bone.add_child(bone)
+			var new_spr := Sprite2D.new()
+			new_spr.name = "Sprite"
+			new_spr.centered = false
+			new_spr.texture_filter = CanvasItem.TEXTURE_FILTER_LINEAR_WITH_MIPMAPS
+			bone.add_child(new_spr)
+		bone.z_index = layer.z_index
+		bone.rotation = 0.0
+		bone.scale = Vector2.ONE
+		if layer.parent != "" and _layers.has(layer.parent):
+			bone.position = layer.pivot - (_layers[layer.parent] as SpriteRigLayer).pivot
+		else:
+			bone.position = Vector2.ZERO
+		var spr := bone.get_node("Sprite") as Sprite2D
+		spr.offset = _sprite_offset(layer)
+		spr.texture = _load_layer_texture(layer)
+		_bones[key] = bone
+		_base_pos[key] = bone.position
+	for leftover_key in old_bones:
+		var old_bone: Node2D = old_bones[leftover_key]
+		if is_instance_valid(old_bone):
+			old_bone.get_parent().remove_child(old_bone)
+			old_bone.queue_free()
+	_apply_pose(0.0)
+
+
 func _load_layer_texture(layer: SpriteRigLayer) -> Texture2D:
-	var diffuse: Texture2D = load(layer.texture_path) if layer.texture_path != "" else null
-	if use_normal_maps and layer.normal_path != "" and ResourceLoader.exists(layer.normal_path):
+	var diff_path := layer.effective_texture_path()
+	var diffuse: Texture2D = load(diff_path) if diff_path != "" else null
+	var norm_path := layer.effective_normal_path()
+	if use_normal_maps and norm_path != "" and ResourceLoader.exists(norm_path):
 		var canvas_tex := CanvasTexture.new()
 		canvas_tex.diffuse_texture = diffuse
-		canvas_tex.normal_texture = load(layer.normal_path)
+		canvas_tex.normal_texture = load(norm_path)
 		canvas_tex.texture_filter = CanvasItem.TEXTURE_FILTER_LINEAR_WITH_MIPMAPS
 		return canvas_tex
 	return diffuse

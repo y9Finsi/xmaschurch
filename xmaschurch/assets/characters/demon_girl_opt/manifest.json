@@ -1,0 +1,410 @@
+{
+  "canvas_size": [
+    1344,
+    2985
+  ],
+  "layers": {
+    "res://assets/characters/demon_girl/angry/arm_left.png": {
+      "source": "res://assets/characters/demon_girl/angry/arm_left.png",
+      "packed": "res://assets/characters/demon_girl_opt/angry/arm_left.png",
+      "content_offset": [
+        378,
+        582
+      ],
+      "content_size": [
+        308,
+        272
+      ],
+      "orig_bytes": 124360,
+      "packed_bytes": 76349,
+      "normal_source": "res://assets/characters/demon_girl/angry/normals/arm_left_n.png",
+      "normal_packed": "res://assets/characters/demon_girl_opt/angry/normals/arm_left_n.png",
+      "normal_orig_bytes": 26893,
+      "normal_packed_bytes": 13430
+    },
+    "res://assets/characters/demon_girl/angry/arm_right.png": {
+      "source": "res://assets/characters/demon_girl/angry/arm_right.png",
+      "packed": "res://assets/characters/demon_girl_opt/angry/arm_right.png",
+      "content_offset": [
+        356,
+        554
+      ],
+      "content_size": [
+        642,
+        516
+      ],
+      "orig_bytes": 340159,
+      "packed_bytes": 244127,
+      "normal_source": "res://assets/characters/demon_girl/angry/normals/arm_right_n.png",
+      "normal_packed": "res://assets/characters/demon_girl_opt/angry/normals/arm_right_n.png",
+      "normal_orig_bytes": 57664,
+      "normal_packed_bytes": 40867
+    },
+    "res://assets/characters/demon_girl/angry/brows.png": {
+      "source": "res://assets/characters/demon_girl/angry/brows.png",
+      "packed": "res://assets/characters/demon_girl_opt/angry/brows.png",
+      "content_offset": [
+        532,
+        176
+      ],
+      "content_size": [
+        222,
+        80
+      ],
+      "orig_bytes": 37238,
+      "packed_bytes": 14647,
+      "normal_source": "res://assets/characters/demon_girl/angry/normals/brows_n.png",
+      "normal_packed": "res://assets/characters/demon_girl_opt/angry/normals/brows_n.png",
+      "normal_orig_bytes": 13727,
+      "normal_packed_bytes": 2826
+    },
+    "res://assets/characters/demon_girl/angry/eyes.png": {
+      "source": "res://assets/characters/demon_girl/angry/eyes.png",
+      "packed": "res://assets/characters/demon_girl_opt/angry/eyes.png",
+      "content_offset": [
+        466,
+        234
+      ],
+      "content_size": [
+        372,
+        180
+      ],
+      "orig_bytes": 103934,
+      "packed_bytes": 70552,
+      "normal_source": "res://assets/characters/demon_girl/angry/normals/eyes_n.png",
+      "normal_packed": "res://assets/characters/demon_girl_opt/angry/normals/eyes_n.png",
+      "normal_orig_bytes": 25348,
+      "normal_packed_bytes": 11400
+    },
+    "res://assets/characters/demon_girl/angry/mouth.png": {
+      "source": "res://assets/characters/demon_girl/angry/mouth.png",
+      "packed": "res://assets/characters/demon_girl_opt/angry/mouth.png",
+      "content_offset": [
+        622,
+        432
+      ],
+      "content_size": [
+        86,
+        48
+      ],
+      "orig_bytes": 26751,
+      "packed_bytes": 4375,
+      "normal_source": "res://assets/characters/demon_girl/angry/normals/mouth_n.png",
+      "normal_packed": "res://assets/characters/demon_girl_opt/angry/normals/mouth_n.png",
+      "normal_orig_bytes": 9287,
+      "normal_packed_bytes": 698
+    },
+    "res://assets/characters/demon_girl/angry/torso.png": {
+      "source": "res://assets/characters/demon_girl/angry/torso.png",
+      "packed": "res://assets/characters/demon_girl_opt/angry/torso.png",
+      "content_offset": [
+        296,
+        496
+      ],
+      "content_size": [
+        608,
+        1046
+      ],
+      "orig_bytes": 1105515,
+      "packed_bytes": 510174,
+      "normal_source": "res://assets/characters/demon_girl/angry/normals/torso_n.png",
+      "normal_packed": "res://assets/characters/demon_girl_opt/angry/normals/torso_n.png",
+      "normal_orig_bytes": 89227,
+      "normal_packed_bytes": 68148
+    },
+    "res://assets/characters/demon_girl/arm_left.png": {
+      "source": "res://assets/characters/demon_girl/arm_left.png",
+      "packed": "res://assets/characters/demon_girl_opt/arm_left.png",
+      "content_offset": [
+        152,
+        142
+      ],
+      "content_size": [
+        522,
+        622
+      ],
+      "orig_bytes": 2603441,
+      "packed_bytes": 178760,
+      "normal_source": "res://assets/characters/demon_girl/normals/arm_left_n.png",
+      "normal_packed": "res://assets/characters/demon_girl_opt/normals/arm_left_n.png",
+      "normal_orig_bytes": 52992,
+      "normal_packed_bytes": 38303
+    },
+    "res://assets/characters/demon_girl/arm_right.png": {
+      "source": "res://assets/characters/demon_girl/arm_right.png",
+      "packed": "res://assets/characters/demon_girl_opt/arm_right.png",
+      "content_offset": [
+        832,
+        544
+      ],
+      "content_size": [
+        184,
+        1104
+      ],
+      "orig_bytes": 2157150,
+      "packed_bytes": 176446,
+      "normal_source": "res://assets/characters/demon_girl/normals/arm_right_n.png",
+      "normal_packed": "res://assets/characters/demon_girl_opt/normals/arm_right_n.png",
+      "normal_orig_bytes": 55377,
+      "normal_packed_bytes": 31940
+    },
+    "res://assets/characters/demon_girl/brows.png": {
+      "source": "res://assets/characters/demon_girl/brows.png",
+      "packed": "res://assets/characters/demon_girl_opt/brows.png",
+      "content_offset": [
+        538,
+        186
+      ],
+      "content_size": [
+        230,
+        56
+      ],
+      "orig_bytes": 19518,
+      "packed_bytes": 2953,
+      "normal_source": "res://assets/characters/demon_girl/normals/brows_n.png",
+      "normal_packed": "res://assets/characters/demon_girl_opt/normals/brows_n.png",
+      "normal_orig_bytes": 10820,
+      "normal_packed_bytes": 1689
+    },
+    "res://assets/characters/demon_girl/eyes.png": {
+      "source": "res://assets/characters/demon_girl/eyes.png",
+      "packed": "res://assets/characters/demon_girl_opt/eyes.png",
+      "content_offset": [
+        476,
+        230
+      ],
+      "content_size": [
+        370,
+        184
+      ],
+      "orig_bytes": 4454521,
+      "packed_bytes": 60708,
+      "normal_source": "res://assets/characters/demon_girl/normals/eyes_n.png",
+      "normal_packed": "res://assets/characters/demon_girl_opt/normals/eyes_n.png",
+      "normal_orig_bytes": 23391,
+      "normal_packed_bytes": 11073
+    },
+    "res://assets/characters/demon_girl/grin/arm_left.png": {
+      "source": "res://assets/characters/demon_girl/grin/arm_left.png",
+      "packed": "res://assets/characters/demon_girl_opt/grin/arm_left.png",
+      "content_offset": [
+        236,
+        580
+      ],
+      "content_size": [
+        448,
+        1026
+      ],
+      "orig_bytes": 362895,
+      "packed_bytes": 158954,
+      "normal_source": "res://assets/characters/demon_girl/grin/normals/arm_left_n.png",
+      "normal_packed": "res://assets/characters/demon_girl_opt/grin/normals/arm_left_n.png",
+      "normal_orig_bytes": 54808,
+      "normal_packed_bytes": 38576
+    },
+    "res://assets/characters/demon_girl/grin/eyes.png": {
+      "source": "res://assets/characters/demon_girl/grin/eyes.png",
+      "packed": "res://assets/characters/demon_girl_opt/grin/eyes.png",
+      "content_offset": [
+        474,
+        230
+      ],
+      "content_size": [
+        372,
+        184
+      ],
+      "orig_bytes": 90918,
+      "packed_bytes": 59027,
+      "normal_source": "res://assets/characters/demon_girl/grin/normals/eyes_n.png",
+      "normal_packed": "res://assets/characters/demon_girl_opt/grin/normals/eyes_n.png",
+      "normal_orig_bytes": 25070,
+      "normal_packed_bytes": 11249
+    },
+    "res://assets/characters/demon_girl/grin/mouth.png": {
+      "source": "res://assets/characters/demon_girl/grin/mouth.png",
+      "packed": "res://assets/characters/demon_girl_opt/grin/mouth.png",
+      "content_offset": [
+        576,
+        398
+      ],
+      "content_size": [
+        194,
+        92
+      ],
+      "orig_bytes": 37842,
+      "packed_bytes": 12620,
+      "normal_source": "res://assets/characters/demon_girl/grin/normals/mouth_n.png",
+      "normal_packed": "res://assets/characters/demon_girl_opt/grin/normals/mouth_n.png",
+      "normal_orig_bytes": 12572,
+      "normal_packed_bytes": 2868
+    },
+    "res://assets/characters/demon_girl/grin/torso.png": {
+      "source": "res://assets/characters/demon_girl/grin/torso.png",
+      "packed": "res://assets/characters/demon_girl_opt/grin/torso.png",
+      "content_offset": [
+        296,
+        496
+      ],
+      "content_size": [
+        702,
+        1046
+      ],
+      "orig_bytes": 1251721,
+      "packed_bytes": 555502,
+      "normal_source": "res://assets/characters/demon_girl/grin/normals/torso_n.png",
+      "normal_packed": "res://assets/characters/demon_girl_opt/grin/normals/torso_n.png",
+      "normal_orig_bytes": 97397,
+      "normal_packed_bytes": 77627
+    },
+    "res://assets/characters/demon_girl/hair.png": {
+      "source": "res://assets/characters/demon_girl/hair.png",
+      "packed": "res://assets/characters/demon_girl_opt/hair.png",
+      "content_offset": [
+        342,
+        0
+      ],
+      "content_size": [
+        666,
+        552
+      ],
+      "orig_bytes": 4530617,
+      "packed_bytes": 303916,
+      "normal_source": "res://assets/characters/demon_girl/normals/hair_n.png",
+      "normal_packed": "res://assets/characters/demon_girl_opt/normals/hair_n.png",
+      "normal_orig_bytes": 65002,
+      "normal_packed_bytes": 51808
+    },
+    "res://assets/characters/demon_girl/head.png": {
+      "source": "res://assets/characters/demon_girl/head.png",
+      "packed": "res://assets/characters/demon_girl_opt/head.png",
+      "content_offset": [
+        474,
+        42
+      ],
+      "content_size": [
+        416,
+        546
+      ],
+      "orig_bytes": 4606942,
+      "packed_bytes": 210412,
+      "normal_source": "res://assets/characters/demon_girl/normals/head_n.png",
+      "normal_packed": "res://assets/characters/demon_girl_opt/normals/head_n.png",
+      "normal_orig_bytes": 52101,
+      "normal_packed_bytes": 33770
+    },
+    "res://assets/characters/demon_girl/legs.png": {
+      "source": "res://assets/characters/demon_girl/legs.png",
+      "packed": "res://assets/characters/demon_girl_opt/legs.png",
+      "content_offset": [
+        282,
+        1356
+      ],
+      "content_size": [
+        706,
+        1592
+      ],
+      "orig_bytes": 4612358,
+      "packed_bytes": 1024824,
+      "normal_source": "res://assets/characters/demon_girl/normals/legs_n.png",
+      "normal_packed": "res://assets/characters/demon_girl_opt/normals/legs_n.png",
+      "normal_orig_bytes": 186026,
+      "normal_packed_bytes": 156240
+    },
+    "res://assets/characters/demon_girl/mouth.png": {
+      "source": "res://assets/characters/demon_girl/mouth.png",
+      "packed": "res://assets/characters/demon_girl_opt/mouth.png",
+      "content_offset": [
+        626,
+        422
+      ],
+      "content_size": [
+        74,
+        64
+      ],
+      "orig_bytes": 4410973,
+      "packed_bytes": 4158,
+      "normal_source": "res://assets/characters/demon_girl/normals/mouth_n.png",
+      "normal_packed": "res://assets/characters/demon_girl_opt/normals/mouth_n.png",
+      "normal_orig_bytes": 9579,
+      "normal_packed_bytes": 870
+    },
+    "res://assets/characters/demon_girl/nose.png": {
+      "source": "res://assets/characters/demon_girl/nose.png",
+      "packed": "res://assets/characters/demon_girl_opt/nose.png",
+      "content_offset": [
+        628,
+        374
+      ],
+      "content_size": [
+        56,
+        48
+      ],
+      "orig_bytes": 18515,
+      "packed_bytes": 2311,
+      "normal_source": "res://assets/characters/demon_girl/normals/nose_n.png",
+      "normal_packed": "res://assets/characters/demon_girl_opt/normals/nose_n.png",
+      "normal_orig_bytes": 8206,
+      "normal_packed_bytes": 502
+    },
+    "res://assets/characters/demon_girl/thinking/arm_left.png": {
+      "source": "res://assets/characters/demon_girl/thinking/arm_left.png",
+      "packed": "res://assets/characters/demon_girl_opt/thinking/arm_left.png",
+      "content_offset": [
+        328,
+        612
+      ],
+      "content_size": [
+        304,
+        448
+      ],
+      "orig_bytes": 143222,
+      "packed_bytes": 100934,
+      "normal_source": "res://assets/characters/demon_girl/thinking/normals/arm_left_n.png",
+      "normal_packed": "res://assets/characters/demon_girl_opt/thinking/normals/arm_left_n.png",
+      "normal_orig_bytes": 37384,
+      "normal_packed_bytes": 20956
+    },
+    "res://assets/characters/demon_girl/thinking/glove.png": {
+      "source": "res://assets/characters/demon_girl/thinking/glove.png",
+      "packed": "res://assets/characters/demon_girl_opt/thinking/glove.png",
+      "content_offset": [
+        368,
+        484
+      ],
+      "content_size": [
+        358,
+        402
+      ],
+      "orig_bytes": 106189,
+      "packed_bytes": 76190,
+      "normal_source": "res://assets/characters/demon_girl/thinking/normals/glove_n.png",
+      "normal_packed": "res://assets/characters/demon_girl_opt/thinking/normals/glove_n.png",
+      "normal_orig_bytes": 31539,
+      "normal_packed_bytes": 17351
+    },
+    "res://assets/characters/demon_girl/torso.png": {
+      "source": "res://assets/characters/demon_girl/torso.png",
+      "packed": "res://assets/characters/demon_girl_opt/torso.png",
+      "content_offset": [
+        296,
+        496
+      ],
+      "content_size": [
+        702,
+        1046
+      ],
+      "orig_bytes": 4509326,
+      "packed_bytes": 581937,
+      "normal_source": "res://assets/characters/demon_girl/normals/torso_n.png",
+      "normal_packed": "res://assets/characters/demon_girl_opt/normals/torso_n.png",
+      "normal_orig_bytes": 101089,
+      "normal_packed_bytes": 81072
+    }
+  },
+  "masks": {
+    "surprised": "res://assets/characters/demon_girl_opt/masks/surprised_surface_masks.png",
+    "thinking": "res://assets/characters/demon_girl_opt/masks/thinking_surface_masks.png",
+    "angry": "res://assets/characters/demon_girl_opt/masks/angry_surface_masks.png",
+    "grin": "res://assets/characters/demon_girl_opt/masks/grin_surface_masks.png"
+  }
+}

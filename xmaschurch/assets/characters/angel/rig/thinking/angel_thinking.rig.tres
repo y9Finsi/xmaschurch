@@ -2,7 +2,7 @@
 
 [ext_resource type="Script" uid="uid://ceqbwdose1fxr" path="res://addons/sprite_rig/rig/sprite_rig_def.gd" id="1"]
 [ext_resource type="Script" uid="uid://cpxd56barirma" path="res://addons/sprite_rig/rig/sprite_rig_layer.gd" id="2"]
-[ext_resource type="Resource" path="res://scenes/characters/angel/angel_live.tres" id="3"]
+[ext_resource type="Resource" uid="uid://c500wwq6igdad" path="res://scenes/characters/angel/angel_live.tres" id="3"]
 
 [sub_resource type="Resource" id="wing_l"]
 script = ExtResource("2")
@@ -11,6 +11,9 @@ parent = "torso"
 pivot = Vector2(215, 390)
 parallax = Vector2(10, 3)
 texture_path = "res://assets/characters/angel/rig/thinking/wing_l.png"
+packed_texture_path = "res://assets/characters/angel_opt/angel_thinking/wing_l.png"
+content_offset = Vector2(68, 202)
+content_size = Vector2(134, 492)
 normal_path = "res://assets/characters/angel/rig/thinking/normal.png"
 
 [sub_resource type="Resource" id="wing_r"]
@@ -22,6 +25,9 @@ z_index = 1
 parallax = Vector2(11, 3)
 depth = 0.02
 texture_path = "res://assets/characters/angel/rig/thinking/wing_r.png"
+packed_texture_path = "res://assets/characters/angel_opt/angel_thinking/wing_r.png"
+content_offset = Vector2(462, 230)
+content_size = Vector2(164, 514)
 normal_path = "res://assets/characters/angel/rig/thinking/normal.png"
 
 [sub_resource type="Resource" id="legs"]
@@ -31,6 +37,9 @@ pivot = Vector2(302.7, 1472)
 z_index = 2
 depth = 0.12
 texture_path = "res://assets/characters/angel/rig/thinking/legs.png"
+packed_texture_path = "res://assets/characters/angel_opt/angel_thinking/legs.png"
+content_offset = Vector2(76, 704)
+content_size = Vector2(480, 774)
 normal_path = "res://assets/characters/angel/rig/thinking/normal.png"
 
 [sub_resource type="Resource" id="torso"]
@@ -41,6 +50,9 @@ pivot = Vector2(336, 690)
 z_index = 3
 depth = 0.24
 texture_path = "res://assets/characters/angel/rig/thinking/torso.png"
+packed_texture_path = "res://assets/characters/angel_opt/angel_thinking/torso.png"
+content_offset = Vector2(132, 294)
+content_size = Vector2(378, 442)
 normal_path = "res://assets/characters/angel/rig/thinking/normal.png"
 
 [sub_resource type="Resource" id="head"]
@@ -52,6 +64,9 @@ z_index = 4
 parallax = Vector2(5, 2)
 depth = 0.36
 texture_path = "res://assets/characters/angel/rig/thinking/head.png"
+packed_texture_path = "res://assets/characters/angel_opt/angel_thinking/head.png"
+content_offset = Vector2(184, 62)
+content_size = Vector2(294, 264)
 normal_path = "res://assets/characters/angel/rig/thinking/normal.png"
 
 [resource]

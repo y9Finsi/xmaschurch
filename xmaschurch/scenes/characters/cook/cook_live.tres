@@ -1,20 +1,34 @@
 [gd_resource type="Resource" format=3]
 
 [ext_resource type="Script" path="res://addons/sprite_rig/live/profile.gd" id="1"]
+[ext_resource type="Resource" path="res://scenes/characters/cook/cook_rig_v2_fields.res" id="2"]
 
 [resource]
 script = ExtResource("1")
+bright_trim = 0.46
+peak_scale = 0.84
+lock_exponent = 48
+pigment_detail = 1.06
+layer_fields = ExtResource("2")
+parallax = 1.0
+volume = 0.75
+curvature = 0.52
+layer_depths = {"legs": 0.18, "hem": 0.31, "upper": 0.34, "head": 0.38, "arm_left": 0.42, "arm_right": 0.42, "hands": 0.44}
 driver = "upper"
 center = Vector2(0.5, 0.46)
 radius = Vector2(0.245, 0.145)
-inertia = 0.38
+inertia = 0.42
+line = 0.96
+moving_normals = true
 hair = 0.0
 follow = false
 head_pivot = Vector2(0.5, 0.20)
-relief = 1.08
-rim = 0.33
-bounce = 0.48
-contact = 0.35
-highlights = 0.58
-cel = 0.36
+relief = 1.44
+rim = 1.44
+bounce = 0.78
+contact = 0.65
+highlights = 1.44
+cel = 0.56
+paint_fps = 24
+lod = true
 feet = true

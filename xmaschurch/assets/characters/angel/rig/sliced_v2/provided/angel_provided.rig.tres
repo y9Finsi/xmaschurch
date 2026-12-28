@@ -1,0 +1,136 @@
+[gd_resource type="Resource" script_class="SpriteRigDef" format=3]
+
+[ext_resource type="Script" path="res://addons/sprite_rig/rig/sprite_rig_def.gd" id="1"]
+
+[ext_resource type="Script" path="res://addons/sprite_rig/rig/sprite_rig_layer.gd" id="2"]
+
+[sub_resource type="Resource" id="wing_l"]
+script = ExtResource("2")
+key = "wing_l"
+parent = "torso"
+pivot = Vector2(224, 352)
+z_index = 0
+texture_path = "res://assets/characters/angel/rig/sliced_v2/provided/wing_l.png"
+packed_texture_path = "res://assets/characters/angel_rebuilt_opt/angel_provided/wing_l.png"
+content_offset = Vector2(24, 216)
+content_size = Vector2(188, 812)
+normal_path = "res://assets/characters/angel/rig/provided/normal.png"
+
+[sub_resource type="Resource" id="wing_r"]
+script = ExtResource("2")
+key = "wing_r"
+parent = "torso"
+pivot = Vector2(452, 352)
+z_index = 1
+texture_path = "res://assets/characters/angel/rig/sliced_v2/provided/wing_r.png"
+packed_texture_path = "res://assets/characters/angel_rebuilt_opt/angel_provided/wing_r.png"
+content_offset = Vector2(470, 216)
+content_size = Vector2(174, 600)
+normal_path = "res://assets/characters/angel/rig/provided/normal.png"
+
+[sub_resource type="Resource" id="hair_back"]
+script = ExtResource("2")
+key = "hair_back"
+parent = "head"
+pivot = Vector2(353, 287)
+z_index = 2
+texture_path = "res://assets/characters/angel/rig/sliced_v2/provided/hair_back.png"
+packed_texture_path = "res://assets/characters/angel_rebuilt_opt/angel_provided/hair_back.png"
+content_offset = Vector2(208, 152)
+content_size = Vector2(348, 472)
+normal_path = "res://assets/characters/angel/rig/provided/normal.png"
+
+[sub_resource type="Resource" id="legs"]
+script = ExtResource("2")
+key = "legs"
+parent = ""
+pivot = Vector2(328, 1480)
+z_index = 3
+texture_path = "res://assets/characters/angel/rig/sliced_v2/provided/legs.png"
+packed_texture_path = "res://assets/characters/angel_rebuilt_opt/angel_provided/legs.png"
+content_offset = Vector2(58, 538)
+content_size = Vector2(478, 950)
+normal_path = "res://assets/characters/angel/rig/provided/normal.png"
+
+[sub_resource type="Resource" id="torso"]
+script = ExtResource("2")
+key = "torso"
+parent = "legs"
+pivot = Vector2(332, 571)
+z_index = 4
+texture_path = "res://assets/characters/angel/rig/sliced_v2/provided/torso.png"
+packed_texture_path = "res://assets/characters/angel_rebuilt_opt/angel_provided/torso.png"
+content_offset = Vector2(142, 188)
+content_size = Vector2(348, 462)
+normal_path = "res://assets/characters/angel/rig/provided/normal.png"
+
+[sub_resource type="Resource" id="arm_left"]
+script = ExtResource("2")
+key = "arm_left"
+parent = "torso"
+pivot = Vector2(250, 326)
+z_index = 5
+texture_path = "res://assets/characters/angel/rig/sliced_v2/provided/arm_left.png"
+packed_texture_path = "res://assets/characters/angel_rebuilt_opt/angel_provided/arm_left.png"
+content_offset = Vector2(98, 314)
+content_size = Vector2(176, 488)
+normal_path = "res://assets/characters/angel/rig/provided/normal.png"
+
+[sub_resource type="Resource" id="arm_right"]
+script = ExtResource("2")
+key = "arm_right"
+parent = "torso"
+pivot = Vector2(441, 333)
+z_index = 6
+texture_path = "res://assets/characters/angel/rig/sliced_v2/provided/arm_right.png"
+packed_texture_path = "res://assets/characters/angel_rebuilt_opt/angel_provided/arm_right.png"
+content_offset = Vector2(398, 280)
+content_size = Vector2(104, 566)
+normal_path = "res://assets/characters/angel/rig/provided/normal.png"
+
+[sub_resource type="Resource" id="head"]
+script = ExtResource("2")
+key = "head"
+parent = "torso"
+pivot = Vector2(332, 296)
+z_index = 7
+texture_path = "res://assets/characters/angel/rig/sliced_v2/provided/head.png"
+packed_texture_path = "res://assets/characters/angel_rebuilt_opt/angel_provided/head.png"
+content_offset = Vector2(212, 102)
+content_size = Vector2(204, 272)
+normal_path = "res://assets/characters/angel/rig/provided/normal.png"
+
+[sub_resource type="Resource" id="hair"]
+script = ExtResource("2")
+key = "hair"
+parent = "head"
+pivot = Vector2(333, 151)
+z_index = 8
+texture_path = "res://assets/characters/angel/rig/sliced_v2/provided/hair.png"
+packed_texture_path = "res://assets/characters/angel_rebuilt_opt/angel_provided/hair.png"
+content_offset = Vector2(166, 26)
+content_size = Vector2(318, 408)
+normal_path = "res://assets/characters/angel/rig/provided/normal.png"
+
+[sub_resource type="Resource" id="mouth"]
+script = ExtResource("2")
+key = "mouth"
+parent = "head"
+pivot = Vector2(298, 251)
+z_index = 9
+texture_path = "res://assets/characters/angel/rig/sliced_v2/provided/mouth.png"
+packed_texture_path = "res://assets/characters/angel_rebuilt_opt/angel_provided/mouth.png"
+content_offset = Vector2(284, 234)
+content_size = Vector2(32, 22)
+normal_path = "res://assets/characters/angel/rig/provided/normal.png"
+
+[resource]
+script = ExtResource("1")
+id = "angel_provided_idle"
+display_name = "Ангел · стойка"
+canvas_size = Vector2i(672, 1492)
+feet_pivot = Vector2(328, 1480)
+ground_pivot = Vector2(328, 1480)
+layers = Array[ExtResource("2")]([SubResource("wing_l"), SubResource("wing_r"), SubResource("hair_back"), SubResource("legs"), SubResource("torso"), SubResource("arm_left"), SubResource("arm_right"), SubResource("head"), SubResource("hair"), SubResource("mouth")])
+composite_normal = "res://assets/characters/angel/rig/provided/normal.png"
+reference_texture = "res://assets/characters/angel/rig/provided/drawing.png"

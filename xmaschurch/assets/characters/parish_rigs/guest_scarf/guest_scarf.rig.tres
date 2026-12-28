@@ -1,0 +1,130 @@
+[gd_resource type="Resource" script_class="SpriteRigDef" load_steps=11 format=3]
+
+[ext_resource type="Script" path="res://addons/sprite_rig/rig/sprite_rig_def.gd" id="1"]
+[ext_resource type="Script" path="res://addons/sprite_rig/rig/sprite_rig_layer.gd" id="2"]
+
+[sub_resource type="Resource" id="legs"]
+script = ExtResource("2")
+key = "legs"
+parent = ""
+pivot = Vector2(110.5000, 1030.0000)
+z_index = 0
+depth = 0.230
+parallax = Vector2(0.0000, 0.0000)
+texture_path = "res://assets/characters/parish_rigs/guest_scarf/legs.png"
+packed_texture_path = "res://assets/characters/parish_rigs/packed/guest_scarf/legs.png"
+content_offset = Vector2(10, 526)
+content_size = Vector2(192, 508)
+normal_path = "res://assets/dream3/characters/guest_scarf/normal.png"
+
+[sub_resource type="Resource" id="torso"]
+script = ExtResource("2")
+key = "torso"
+parent = "legs"
+pivot = Vector2(112.5900, 591.7280)
+z_index = 1
+depth = 0.320
+parallax = Vector2(0.6500, 0.2500)
+texture_path = "res://assets/characters/parish_rigs/guest_scarf/torso.png"
+packed_texture_path = "res://assets/characters/parish_rigs/packed/guest_scarf/torso.png"
+content_offset = Vector2(2, 142)
+content_size = Vector2(218, 432)
+normal_path = "res://assets/dream3/characters/guest_scarf/normal.png"
+
+[sub_resource type="Resource" id="arm_left"]
+script = ExtResource("2")
+key = "arm_left"
+parent = "torso"
+pivot = Vector2(86.6740, 271.2160)
+z_index = 2
+depth = 0.360
+parallax = Vector2(0.6500, 0.2500)
+texture_path = "res://assets/characters/parish_rigs/guest_scarf/arm_left.png"
+packed_texture_path = "res://assets/characters/parish_rigs/packed/guest_scarf/arm_left.png"
+content_offset = Vector2(4, 170)
+content_size = Vector2(126, 302)
+normal_path = "res://assets/dream3/characters/guest_scarf/normal.png"
+
+[sub_resource type="Resource" id="arm_right"]
+script = ExtResource("2")
+key = "arm_right"
+parent = "torso"
+pivot = Vector2(134.3260, 279.4080)
+z_index = 3
+depth = 0.420
+parallax = Vector2(0.6500, 0.2500)
+texture_path = "res://assets/characters/parish_rigs/guest_scarf/arm_right.png"
+packed_texture_path = "res://assets/characters/parish_rigs/packed/guest_scarf/arm_right.png"
+content_offset = Vector2(72, 168)
+content_size = Vector2(140, 314)
+normal_path = "res://assets/dream3/characters/guest_scarf/normal.png"
+
+[sub_resource type="Resource" id="scarf"]
+script = ExtResource("2")
+key = "scarf"
+parent = "torso"
+pivot = Vector2(112.5900, 190.3200)
+z_index = 4
+depth = 0.470
+parallax = Vector2(0.6500, 0.2500)
+texture_path = "res://assets/characters/parish_rigs/guest_scarf/scarf.png"
+packed_texture_path = "res://assets/characters/parish_rigs/packed/guest_scarf/scarf.png"
+content_offset = Vector2(20, 122)
+content_size = Vector2(142, 246)
+normal_path = "res://assets/dream3/characters/guest_scarf/normal.png"
+
+[sub_resource type="Resource" id="head"]
+script = ExtResource("2")
+key = "head"
+parent = "torso"
+pivot = Vector2(114.6800, 207.7280)
+z_index = 5
+depth = 0.320
+parallax = Vector2(1.2000, 0.5000)
+texture_path = "res://assets/characters/parish_rigs/guest_scarf/head.png"
+packed_texture_path = "res://assets/characters/parish_rigs/packed/guest_scarf/head.png"
+content_offset = Vector2(52, 32)
+content_size = Vector2(120, 160)
+normal_path = "res://assets/dream3/characters/guest_scarf/normal.png"
+
+[sub_resource type="Resource" id="hair"]
+script = ExtResource("2")
+key = "hair"
+parent = "head"
+pivot = Vector2(114.6800, 115.5680)
+z_index = 6
+depth = 0.780
+parallax = Vector2(1.2000, 0.5000)
+texture_path = "res://assets/characters/parish_rigs/guest_scarf/hair.png"
+packed_texture_path = "res://assets/characters/parish_rigs/packed/guest_scarf/hair.png"
+content_offset = Vector2(44, 2)
+content_size = Vector2(136, 118)
+normal_path = "res://assets/dream3/characters/guest_scarf/normal.png"
+
+[sub_resource type="Resource" id="eyes"]
+script = ExtResource("2")
+key = "eyes"
+parent = "head"
+pivot = Vector2(114.6800, 115.5680)
+z_index = 7
+depth = 0.590
+parallax = Vector2(0.0000, 0.0000)
+texture_path = "res://assets/characters/parish_rigs/guest_scarf/eyes.png"
+packed_texture_path = "res://assets/characters/parish_rigs/packed/guest_scarf/eyes.png"
+content_offset = Vector2(74, 84)
+content_size = Vector2(80, 30)
+normal_path = "res://assets/dream3/characters/guest_scarf/normal.png"
+
+[resource]
+script = ExtResource("1")
+id = "parish_guest_scarf"
+display_name = "guest_scarf"
+canvas_size = Vector2i(221, 1036)
+feet_pivot = Vector2(110.5000, 1030.0000)
+ground_pivot = Vector2(110.5000, 1030.0000)
+reference_texture = "res://assets/dream3/characters/guest_scarf/drawing.png"
+composite_normal = "res://assets/dream3/characters/guest_scarf/normal.png"
+layers = Array[ExtResource("2")]([SubResource("legs"), SubResource("torso"), SubResource("arm_left"), SubResource("arm_right"), SubResource("scarf"), SubResource("head"), SubResource("hair"), SubResource("eyes")])
+metadata/left_eye = Vector2(0.4333, 0.0951)
+metadata/right_eye = Vector2(0.5939, 0.0951)
+metadata/texels_per_m = 616.867470

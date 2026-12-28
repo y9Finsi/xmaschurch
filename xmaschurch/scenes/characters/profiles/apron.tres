@@ -4,11 +4,12 @@
 
 [resource]
 script = ExtResource("1")
+pigment_detail = 0.38
 center = Vector2(0.5, 0.48)
 radius = Vector2(0.32, 0.15)
 inertia = 0.37
-line = 0.42
-relief = 0.85
-highlights = 0.25
-rim = 0.32
+line = 0.96
+relief = 1.44
+highlights = 1.44
+rim = 1.44
 cel = 0.27

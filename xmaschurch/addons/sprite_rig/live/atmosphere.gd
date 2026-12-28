@@ -39,8 +39,8 @@ func setup(source: SubViewport) -> void:
 
 func update_cue(dt: float, height: float, width: float, angle: float, time: float, haze: float, shade: float) -> void:
 	rotation.y = angle
-	heat.visible = haze > .015
-	echo.visible = shade > .015
+	heat.visible = haze > .05
+	echo.visible = shade > .03
 	if heat.visible:
 		heat.position = Vector3(0,height*.977,-height*.085)
 		heat.scale = Vector3(width*.83,height*.24,1)

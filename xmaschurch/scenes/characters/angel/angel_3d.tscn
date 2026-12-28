@@ -1,16 +1,15 @@
-[gd_scene format=3]
+[gd_scene format=3 uid="uid://clqot78tuyi8m"]
 
-[ext_resource type="Script" path="res://scenes/characters/angel/angel_3d.gd" id="1"]
-[ext_resource type="Resource" path="res://assets/characters/angel/rig/idle/angel_idle.rig.tres" id="2"]
-[ext_resource type="Resource" path="res://scenes/characters/angel/angel_live.tres" id="3"]
+[ext_resource type="Script" uid="uid://ciqa14qqmxnpx" path="res://scenes/characters/angel/angel_3d.gd" id="1"]
+[ext_resource type="Resource" path="res://assets/characters/angelessa_direct/provided/angel_provided.rig.tres" id="2_10fe3"]
+[ext_resource type="Resource" uid="uid://c500wwq6igdad" path="res://scenes/characters/angel/angel_live.tres" id="3"]
 
-[node name="Angel3D" type="Node3D"]
+[node name="Angel3D" type="Node3D" unique_id=126941705]
 script = ExtResource("1")
-rig_def = ExtResource("2")
-motion_profile = ExtResource("3")
+rig_def = ExtResource("2_10fe3")
 world_height = 2.05
-moving_normals = true
-lit = true
-billboard_mode = 1
+billboard_mode = 0
+render_scale = 1.0
 normal_strength = 0.88
-self_illumination = 0.22
+self_illumination = 0.12
+motion_profile = ExtResource("3")

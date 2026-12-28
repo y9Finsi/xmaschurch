@@ -18,7 +18,7 @@ static func attach(sprite: Sprite3D, strength := 1.0, profile: Profile = null) -
 	node.name = "LiveCutout"
 	node._strength = strength
 	if profile:
-		node.motion_profile = profile
+		node.motion_profile = profile.duplicate(false)
 	sprite.add_child(node)
 
 func _ready() -> void:

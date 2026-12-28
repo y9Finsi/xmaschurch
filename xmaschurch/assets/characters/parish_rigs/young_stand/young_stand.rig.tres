@@ -1,0 +1,116 @@
+[gd_resource type="Resource" script_class="SpriteRigDef" load_steps=10 format=3]
+
+[ext_resource type="Script" path="res://addons/sprite_rig/rig/sprite_rig_def.gd" id="1"]
+[ext_resource type="Script" path="res://addons/sprite_rig/rig/sprite_rig_layer.gd" id="2"]
+
+[sub_resource type="Resource" id="legs"]
+script = ExtResource("2")
+key = "legs"
+parent = ""
+pivot = Vector2(206.5000, 860.0000)
+z_index = 0
+depth = 0.230
+parallax = Vector2(0.0000, 0.0000)
+texture_path = "res://assets/characters/parish_rigs/young_stand/legs.png"
+packed_texture_path = "res://assets/characters/parish_rigs/packed/young_stand/legs_join_overlap.res"
+content_offset = Vector2(14, 442)
+content_size = Vector2(246, 420)
+normal_path = "res://assets/dream3/shadow_cast/young_stand/normal.png"
+
+[sub_resource type="Resource" id="torso"]
+script = ExtResource("2")
+key = "torso"
+parent = "legs"
+pivot = Vector2(210.5300, 464.4520)
+z_index = 1
+depth = 0.320
+parallax = Vector2(0.6500, 0.2500)
+texture_path = "res://assets/characters/parish_rigs/young_stand/torso.png"
+packed_texture_path = "res://assets/characters/parish_rigs/packed/young_stand/torso_join_overlap.res"
+content_offset = Vector2(2, 120)
+content_size = Vector2(240, 332)
+normal_path = "res://assets/dream3/shadow_cast/young_stand/normal.png"
+
+[sub_resource type="Resource" id="arm_left"]
+script = ExtResource("2")
+key = "arm_left"
+parent = "torso"
+pivot = Vector2(77.5400, 184.3400)
+z_index = 2
+depth = 0.360
+parallax = Vector2(0.6500, 0.2500)
+texture_path = "res://assets/characters/parish_rigs/young_stand/arm_left.png"
+packed_texture_path = "res://assets/characters/parish_rigs/packed/young_stand/arm_left.png"
+content_offset = Vector2(12, 208)
+content_size = Vector2(98, 254)
+normal_path = "res://assets/dream3/shadow_cast/young_stand/normal.png"
+
+[sub_resource type="Resource" id="arm_right"]
+script = ExtResource("2")
+key = "arm_right"
+parent = "torso"
+pivot = Vector2(232.6950, 191.1720)
+z_index = 3
+depth = 0.420
+parallax = Vector2(0.6500, 0.2500)
+texture_path = "res://assets/characters/parish_rigs/young_stand/arm_right.png"
+packed_texture_path = "res://assets/characters/parish_rigs/packed/young_stand/arm_right.png"
+content_offset = Vector2(154, 150)
+content_size = Vector2(256, 224)
+normal_path = "res://assets/dream3/shadow_cast/young_stand/normal.png"
+
+[sub_resource type="Resource" id="head"]
+script = ExtResource("2")
+key = "head"
+parent = "torso"
+pivot = Vector2(205.2910, 135.6620)
+z_index = 4
+depth = 0.320
+parallax = Vector2(1.2000, 0.5000)
+texture_path = "res://assets/characters/parish_rigs/young_stand/head.png"
+packed_texture_path = "res://assets/characters/parish_rigs/packed/young_stand/head.png"
+content_offset = Vector2(102, 2)
+content_size = Vector2(142, 158)
+normal_path = "res://assets/dream3/shadow_cast/young_stand/normal.png"
+
+[sub_resource type="Resource" id="hair"]
+script = ExtResource("2")
+key = "hair"
+parent = "head"
+pivot = Vector2(205.2910, 58.8020)
+z_index = 5
+depth = 0.780
+parallax = Vector2(1.2000, 0.5000)
+texture_path = "res://assets/characters/parish_rigs/young_stand/hair.png"
+packed_texture_path = "res://assets/characters/parish_rigs/packed/young_stand/hair.png"
+content_offset = Vector2(112, 4)
+content_size = Vector2(130, 100)
+normal_path = "res://assets/dream3/shadow_cast/young_stand/normal.png"
+
+[sub_resource type="Resource" id="glint"]
+script = ExtResource("2")
+key = "glint"
+parent = "head"
+pivot = Vector2(205.2910, 58.8020)
+z_index = 6
+depth = 0.590
+parallax = Vector2(0.0000, 0.0000)
+texture_path = "res://assets/characters/parish_rigs/young_stand/glint.png"
+packed_texture_path = "res://assets/characters/parish_rigs/packed/young_stand/glint.png"
+content_offset = Vector2(182, 66)
+content_size = Vector2(40, 26)
+normal_path = "res://assets/dream3/shadow_cast/young_stand/normal.png"
+
+[resource]
+script = ExtResource("1")
+id = "parish_young_stand"
+display_name = "young_stand"
+canvas_size = Vector2i(413, 864)
+feet_pivot = Vector2(206.5000, 860.0000)
+ground_pivot = Vector2(206.5000, 860.0000)
+reference_texture = "res://assets/dream3/shadow_cast/young_stand/drawing.png"
+composite_normal = "res://assets/dream3/shadow_cast/young_stand/normal.png"
+layers = Array[ExtResource("2")]([SubResource("legs"), SubResource("torso"), SubResource("arm_left"), SubResource("arm_right"), SubResource("head"), SubResource("hair"), SubResource("glint")])
+metadata/left_eye = Vector2(0.4927, 0.0932)
+metadata/right_eye = Vector2(0.4927, 0.0932)
+metadata/texels_per_m = 500.584800

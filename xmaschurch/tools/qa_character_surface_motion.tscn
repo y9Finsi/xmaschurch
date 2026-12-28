@@ -1,0 +1,6 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://tools/qa_character_surface_motion.gd" id="1"]
+
+[node name="CharacterAtelier" type="Node3D"]
+script = ExtResource("1")

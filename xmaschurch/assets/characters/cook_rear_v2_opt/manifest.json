@@ -1,0 +1,231 @@
+{
+  "fields_out": "res://scenes/characters/cook/cook_rear_fields.res",
+  "fields": {
+    "res://assets/textures/characters/cook/sliced/rear_v2/leg_left.png": {
+      "field_path": "res://assets/characters/cook_rear_v2_opt/fields/cook_rear_leg_left_f.png",
+      "bounds": [
+        52,
+        1486,
+        328,
+        350
+      ]
+    },
+    "res://assets/textures/characters/cook/sliced/rear_v2/leg_right.png": {
+      "field_path": "res://assets/characters/cook_rear_v2_opt/fields/cook_rear_leg_right_f.png",
+      "bounds": [
+        344,
+        1498,
+        252,
+        342
+      ]
+    },
+    "res://assets/textures/characters/cook/sliced/rear_v2/hem.png": {
+      "field_path": "res://assets/characters/cook_rear_v2_opt/fields/cook_rear_hem_f.png",
+      "bounds": [
+        24,
+        928,
+        618,
+        630
+      ]
+    },
+    "res://assets/textures/characters/cook/sliced/rear_v2/torso.png": {
+      "field_path": "res://assets/characters/cook_rear_v2_opt/fields/cook_rear_torso_f.png",
+      "bounds": [
+        36,
+        294,
+        568,
+        730
+      ]
+    },
+    "res://assets/textures/characters/cook/sliced/rear_v2/head.png": {
+      "field_path": "res://assets/characters/cook_rear_v2_opt/fields/cook_rear_head_f.png",
+      "bounds": [
+        114,
+        2,
+        436,
+        354
+      ]
+    },
+    "res://assets/textures/characters/cook/sliced/rear_v2/arm_left.png": {
+      "field_path": "res://assets/characters/cook_rear_v2_opt/fields/cook_rear_arm_left_f.png",
+      "bounds": [
+        0,
+        386,
+        176,
+        382
+      ]
+    },
+    "res://assets/textures/characters/cook/sliced/rear_v2/arm_right.png": {
+      "field_path": "res://assets/characters/cook_rear_v2_opt/fields/cook_rear_arm_right_f.png",
+      "bounds": [
+        482,
+        406,
+        210,
+        314
+      ]
+    }
+  },
+  "layers": {
+    "res://assets/textures/characters/cook/sliced/rear_v2/leg_left.png": {
+      "source": "res://assets/textures/characters/cook/sliced/rear_v2/leg_left.png",
+      "packed": "res://assets/characters/cook_rear_v2_opt/cook_rear/leg_left.png",
+      "content_offset": [
+        52,
+        1486
+      ],
+      "content_size": [
+        328,
+        350
+      ],
+      "pixel_bbox": [
+        52,
+        1486,
+        328,
+        350
+      ],
+      "orig_size": [
+        692,
+        1840
+      ],
+      "normal_packed": "res://assets/characters/cook_rear_v2_opt/cook_rear/normals/leg_left_n.png"
+    },
+    "res://assets/textures/characters/cook/sliced/rear_v2/leg_right.png": {
+      "source": "res://assets/textures/characters/cook/sliced/rear_v2/leg_right.png",
+      "packed": "res://assets/characters/cook_rear_v2_opt/cook_rear/leg_right.png",
+      "content_offset": [
+        344,
+        1498
+      ],
+      "content_size": [
+        252,
+        342
+      ],
+      "pixel_bbox": [
+        344,
+        1498,
+        252,
+        342
+      ],
+      "orig_size": [
+        692,
+        1840
+      ],
+      "normal_packed": "res://assets/characters/cook_rear_v2_opt/cook_rear/normals/leg_right_n.png"
+    },
+    "res://assets/textures/characters/cook/sliced/rear_v2/hem.png": {
+      "source": "res://assets/textures/characters/cook/sliced/rear_v2/hem.png",
+      "packed": "res://assets/characters/cook_rear_v2_opt/cook_rear/hem.png",
+      "content_offset": [
+        24,
+        928
+      ],
+      "content_size": [
+        618,
+        630
+      ],
+      "pixel_bbox": [
+        24,
+        928,
+        618,
+        630
+      ],
+      "orig_size": [
+        692,
+        1840
+      ],
+      "normal_packed": "res://assets/characters/cook_rear_v2_opt/cook_rear/normals/hem_n.png"
+    },
+    "res://assets/textures/characters/cook/sliced/rear_v2/torso.png": {
+      "source": "res://assets/textures/characters/cook/sliced/rear_v2/torso.png",
+      "packed": "res://assets/characters/cook_rear_v2_opt/cook_rear/torso.png",
+      "content_offset": [
+        36,
+        294
+      ],
+      "content_size": [
+        568,
+        730
+      ],
+      "pixel_bbox": [
+        36,
+        294,
+        568,
+        730
+      ],
+      "orig_size": [
+        692,
+        1840
+      ],
+      "normal_packed": "res://assets/characters/cook_rear_v2_opt/cook_rear/normals/torso_n.png"
+    },
+    "res://assets/textures/characters/cook/sliced/rear_v2/head.png": {
+      "source": "res://assets/textures/characters/cook/sliced/rear_v2/head.png",
+      "packed": "res://assets/characters/cook_rear_v2_opt/cook_rear/head.png",
+      "content_offset": [
+        114,
+        2
+      ],
+      "content_size": [
+        436,
+        354
+      ],
+      "pixel_bbox": [
+        114,
+        2,
+        436,
+        354
+      ],
+      "orig_size": [
+        692,
+        1840
+      ],
+      "normal_packed": "res://assets/characters/cook_rear_v2_opt/cook_rear/normals/head_n.png"
+    },
+    "res://assets/textures/characters/cook/sliced/rear_v2/arm_left.png": {
+      "source": "res://assets/textures/characters/cook/sliced/rear_v2/arm_left.png",
+      "packed": "res://assets/characters/cook_rear_v2_opt/cook_rear/arm_left.png",
+      "content_offset": [
+        0,
+        386
+      ],
+      "content_size": [
+        176,
+        382
+      ],
+      "pixel_bbox": [
+        0,
+        386,
+        176,
+        382
+      ],
+      "orig_size": [
+        692,
+        1840
+      ],
+      "normal_packed": "res://assets/characters/cook_rear_v2_opt/cook_rear/normals/arm_left_n.png"
+    },
+    "res://assets/textures/characters/cook/sliced/rear_v2/arm_right.png": {
+      "source": "res://assets/textures/characters/cook/sliced/rear_v2/arm_right.png",
+      "packed": "res://assets/characters/cook_rear_v2_opt/cook_rear/arm_right.png",
+      "content_offset": [
+        482,
+        406
+      ],
+      "content_size": [
+        210,
+        314
+      ],
+      "pixel_bbox": [
+        482,
+        406,
+        210,
+        314
+      ],
+      "orig_size": [
+        692,
+        1840
+      ],
+      "normal_packed": "res://assets/characters/cook_rear_v2_opt/cook_rear/normals/arm_right_n.png"
+    }
+  }
+}

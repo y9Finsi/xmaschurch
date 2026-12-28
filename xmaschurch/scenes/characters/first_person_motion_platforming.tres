@@ -1,0 +1,14 @@
+[gd_resource type="Resource" format=3 uid="uid://b8y1h8bjh4k38"]
+
+[ext_resource type="Script" uid="uid://dg2rhxgwmwqv4" path="res://scenes/characters/first_person_motion_profile.gd" id="1_05eq5"]
+
+[resource]
+script = ExtResource("1_05eq5")
+walk_speed_scale = 1.0
+acceleration = 0.0
+braking = 0.0
+step_distance = 2.34
+sway = 0.008
+rise = 0.012
+pitch_degrees = 0.08
+roll_degrees = 0.14

@@ -1,0 +1,104 @@
+[gd_resource type="Resource" script_class="SpriteRigDef" format=3]
+
+[ext_resource type="Script" path="res://addons/sprite_rig/rig/sprite_rig_def.gd" id="1"]
+[ext_resource type="Script" path="res://addons/sprite_rig/rig/sprite_rig_layer.gd" id="2"]
+
+[sub_resource type="Resource" id="planted"]
+script = ExtResource("2")
+key = "planted"
+node_name = "Planted"
+pivot = Vector2(928, 1997)
+z_index = 0
+parallax = Vector2(0, 0)
+depth = 0
+
+[sub_resource type="Resource" id="legs"]
+script = ExtResource("2")
+key = "legs"
+node_name = "Legs"
+parent = "planted"
+pivot = Vector2(1015, 1035)
+z_index = 1
+parallax = Vector2(0.35, 0.2)
+depth = 0.12
+texture_path = "res://assets/textures/characters/watchman/sliced/rig_v2/legs.png"
+packed_texture_path = "res://assets/characters/watchman_rig_v2_opt/watchman/legs.png"
+packed_normal_path = "res://assets/characters/watchman_rig_v2_opt/watchman/normals/legs_n.png"
+content_offset = Vector2(690, 744)
+content_size = Vector2(786, 1258)
+normal_path = "res://assets/textures/characters/watchman/sliced/rig_v2/normals/legs_n.png"
+
+[sub_resource type="Resource" id="torso"]
+script = ExtResource("2")
+key = "torso"
+node_name = "Torso"
+parent = "planted"
+pivot = Vector2(1054, 975)
+z_index = 2
+parallax = Vector2(0.75, 0.65)
+depth = 0.31
+texture_path = "res://assets/textures/characters/watchman/sliced/rig_v2/torso.png"
+packed_texture_path = "res://assets/characters/watchman_rig_v2_opt/watchman/torso.png"
+packed_normal_path = "res://assets/characters/watchman_rig_v2_opt/watchman/normals/torso_n.png"
+content_offset = Vector2(834, 362)
+content_size = Vector2(474, 660)
+normal_path = "res://assets/textures/characters/watchman/sliced/rig_v2/normals/torso_n.png"
+
+[sub_resource type="Resource" id="head"]
+script = ExtResource("2")
+key = "head"
+node_name = "Head"
+parent = "torso"
+pivot = Vector2(1066, 656)
+z_index = 3
+parallax = Vector2(2.0, 1.1)
+depth = 0.49
+texture_path = "res://assets/textures/characters/watchman/sliced/rig_v2/head.png"
+packed_texture_path = "res://assets/characters/watchman_rig_v2_opt/watchman/head.png"
+packed_normal_path = "res://assets/characters/watchman_rig_v2_opt/watchman/normals/head_n.png"
+content_offset = Vector2(754, 144)
+content_size = Vector2(570, 598)
+normal_path = "res://assets/textures/characters/watchman/sliced/rig_v2/normals/head_n.png"
+
+[sub_resource type="Resource" id="arm_left"]
+script = ExtResource("2")
+key = "arm_left"
+node_name = "ArmLeft"
+parent = "torso"
+pivot = Vector2(864, 600)
+z_index = 4
+parallax = Vector2(1.9, 1.0)
+depth = 0.6
+texture_path = "res://assets/textures/characters/watchman/sliced/rig_v2/arm_left.png"
+packed_texture_path = "res://assets/characters/watchman_rig_v2_opt/watchman/arm_left.png"
+packed_normal_path = "res://assets/characters/watchman_rig_v2_opt/watchman/normals/arm_left_n.png"
+content_offset = Vector2(484, 518)
+content_size = Vector2(476, 532)
+normal_path = "res://assets/textures/characters/watchman/sliced/rig_v2/normals/arm_left_n.png"
+
+[sub_resource type="Resource" id="staff"]
+script = ExtResource("2")
+key = "staff"
+node_name = "Staff"
+parent = "planted"
+pivot = Vector2(1045, 1982)
+z_index = 5
+parallax = Vector2(0, 0)
+depth = 0.61
+texture_path = "res://assets/textures/characters/watchman/sliced/rig_v2/staff.png"
+packed_texture_path = "res://assets/characters/watchman_rig_v2_opt/watchman/staff.png"
+packed_normal_path = "res://assets/characters/watchman_rig_v2_opt/watchman/normals/staff_n.png"
+content_offset = Vector2(974, 444)
+content_size = Vector2(450, 1552)
+normal_path = "res://assets/textures/characters/watchman/sliced/rig_v2/normals/staff_n.png"
+
+[resource]
+script = ExtResource("1")
+id = "watchman"
+display_name = "Сторож"
+canvas_size = Vector2i(1856, 2166)
+feet_pivot = Vector2(928, 1997)
+ground_pivot = Vector2(928, 1997)
+layers = Array[ExtResource("2")]([SubResource("planted"), SubResource("legs"), SubResource("torso"), SubResource("head"), SubResource("arm_left"), SubResource("staff")])
+reference_texture = "res://assets/textures/characters/watchman/watchman_hooded.png"
+composite_normal = "res://assets/textures/characters/watchman/watchman_hooded_n.png"

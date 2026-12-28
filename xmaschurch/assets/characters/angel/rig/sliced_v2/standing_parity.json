@@ -1,0 +1,152 @@
+{
+  "provided": {
+    "raw_layers": 10,
+    "layer_keys": [
+      "wing_l",
+      "wing_r",
+      "hair_back",
+      "legs",
+      "torso",
+      "arm_left",
+      "arm_right",
+      "head",
+      "hair",
+      "mouth"
+    ],
+    "matching_raw_mask_pixels": [
+      25242,
+      27659,
+      254235,
+      34452,
+      13228,
+      18804,
+      20692,
+      19565,
+      28488,
+      13
+    ],
+    "source_files_sha256": {
+      "Gemini_Generated_Image_053984e11bfaf8f3.png": "33228f90171d74fb09eb85a1726437ddabfde5a3ab52dd72f79389ffa4d5f46c",
+      "Gemini_Generated_Image_053984e11bfaf8f3 2.png": "394a1a94b3165bd1c071958b0d87a9dd5a1e47399dc6af504206bdced56e2fde",
+      "Gemini_Generated_Image_053984e11bfaf8f3 3.png": "47699c6a948640925fe662528d41dbcbb8f968a8d41b1b2a9ca106904d1743e6",
+      "Gemini_Generated_Image_053984e11bfaf8f3 4.png": "24b7792c902efe85aa9ff96e7b9f2adf0150c672bac449f9dfcbe491928d6cef",
+      "Gemini_Generated_Image_053984e11bfaf8f3 5.png": "b441773363bb4f215ec41416b505984ad491760111233b5d8ae1f080faa0a5da",
+      "Gemini_Generated_Image_053984e11bfaf8f3 6.png": "a82318e77bb6de6bcd62f60ec5ee939e35f7b25dc46fd5196cef3ecccbc1e5a7",
+      "Gemini_Generated_Image_053984e11bfaf8f3 7.png": "cac1dd2ae340a3b4bb14317b2b63b2ad26a3833ba2462b3f1efadadce0755886",
+      "Gemini_Generated_Image_053984e11bfaf8f3 8.png": "a105d0a66d4d52d0b94c93460dcf37853add3cb7c7f326aafaf5188bff7269f3",
+      "Gemini_Generated_Image_053984e11bfaf8f3 9.png": "8dda004c9496fef461d9e1325d7a26d91c6e4aa0a15e77da8ee4827faf2a4b4e",
+      "Gemini_Generated_Image_053984e11bfaf8f3 10.png": "eba304908feedf199eeddd0ca564a370f859a88c3542a3c239ff4f1d2bb7315c",
+      "drawing.png": "151662ec1ec2babf9d61f8b562da8485ace6e2256f7a7c361f7bfbbabf4b0c03",
+      "normal.png": "7dd39cb0cde6265143b927d24a21208cd458efc38dda366677e2326be3f55ffd"
+    },
+    "visible_pixels": 555309,
+    "neutral_RGBA_differences": 0,
+    "source_feet_anchor": [
+      328,
+      1480
+    ]
+  },
+  "crossed": {
+    "raw_layers": 5,
+    "layer_keys": [
+      "wing_l",
+      "wing_r",
+      "hair_back",
+      "legs",
+      "torso",
+      "arm_left",
+      "arm_right",
+      "head",
+      "hair",
+      "mouth"
+    ],
+    "matching_raw_mask_pixels": [
+      52818,
+      20240,
+      17007,
+      76477,
+      78865
+    ],
+    "source_files_sha256": {
+      "Gemini_Generated_Image_3daf0dc7988c339c.png": "02370f3494f63b388517a518dedc991f6a8c691da8e71307eeeba295cb112f02",
+      "Gemini_Generated_Image_3daf0dc7988c339c 2.png": "28f3e7c2baff40bc5f40c41b580902bfa8e0173f67db9e04633a790d83ae9eb5",
+      "Gemini_Generated_Image_3daf0dc7988c339c 3.png": "bac45c873ce6616bb28e1b3763383b5a989f0758f1d1e2ec394ae8c846311702",
+      "Gemini_Generated_Image_3daf0dc7988c339c 4.png": "33bbad3cf39aecfa7e5b6c25ccda2090692dba2684319cd09db38d0db7d56edd",
+      "Gemini_Generated_Image_3daf0dc7988c339c 5.png": "aa552c210753bf74f841703db2da44f9cf05aa5d37349d588aef1def741c9937",
+      "drawing.png": "b476c805934c7e9e3ae7ac36dabe892c176a23e82e03d52cec058865eeb01359",
+      "normal.png": "af44d8ac89fd6ac7dd80eed738f1dd283c6c61ce30ce4773ff3267f88dd2aeb5"
+    },
+    "visible_pixels": 508689,
+    "neutral_RGBA_differences": 0,
+    "source_feet_anchor": [
+      294.5,
+      1428
+    ]
+  },
+  "thinking": {
+    "raw_layers": 3,
+    "layer_keys": [
+      "wing_l",
+      "wing_r",
+      "hair_back",
+      "legs",
+      "torso",
+      "arm_left",
+      "arm_right",
+      "head",
+      "hair",
+      "mouth"
+    ],
+    "matching_raw_mask_pixels": [
+      21171,
+      22214,
+      131
+    ],
+    "source_files_sha256": {
+      "Gemini_Generated_Image_1e606d409ea2bfb9.png": "88d6a6adac3f7f5354f8d0b112dab8095adea0c65b98d986cf1d11420dafc411",
+      "Gemini_Generated_Image_1e606d409ea2bfb9 2.png": "4daabf01ea4616bac9409777384564613b5801a2518ccdce3641dd92e390e3ff",
+      "Gemini_Generated_Image_1e606d409ea2bfb9 3.png": "30edb140199bcb6bc5b73db6179ba0bc13c4b914437063f67a1d4b5889c26d56",
+      "drawing.png": "ed62bc3b7c68cca3485ff17601370031874a41bc1f012d9539fc2de86f89023d",
+      "normal.png": "c29ae4377a9196657e2039fb1e5902d8f9386052fb5a329262d9253fb1f00346"
+    },
+    "visible_pixels": 539001,
+    "neutral_RGBA_differences": 0,
+    "source_feet_anchor": [
+      302.7,
+      1472
+    ]
+  },
+  "hair_touch": {
+    "raw_layers": 3,
+    "layer_keys": [
+      "wing_l",
+      "wing_r",
+      "hair_back",
+      "legs",
+      "torso",
+      "arm_left",
+      "arm_right",
+      "head",
+      "hair",
+      "mouth"
+    ],
+    "matching_raw_mask_pixels": [
+      21384,
+      25766,
+      187
+    ],
+    "source_files_sha256": {
+      "Gemini_Generated_Image_5be23287445168d6.png": "68ede0b06dd2d42e66e4c1f1d9f29f526398c9bf62b8a69f1fe217be45c36001",
+      "Gemini_Generated_Image_5be23287445168d6 2.png": "050e56fb8b11e8d25d54d83d7828486d4ecd8662f7ee7a84d1aee01b63620722",
+      "Gemini_Generated_Image_5be23287445168d6 3.png": "4233e2dd8002a1bb6753406c4819b59da8b1e98507d9a6f8ab51bff7cd668231",
+      "drawing.png": "92037c8219ca7a04a8193e59172d77175e205e70051e2bc6b11b00a530168b85",
+      "normal.png": "19781ee811e1dd18f78b352fef07f4a944aef65a4615eac9f359f7c6947fe614"
+    },
+    "visible_pixels": 542387,
+    "neutral_RGBA_differences": 0,
+    "source_feet_anchor": [
+      323.5,
+      1475
+    ]
+  }
+}

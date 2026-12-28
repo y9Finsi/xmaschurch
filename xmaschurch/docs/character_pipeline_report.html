@@ -1,0 +1,634 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>Xmaschurch — Единый пайплайн персонажей</title>
+<style>
+  :root {
+    --bg: #0f1014;
+    --panel: #171920;
+    --panel-2: #1f222c;
+    --line: rgba(255, 255, 255, 0.08);
+    --text: #f2eef4;
+    --muted: #9e9aa8;
+    --accent: #e79e5f;
+    --accent-soft: rgba(231, 158, 95, 0.14);
+    --ok: #6fd39e;
+    --warn: #f0b768;
+    --radius: 14px;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    background: radial-gradient(circle at 18% 0%, #1d1824 0%, var(--bg) 52%);
+    color: var(--text);
+    font: 15px/1.55 -apple-system, BlinkMacSystemFont, "Segoe UI", Inter, Roboto, sans-serif;
+    -webkit-font-smoothing: antialiased;
+  }
+  a { color: var(--accent); text-decoration: none; }
+  a:hover { text-decoration: underline; }
+  code {
+    font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+    font-size: 0.88em;
+    background: rgba(255,255,255,0.06);
+    padding: 2px 6px;
+    border-radius: 6px;
+  }
+  .wrap { max-width: 1240px; margin: 0 auto; padding: 32px 24px 80px; }
+  header {
+    display: flex; flex-wrap: wrap; gap: 20px; align-items: flex-end;
+    justify-content: space-between; margin-bottom: 28px;
+    border-bottom: 1px solid var(--line); padding-bottom: 22px;
+  }
+  h1 { margin: 0 0 8px; font-size: clamp(28px, 3.6vw, 42px); letter-spacing: -0.02em; font-weight: 700; }
+  .subtitle { margin: 0; color: var(--muted); max-width: 720px; }
+  .pill-row { display: flex; flex-wrap: wrap; gap: 8px; }
+  .badge {
+    display: inline-flex; align-items: center; gap: 6px;
+    padding: 5px 11px; border-radius: 999px; font-size: 12px; font-weight: 600;
+    border: 1px solid var(--line); background: var(--panel); color: var(--text);
+  }
+  .badge.ok { border-color: rgba(111,211,158,0.32); color: var(--ok); background: rgba(111,211,158,0.08); }
+  .badge.warn { border-color: rgba(240,183,104,0.35); color: var(--warn); background: rgba(240,183,104,0.08); }
+
+  /* Hero video */
+  .hero {
+    background: var(--panel); border: 1px solid var(--line); border-radius: var(--radius);
+    overflow: hidden; margin-bottom: 28px;
+  }
+  .hero-stage { position: relative; background: #0a0b0e; }
+  .hero-stage img { width: 100%; display: block; aspect-ratio: 16/9; object-fit: cover; cursor: zoom-in; }
+  .hero-bar {
+    display: flex; flex-wrap: wrap; gap: 12px; align-items: center; justify-content: space-between;
+    padding: 14px 18px; border-top: 1px solid var(--line);
+  }
+  .hero-meta { color: var(--muted); font-size: 13px; }
+  .btn-group { display: flex; gap: 8px; flex-wrap: wrap; }
+  button, .btn-link {
+    appearance: none; border: 1px solid var(--line); background: var(--panel-2);
+    color: var(--text); padding: 7px 14px; border-radius: 9px; font-size: 13px;
+    font-weight: 600; cursor: pointer; transition: 0.15s ease; display: inline-flex; align-items: center; gap: 6px;
+  }
+  button:hover, .btn-link:hover { border-color: var(--accent); background: var(--accent-soft); text-decoration: none; }
+  button.active { background: var(--accent); border-color: var(--accent); color: #16110c; }
+
+  /* KPI cards */
+  .stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 14px; margin-bottom: 28px; }
+  .stat {
+    background: var(--panel); border: 1px solid var(--line); border-radius: var(--radius);
+    padding: 16px 18px;
+  }
+  .stat .label { color: var(--muted); font-size: 12px; text-transform: uppercase; letter-spacing: 0.06em; }
+  .stat .val { font-size: 28px; font-weight: 700; margin: 6px 0 4px; font-variant-numeric: tabular-nums; }
+  .stat .sub { color: var(--muted); font-size: 13px; }
+
+  /* Filters */
+  .section-head {
+    display: flex; flex-wrap: wrap; gap: 12px; align-items: center; justify-content: space-between;
+    margin: 34px 0 16px;
+  }
+  h2 { margin: 0; font-size: 22px; letter-spacing: -0.01em; }
+  .filters { display: flex; flex-wrap: wrap; gap: 8px; }
+
+  /* Character grid */
+  .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(360px, 1fr)); gap: 18px; }
+  .card {
+    background: var(--panel); border: 1px solid var(--line); border-radius: var(--radius);
+    overflow: hidden; display: flex; flex-direction: column;
+  }
+  .card.hidden { display: none; }
+  .card-media { position: relative; background: #0b0c10; }
+  .card-media img { width: 100%; display: block; aspect-ratio: 16/10; object-fit: cover; cursor: zoom-in; }
+  .card-tabs {
+    display: flex; flex-wrap: wrap; gap: 6px; padding: 10px 14px;
+    border-bottom: 1px solid var(--line); background: rgba(0,0,0,0.22);
+  }
+  .card-tabs button { padding: 4px 10px; font-size: 12px; border-radius: 7px; }
+  .card-body { padding: 16px 18px; display: flex; flex-direction: column; gap: 10px; flex: 1; }
+  .card-title-row { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
+  .card-title { margin: 0; font-size: 18px; font-weight: 700; }
+  .card p { margin: 0; color: var(--muted); font-size: 13.5px; }
+  .kv { display: flex; flex-wrap: wrap; gap: 6px; margin-top: auto; padding-top: 6px; }
+  .chip {
+    font-size: 11.5px; padding: 3px 8px; border-radius: 6px;
+    background: rgba(255,255,255,0.05); color: #d9d5e2; font-variant-numeric: tabular-nums;
+  }
+
+  /* Optimization chart */
+  .chart-panel {
+    background: var(--panel); border: 1px solid var(--line); border-radius: var(--radius);
+    padding: 20px;
+  }
+  .bar-row { display: grid; grid-template-columns: 140px 1fr 130px; gap: 14px; align-items: center; margin: 12px 0; }
+  .bar-label { font-weight: 600; font-size: 14px; }
+  .bar-track { height: 22px; background: rgba(255,255,255,0.05); border-radius: 8px; position: relative; overflow: hidden; }
+  .bar-before {
+    position: absolute; inset: 0 auto 0 0; background: rgba(255, 255, 255, 0.14);
+    border-radius: 8px; transition: width 0.35s ease;
+  }
+  .bar-after {
+    position: absolute; inset: 0 auto 0 0; background: linear-gradient(90deg, #e79e5f, #6fd39e);
+    border-radius: 8px; transition: width 0.35s ease;
+  }
+  .bar-val { text-align: right; font-size: 12.5px; color: var(--muted); font-variant-numeric: tabular-nums; }
+  .bar-val strong { color: var(--text); }
+
+  /* Nano Banana cutouts */
+  .nano-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 16px; }
+  .nano-card {
+    background: var(--panel); border: 1px solid var(--line); border-radius: var(--radius); overflow: hidden;
+  }
+  .checker {
+    background-image:
+      linear-gradient(45deg, #222530 25%, transparent 25%),
+      linear-gradient(-45deg, #222530 25%, transparent 25%),
+      linear-gradient(45deg, transparent 75%, #222530 75%),
+      linear-gradient(-45deg, transparent 75%, #222530 75%);
+    background-size: 18px 18px;
+    background-position: 0 0, 0 9px, 9px -9px, -9px 0;
+    background-color: #171a22;
+    display: grid; place-items: center; padding: 18px; height: 240px;
+  }
+  .checker img { max-width: 100%; max-height: 204px; object-fit: contain; cursor: zoom-in; }
+  .nano-card .cap { padding: 12px 14px; font-size: 13px; color: var(--muted); }
+  .nano-card .cap strong { display: block; color: var(--text); margin-bottom: 3px; }
+
+  /* Table */
+  table { width: 100%; border-collapse: collapse; background: var(--panel); border: 1px solid var(--line); border-radius: var(--radius); overflow: hidden; }
+  th, td { text-align: left; padding: 12px 14px; border-bottom: 1px solid var(--line); font-size: 13.5px; }
+  th { color: var(--muted); font-weight: 600; font-size: 12px; text-transform: uppercase; letter-spacing: 0.05em; background: rgba(255,255,255,0.03); }
+  tr:last-child td { border-bottom: 0; }
+
+  /* Notice */
+  .notice {
+    margin-top: 16px; padding: 14px 16px; border-radius: 11px;
+    border: 1px solid rgba(240,183,104,0.3); background: rgba(240,183,104,0.07);
+    font-size: 13.5px; color: #f6dfc0;
+  }
+
+  /* Lightbox */
+  .lightbox {
+    position: fixed; inset: 0; background: rgba(7, 8, 11, 0.92);
+    display: none; align-items: center; justify-content: center; flex-direction: column;
+    padding: 24px; z-index: 50;
+  }
+  .lightbox.open { display: flex; }
+  .lightbox img { max-width: 92vw; max-height: 82vh; border-radius: 10px; box-shadow: 0 24px 70px rgba(0,0,0,0.65); }
+  .lightbox-cap { margin-top: 12px; color: var(--muted); font-size: 14px; }
+  .lightbox-nav {
+    position: fixed; top: 50%; transform: translateY(-50%);
+    background: rgba(255,255,255,0.08); border-color: rgba(255,255,255,0.16);
+    width: 44px; height: 44px; border-radius: 999px; justify-content: center; font-size: 18px;
+  }
+  .lb-prev { left: 18px; }
+  .lb-next { right: 18px; }
+  .lb-close { position: fixed; top: 18px; right: 18px; }
+
+  @media (max-width: 720px) {
+    .bar-row { grid-template-columns: 100px 1fr 90px; gap: 8px; }
+    .grid { grid-template-columns: 1fr; }
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <div>
+      <h1>Xmaschurch — Единый пайплайн персонажей</h1>
+      <p class="subtitle">
+        Интерактивный отчёт по исправлению дьяволицы и унификации всех героев: синхронизация
+        <code>MovingNormals</code> с <code>RigViewport</code>, SDF-поля объёма <code>*_fields.res</code>,
+        обрезка без изменения авторских PNG, VRAM-компрессия, умный LOD для прихожан и вырезки Gemini Nano Banana.
+      </p>
+    </div>
+    <div class="pill-row">
+      <span class="badge ok">25.12 · Metal: 269/269</span>
+      <span class="badge ok">Metal 4 (Apple M4)</span>
+      <span class="badge ok">104 исходных PNG · карта регистрации</span>
+    </div>
+  </header>
+
+  <section id="rebuild-2026-12-25">
+    <h2>25.12.2026 · Полная сборка предоставленных поз</h2>
+    <p>Проверено 104 уникальных PNG. Это отдельные слои и маски для 20 действующих ригов/поз, а не 104 персонажа.
+       <a href="character_pipeline_media/rebuilt_2026_12_25/input_mapping.csv">Соответствие PNG, поз и деталей</a> ·
+       <a href="CHARACTER_PIPELINE_REBUILD_2026_12_25.md">Что именно сделано и что осталось на прежнем пути</a>.</p>
+    <div class="nano-grid">
+      <figure class="nano-card"><img style="width:100%" src="character_pipeline_media/rebuilt_2026_12_25/Xmaschurch-Angels-Metal.jpg" alt="Четыре стоячие и две сидячие позы, реальные кадры Metal"><figcaption class="cap">Ангел и Ангелесса · одинаковый с Дьяволицей finish, свои кости и позы</figcaption></figure>
+      <figure class="nano-card"><img style="width:100%" src="character_pipeline_media/rebuilt_2026_12_25/Xmaschurch-Characters-Metal.jpg" alt="Новые риги Повара, Сторожа и семьи"><figcaption class="cap">Повар, Сторож, семья · тени, фонарь, поворот, локальный туман</figcaption></figure>
+      <figure class="nano-card"><img style="width:100%" src="character_pipeline_media/rebuilt_2026_12_25/Xmaschurch-Parish-Metal.jpg" alt="Семь прихожан в настоящей сцене храма"><figcaption class="cap">Семь прихожан · кадры из оригинального main.tscn</figcaption></figure>
+    </div>
+    <p class="notice">Ниже — историческая проверка Леры до финального пакета из 104 PNG. Её статус квоты и объём нарезки не описывают текущее состояние.</p>
+  </section>
+
+  <section class="hero">
+    <div class="hero-stage">
+      <img id="turntable" src="character_pipeline_media/lineup.webp" alt="Турntable всех 5 главных героев" data-caption="Общий турntable: Сторож, Повар, Дьяволица, Ангел, Ангелесса (180 кадров @ 30 FPS, 15.68 мс GPU / 0.36 мс CPU)" />
+    </div>
+    <div class="hero-bar">
+      <div class="hero-meta">
+        Анимированный турntable (90 кадров WebP, 15 FPS) · Godot 4.8 MovieWriter: <strong>15.68 мс GPU / 0.36 мс CPU</strong> сразу на 5 героях
+      </div>
+      <div class="btn-group">
+        <button id="toggleAnim" class="active">Пауза / Стоп-кадр</button>
+        <button id="restartAnim">Сначала</button>
+        <a class="btn-link" href="character_pipeline_media/lineup.avi" download>Скачать lineup.avi (1280×720, 30 FPS)</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="stats">
+    <div class="stat">
+      <div class="label">Дьяволица (цвет + нормали)</div>
+      <div class="val">35 → 4.9 МБ</div>
+      <div class="sub">−86% на диске · 4 маски материалов · eyes 4.35 → 59 КБ</div>
+    </div>
+    <div class="stat">
+      <div class="label">Ангел (4 рабочих рига)</div>
+      <div class="val">11.9 → 3.2 МБ</div>
+      <div class="sub">−73% на диске · 24 SDF-поля объёма · wing_l −92%</div>
+    </div>
+    <div class="stat">
+      <div class="label">Повар + Сторож + Прихожане</div>
+      <div class="val">56 → VRAM</div>
+      <div class="sub">52 крупные текстуры shadow_cast + 4 текстуры Повара/Сторожа</div>
+    </div>
+    <div class="stat">
+      <div class="label">GPU-съёмка и проверки</div>
+      <div class="val">23 кадра</div>
+      <div class="sub">0 ошибок шейдеров · day1_window_probe 24/24 PASS</div>
+    </div>
+  </section>
+
+  <div class="section-head">
+    <h2>Оптимизация веса ассетов (До / После)</h2>
+    <div class="btn-group">
+      <button class="chart-mode active" data-mode="disk">Диск (МБ)</button>
+      <button class="chart-mode" data-mode="fields">Слои и SDF-поля</button>
+    </div>
+  </div>
+  <section class="chart-panel" id="chartPanel"></section>
+
+  <div class="section-head">
+    <h2>Галерея персонажей (переключай ракурсы и позы)</h2>
+    <div class="filters" id="filters">
+      <button class="active" data-filter="all">Все</button>
+      <button data-filter="demon">Дьяволица</button>
+      <button data-filter="angel">Ангел</button>
+      <button data-filter="angelessa">Ангелесса</button>
+      <button data-filter="cook">Повар</button>
+      <button data-filter="watchman">Сторож</button>
+      <button data-filter="parish">Прихожане</button>
+      <button data-filter="lineup">Общий план</button>
+    </div>
+  </div>
+
+  <section class="grid" id="charGrid"></section>
+
+  <div class="section-head">
+    <h2>Вырезки Gemini Nano Banana (chroma-keyed)</h2>
+  </div>
+  <section class="nano-grid">
+    <div class="nano-card">
+      <div class="checker"><img src="character_pipeline_media/nano_cook_head.png" alt="Nano Banana: голова повара" data-caption="Gemini Nano Banana: cook_head (очищена от #FF00FF, 396×328 RGBA)" /></div>
+      <div class="cap"><strong>Повар — голова (cook_head)</strong>Чистый RGBA после хромакея #FF00FF · 144 КБ</div>
+    </div>
+    <div class="nano-card">
+      <div class="checker"><img src="character_pipeline_media/nano_cook_hands.png" alt="Nano Banana: руки повара" data-caption="Gemini Nano Banana: cook_hands (очищена от #FF00FF, 240×172 RGBA)" /></div>
+      <div class="cap"><strong>Повар — руки (cook_hands)</strong>Чистый RGBA после хромакея #FF00FF · 57 КБ</div>
+    </div>
+    <div class="nano-card">
+      <div class="checker"><img src="character_pipeline_media/nano_watchman_lantern_arm.png" alt="Nano Banana: рука с фонарём" data-caption="Gemini Nano Banana: watchman_lantern_arm (очищена от #FF00FF, 215×276 RGBA)" /></div>
+      <div class="cap"><strong>Сторож — фонарь и рукав</strong>Чистый RGBA после хромакея #FF00FF · 76 КБ</div>
+    </div>
+  </section>
+  <div class="notice">
+    <strong>Честно по квоте Nano Banana:</strong> после первых 3 чистых вырезок модель вернула <code>HTTP 429 RESOURCE_EXHAUSTED</code> (сброс примерно через 5 часов), поэтому <code>cook_body_inpaint</code>, <code>watchman_staff</code> и <code>watchman_body_inpaint</code> не генерировались. Как квота вернётся — готовый скрипт <code>tools/ingest_sliced_layers.py</code> примет их с проверкой регистрации и возвратом оригинальных RGB-пикселей автора.
+  </div>
+
+  <div class="section-head">
+    <h2>Сводная таблица унификации</h2>
+  </div>
+  <table>
+    <thead>
+      <tr>
+        <th>Персонаж</th>
+        <th>MovingNormals / Sync</th>
+        <th>SDF поля объёма</th>
+        <th>Оптимизированные копии / VRAM</th>
+        <th>Калибровка профиля</th>
+        <th>Статус</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><strong>Дьяволица</strong></td>
+        <td>Да (sync 24 Гц)</td>
+        <td><code>demon_fields.res</code></td>
+        <td><code>demon_girl_opt/</code> + 4 маски</td>
+        <td><code>parallax 1.15</code>, <code>line 0.96</code></td>
+        <td><span class="badge ok">Эталон</span></td>
+      </tr>
+      <tr>
+        <td><strong>Ангел</strong></td>
+        <td>Да (sync 24 Гц, <code>finish.gdshader</code>)</td>
+        <td><code>angel_fields.res</code> (24)</td>
+        <td><code>angel_opt/</code> + 4 маски (<code>336×746</code>)</td>
+        <td><code>billboard=0</code>, <code>line 0.90</code>, <code>reuse_pose</code></td>
+        <td><span class="badge ok">Паритет</span></td>
+      </tr>
+      <tr>
+        <td><strong>Ангелесса</strong></td>
+        <td>Да (sync 24 Гц)</td>
+        <td><code>angelessa_fields.res</code> (8)</td>
+        <td><code>angelessa_opt/</code> + 2 позы</td>
+        <td><code>line 0.90</code>, <code>follow=false</code></td>
+        <td><span class="badge ok">Готово</span></td>
+      </tr>
+      <tr>
+        <td><strong>Повар</strong></td>
+        <td>Да (SDF стек)</td>
+        <td><code>cook_fields.res</code> (1)</td>
+        <td><code>cook_opt/</code> + VRAM normal/rear</td>
+        <td><code>line 0.90</code>, <code>cel 0.56</code></td>
+        <td><span class="badge ok">Готово</span></td>
+      </tr>
+      <tr>
+        <td><strong>Сторож</strong></td>
+        <td>1-квад + свет фонаря</td>
+        <td>— (ждёт staff/inpaint)</td>
+        <td>VRAM <code>mode=2</code> (albedo + normal)</td>
+        <td><code>line 0.90</code>, <code>relief 1.10</code></td>
+        <td><span class="badge warn">Частично</span></td>
+      </tr>
+      <tr>
+        <td><strong>Прихожане (7) + массовка</strong></td>
+        <td>Умный LOD (&lt; 6 м / 24 Гц)</td>
+        <td>1-квад 4-костный риг</td>
+        <td>52 крупные PNG → VRAM <code>mode=2</code></td>
+        <td>Единый пресет <code>cast_finish.gd</code></td>
+        <td><span class="badge ok">Готово</span></td>
+      </tr>
+    </tbody>
+  </table>
+</div>
+
+<div class="lightbox" id="lightbox">
+  <button class="lb-close" id="lbClose">✕</button>
+  <button class="lightbox-nav lb-prev" id="lbPrev">‹</button>
+  <img id="lbImg" src="" alt="" />
+  <div class="lightbox-cap" id="lbCap"></div>
+  <button class="lightbox-nav lb-next" id="lbNext">›</button>
+</div>
+
+<script>
+const CARDS = [
+  {
+    id: "demon",
+    cat: "demon",
+    title: "Дьяволица (эталон)",
+    status: "ok",
+    statusText: "Эталон",
+    desc: "4 позы по 10–11 слоёв, синхронизированный MovingNormals, явные surface_masks (кожа/рога/ткань/волосы), переиспользование костей и прогрев поз.",
+    chips: ["35 → 4.9 МБ", "paint_fps=24", "parallax=1.15", "line=0.96", "use_surface_masks=true"],
+    views: [
+      { label: "Фронт", src: "character_pipeline_media/demon_girl_front.webp" },
+      { label: "Боковой свет", src: "character_pipeline_media/demon_girl_side.webp" },
+      { label: "Крупно", src: "character_pipeline_media/demon_girl_closeup.webp" },
+      { label: "Задумчивая", src: "character_pipeline_media/demon_girl_pose_1.webp" },
+      { label: "Злость", src: "character_pipeline_media/demon_girl_pose_2.webp" },
+      { label: "Ухмылка", src: "character_pipeline_media/demon_girl_pose_3.webp" },
+    ]
+  },
+  {
+    id: "angel",
+    cat: "angel",
+    title: "Ангел (angel_3d)",
+    status: "ok",
+    statusText: "Паритет",
+    desc: "Переведена на общий finish.gdshader (+ aura_strength), render_scale=0.5 (336×746 как у Дьяволицы), billboard_mode=0, 4 явные surface_masks, 24 SDF-поля и reuse_pose().",
+    chips: ["11.9 → 3.2 МБ", "336×746", "finish.gdshader", "surface_masks", "24 SDF-поля"],
+    views: [
+      { label: "Фронт", src: "character_pipeline_media/angel_front.webp" },
+      { label: "Боковой свет", src: "character_pipeline_media/angel_side.webp" },
+      { label: "Крупно", src: "character_pipeline_media/angel_closeup.webp" },
+      { label: "Скрещ. руки", src: "character_pipeline_media/angel_pose_crossed.webp" },
+      { label: "Думает", src: "character_pipeline_media/angel_pose_thinking.webp" },
+      { label: "Касается волос", src: "character_pipeline_media/angel_pose_hair_touch.webp" },
+    ]
+  },
+  {
+    id: "angelessa",
+    cat: "angelessa",
+    title: "Ангелесса (angelessa_3d)",
+    status: "ok",
+    statusText: "Готово",
+    desc: "Обе сидячие позы упакованы, добавлены 8 SDF-полей объёма, исправлена распаковка layers.b, единые константы света при зафиксированном стуле.",
+    chips: ["1.65 → 1.51 МБ", "8 SDF-полей", "paint_fps=24", "follow=false"],
+    views: [
+      { label: "Фронт", src: "character_pipeline_media/angelessa_front.webp" },
+      { label: "Боковой свет", src: "character_pipeline_media/angelessa_side.webp" },
+      { label: "Крупно", src: "character_pipeline_media/angelessa_closeup.webp" },
+    ]
+  },
+  {
+    id: "cook",
+    cat: "cook",
+    title: "Повар (cook_3d)",
+    status: "ok",
+    statusText: "Готово",
+    desc: "Обрезанная копия cook_albedo.png (1.91 → 1.04 МБ), cook_fields.res, VRAM-компрессия normal/rear, единый свет/контур. Сохранены металлический крест и задний ракурс.",
+    chips: ["1.91 → 1.04 МБ", "cook_fields.res", "METALLIC=0.23", "line=0.90"],
+    views: [
+      { label: "Фронт", src: "character_pipeline_media/cook_front.webp" },
+      { label: "Боковой свет", src: "character_pipeline_media/cook_side.webp" },
+      { label: "Крупно", src: "character_pipeline_media/cook_closeup.webp" },
+    ]
+  },
+  {
+    id: "watchman",
+    cat: "watchman",
+    title: "Сторож (watchman)",
+    status: "warn",
+    statusText: "VRAM + свет",
+    desc: "Переведён на VRAM mode=2 (albedo + normal), профиль watchman.tres выровнен под base_hero.tres. Живой тёплый фонарь сохранён; вырезка фонаря уже готова от Nano Banana.",
+    chips: ["VRAM mode=2", "line=0.90", "relief=1.10", "фонарь сохранён"],
+    views: [
+      { label: "Фронт", src: "character_pipeline_media/watchman_front.webp" },
+      { label: "Боковой свет", src: "character_pipeline_media/watchman_side.webp" },
+      { label: "Крупно", src: "character_pipeline_media/watchman_closeup.webp" },
+    ]
+  },
+  {
+    id: "lineup",
+    cat: "lineup",
+    title: "Общее сравнение и прихожане",
+    status: "ok",
+    statusText: "Единый стиль",
+    desc: "Все 5 главных героев и карточки прихожан под одним светом: единые диапазоны bounce, cel, rim, line и 52 крупные текстуры shadow_cast в VRAM mode=2.",
+    chips: ["52 PNG → VRAM", "умный LOD < 6 м", "Snow Road 1-quad"],
+    views: [
+      { label: "Все 5 героев", src: "character_pipeline_media/lineup_all.webp" },
+      { label: "Прихожане", src: "character_pipeline_media/parishioners_lineup.webp" },
+      { label: "Кадр из видео", src: "character_pipeline_media/lineup_poster.webp" },
+    ]
+  }
+];
+
+const CHART_DATA = {
+  disk: [
+    { name: "Дьяволица", before: 35.0, after: 4.9, unit: "МБ" },
+    { name: "Ангел (4 рига)", before: 11.89, after: 3.24, unit: "МБ" },
+    { name: "Повар", before: 1.91, after: 1.04, unit: "МБ" },
+    { name: "Ангелесса", before: 1.65, after: 1.51, unit: "МБ" },
+  ],
+  fields: [
+    { name: "Ангел", before: 0, after: 24, unit: "SDF-полей" },
+    { name: "Дьяволица", before: 10, after: 10, unit: "SDF-полей" },
+    { name: "Ангелесса", before: 0, after: 8, unit: "SDF-полей" },
+    { name: "Повар", before: 0, after: 1, unit: "SDF-полей" },
+  ]
+};
+
+function renderChart(mode) {
+  const rows = CHART_DATA[mode];
+  const max = Math.max(...rows.map(r => Math.max(r.before, r.after, 1)));
+  const el = document.getElementById("chartPanel");
+  el.innerHTML = rows.map(r => {
+    const bw = (r.before / max * 100).toFixed(1);
+    const aw = (r.after / max * 100).toFixed(1);
+    const label = mode === "disk"
+      ? `<strong>${r.after}</strong> / ${r.before} ${r.unit}`
+      : `<strong>${r.after}</strong> (было ${r.before})`;
+    return `<div class="bar-row">
+      <div class="bar-label">${r.name}</div>
+      <div class="bar-track">
+        <div class="bar-before" style="width:${bw}%"></div>
+        <div class="bar-after" style="width:${aw}%"></div>
+      </div>
+      <div class="bar-val">${label}</div>
+    </div>`;
+  }).join("");
+}
+
+function renderCards() {
+  const grid = document.getElementById("charGrid");
+  grid.innerHTML = CARDS.map(c => {
+    const tabs = c.views.map((v, idx) =>
+      `<button class="${idx === 0 ? "active" : ""}" data-card="${c.id}" data-src="${v.src}" data-cap="${c.title} — ${v.label}">${v.label}</button>`
+    ).join("");
+    const chips = c.chips.map(ch => `<span class="chip">${ch}</span>`).join("");
+    return `<article class="card" data-cat="${c.cat}">
+      <div class="card-media">
+        <img src="${c.views[0].src}" alt="${c.title}" data-caption="${c.title} — ${c.views[0].label}" id="img-${c.id}" />
+      </div>
+      <div class="card-tabs">${tabs}</div>
+      <div class="card-body">
+        <div class="card-title-row">
+          <h3 class="card-title">${c.title}</h3>
+          <span class="badge ${c.status}">${c.statusText}</span>
+        </div>
+        <p>${c.desc}</p>
+        <div class="kv">${chips}</div>
+      </div>
+    </article>`;
+  }).join("");
+
+  grid.addEventListener("click", e => {
+    const btn = e.target.closest("button[data-card]");
+    if (!btn) return;
+    const id = btn.dataset.card;
+    const img = document.getElementById("img-" + id);
+    img.src = btn.dataset.src;
+    img.dataset.caption = btn.dataset.cap;
+    btn.parentElement.querySelectorAll("button").forEach(b => b.classList.remove("active"));
+    btn.classList.add("active");
+  });
+}
+
+// Filters
+document.getElementById("filters").addEventListener("click", e => {
+  const btn = e.target.closest("button[data-filter]");
+  if (!btn) return;
+  const f = btn.dataset.filter;
+  document.querySelectorAll("#filters button").forEach(b => b.classList.remove("active"));
+  btn.classList.add("active");
+  document.querySelectorAll(".card").forEach(card => {
+    const match = f === "all" || card.dataset.cat === f || (f === "parish" && card.dataset.cat === "lineup");
+    card.classList.toggle("hidden", !match);
+  });
+  if (f === "parish") {
+    const parishBtn = document.querySelector('button[data-card="lineup"]:nth-child(2)');
+    if (parishBtn) parishBtn.click();
+  }
+});
+
+// Chart switcher
+document.querySelectorAll(".chart-mode").forEach(btn => {
+  btn.addEventListener("click", () => {
+    document.querySelectorAll(".chart-mode").forEach(b => b.classList.remove("active"));
+    btn.classList.add("active");
+    renderChart(btn.dataset.mode);
+  });
+});
+
+// Turntable controls
+const turntable = document.getElementById("turntable");
+let playing = true;
+document.getElementById("toggleAnim").addEventListener("click", e => {
+  playing = !playing;
+  turntable.src = playing ? "character_pipeline_media/lineup.webp" : "character_pipeline_media/lineup_poster.webp";
+  e.target.textContent = playing ? "Пауза / Стоп-кадр" : "Смотреть анимацию";
+  e.target.classList.toggle("active", playing);
+});
+document.getElementById("restartAnim").addEventListener("click", () => {
+  playing = true;
+  turntable.src = "character_pipeline_media/lineup.webp?t=" + Date.now();
+  const tgl = document.getElementById("toggleAnim");
+  tgl.textContent = "Пауза / Стоп-кадр";
+  tgl.classList.add("active");
+});
+
+// Lightbox
+const lb = document.getElementById("lightbox");
+const lbImg = document.getElementById("lbImg");
+const lbCap = document.getElementById("lbCap");
+let lbItems = [];
+let lbIndex = 0;
+
+function collectLightbox() {
+  lbItems = [];
+  document.querySelectorAll("img[data-caption]").forEach(img => {
+    lbItems.push({ src: img.src, cap: img.dataset.caption || img.alt });
+  });
+}
+function showLb(i) {
+  lbIndex = (i + lbItems.length) % lbItems.length;
+  lbImg.src = lbItems[lbIndex].src;
+  lbCap.textContent = lbItems[lbIndex].cap;
+  lb.classList.add("open");
+}
+document.body.addEventListener("click", e => {
+  const img = e.target.closest("img[data-caption]");
+  if (!img || lb.contains(img)) return;
+  collectLightbox();
+  const idx = lbItems.findIndex(it => it.src === img.src);
+  showLb(idx >= 0 ? idx : 0);
+});
+document.getElementById("lbClose").addEventListener("click", () => lb.classList.remove("open"));
+document.getElementById("lbPrev").addEventListener("click", () => showLb(lbIndex - 1));
+document.getElementById("lbNext").addEventListener("click", () => showLb(lbIndex + 1));
+lb.addEventListener("click", e => { if (e.target === lb) lb.classList.remove("open"); });
+document.addEventListener("keydown", e => {
+  if (!lb.classList.contains("open")) return;
+  if (e.key === "Escape") lb.classList.remove("open");
+  if (e.key === "ArrowLeft") showLb(lbIndex - 1);
+  if (e.key === "ArrowRight") showLb(lbIndex + 1);
+});
+
+renderChart("disk");
+renderCards();
+</script>
+</body>
+</html>
