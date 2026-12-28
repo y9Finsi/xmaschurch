@@ -19,7 +19,7 @@ uniform vec3 tint : source_color = vec3(1.0, 0.97, 0.92);
 uniform vec3 glow_color : source_color = vec3(1.0, 0.86, 0.55);
 uniform vec3 edge_color : source_color = vec3(1.0, 0.95, 0.78);
 uniform float edge_width : hint_range(0.01, 0.4) = 0.16;
-uniform float rim_strength : hint_range(0.0, 2.0) = 0.55;
+uniform float rim_strength : hint_range(0.0, 2.0) = 1.44;
 uniform vec3 rim_color : source_color = vec3(1.0, 0.92, 0.68);
 uniform float rim_px : hint_range(0.5, 6.0) = 2.0;
 
@@ -61,9 +61,14 @@ void vertex() {
 }
 
 #include "res://addons/sprite_rig/live/paint.gdshaderinc"
+#include "res://addons/sprite_rig/live/paper.gdshaderinc"
+global uniform bool xmas_character_lite;
+#include "res://addons/sprite_rig/live/light.gdshaderinc"
 void fragment() {
 	vec2 ink_uv=painted_uv(UV,vec4(0.,.00075*sin(TIME*1.9),TIME,.4),vec4(.5,.46,.25,.16));
-	vec4 tex = texture(sprite_tex, ink_uv);
+	vec4 authored = texture(sprite_tex,ink_uv);
+	vec4 tex = paper_cut_sample(sprite_tex,ink_uv,authored,TIME,.8);
+	float body = paper_body_fraction(authored.a,tex.a);
 	if (tex.a < 0.015) {
 		discard;
 	}
@@ -81,11 +86,11 @@ void fragment() {
 	vec3 col = tex.rgb * tint;
 	// Мягкое внутреннее свечение светлых участков (крылья/волосы/платье)
 	float pulse = 0.82 + 0.18 * sin(TIME * glow_pulse_speed);
-	col += glow_color * pow(lum, 2.2) * glow_strength * pulse * 0.45;
+	col += glow_color * pow(lum, 2.2) * glow_strength * pulse * 0.45 * body;
 	// Тонкая «живая» рябь по ткани и перьям
 	col *= 1.0 + 0.035 * sin(TIME * 2.1 + UV.y * 26.0 + UV.x * 8.0);
 	// Золотая кромка при появлении
-	col += edge_color * edge * 2.6;
+	col += edge_color * edge * 2.6 * body;
 
 	// Святой контур: свечение по краю силуэта (по разнице альфы с соседними пикселями)
 	vec2 px = vec2(1.0 / 1024.0, 1.0 / 1536.0) * rim_px;
@@ -93,10 +98,13 @@ void fragment() {
 	float a_down = texture(sprite_tex, ink_uv + vec2(0.0, px.y)).a;
 	float a_left = texture(sprite_tex, ink_uv + vec2(-px.x, 0.0)).a;
 	float a_right = texture(sprite_tex, ink_uv + vec2(px.x, 0.0)).a;
-	float outline = clamp(tex.a - min(min(a_up, a_down), min(a_left, a_right)), 0.0, 1.0);
-	col += rim_color * outline * rim_strength * (0.85 + 0.15 * sin(TIME * glow_pulse_speed));
+	float outline = clamp(authored.a - min(min(a_up, a_down), min(a_left, a_right)), 0.0, 1.0);
+	paper_light_coverage=body;
+	light_coord=ink_uv;
+	surface_response=vec3(.18,outline,0.);
 
-	NORMAL_MAP=normalize(vec3(a_left-a_right,a_down-a_up,1.))*.5+.5;
+	NORMAL_MAP=paper_normal(sprite_tex,ink_uv,vec2(.5,.4),1.);
+	NORMAL_MAP_DEPTH=1.44*body;
 	ALBEDO = col*.12;
 	EMISSION = col*.91;
 	ROUGHNESS=.88;

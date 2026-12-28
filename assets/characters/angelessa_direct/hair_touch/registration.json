@@ -1,0 +1,366 @@
+{
+  "order": [
+    "wing_l",
+    "wing_r",
+    "hair_back",
+    "head",
+    "torso",
+    "hair",
+    "legs",
+    "arm_right",
+    "arm_left",
+    "shoulder_collar",
+    "mouth"
+  ],
+  "layers": {
+    "wing_l": {
+      "file": "Gemini_Generated_Image_3daf0dc7988c339c.png",
+      "sha256": "02370f3494f63b388517a518dedc991f6a8c691da8e71307eeeba295cb112f02",
+      "crop": [
+        142,
+        452,
+        650,
+        1934
+      ],
+      "offset": [
+        86.22967222584602,
+        233.432
+      ],
+      "size": [
+        264.1919237490158,
+        766.1940000000002
+      ],
+      "native_size": [
+        508,
+        1482
+      ],
+      "transform": [
+        1.0401256840512434,
+        1.0340000000000003,
+        24.761497316415472,
+        -0.5040000000001328
+      ],
+      "omitted_detached_dust": 38,
+      "max_dust_alpha": 2
+    },
+    "wing_r": {
+      "file": "Gemini_Generated_Image_3daf0dc7988c339c 6.png",
+      "sha256": "73559a772a76dd4ced7c77e4918ba55ab5aba3187a5d6465863b0d4c28101d7c",
+      "crop": [
+        638,
+        452,
+        1218,
+        1995
+      ],
+      "offset": [
+        344.19968821427244,
+        233.93277524429968
+      ],
+      "size": [
+        296.61364094238496,
+        797.4319495114007
+      ],
+      "native_size": [
+        580,
+        1543
+      ],
+      "transform": [
+        1.022805658422017,
+        1.033612377850163,
+        35.849366355298,
+        0.6727557003256948
+      ],
+      "omitted_detached_dust": 98,
+      "max_dust_alpha": 2
+    },
+    "hair_back": {
+      "file": "Gemini_Generated_Image_3daf0dc7988c339c 5.png",
+      "sha256": "aa552c210753bf74f841703db2da44f9cf05aa5d37349d588aef1def741c9937",
+      "crop": [
+        305,
+        126,
+        1118,
+        1575
+      ],
+      "offset": [
+        172.70999999999998,
+        64.894
+      ],
+      "size": [
+        424.3859999999999,
+        752.0310000000001
+      ],
+      "native_size": [
+        813,
+        1449
+      ],
+      "transform": [
+        1.0439999999999998,
+        1.038,
+        27,
+        -1
+      ],
+      "omitted_detached_dust": 64,
+      "max_dust_alpha": 2,
+      "reuse_texture": "res://assets/characters/angelessa_direct/crossed/hair_back.res"
+    },
+    "legs": {
+      "file": "Gemini_Generated_Image_053984e11bfaf8f3 3.png",
+      "sha256": "47699c6a948640925fe662528d41dbcbb8f968a8d41b1b2a9ca106904d1743e6",
+      "crop": [
+        120,
+        1052,
+        1102,
+        2973
+      ],
+      "offset": [
+        100.00215600473867,
+        547.7875384615386
+      ],
+      "size": [
+        474.09217010036133,
+        930.1334230769231
+      ],
+      "native_size": [
+        982,
+        1921
+      ],
+      "transform": [
+        0.9655645012227319,
+        0.9683846153846154,
+        84.1365718627495,
+        76.83446153846171
+      ],
+      "omitted_detached_dust": 81,
+      "max_dust_alpha": 2
+    },
+    "head": {
+      "file": "Gemini_Generated_Image_5be23287445168d6 2.png",
+      "sha256": "050e56fb8b11e8d25d54d83d7828486d4ecd8662f7ee7a84d1aee01b63620722",
+      "crop": [
+        504,
+        179,
+        896,
+        788
+      ],
+      "offset": [
+        252.0,
+        89.5
+      ],
+      "size": [
+        196.0,
+        304.5
+      ],
+      "native_size": [
+        392,
+        609
+      ],
+      "transform": [
+        1,
+        1,
+        0,
+        0
+      ],
+      "omitted_detached_dust": 3,
+      "max_dust_alpha": 1
+    },
+    "torso": {
+      "file": "Gemini_Generated_Image_3daf0dc7988c339c 7.png",
+      "sha256": "f1090d0c3e53de0ebd81f122b35f7d2008c4522e1d5ae5e610990837cefbd00e",
+      "crop": [
+        448,
+        552,
+        926,
+        1190
+      ],
+      "offset": [
+        245.8651794802788,
+        279.17753172063567
+      ],
+      "size": [
+        254.29345235307804,
+        336.5831431311901
+      ],
+      "native_size": [
+        478,
+        638
+      ],
+      "transform": [
+        1.0639893403894478,
+        1.0551195709441696,
+        15.063134466084989,
+        -24.070939719910257
+      ],
+      "omitted_detached_dust": 110,
+      "max_dust_alpha": 2,
+      "registration_note": "Whole author-painted shortened-sleeve torso, registered to the eye/corset and nested beneath the original raised and lowered arms; RGBA unchanged inside the ordinary padded crop. No masking or retouch."
+    },
+    "arm_right": {
+      "file": "Gemini_Generated_Image_053984e11bfaf8f3 6.png",
+      "sha256": "a82318e77bb6de6bcd62f60ec5ee939e35f7b25dc46fd5196cef3ecccbc1e5a7",
+      "crop": [
+        782,
+        584,
+        982,
+        1676
+      ],
+      "offset": [
+        420.578,
+        319.98960000000005
+      ],
+      "size": [
+        95.8,
+        525.5523
+      ],
+      "native_size": [
+        200,
+        1092
+      ],
+      "transform": [
+        0.958,
+        0.96255,
+        92,
+        77.85000000000014
+      ],
+      "omitted_detached_dust": 39,
+      "max_dust_alpha": 2,
+      "registration_note": "Whole authored sleeve, +3.5% vertical registration about hand anchor y=1620 source px; original texture and width unchanged."
+    },
+    "hair": {
+      "file": "Gemini_Generated_Image_3daf0dc7988c339c 4.png",
+      "sha256": "33bbad3cf39aecfa7e5b6c25ccda2090692dba2684319cd09db38d0db7d56edd",
+      "crop": [
+        305,
+        126,
+        1118,
+        1514
+      ],
+      "offset": [
+        172.70999999999998,
+        64.894
+      ],
+      "size": [
+        424.3859999999999,
+        720.3720000000001
+      ],
+      "native_size": [
+        813,
+        1388
+      ],
+      "transform": [
+        1.0439999999999998,
+        1.038,
+        27,
+        -1
+      ],
+      "omitted_detached_dust": 42,
+      "max_dust_alpha": 2,
+      "reuse_texture": "res://assets/characters/angelessa_direct/crossed/hair.res"
+    },
+    "arm_left": {
+      "file": "Gemini_Generated_Image_5be23287445168d6.png",
+      "sha256": "68ede0b06dd2d42e66e4c1f1d9f29f526398c9bf62b8a69f1fe217be45c36001",
+      "crop": [
+        154,
+        344,
+        695,
+        879
+      ],
+      "offset": [
+        77.0,
+        172.0
+      ],
+      "size": [
+        270.5,
+        267.5
+      ],
+      "native_size": [
+        541,
+        535
+      ],
+      "transform": [
+        1,
+        1,
+        0,
+        0
+      ],
+      "omitted_detached_dust": 0,
+      "max_dust_alpha": 0,
+      "original_crop": [
+        186,
+        376,
+        663,
+        847
+      ],
+      "registration_note": "Same author sleeve; 32 native transparent guard, source-painted proximal region at exact original full-pose coordinates, 12-native-pixel interior underlap alpha transition. Original distal samples identical; no generated or extrapolated RGB.",
+      "proximal_source": {
+        "path": "assets/characters/angel/rig/sources/hair_touch.png",
+        "sha256": "cf7a1417fd9465fd7eb972f77066e6e2f5966f768409bf07665e5f2ba161ef39",
+        "registration": "author canvas identity"
+      },
+      "motion_band_logical": [
+        260,
+        315
+      ]
+    },
+    "mouth": {
+      "file": "Gemini_Generated_Image_5be23287445168d6 3.png",
+      "sha256": "4233e2dd8002a1bb6753406c4819b59da8b1e98507d9a6f8ab51bff7cd668231",
+      "crop": [
+        632,
+        538,
+        686,
+        574
+      ],
+      "offset": [
+        316.0,
+        269.0
+      ],
+      "size": [
+        27.0,
+        18.0
+      ],
+      "native_size": [
+        54,
+        36
+      ],
+      "transform": [
+        1,
+        1,
+        0,
+        0
+      ],
+      "omitted_detached_dust": 17,
+      "max_dust_alpha": 1
+    },
+    "shoulder_collar": {
+      "crop": [
+        623,
+        596,
+        735,
+        734
+      ],
+      "offset": [
+        311.5,
+        298.0
+      ],
+      "size": [
+        56.0,
+        69.0
+      ],
+      "native_size": [
+        112,
+        138
+      ],
+      "transform": [
+        1,
+        1,
+        0,
+        0
+      ],
+      "source": "hair_touch/torso.res",
+      "sha256": "61a36f7501d1a11cf0a88440ef1649ded9ba4df7f605dace49cdb93a05ed1fef",
+      "registration_note": "Existing shortened torso collar pigment transferred into front draw slot, affine locked to torso, masks fade only through overlapping same material. No new pixels."
+    }
+  }
+}

@@ -1,5 +1,7 @@
 [gd_scene format=3]
 
+[ext_resource type="Script" path="res://scenes/environment/local_traces/local_traces.gd" id="atmos_local_traces"]
+
 [ext_resource type="Script" path="res://scenes/cemetery/cemetery.gd" id="layout"]
 [ext_resource type="PackedScene" path="res://scenes/environment/snow_particles.tscn" id="snow"]
 
@@ -27,3 +29,7 @@ max_distance = 45.0
 panning_strength = 0.48
 area_mask = 0
 script = ExtResource("descent_wind")
+
+[node name="LocalSurfaceAndAir" type="Node3D" parent="."]
+script = ExtResource("atmos_local_traces")
+setting = 6

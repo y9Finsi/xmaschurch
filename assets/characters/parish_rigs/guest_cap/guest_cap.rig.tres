@@ -1,0 +1,130 @@
+[gd_resource type="Resource" script_class="SpriteRigDef" load_steps=11 format=3]
+
+[ext_resource type="Script" path="res://addons/sprite_rig/rig/sprite_rig_def.gd" id="1"]
+[ext_resource type="Script" path="res://addons/sprite_rig/rig/sprite_rig_layer.gd" id="2"]
+
+[sub_resource type="Resource" id="legs"]
+script = ExtResource("2")
+key = "legs"
+parent = ""
+pivot = Vector2(254.0000, 1030.0000)
+z_index = 0
+depth = 0.230
+parallax = Vector2(0.0000, 0.0000)
+texture_path = "res://assets/characters/parish_rigs/guest_cap/legs.png"
+packed_texture_path = "res://assets/characters/parish_rigs/packed/guest_cap/legs.png"
+content_offset = Vector2(88, 464)
+content_size = Vector2(262, 568)
+normal_path = "res://assets/dream3/characters/guest_cap/normal.png"
+
+[sub_resource type="Resource" id="torso"]
+script = ExtResource("2")
+key = "torso"
+parent = "legs"
+pivot = Vector2(258.9600, 528.2400)
+z_index = 1
+depth = 0.320
+parallax = Vector2(0.6500, 0.2500)
+texture_path = "res://assets/characters/parish_rigs/guest_cap/torso.png"
+packed_texture_path = "res://assets/characters/parish_rigs/packed/guest_cap/torso.png"
+content_offset = Vector2(48, 102)
+content_size = Vector2(328, 550)
+normal_path = "res://assets/dream3/characters/guest_cap/normal.png"
+
+[sub_resource type="Resource" id="arm_left"]
+script = ExtResource("2")
+key = "arm_left"
+parent = "torso"
+pivot = Vector2(184.5600, 232.3040)
+z_index = 2
+depth = 0.360
+parallax = Vector2(0.6500, 0.2500)
+texture_path = "res://assets/characters/parish_rigs/guest_cap/arm_left.png"
+packed_texture_path = "res://assets/characters/parish_rigs/packed/guest_cap/arm_left.png"
+content_offset = Vector2(2, 146)
+content_size = Vector2(184, 386)
+normal_path = "res://assets/dream3/characters/guest_cap/normal.png"
+
+[sub_resource type="Resource" id="arm_right"]
+script = ExtResource("2")
+key = "arm_right"
+parent = "torso"
+pivot = Vector2(323.4400, 240.4960)
+z_index = 3
+depth = 0.420
+parallax = Vector2(0.6500, 0.2500)
+texture_path = "res://assets/characters/parish_rigs/guest_cap/arm_right.png"
+packed_texture_path = "res://assets/characters/parish_rigs/packed/guest_cap/arm_right.png"
+content_offset = Vector2(238, 156)
+content_size = Vector2(268, 450)
+normal_path = "res://assets/dream3/characters/guest_cap/normal.png"
+
+[sub_resource type="Resource" id="cane"]
+script = ExtResource("2")
+key = "cane"
+parent = "legs"
+pivot = Vector2(254.0000, 1030.0000)
+z_index = 4
+depth = 0.280
+parallax = Vector2(0.0000, 0.0000)
+texture_path = "res://assets/characters/parish_rigs/guest_cap/cane.png"
+packed_texture_path = "res://assets/characters/parish_rigs/packed/guest_cap/cane.png"
+content_offset = Vector2(418, 596)
+content_size = Vector2(48, 438)
+normal_path = "res://assets/dream3/characters/guest_cap/normal.png"
+
+[sub_resource type="Resource" id="head"]
+script = ExtResource("2")
+key = "head"
+parent = "torso"
+pivot = Vector2(212.8320, 179.0560)
+z_index = 5
+depth = 0.320
+parallax = Vector2(1.2000, 0.5000)
+texture_path = "res://assets/characters/parish_rigs/guest_cap/head.png"
+packed_texture_path = "res://assets/characters/parish_rigs/packed/guest_cap/head.png"
+content_offset = Vector2(112, 32)
+content_size = Vector2(140, 200)
+normal_path = "res://assets/dream3/characters/guest_cap/normal.png"
+
+[sub_resource type="Resource" id="hair"]
+script = ExtResource("2")
+key = "hair"
+parent = "head"
+pivot = Vector2(212.8320, 86.8960)
+z_index = 6
+depth = 0.780
+parallax = Vector2(1.2000, 0.5000)
+texture_path = "res://assets/characters/parish_rigs/guest_cap/hair.png"
+packed_texture_path = "res://assets/characters/parish_rigs/packed/guest_cap/hair.png"
+content_offset = Vector2(94, 2)
+content_size = Vector2(168, 110)
+normal_path = "res://assets/dream3/characters/guest_cap/normal.png"
+
+[sub_resource type="Resource" id="glint"]
+script = ExtResource("2")
+key = "glint"
+parent = "head"
+pivot = Vector2(212.8320, 86.8960)
+z_index = 7
+depth = 0.590
+parallax = Vector2(0.0000, 0.0000)
+texture_path = "res://assets/characters/parish_rigs/guest_cap/glint.png"
+packed_texture_path = "res://assets/characters/parish_rigs/packed/guest_cap/glint.png"
+content_offset = Vector2(142, 104)
+content_size = Vector2(82, 18)
+normal_path = "res://assets/dream3/characters/guest_cap/normal.png"
+
+[resource]
+script = ExtResource("1")
+id = "parish_guest_cap"
+display_name = "guest_cap"
+canvas_size = Vector2i(508, 1036)
+feet_pivot = Vector2(254.0000, 1030.0000)
+ground_pivot = Vector2(254.0000, 1030.0000)
+reference_texture = "res://assets/dream3/characters/guest_cap/drawing.png"
+composite_normal = "res://assets/dream3/characters/guest_cap/normal.png"
+layers = Array[ExtResource("2")]([SubResource("legs"), SubResource("torso"), SubResource("arm_left"), SubResource("arm_right"), SubResource("cane"), SubResource("head"), SubResource("hair"), SubResource("glint")])
+metadata/left_eye = Vector2(0.3248, 0.1091)
+metadata/right_eye = Vector2(0.3957, 0.1091)
+metadata/texels_per_m = 585.142860

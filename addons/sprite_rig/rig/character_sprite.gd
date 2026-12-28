@@ -132,10 +132,11 @@ func _process(delta: float) -> void:
 		_update_route(delta)
 	if not is_visible_in_tree():
 		return
+	_anim_time += delta * animation_speed
 	if animation == "none" and not face_camera:
+		# A still pose must remain a living painting: advance its ink clock.
 		_sheet.sync(self,motion_profile,_anim_time,Vector2.ZERO)
 		return
-	_anim_time += delta * animation_speed
 	var wave := _anim_wave()
 	var offset_delta := Vector2.ZERO
 	var scale_mul := Vector2.ONE
@@ -344,9 +345,12 @@ func _apply_look() -> void:
 	var tex: Texture2D = _pick_texture()
 	if tex == null:
 		return
+	var authored_texture := tex
+	if not Engine.is_editor_hint() and base_texture and base_texture.resource_path.begins_with("res://assets/characters/parishioners/"):
+		tex = preload("res://scenes/characters/parish_cast.gd").bind_card(self,tex)
 	if texture != tex:
 		texture = tex
-	if height > 0.0 and pin_pose_canvas and base_texture != null:
+	if height > 0.0 and pin_pose_canvas and base_texture != null and tex == authored_texture:
 		if _last_base_texture != base_texture:
 			_last_base_texture = base_texture
 			_last_base_bounds = base_texture.get_image().get_used_rect()

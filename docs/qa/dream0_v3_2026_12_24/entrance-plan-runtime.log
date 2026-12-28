@@ -1,0 +1,17 @@
+Godot Engine v4.8.stable.official.6b1d9928d - https://godotengine.org
+
+[MCPRuntimeServer] port 50784 (pinned via GODOT_MCP_RUNTIME_PORT)
+[MCPRuntimeServer] listening on 127.0.0.1:50784
+[MCPRegistry] runtime port 50784 registered for /users/bogdan/desktop/проекты/xmaschurch/xmaschurch
+PLAN_MCP /root/Dream1/Yard/Residential/Entrance state true
+PLAN_MCP /root/Dream1/Yard/Residential/Entrance/Sketchfab_Scene state true
+PLAN_MCP /root/Dream1/Yard/Residential/Entrance/Hinge state true
+PLAN_MCP /root/Dream1/Yard/Residential/Entrance/MovingElevatorCab state true
+PLAN_MCP /root/Dream1/Apartment state true
+PLAN_MCP /root/Dream1/Yard/ExitSpawn state true
+PLAN_MCP /root/Dream1/Yard/Residential/Entrance/StartLook state true
+PLAN_RESULT shell meshes=3 interior=396 active box colliders=180 apartment boxes=46 MCP states=7
+WARNING: 8 ObjectDB instances were leaked at exit (run with `--verbose` for details).
+   at: cleanup (core/object/object.cpp:2609)
+ERROR: 3 resources still in use at exit (run with --verbose for details).
+   at: clear (core/io/resource.cpp:822)

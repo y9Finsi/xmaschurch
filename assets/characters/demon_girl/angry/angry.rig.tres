@@ -9,6 +9,10 @@ key = "legs"
 node_name = "Legs"
 pivot = Vector2(638, 2930)
 texture_path = "res://assets/characters/demon_girl/legs.png"
+packed_texture_path = "res://assets/characters/demon_girl_opt/legs.png"
+packed_normal_path = "res://assets/characters/demon_girl_opt/normals/legs_n.png"
+content_offset = Vector2(282, 1356)
+content_size = Vector2(706, 1592)
 normal_path = "res://assets/characters/demon_girl/normals/legs_n.png"
 
 [sub_resource type="Resource" id="Resource_iv7dr"]
@@ -21,6 +25,10 @@ z_index = 3
 parallax = Vector2(8, 4)
 depth = 8.0
 texture_path = "res://assets/characters/demon_girl/angry/torso.png"
+packed_texture_path = "res://assets/characters/demon_girl_opt/angry/torso.png"
+packed_normal_path = "res://assets/characters/demon_girl_opt/angry/normals/torso_n.png"
+content_offset = Vector2(296, 496)
+content_size = Vector2(608, 1046)
 normal_path = "res://assets/characters/demon_girl/angry/normals/torso_n.png"
 
 [sub_resource type="Resource" id="Resource_pn10v"]
@@ -32,6 +40,10 @@ pivot = Vector2(563, 635)
 z_index = 1
 depth = -16.0
 texture_path = "res://assets/characters/demon_girl/angry/arm_left.png"
+packed_texture_path = "res://assets/characters/demon_girl_opt/angry/arm_left.png"
+packed_normal_path = "res://assets/characters/demon_girl_opt/angry/normals/arm_left_n.png"
+content_offset = Vector2(378, 582)
+content_size = Vector2(308, 272)
 normal_path = "res://assets/characters/demon_girl/angry/normals/arm_left_n.png"
 
 [sub_resource type="Resource" id="Resource_civ42"]
@@ -44,6 +56,10 @@ z_index = 4
 parallax = Vector2(2, 1)
 depth = 18.0
 texture_path = "res://assets/characters/demon_girl/angry/arm_right.png"
+packed_texture_path = "res://assets/characters/demon_girl_opt/angry/arm_right.png"
+packed_normal_path = "res://assets/characters/demon_girl_opt/angry/normals/arm_right_n.png"
+content_offset = Vector2(356, 554)
+content_size = Vector2(642, 516)
 normal_path = "res://assets/characters/demon_girl/angry/normals/arm_right_n.png"
 
 [sub_resource type="Resource" id="Resource_8iqe1"]
@@ -56,6 +72,10 @@ z_index = 2
 parallax = Vector2(6, 4)
 depth = 14.0
 texture_path = "res://assets/characters/demon_girl/head.png"
+packed_texture_path = "res://assets/characters/demon_girl_opt/head.png"
+packed_normal_path = "res://assets/characters/demon_girl_opt/normals/head_n.png"
+content_offset = Vector2(474, 42)
+content_size = Vector2(416, 546)
 normal_path = "res://assets/characters/demon_girl/normals/head_n.png"
 
 [sub_resource type="Resource" id="Resource_h6qhy"]
@@ -68,6 +88,10 @@ z_index = 5
 parallax = Vector2(14, 8)
 depth = 22.0
 texture_path = "res://assets/characters/demon_girl/angry/eyes.png"
+packed_texture_path = "res://assets/characters/demon_girl_opt/angry/eyes.png"
+packed_normal_path = "res://assets/characters/demon_girl_opt/angry/normals/eyes_n.png"
+content_offset = Vector2(466, 234)
+content_size = Vector2(372, 180)
 normal_path = "res://assets/characters/demon_girl/angry/normals/eyes_n.png"
 
 [sub_resource type="Resource" id="Resource_wjw5c"]
@@ -80,6 +104,10 @@ z_index = 6
 parallax = Vector2(15, 9)
 depth = 24.0
 texture_path = "res://assets/characters/demon_girl/angry/brows.png"
+packed_texture_path = "res://assets/characters/demon_girl_opt/angry/brows.png"
+packed_normal_path = "res://assets/characters/demon_girl_opt/angry/normals/brows_n.png"
+content_offset = Vector2(532, 176)
+content_size = Vector2(222, 80)
 normal_path = "res://assets/characters/demon_girl/angry/normals/brows_n.png"
 
 [sub_resource type="Resource" id="Resource_4hhlu"]
@@ -92,6 +120,10 @@ z_index = 6
 parallax = Vector2(19, 11)
 depth = 28.0
 texture_path = "res://assets/characters/demon_girl/nose.png"
+packed_texture_path = "res://assets/characters/demon_girl_opt/nose.png"
+packed_normal_path = "res://assets/characters/demon_girl_opt/normals/nose_n.png"
+content_offset = Vector2(628, 374)
+content_size = Vector2(56, 48)
 normal_path = "res://assets/characters/demon_girl/normals/nose_n.png"
 
 [sub_resource type="Resource" id="Resource_amxcx"]
@@ -104,6 +136,10 @@ z_index = 6
 parallax = Vector2(16, 9)
 depth = 26.0
 texture_path = "res://assets/characters/demon_girl/angry/mouth.png"
+packed_texture_path = "res://assets/characters/demon_girl_opt/angry/mouth.png"
+packed_normal_path = "res://assets/characters/demon_girl_opt/angry/normals/mouth_n.png"
+content_offset = Vector2(622, 432)
+content_size = Vector2(86, 48)
 normal_path = "res://assets/characters/demon_girl/angry/normals/mouth_n.png"
 
 [sub_resource type="Resource" id="Resource_kcjos"]
@@ -116,6 +152,10 @@ z_index = 7
 parallax = Vector2(18, 10)
 depth = 32.0
 texture_path = "res://assets/characters/demon_girl/hair.png"
+packed_texture_path = "res://assets/characters/demon_girl_opt/hair.png"
+packed_normal_path = "res://assets/characters/demon_girl_opt/normals/hair_n.png"
+content_offset = Vector2(342, 0)
+content_size = Vector2(666, 552)
 normal_path = "res://assets/characters/demon_girl/normals/hair_n.png"
 
 [resource]

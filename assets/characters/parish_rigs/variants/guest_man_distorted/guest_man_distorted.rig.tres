@@ -1,0 +1,99 @@
+[gd_resource type="Resource" script_class="SpriteRigDef" load_steps=9 format=3]
+[ext_resource type="Script" path="res://addons/sprite_rig/rig/sprite_rig_def.gd" id="1"]
+[ext_resource type="Script" path="res://addons/sprite_rig/rig/sprite_rig_layer.gd" id="2"]
+
+[sub_resource type="Resource" id="legs"]
+script = ExtResource("2")
+key = "legs"
+parent = ""
+pivot = Vector2(134.0000, 384.0000)
+z_index = 0
+depth = 0.3
+parallax = Vector2(0,0)
+texture_path = "res://assets/characters/parish_rigs/variants/guest_man_distorted/legs.png"
+packed_texture_path = "res://assets/characters/parish_rigs/variants/packed/guest_man_distorted/legs.png"
+content_offset = Vector2(12, 300)
+content_size = Vector2(204, 84)
+normal_path = "res://assets/characters/parish_rigs/variants/guest_man_distorted/normal.png"
+
+[sub_resource type="Resource" id="torso"]
+script = ExtResource("2")
+key = "torso"
+parent = "legs"
+pivot = Vector2(134.0000, 307.4400)
+z_index = 1
+depth = 0.3
+parallax = Vector2(0,0)
+texture_path = "res://assets/characters/parish_rigs/variants/guest_man_distorted/torso.png"
+packed_texture_path = "res://assets/characters/parish_rigs/variants/packed/guest_man_distorted/torso.png"
+content_offset = Vector2(24, 114)
+content_size = Vector2(154, 202)
+normal_path = "res://assets/characters/parish_rigs/variants/guest_man_distorted/normal.png"
+
+[sub_resource type="Resource" id="arm_left"]
+script = ExtResource("2")
+key = "arm_left"
+parent = "torso"
+pivot = Vector2(72.6400, 150.8400)
+z_index = 2
+depth = 0.3
+parallax = Vector2(0,0)
+texture_path = "res://assets/characters/parish_rigs/variants/guest_man_distorted/arm_left.png"
+packed_texture_path = "res://assets/characters/parish_rigs/variants/packed/guest_man_distorted/arm_left.png"
+content_offset = Vector2(24, 168)
+content_size = Vector2(54, 138)
+normal_path = "res://assets/characters/parish_rigs/variants/guest_man_distorted/normal.png"
+
+[sub_resource type="Resource" id="arm_right"]
+script = ExtResource("2")
+key = "arm_right"
+parent = "torso"
+pivot = Vector2(164.6800, 150.8400)
+z_index = 3
+depth = 0.3
+parallax = Vector2(0,0)
+texture_path = "res://assets/characters/parish_rigs/variants/guest_man_distorted/arm_right.png"
+packed_texture_path = "res://assets/characters/parish_rigs/variants/packed/guest_man_distorted/arm_right.png"
+content_offset = Vector2(162, 146)
+content_size = Vector2(70, 216)
+normal_path = "res://assets/characters/parish_rigs/variants/guest_man_distorted/normal.png"
+
+[sub_resource type="Resource" id="head"]
+script = ExtResource("2")
+key = "head"
+parent = "torso"
+pivot = Vector2(174.1200, 143.8800)
+z_index = 4
+depth = 0.3
+parallax = Vector2(0,0)
+texture_path = "res://assets/characters/parish_rigs/variants/guest_man_distorted/head.png"
+packed_texture_path = "res://assets/characters/parish_rigs/variants/packed/guest_man_distorted/head.png"
+content_offset = Vector2(84, 64)
+content_size = Vector2(168, 96)
+normal_path = "res://assets/characters/parish_rigs/variants/guest_man_distorted/normal.png"
+
+[sub_resource type="Resource" id="hair"]
+script = ExtResource("2")
+key = "hair"
+parent = "head"
+pivot = Vector2(174.1200, 69.9300)
+z_index = 5
+depth = 0.7
+parallax = Vector2(0,0)
+texture_path = "res://assets/characters/parish_rigs/variants/guest_man_distorted/hair.png"
+packed_texture_path = "res://assets/characters/parish_rigs/variants/packed/guest_man_distorted/hair.png"
+content_offset = Vector2(142, 32)
+content_size = Vector2(114, 54)
+normal_path = "res://assets/characters/parish_rigs/variants/guest_man_distorted/normal.png"
+
+[resource]
+script = ExtResource("1")
+id = "parish_guest_man_distorted"
+display_name = "guest_man_distorted"
+canvas_size = Vector2i(256, 384)
+feet_pivot = Vector2(134.0000, 384.0000)
+ground_pivot = Vector2(134.0000, 384.0000)
+reference_texture = "res://assets/characters/parish_rigs/variants/guest_man_distorted/drawing.png"
+composite_normal = "res://assets/characters/parish_rigs/variants/guest_man_distorted/normal.png"
+layers = Array[ExtResource("2")]([SubResource("legs"), SubResource("torso"), SubResource("arm_left"), SubResource("arm_right"), SubResource("head"), SubResource("hair")])
+metadata/texels_per_m = 384.000000

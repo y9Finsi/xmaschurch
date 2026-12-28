@@ -4,6 +4,7 @@
 [ext_resource type="PackedScene" path="res://scenes/characters/demon_girl_3d.tscn" id="demon"]
 [ext_resource type="PackedScene" path="res://scenes/characters/cook/cook_3d.tscn" id="cook"]
 [ext_resource type="PackedScene" path="res://scenes/characters/angelessa/angelessa_3d.tscn" id="angel"]
+[ext_resource type="PackedScene" path="res://scenes/characters/angel/angel_3d.tscn" id="standing_angel"]
 [ext_resource type="PackedScene" path="res://scenes/characters/watchman/watchman.tscn" id="watch"]
 [ext_resource type="PackedScene" path="res://scenes/yard/window_bust/bedroom_demoness.tscn" id="window"]
 
@@ -23,7 +24,7 @@ roughness = 1.0
 
 [node name="LiveStudio" type="Node3D"]
 script = ExtResource("studio")
-actors = Array[PackedScene]([ExtResource("demon"), ExtResource("cook"), ExtResource("angel"), ExtResource("watch"), ExtResource("window")])
+actors = Array[PackedScene]([ExtResource("demon"), ExtResource("cook"), ExtResource("angel"), ExtResource("standing_angel"), ExtResource("watch"), ExtResource("window")])
 
 [node name="Camera" type="Camera3D" parent="."]
 current = true

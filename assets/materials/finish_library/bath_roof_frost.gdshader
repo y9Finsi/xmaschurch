@@ -33,9 +33,13 @@ void fragment() {
 	float grain=patch_noise(sweep*2.9+vec2(-6.1,7.3));
 	float sheet=smoothstep(.36,.80,spread*.64+grain*.24+lip*.32);
 	float frost=sheet*(.18+lip*.19)*smoothstep(.42,.90,up);
-	ALBEDO=mix(thatch,vec3(.67,.72,.80)*(.85+.46*dot(dust,vec3(.20,.65,.15))),frost);
-	ROUGHNESS=mix(.92,.97,frost);
-	SPECULAR=.15;
+	// Snow caught in the thatch is chalk-white, not an icy blue strip.
+	float fiber=dot(thatch,vec3(.213,.715,.072));
+	vec3 roof=mix(thatch,vec3(fiber),.18)*mix(.97,1.10,spread);
+	ALBEDO=mix(roof,vec3(.62,.67,.70)*(.89+.41*dot(dust,vec3(.20,.65,.15))),frost);
+	ROUGHNESS=mix(clamp(.94-(fiber-.14)*.23,.85,.98),.97,frost);
+	AO=mix(.91,1.0,smoothstep(.04,.31,fiber+frost*.26));
+	SPECULAR=mix(.23,.18,frost);
 	// Thatched roof is atlas-UV tangent space; windblown snow is projected
 	// from horizontal world metres. Blend in view space, not encoded RGB.
 	float fade=1.-smoothstep(7.5,21.,length(VERTEX));

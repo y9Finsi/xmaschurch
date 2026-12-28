@@ -1,0 +1,658 @@
+{
+  "fields_out": "res://scenes/characters/angelessa/angelessa_rebuilt_fields.res",
+  "fields": {
+    "res://assets/textures/characters/angelessa/sliced/cheek/wing_l.png": {
+      "field_path": "res://assets/characters/angelessa_rebuilt_opt/fields/angelessa_wing_l_f.png",
+      "bounds": [
+        52,
+        104,
+        262,
+        742
+      ]
+    },
+    "res://assets/textures/characters/angelessa/sliced/cheek/wing_r.png": {
+      "field_path": "res://assets/characters/angelessa_rebuilt_opt/fields/angelessa_wing_r_f.png",
+      "bounds": [
+        304,
+        58,
+        264,
+        798
+      ]
+    },
+    "res://assets/textures/characters/angelessa/sliced/cheek/legs.png": {
+      "field_path": "res://assets/characters/angelessa_rebuilt_opt/fields/angelessa_legs_f.png",
+      "bounds": [
+        116,
+        402,
+        346,
+        626
+      ]
+    },
+    "res://assets/textures/characters/angelessa/sliced/cheek/foot.png": {
+      "field_path": "res://assets/characters/angelessa_rebuilt_opt/fields/angelessa_foot_f.png",
+      "bounds": [
+        28,
+        702,
+        146,
+        216
+      ]
+    },
+    "res://assets/textures/characters/angelessa/sliced/cheek/torso.png": {
+      "field_path": "res://assets/characters/angelessa_rebuilt_opt/fields/angelessa_torso_f.png",
+      "bounds": [
+        150,
+        62,
+        332,
+        458
+      ]
+    },
+    "res://assets/textures/characters/angelessa/sliced/cheek/lap.png": {
+      "field_path": "res://assets/characters/angelessa_rebuilt_opt/fields/angelessa_lap_f.png",
+      "bounds": [
+        76,
+        396,
+        398,
+        560
+      ]
+    },
+    "res://assets/textures/characters/angelessa/sliced/cheek/arm_right.png": {
+      "field_path": "res://assets/characters/angelessa_rebuilt_opt/fields/angelessa_arm_right_f.png",
+      "bounds": [
+        330,
+        202,
+        152,
+        270
+      ]
+    },
+    "res://assets/textures/characters/angelessa/sliced/cheek/arm_left.png": {
+      "field_path": "res://assets/characters/angelessa_rebuilt_opt/fields/angelessa_arm_left_f.png",
+      "bounds": [
+        184,
+        196,
+        158,
+        244
+      ]
+    },
+    "res://assets/textures/characters/angelessa/sliced/cheek/hair_back.png": {
+      "field_path": "res://assets/characters/angelessa_rebuilt_opt/fields/angelessa_hair_back_f.png",
+      "bounds": [
+        92,
+        176,
+        148,
+        450
+      ]
+    },
+    "res://assets/textures/characters/angelessa/sliced/cheek/head.png": {
+      "field_path": "res://assets/characters/angelessa_rebuilt_opt/fields/angelessa_head_f.png",
+      "bounds": [
+        168,
+        8,
+        296,
+        348
+      ]
+    },
+    "res://assets/textures/characters/angelessa/sliced/cheek/neckline.png": {
+      "field_path": "res://assets/characters/angelessa_rebuilt_opt/fields/angelessa_neckline_f.png",
+      "bounds": [
+        312,
+        240,
+        62,
+        116
+      ]
+    },
+    "res://assets/textures/characters/angelessa/sliced/opening/wing_l.png": {
+      "field_path": "res://assets/characters/angelessa_rebuilt_opt/fields/angelessa_pose2_wing_l_f.png",
+      "bounds": [
+        78,
+        120,
+        216,
+        722
+      ]
+    },
+    "res://assets/textures/characters/angelessa/sliced/opening/wing_r.png": {
+      "field_path": "res://assets/characters/angelessa_rebuilt_opt/fields/angelessa_pose2_wing_r_f.png",
+      "bounds": [
+        346,
+        118,
+        230,
+        770
+      ]
+    },
+    "res://assets/textures/characters/angelessa/sliced/opening/torso.png": {
+      "field_path": "res://assets/characters/angelessa_rebuilt_opt/fields/angelessa_pose2_torso_f.png",
+      "bounds": [
+        78,
+        118,
+        500,
+        562
+      ]
+    },
+    "res://assets/textures/characters/angelessa/sliced/opening/legs.png": {
+      "field_path": "res://assets/characters/angelessa_rebuilt_opt/fields/angelessa_pose2_legs_f.png",
+      "bounds": [
+        162,
+        474,
+        328,
+        546
+      ]
+    },
+    "res://assets/textures/characters/angelessa/sliced/opening/foot.png": {
+      "field_path": "res://assets/characters/angelessa_rebuilt_opt/fields/angelessa_pose2_foot_f.png",
+      "bounds": [
+        106,
+        746,
+        138,
+        160
+      ]
+    },
+    "res://assets/textures/characters/angelessa/sliced/opening/lap.png": {
+      "field_path": "res://assets/characters/angelessa_rebuilt_opt/fields/angelessa_pose2_lap_f.png",
+      "bounds": [
+        96,
+        450,
+        352,
+        440
+      ]
+    },
+    "res://assets/textures/characters/angelessa/sliced/opening/arm_right.png": {
+      "field_path": "res://assets/characters/angelessa_rebuilt_opt/fields/angelessa_pose2_arm_right_f.png",
+      "bounds": [
+        340,
+        224,
+        128,
+        264
+      ]
+    },
+    "res://assets/textures/characters/angelessa/sliced/opening/arm_left.png": {
+      "field_path": "res://assets/characters/angelessa_rebuilt_opt/fields/angelessa_pose2_arm_left_f.png",
+      "bounds": [
+        158,
+        234,
+        210,
+        268
+      ]
+    },
+    "res://assets/textures/characters/angelessa/sliced/opening/hair_back.png": {
+      "field_path": "res://assets/characters/angelessa_rebuilt_opt/fields/angelessa_pose2_hair_back_f.png",
+      "bounds": [
+        80,
+        184,
+        172,
+        370
+      ]
+    },
+    "res://assets/textures/characters/angelessa/sliced/opening/head.png": {
+      "field_path": "res://assets/characters/angelessa_rebuilt_opt/fields/angelessa_pose2_head_f.png",
+      "bounds": [
+        206,
+        16,
+        242,
+        232
+      ]
+    }
+  },
+  "layers": {
+    "res://assets/textures/characters/angelessa/sliced/cheek/wing_l.png": {
+      "source": "res://assets/textures/characters/angelessa/sliced/cheek/wing_l.png",
+      "packed": "res://assets/characters/angelessa_rebuilt_opt/angelessa/wing_l.png",
+      "content_offset": [
+        52,
+        104
+      ],
+      "content_size": [
+        262,
+        742
+      ],
+      "pixel_bbox": [
+        52,
+        104,
+        262,
+        742
+      ],
+      "orig_size": [
+        592,
+        1032
+      ]
+    },
+    "res://assets/textures/characters/angelessa/sliced/cheek/wing_r.png": {
+      "source": "res://assets/textures/characters/angelessa/sliced/cheek/wing_r.png",
+      "packed": "res://assets/characters/angelessa_rebuilt_opt/angelessa/wing_r.png",
+      "content_offset": [
+        304,
+        58
+      ],
+      "content_size": [
+        264,
+        798
+      ],
+      "pixel_bbox": [
+        304,
+        58,
+        264,
+        798
+      ],
+      "orig_size": [
+        592,
+        1032
+      ]
+    },
+    "res://assets/textures/characters/angelessa/sliced/cheek/legs.png": {
+      "source": "res://assets/textures/characters/angelessa/sliced/cheek/legs.png",
+      "packed": "res://assets/characters/angelessa_rebuilt_opt/angelessa/legs.png",
+      "content_offset": [
+        116,
+        402
+      ],
+      "content_size": [
+        346,
+        626
+      ],
+      "pixel_bbox": [
+        116,
+        402,
+        346,
+        626
+      ],
+      "orig_size": [
+        592,
+        1032
+      ]
+    },
+    "res://assets/textures/characters/angelessa/sliced/cheek/foot.png": {
+      "source": "res://assets/textures/characters/angelessa/sliced/cheek/foot.png",
+      "packed": "res://assets/characters/angelessa_rebuilt_opt/angelessa/foot.png",
+      "content_offset": [
+        28,
+        702
+      ],
+      "content_size": [
+        146,
+        216
+      ],
+      "pixel_bbox": [
+        28,
+        702,
+        146,
+        216
+      ],
+      "orig_size": [
+        592,
+        1032
+      ]
+    },
+    "res://assets/textures/characters/angelessa/sliced/cheek/torso.png": {
+      "source": "res://assets/textures/characters/angelessa/sliced/cheek/torso.png",
+      "packed": "res://assets/characters/angelessa_rebuilt_opt/angelessa/torso.png",
+      "content_offset": [
+        150,
+        62
+      ],
+      "content_size": [
+        332,
+        458
+      ],
+      "pixel_bbox": [
+        150,
+        62,
+        332,
+        458
+      ],
+      "orig_size": [
+        592,
+        1032
+      ]
+    },
+    "res://assets/textures/characters/angelessa/sliced/cheek/lap.png": {
+      "source": "res://assets/textures/characters/angelessa/sliced/cheek/lap.png",
+      "packed": "res://assets/characters/angelessa_rebuilt_opt/angelessa/lap.png",
+      "content_offset": [
+        76,
+        396
+      ],
+      "content_size": [
+        398,
+        560
+      ],
+      "pixel_bbox": [
+        76,
+        396,
+        398,
+        560
+      ],
+      "orig_size": [
+        592,
+        1032
+      ]
+    },
+    "res://assets/textures/characters/angelessa/sliced/cheek/arm_right.png": {
+      "source": "res://assets/textures/characters/angelessa/sliced/cheek/arm_right.png",
+      "packed": "res://assets/characters/angelessa_rebuilt_opt/angelessa/arm_right.png",
+      "content_offset": [
+        330,
+        202
+      ],
+      "content_size": [
+        152,
+        270
+      ],
+      "pixel_bbox": [
+        330,
+        202,
+        152,
+        270
+      ],
+      "orig_size": [
+        592,
+        1032
+      ]
+    },
+    "res://assets/textures/characters/angelessa/sliced/cheek/arm_left.png": {
+      "source": "res://assets/textures/characters/angelessa/sliced/cheek/arm_left.png",
+      "packed": "res://assets/characters/angelessa_rebuilt_opt/angelessa/arm_left.png",
+      "content_offset": [
+        184,
+        196
+      ],
+      "content_size": [
+        158,
+        244
+      ],
+      "pixel_bbox": [
+        184,
+        196,
+        158,
+        244
+      ],
+      "orig_size": [
+        592,
+        1032
+      ]
+    },
+    "res://assets/textures/characters/angelessa/sliced/cheek/hair_back.png": {
+      "source": "res://assets/textures/characters/angelessa/sliced/cheek/hair_back.png",
+      "packed": "res://assets/characters/angelessa_rebuilt_opt/angelessa/hair_back.png",
+      "content_offset": [
+        92,
+        176
+      ],
+      "content_size": [
+        148,
+        450
+      ],
+      "pixel_bbox": [
+        92,
+        176,
+        148,
+        450
+      ],
+      "orig_size": [
+        592,
+        1032
+      ]
+    },
+    "res://assets/textures/characters/angelessa/sliced/cheek/head.png": {
+      "source": "res://assets/textures/characters/angelessa/sliced/cheek/head.png",
+      "packed": "res://assets/characters/angelessa_rebuilt_opt/angelessa/head.png",
+      "content_offset": [
+        168,
+        8
+      ],
+      "content_size": [
+        296,
+        348
+      ],
+      "pixel_bbox": [
+        168,
+        8,
+        296,
+        348
+      ],
+      "orig_size": [
+        592,
+        1032
+      ]
+    },
+    "res://assets/textures/characters/angelessa/sliced/cheek/neckline.png": {
+      "source": "res://assets/textures/characters/angelessa/sliced/cheek/neckline.png",
+      "packed": "res://assets/characters/angelessa_rebuilt_opt/angelessa/neckline.png",
+      "content_offset": [
+        312,
+        240
+      ],
+      "content_size": [
+        62,
+        116
+      ],
+      "pixel_bbox": [
+        312,
+        240,
+        62,
+        116
+      ],
+      "orig_size": [
+        592,
+        1032
+      ]
+    },
+    "res://assets/textures/characters/angelessa/sliced/opening/wing_l.png": {
+      "source": "res://assets/textures/characters/angelessa/sliced/opening/wing_l.png",
+      "packed": "res://assets/characters/angelessa_rebuilt_opt/angelessa_pose2/wing_l.png",
+      "content_offset": [
+        78,
+        120
+      ],
+      "content_size": [
+        216,
+        722
+      ],
+      "pixel_bbox": [
+        78,
+        120,
+        216,
+        722
+      ],
+      "orig_size": [
+        592,
+        1032
+      ]
+    },
+    "res://assets/textures/characters/angelessa/sliced/opening/wing_r.png": {
+      "source": "res://assets/textures/characters/angelessa/sliced/opening/wing_r.png",
+      "packed": "res://assets/characters/angelessa_rebuilt_opt/angelessa_pose2/wing_r.png",
+      "content_offset": [
+        346,
+        118
+      ],
+      "content_size": [
+        230,
+        770
+      ],
+      "pixel_bbox": [
+        346,
+        118,
+        230,
+        770
+      ],
+      "orig_size": [
+        592,
+        1032
+      ]
+    },
+    "res://assets/textures/characters/angelessa/sliced/opening/torso.png": {
+      "source": "res://assets/textures/characters/angelessa/sliced/opening/torso.png",
+      "packed": "res://assets/characters/angelessa_rebuilt_opt/angelessa_pose2/torso.png",
+      "content_offset": [
+        78,
+        118
+      ],
+      "content_size": [
+        500,
+        562
+      ],
+      "pixel_bbox": [
+        78,
+        118,
+        500,
+        562
+      ],
+      "orig_size": [
+        592,
+        1032
+      ]
+    },
+    "res://assets/textures/characters/angelessa/sliced/opening/legs.png": {
+      "source": "res://assets/textures/characters/angelessa/sliced/opening/legs.png",
+      "packed": "res://assets/characters/angelessa_rebuilt_opt/angelessa_pose2/legs.png",
+      "content_offset": [
+        162,
+        474
+      ],
+      "content_size": [
+        328,
+        546
+      ],
+      "pixel_bbox": [
+        162,
+        474,
+        328,
+        546
+      ],
+      "orig_size": [
+        592,
+        1032
+      ]
+    },
+    "res://assets/textures/characters/angelessa/sliced/opening/foot.png": {
+      "source": "res://assets/textures/characters/angelessa/sliced/opening/foot.png",
+      "packed": "res://assets/characters/angelessa_rebuilt_opt/angelessa_pose2/foot.png",
+      "content_offset": [
+        106,
+        746
+      ],
+      "content_size": [
+        138,
+        160
+      ],
+      "pixel_bbox": [
+        106,
+        746,
+        138,
+        160
+      ],
+      "orig_size": [
+        592,
+        1032
+      ]
+    },
+    "res://assets/textures/characters/angelessa/sliced/opening/lap.png": {
+      "source": "res://assets/textures/characters/angelessa/sliced/opening/lap.png",
+      "packed": "res://assets/characters/angelessa_rebuilt_opt/angelessa_pose2/lap.png",
+      "content_offset": [
+        96,
+        450
+      ],
+      "content_size": [
+        352,
+        440
+      ],
+      "pixel_bbox": [
+        96,
+        450,
+        352,
+        440
+      ],
+      "orig_size": [
+        592,
+        1032
+      ]
+    },
+    "res://assets/textures/characters/angelessa/sliced/opening/arm_right.png": {
+      "source": "res://assets/textures/characters/angelessa/sliced/opening/arm_right.png",
+      "packed": "res://assets/characters/angelessa_rebuilt_opt/angelessa_pose2/arm_right.png",
+      "content_offset": [
+        340,
+        224
+      ],
+      "content_size": [
+        128,
+        264
+      ],
+      "pixel_bbox": [
+        340,
+        224,
+        128,
+        264
+      ],
+      "orig_size": [
+        592,
+        1032
+      ]
+    },
+    "res://assets/textures/characters/angelessa/sliced/opening/arm_left.png": {
+      "source": "res://assets/textures/characters/angelessa/sliced/opening/arm_left.png",
+      "packed": "res://assets/characters/angelessa_rebuilt_opt/angelessa_pose2/arm_left.png",
+      "content_offset": [
+        158,
+        234
+      ],
+      "content_size": [
+        210,
+        268
+      ],
+      "pixel_bbox": [
+        158,
+        234,
+        210,
+        268
+      ],
+      "orig_size": [
+        592,
+        1032
+      ]
+    },
+    "res://assets/textures/characters/angelessa/sliced/opening/hair_back.png": {
+      "source": "res://assets/textures/characters/angelessa/sliced/opening/hair_back.png",
+      "packed": "res://assets/characters/angelessa_rebuilt_opt/angelessa_pose2/hair_back.png",
+      "content_offset": [
+        80,
+        184
+      ],
+      "content_size": [
+        172,
+        370
+      ],
+      "pixel_bbox": [
+        80,
+        184,
+        172,
+        370
+      ],
+      "orig_size": [
+        592,
+        1032
+      ]
+    },
+    "res://assets/textures/characters/angelessa/sliced/opening/head.png": {
+      "source": "res://assets/textures/characters/angelessa/sliced/opening/head.png",
+      "packed": "res://assets/characters/angelessa_rebuilt_opt/angelessa_pose2/head.png",
+      "content_offset": [
+        206,
+        16
+      ],
+      "content_size": [
+        242,
+        232
+      ],
+      "pixel_bbox": [
+        206,
+        16,
+        242,
+        232
+      ],
+      "orig_size": [
+        592,
+        1032
+      ]
+    }
+  }
+}

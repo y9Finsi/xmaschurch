@@ -1,0 +1,126 @@
+[gd_resource type="Resource" script_class="SpriteRigDef" format=3]
+
+[ext_resource type="Script" path="res://addons/sprite_rig/rig/sprite_rig_def.gd" id="1"]
+
+[ext_resource type="Script" path="res://addons/sprite_rig/rig/sprite_rig_layer.gd" id="2"]
+
+[sub_resource type="Resource" id="wing_l"]
+script = ExtResource("2")
+key = "wing_l"
+parent = "torso"
+pivot = Vector2(238, 390)
+texture_path = "res://assets/characters/angel/rig/supplied_v3/hair_touch/wing_l.png"
+packed_texture_path = "res://assets/characters/angel/rig/supplied_v3/packed/angel_hair_touch/wing_l.png"
+content_offset = Vector2(84, 200)
+content_size = Vector2(156, 432)
+z_index = 0
+
+[sub_resource type="Resource" id="wing_r"]
+script = ExtResource("2")
+key = "wing_r"
+parent = "torso"
+pivot = Vector2(478, 390)
+texture_path = "res://assets/characters/angel/rig/supplied_v3/hair_touch/wing_r.png"
+packed_texture_path = "res://assets/characters/angel/rig/supplied_v3/packed/angel_hair_touch/wing_r.png"
+content_offset = Vector2(434, 230)
+content_size = Vector2(210, 738)
+z_index = 1
+
+[sub_resource type="Resource" id="hair_back"]
+script = ExtResource("2")
+key = "hair_back"
+parent = "head"
+pivot = Vector2(430, 283)
+texture_path = "res://assets/characters/angel/rig/supplied_v3/hair_touch/hair_back.png"
+packed_texture_path = "res://assets/characters/angel/rig/supplied_v3/packed/angel_hair_touch/hair_back.png"
+content_offset = Vector2(406, 284)
+content_size = Vector2(200, 494)
+z_index = 2
+
+[sub_resource type="Resource" id="legs"]
+script = ExtResource("2")
+key = "legs"
+parent = ""
+pivot = Vector2(323.5, 1475)
+texture_path = "res://assets/characters/angel/rig/supplied_v3/hair_touch/legs.png"
+packed_texture_path = "res://assets/characters/angel/rig/supplied_v3/packed/angel_hair_touch/legs.png"
+content_offset = Vector2(96, 538)
+content_size = Vector2(482, 942)
+z_index = 3
+
+[sub_resource type="Resource" id="torso"]
+script = ExtResource("2")
+key = "torso"
+parent = "legs"
+pivot = Vector2(353, 567)
+texture_path = "res://assets/characters/angel/rig/supplied_v3/hair_touch/torso.png"
+packed_texture_path = "res://assets/characters/angel/rig/supplied_v3/packed/angel_hair_touch/torso.png"
+content_offset = Vector2(168, 282)
+content_size = Vector2(268, 336)
+z_index = 5
+
+[sub_resource type="Resource" id="arm_left"]
+script = ExtResource("2")
+key = "arm_left"
+parent = "torso"
+pivot = Vector2(244, 338)
+texture_path = "res://assets/characters/angel/rig/supplied_v3/hair_touch/arm_left.png"
+packed_texture_path = "res://assets/characters/angel/rig/supplied_v3/packed/angel_hair_touch/arm_left.png"
+content_offset = Vector2(90, 186)
+content_size = Vector2(244, 240)
+z_index = 8
+
+[sub_resource type="Resource" id="arm_right"]
+script = ExtResource("2")
+key = "arm_right"
+parent = "torso"
+pivot = Vector2(453, 343)
+texture_path = "res://assets/characters/angel/rig/supplied_v3/hair_touch/arm_right.png"
+packed_texture_path = "res://assets/characters/angel/rig/supplied_v3/packed/angel_hair_touch/arm_right.png"
+content_offset = Vector2(410, 310)
+content_size = Vector2(110, 554)
+z_index = 4
+
+[sub_resource type="Resource" id="head"]
+script = ExtResource("2")
+key = "head"
+parent = "torso"
+pivot = Vector2(351, 313)
+texture_path = "res://assets/characters/angel/rig/supplied_v3/hair_touch/head.png"
+packed_texture_path = "res://assets/characters/angel/rig/supplied_v3/packed/angel_hair_touch/head.png"
+content_offset = Vector2(246, 96)
+content_size = Vector2(204, 260)
+z_index = 6
+
+[sub_resource type="Resource" id="hair"]
+script = ExtResource("2")
+key = "hair"
+parent = "head"
+pivot = Vector2(340, 141)
+texture_path = "res://assets/characters/angel/rig/supplied_v3/hair_touch/hair.png"
+packed_texture_path = "res://assets/characters/angel/rig/supplied_v3/packed/angel_hair_touch/hair.png"
+content_offset = Vector2(160, 62)
+content_size = Vector2(332, 406)
+z_index = 7
+
+[sub_resource type="Resource" id="mouth"]
+script = ExtResource("2")
+key = "mouth"
+parent = "head"
+pivot = Vector2(328, 274)
+texture_path = "res://assets/characters/angel/rig/supplied_v3/hair_touch/mouth.png"
+packed_texture_path = "res://assets/characters/angel/rig/supplied_v3/packed/angel_hair_touch/mouth.png"
+content_offset = Vector2(314, 266)
+content_size = Vector2(32, 24)
+z_index = 9
+
+[resource]
+script = ExtResource("1")
+id = "angel_hair_touch"
+display_name = "Ангел · касается волос"
+canvas_size = Vector2i(672, 1492)
+feet_pivot = Vector2(323.5, 1475)
+ground_pivot = Vector2(323.5, 1475)
+layers = Array[ExtResource("2")]([SubResource("wing_l"), SubResource("wing_r"), SubResource("hair_back"), SubResource("legs"), SubResource("torso"), SubResource("arm_left"), SubResource("arm_right"), SubResource("head"), SubResource("hair"), SubResource("mouth")])
+composite_normal = "res://assets/characters/angel/rig/supplied_v3/hair_touch/relief.png"
+reference_texture = "res://assets/characters/angel/rig/supplied_v3/hair_touch/neutral.png"

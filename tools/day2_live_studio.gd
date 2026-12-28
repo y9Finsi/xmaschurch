@@ -1,9 +1,8 @@
 extends Node
 ## Art QA only. Uses the project's own studio, the original demon rig and the
-## same child + ornament as the family vision. No game/lighting resources saved.
+## same daughter as the family vision. No game/lighting resources saved.
 const STUDIO=preload("res://tools/live_studio.tscn")
-const SON=preload("res://scenes/events/day_02/day2_son_gift.gd")
-const TREE=preload("res://scenes/events/day_03/day3_tree.gd")
+const DAUGHTER=preload("res://scenes/events/day_02/day2_daughter.gd")
 var _m:RefCounted
 var _owner:Node
 var _folder:=""
@@ -34,12 +33,10 @@ func _run()->void:
 		await _render_set("widow",_owner.actor,1.55)
 	else:bad+=1
 	_owner.actor.hide()
-	var child:=SON.new();_owner.add_child(child)
-	var toy:Node3D=TREE.ornament(0);_owner.add_child(toy);toy.scale=Vector3.ONE*.87
-	child.eye=cam;child.gift=toy
-	child.gesture();await get_tree().create_timer(.34,false).timeout
-	await _render_set("son-offering",child,1.12)
-	if not child.gift_at_hand or child.last_grip.distance_to(toy.global_position)>.008:bad+=1
+	var child:=DAUGHTER.new();_owner.add_child(child)
+	child.greet();await get_tree().create_timer(.34,false).timeout
+	await _render_set("daughter-greeting",child,1.44)
+	if child.current == null or child.current.id != "girl_vision_down":bad+=1
 	print("DAY2 LIVE STUDIO RESULTS 4 poses x 5 light rigs, failures=",bad)
 	get_tree().quit(int(bad>0))
 

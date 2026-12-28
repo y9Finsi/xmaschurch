@@ -5,6 +5,7 @@ render_mode cull_disabled, diffuse_lambert;
 uniform sampler2D atlas : source_color, filter_nearest_mipmap;
 uniform sampler2D bark_normal : hint_normal, filter_linear_mipmap, repeat_enable;
 uniform sampler2D bark_roughness : hint_default_white, filter_linear_mipmap, repeat_enable;
+uniform bool forest_fork = false;
 varying vec3 world;
 varying vec3 local_p;
 varying vec3 local_n;
@@ -56,4 +57,10 @@ void fragment() {
 	}
 	SPECULAR = .16;
 	EMISSION = ALBEDO * .062;
+	if (forest_fork) {
+		// The raw source is retained through the distant treeline. Nearby the
+		// fork has rough moonlit bark without the cemetery's pale self-fill.
+		ALBEDO = mix(stone.rgb, ALBEDO, nearby);
+		EMISSION = vec3(0.0);
+	}
 }

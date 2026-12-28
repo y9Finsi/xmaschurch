@@ -8,7 +8,7 @@ var errors := 0
 func _ready() -> void:
 	evidence = OS.get_cmdline_user_args()[0]
 	get_tree().create_timer(80).timeout.connect(func() -> void: get_tree().quit(5))
-	apt = (load("res://scenes/dreams/dream_1/apartment.tscn") as PackedScene).instantiate()
+	apt = (load("res://scenes/dreams/dream_0/apartment.tscn") as PackedScene).instantiate()
 	add_child(apt)
 	camera = Camera3D.new()
 	camera.name = "PlaytestCamera"
@@ -52,7 +52,7 @@ func _ready() -> void:
 	await _shot("03_cash")
 	apt.process_mode = Node.PROCESS_MODE_DISABLED
 	apt.hide()
-	var trio: Node3D = (load("res://scenes/dreams/dream_1/companions.tscn") as PackedScene).instantiate()
+	var trio: Node3D = (load("res://scenes/dreams/dream_0/companions.tscn") as PackedScene).instantiate()
 	add_child(trio)
 	trio.position = Vector3(9,0,7)
 	var fallback := BoxMesh.new()

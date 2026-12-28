@@ -1,0 +1,20 @@
+[gd_scene format=3]
+
+[sub_resource type="StandardMaterial3D" id="QuietRoomPartition"]
+resource_name = "V10 non-emissive interior divider"
+cull_mode = 2
+albedo_color = Color(0.220916,0.250309,0.262442,1)
+metallic = 0.0
+roughness = 0.85
+emission_enabled = false
+
+[sub_resource type="QuadMesh" id="UpperDividerMesh"]
+material = SubResource("QuietRoomPartition")
+size = Vector2(1.398, 0.831)
+
+[node name="V10UpperWindowBacking" type="Node3D"]
+
+[node name="UpperWindowDivider" type="MeshInstance3D" parent="."]
+position = Vector3(6.576, 12.4555, -1.4)
+cast_shadow = 1
+mesh = SubResource("UpperDividerMesh")

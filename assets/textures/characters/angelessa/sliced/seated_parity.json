@@ -1,0 +1,65 @@
+{
+  "poses": {
+    "cheek": {
+      "layers": [
+        "wing_l",
+        "wing_r",
+        "legs",
+        "foot",
+        "torso",
+        "lap",
+        "arm_right",
+        "arm_left",
+        "hair_back",
+        "head",
+        "neckline"
+      ],
+      "canvas": [
+        592,
+        1032
+      ],
+      "visible_pixels": 346233,
+      "changed_rgba_pixels": 0,
+      "feet_pivot": [
+        380,
+        1016
+      ],
+      "neutral_rgba_sha256": "f66074151896a72328297765eb82353f63242af37a7988ac9dfb6457ac19baf1"
+    },
+    "opening": {
+      "layers": [
+        "wing_l",
+        "wing_r",
+        "torso",
+        "legs",
+        "foot",
+        "lap",
+        "arm_right",
+        "arm_left",
+        "hair_back",
+        "head"
+      ],
+      "canvas": [
+        592,
+        1032
+      ],
+      "visible_pixels": 317740,
+      "changed_rgba_pixels": 0,
+      "feet_pivot": [
+        380,
+        1016
+      ],
+      "neutral_rgba_sha256": "6c05901c386488617442c82f54f403e8b27ed15226ead60c65feba44eb300da1"
+    }
+  },
+  "source_files_sha256": {
+    "assets/textures/characters/angelessa/legs.png": "64ebd746930e16edac630b1ec687a7c7e1f4186c8d5773af9197647a7bd18c96",
+    "assets/textures/characters/angelessa/torso_exact.png": "d8ea20d368bfc1a07099bb3df4ec892d8deb90665a36c4f0a46d6e630b02c89e",
+    "assets/textures/characters/angelessa/neckline.png": "617dea3ec19600bd9ab88a99cd0499b49b34138e2f26e9b3ae96ec760b01b29c",
+    "assets/textures/characters/angelessa/wing_l.png": "b9608a4999d8b9ea96cbe34c048a2a08e2d2b7ab3dc18f1f80c3f975efceca3b",
+    "assets/textures/characters/angelessa/wing_r.png": "871bb1d68f41af725badf3eb7c8254a4638dc8edb0fadd8edefe69709a064cb2",
+    "assets/textures/characters/angelessa/pose2/core.png": "f71da30db6fe9f61a3f8a0144b74e60d653441f678f4735f5f753f95ff440580",
+    "assets/textures/characters/angelessa/pose2/wing_l.png": "07a438f45ae57330211bf33fa6ac8a63f3081e44a7faa0df87b1dc8c77108368",
+    "assets/textures/characters/angelessa/pose2/wing_r.png": "7aea89413689aaf68fcac07e184958fce5c887649f8ed8573844c75f5c2ad690"
+  }
+}

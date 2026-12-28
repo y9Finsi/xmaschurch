@@ -3,19 +3,20 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://bx0hjejvxsfq2"
-path="res://.godot/imported/paper_field.png-9a4cb4d5c884be9fbb73461e8ec43d3f.ctex"
+path.s3tc="res://.godot/imported/paper_field.png-9a4cb4d5c884be9fbb73461e8ec43d3f.s3tc.ctex"
 metadata={
-"vram_texture": false
+"imported_formats": ["s3tc_bptc"],
+"vram_texture": true
 }
 
 [deps]
 
 source_file="res://assets/dream3/shadow_cast/young_tea/paper_field.png"
-dest_files=["res://.godot/imported/paper_field.png-9a4cb4d5c884be9fbb73461e8ec43d3f.ctex"]
+dest_files=["res://.godot/imported/paper_field.png-9a4cb4d5c884be9fbb73461e8ec43d3f.s3tc.ctex"]
 
 [params]
 
-compress/mode=0
+compress/mode=2
 compress/high_quality=false
 compress/high_quality_mode=0
 compress/lossy_quality=0.7

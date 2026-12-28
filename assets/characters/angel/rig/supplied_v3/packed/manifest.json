@@ -1,0 +1,1211 @@
+{
+  "fields_out": "res://scenes/characters/angel/angel_supplied_fields.res",
+  "fields": {
+    "res://assets/characters/angel/rig/supplied_v3/provided/wing_l.png": {
+      "field_path": "res://assets/characters/angel/rig/supplied_v3/packed/fields/angel_provided_wing_l_f.png",
+      "bounds": [
+        56,
+        198,
+        264,
+        560
+      ]
+    },
+    "res://assets/characters/angel/rig/supplied_v3/provided/wing_r.png": {
+      "field_path": "res://assets/characters/angel/rig/supplied_v3/packed/fields/angel_provided_wing_r_f.png",
+      "bounds": [
+        370,
+        198,
+        264,
+        566
+      ]
+    },
+    "res://assets/characters/angel/rig/supplied_v3/provided/hair_back.png": {
+      "field_path": "res://assets/characters/angel/rig/supplied_v3/packed/fields/angel_provided_hair_back_f.png",
+      "bounds": [
+        106,
+        94,
+        468,
+        706
+      ]
+    },
+    "res://assets/characters/angel/rig/supplied_v3/provided/legs.png": {
+      "field_path": "res://assets/characters/angel/rig/supplied_v3/packed/fields/provided_sewn_f.png",
+      "bounds": [
+        58.0,
+        252.0,
+        495.0,
+        1237.0
+      ]
+    },
+    "res://assets/characters/angel/rig/supplied_v3/provided/torso.png": {
+      "field_path": "res://assets/characters/angel/rig/supplied_v3/packed/fields/provided_sewn_f.png",
+      "bounds": [
+        58.0,
+        252.0,
+        495.0,
+        1237.0
+      ]
+    },
+    "res://assets/characters/angel/rig/supplied_v3/provided/arm_left.png": {
+      "field_path": "res://assets/characters/angel/rig/supplied_v3/packed/fields/angel_provided_arm_left_f.png",
+      "bounds": [
+        92,
+        302,
+        212,
+        514
+      ]
+    },
+    "res://assets/characters/angel/rig/supplied_v3/provided/arm_right.png": {
+      "field_path": "res://assets/characters/angel/rig/supplied_v3/packed/fields/angel_provided_arm_right_f.png",
+      "bounds": [
+        388,
+        290,
+        106,
+        550
+      ]
+    },
+    "res://assets/characters/angel/rig/supplied_v3/provided/head.png": {
+      "field_path": "res://assets/characters/angel/rig/supplied_v3/packed/fields/angel_provided_head_f.png",
+      "bounds": [
+        216,
+        42,
+        208,
+        298
+      ]
+    },
+    "res://assets/characters/angel/rig/supplied_v3/provided/hair.png": {
+      "field_path": "res://assets/characters/angel/rig/supplied_v3/packed/fields/angel_provided_hair_f.png",
+      "bounds": [
+        134,
+        24,
+        334,
+        412
+      ]
+    },
+    "res://assets/characters/angel/rig/supplied_v3/crossed/wing_l.png": {
+      "field_path": "res://assets/characters/angel/rig/supplied_v3/packed/fields/angel_crossed_wing_l_f.png",
+      "bounds": [
+        68,
+        224,
+        260,
+        746
+      ]
+    },
+    "res://assets/characters/angel/rig/supplied_v3/crossed/wing_r.png": {
+      "field_path": "res://assets/characters/angel/rig/supplied_v3/packed/fields/angel_crossed_wing_r_f.png",
+      "bounds": [
+        412,
+        222,
+        200,
+        736
+      ]
+    },
+    "res://assets/characters/angel/rig/supplied_v3/crossed/hair_back.png": {
+      "field_path": "res://assets/characters/angel/rig/supplied_v3/packed/fields/angel_crossed_hair_back_f.png",
+      "bounds": [
+        150,
+        192,
+        412,
+        598
+      ]
+    },
+    "res://assets/characters/angel/rig/supplied_v3/crossed/legs.png": {
+      "field_path": "res://assets/characters/angel/rig/supplied_v3/packed/fields/crossed_sewn_f.png",
+      "bounds": [
+        75.0,
+        199.0,
+        464.0,
+        1234.0
+      ]
+    },
+    "res://assets/characters/angel/rig/supplied_v3/crossed/torso.png": {
+      "field_path": "res://assets/characters/angel/rig/supplied_v3/packed/fields/crossed_sewn_f.png",
+      "bounds": [
+        75.0,
+        199.0,
+        464.0,
+        1234.0
+      ]
+    },
+    "res://assets/characters/angel/rig/supplied_v3/crossed/arm_left.png": {
+      "field_path": "res://assets/characters/angel/rig/supplied_v3/packed/fields/angel_crossed_arm_left_f.png",
+      "bounds": [
+        160,
+        322,
+        224,
+        220
+      ]
+    },
+    "res://assets/characters/angel/rig/supplied_v3/crossed/arm_right.png": {
+      "field_path": "res://assets/characters/angel/rig/supplied_v3/packed/fields/angel_crossed_arm_right_f.png",
+      "bounds": [
+        160,
+        308,
+        308,
+        248
+      ]
+    },
+    "res://assets/characters/angel/rig/supplied_v3/crossed/head.png": {
+      "field_path": "res://assets/characters/angel/rig/supplied_v3/packed/fields/angel_crossed_head_f.png",
+      "bounds": [
+        226,
+        130,
+        204,
+        196
+      ]
+    },
+    "res://assets/characters/angel/rig/supplied_v3/crossed/hair.png": {
+      "field_path": "res://assets/characters/angel/rig/supplied_v3/packed/fields/angel_crossed_hair_f.png",
+      "bounds": [
+        150,
+        60,
+        412,
+        700
+      ]
+    },
+    "res://assets/characters/angel/rig/supplied_v3/thinking/wing_l.png": {
+      "field_path": "res://assets/characters/angel/rig/supplied_v3/packed/fields/angel_thinking_wing_l_f.png",
+      "bounds": [
+        68,
+        230,
+        156,
+        402
+      ]
+    },
+    "res://assets/characters/angel/rig/supplied_v3/thinking/wing_r.png": {
+      "field_path": "res://assets/characters/angel/rig/supplied_v3/packed/fields/angel_thinking_wing_r_f.png",
+      "bounds": [
+        418,
+        230,
+        208,
+        738
+      ]
+    },
+    "res://assets/characters/angel/rig/supplied_v3/thinking/hair_back.png": {
+      "field_path": "res://assets/characters/angel/rig/supplied_v3/packed/fields/angel_thinking_hair_back_f.png",
+      "bounds": [
+        390,
+        284,
+        198,
+        490
+      ]
+    },
+    "res://assets/characters/angel/rig/supplied_v3/thinking/legs.png": {
+      "field_path": "res://assets/characters/angel/rig/supplied_v3/packed/fields/thinking_sewn_f.png",
+      "bounds": [
+        77.0,
+        283.0,
+        478.0,
+        1195.0
+      ]
+    },
+    "res://assets/characters/angel/rig/supplied_v3/thinking/torso.png": {
+      "field_path": "res://assets/characters/angel/rig/supplied_v3/packed/fields/thinking_sewn_f.png",
+      "bounds": [
+        77.0,
+        283.0,
+        478.0,
+        1195.0
+      ]
+    },
+    "res://assets/characters/angel/rig/supplied_v3/thinking/arm_left.png": {
+      "field_path": "res://assets/characters/angel/rig/supplied_v3/packed/fields/angel_thinking_arm_left_f.png",
+      "bounds": [
+        152,
+        286,
+        198,
+        284
+      ]
+    },
+    "res://assets/characters/angel/rig/supplied_v3/thinking/arm_right.png": {
+      "field_path": "res://assets/characters/angel/rig/supplied_v3/packed/fields/angel_thinking_arm_right_f.png",
+      "bounds": [
+        394,
+        310,
+        110,
+        554
+      ]
+    },
+    "res://assets/characters/angel/rig/supplied_v3/thinking/head.png": {
+      "field_path": "res://assets/characters/angel/rig/supplied_v3/packed/fields/angel_thinking_head_f.png",
+      "bounds": [
+        230,
+        98,
+        198,
+        260
+      ]
+    },
+    "res://assets/characters/angel/rig/supplied_v3/thinking/hair.png": {
+      "field_path": "res://assets/characters/angel/rig/supplied_v3/packed/fields/angel_thinking_hair_f.png",
+      "bounds": [
+        144,
+        62,
+        332,
+        406
+      ]
+    },
+    "res://assets/characters/angel/rig/supplied_v3/hair_touch/wing_l.png": {
+      "field_path": "res://assets/characters/angel/rig/supplied_v3/packed/fields/angel_hair_touch_wing_l_f.png",
+      "bounds": [
+        84,
+        200,
+        156,
+        432
+      ]
+    },
+    "res://assets/characters/angel/rig/supplied_v3/hair_touch/wing_r.png": {
+      "field_path": "res://assets/characters/angel/rig/supplied_v3/packed/fields/angel_hair_touch_wing_r_f.png",
+      "bounds": [
+        434,
+        230,
+        210,
+        738
+      ]
+    },
+    "res://assets/characters/angel/rig/supplied_v3/hair_touch/hair_back.png": {
+      "field_path": "res://assets/characters/angel/rig/supplied_v3/packed/fields/angel_hair_touch_hair_back_f.png",
+      "bounds": [
+        406,
+        284,
+        200,
+        494
+      ]
+    },
+    "res://assets/characters/angel/rig/supplied_v3/hair_touch/legs.png": {
+      "field_path": "res://assets/characters/angel/rig/supplied_v3/packed/fields/hair_touch_sewn_f.png",
+      "bounds": [
+        97.0,
+        283.0,
+        480.0,
+        1197.0
+      ]
+    },
+    "res://assets/characters/angel/rig/supplied_v3/hair_touch/torso.png": {
+      "field_path": "res://assets/characters/angel/rig/supplied_v3/packed/fields/hair_touch_sewn_f.png",
+      "bounds": [
+        97.0,
+        283.0,
+        480.0,
+        1197.0
+      ]
+    },
+    "res://assets/characters/angel/rig/supplied_v3/hair_touch/arm_left.png": {
+      "field_path": "res://assets/characters/angel/rig/supplied_v3/packed/fields/angel_hair_touch_arm_left_f.png",
+      "bounds": [
+        90,
+        186,
+        244,
+        240
+      ]
+    },
+    "res://assets/characters/angel/rig/supplied_v3/hair_touch/arm_right.png": {
+      "field_path": "res://assets/characters/angel/rig/supplied_v3/packed/fields/angel_hair_touch_arm_right_f.png",
+      "bounds": [
+        410,
+        310,
+        110,
+        554
+      ]
+    },
+    "res://assets/characters/angel/rig/supplied_v3/hair_touch/head.png": {
+      "field_path": "res://assets/characters/angel/rig/supplied_v3/packed/fields/angel_hair_touch_head_f.png",
+      "bounds": [
+        246,
+        96,
+        204,
+        260
+      ]
+    },
+    "res://assets/characters/angel/rig/supplied_v3/hair_touch/hair.png": {
+      "field_path": "res://assets/characters/angel/rig/supplied_v3/packed/fields/angel_hair_touch_hair_f.png",
+      "bounds": [
+        160,
+        62,
+        332,
+        406
+      ]
+    }
+  },
+  "layers": {
+    "res://assets/characters/angel/rig/supplied_v3/provided/wing_l.png": {
+      "source": "res://assets/characters/angel/rig/supplied_v3/provided/wing_l.png",
+      "packed": "res://assets/characters/angel/rig/supplied_v3/packed/angel_provided/wing_l.png",
+      "content_offset": [
+        56,
+        198
+      ],
+      "content_size": [
+        264,
+        560
+      ],
+      "pixel_bbox": [
+        56,
+        198,
+        264,
+        560
+      ],
+      "orig_size": [
+        672,
+        1492
+      ]
+    },
+    "res://assets/characters/angel/rig/supplied_v3/provided/wing_r.png": {
+      "source": "res://assets/characters/angel/rig/supplied_v3/provided/wing_r.png",
+      "packed": "res://assets/characters/angel/rig/supplied_v3/packed/angel_provided/wing_r.png",
+      "content_offset": [
+        370,
+        198
+      ],
+      "content_size": [
+        264,
+        566
+      ],
+      "pixel_bbox": [
+        370,
+        198,
+        264,
+        566
+      ],
+      "orig_size": [
+        672,
+        1492
+      ]
+    },
+    "res://assets/characters/angel/rig/supplied_v3/provided/hair_back.png": {
+      "source": "res://assets/characters/angel/rig/supplied_v3/provided/hair_back.png",
+      "packed": "res://assets/characters/angel/rig/supplied_v3/packed/angel_provided/hair_back.png",
+      "content_offset": [
+        106,
+        94
+      ],
+      "content_size": [
+        468,
+        706
+      ],
+      "pixel_bbox": [
+        106,
+        94,
+        468,
+        706
+      ],
+      "orig_size": [
+        672,
+        1492
+      ]
+    },
+    "res://assets/characters/angel/rig/supplied_v3/provided/legs.png": {
+      "source": "res://assets/characters/angel/rig/supplied_v3/provided/legs.png",
+      "packed": "res://assets/characters/angel/rig/supplied_v3/packed/angel_provided/legs.png",
+      "content_offset": [
+        58,
+        524
+      ],
+      "content_size": [
+        496,
+        966
+      ],
+      "pixel_bbox": [
+        58,
+        524,
+        496,
+        966
+      ],
+      "orig_size": [
+        672,
+        1492
+      ]
+    },
+    "res://assets/characters/angel/rig/supplied_v3/provided/torso.png": {
+      "source": "res://assets/characters/angel/rig/supplied_v3/provided/torso.png",
+      "packed": "res://assets/characters/angel/rig/supplied_v3/packed/angel_provided/torso.png",
+      "content_offset": [
+        208,
+        252
+      ],
+      "content_size": [
+        268,
+        344
+      ],
+      "pixel_bbox": [
+        208,
+        252,
+        268,
+        344
+      ],
+      "orig_size": [
+        672,
+        1492
+      ]
+    },
+    "res://assets/characters/angel/rig/supplied_v3/provided/arm_left.png": {
+      "source": "res://assets/characters/angel/rig/supplied_v3/provided/arm_left.png",
+      "packed": "res://assets/characters/angel/rig/supplied_v3/packed/angel_provided/arm_left.png",
+      "content_offset": [
+        92,
+        302
+      ],
+      "content_size": [
+        212,
+        514
+      ],
+      "pixel_bbox": [
+        92,
+        302,
+        212,
+        514
+      ],
+      "orig_size": [
+        672,
+        1492
+      ]
+    },
+    "res://assets/characters/angel/rig/supplied_v3/provided/arm_right.png": {
+      "source": "res://assets/characters/angel/rig/supplied_v3/provided/arm_right.png",
+      "packed": "res://assets/characters/angel/rig/supplied_v3/packed/angel_provided/arm_right.png",
+      "content_offset": [
+        388,
+        290
+      ],
+      "content_size": [
+        106,
+        550
+      ],
+      "pixel_bbox": [
+        388,
+        290,
+        106,
+        550
+      ],
+      "orig_size": [
+        672,
+        1492
+      ]
+    },
+    "res://assets/characters/angel/rig/supplied_v3/provided/head.png": {
+      "source": "res://assets/characters/angel/rig/supplied_v3/provided/head.png",
+      "packed": "res://assets/characters/angel/rig/supplied_v3/packed/angel_provided/head.png",
+      "content_offset": [
+        216,
+        42
+      ],
+      "content_size": [
+        208,
+        298
+      ],
+      "pixel_bbox": [
+        216,
+        42,
+        208,
+        298
+      ],
+      "orig_size": [
+        672,
+        1492
+      ]
+    },
+    "res://assets/characters/angel/rig/supplied_v3/provided/hair.png": {
+      "source": "res://assets/characters/angel/rig/supplied_v3/provided/hair.png",
+      "packed": "res://assets/characters/angel/rig/supplied_v3/packed/angel_provided/hair.png",
+      "content_offset": [
+        134,
+        24
+      ],
+      "content_size": [
+        334,
+        412
+      ],
+      "pixel_bbox": [
+        134,
+        24,
+        334,
+        412
+      ],
+      "orig_size": [
+        672,
+        1492
+      ]
+    },
+    "res://assets/characters/angel/rig/supplied_v3/provided/mouth.png": {
+      "source": "res://assets/characters/angel/rig/supplied_v3/provided/mouth.png",
+      "packed": "res://assets/characters/angel/rig/supplied_v3/packed/angel_provided/mouth.png",
+      "content_offset": [
+        280,
+        234
+      ],
+      "content_size": [
+        34,
+        24
+      ],
+      "pixel_bbox": [
+        280,
+        234,
+        34,
+        24
+      ],
+      "orig_size": [
+        672,
+        1492
+      ]
+    },
+    "res://assets/characters/angel/rig/supplied_v3/crossed/wing_l.png": {
+      "source": "res://assets/characters/angel/rig/supplied_v3/crossed/wing_l.png",
+      "packed": "res://assets/characters/angel/rig/supplied_v3/packed/angel_crossed/wing_l.png",
+      "content_offset": [
+        68,
+        224
+      ],
+      "content_size": [
+        260,
+        746
+      ],
+      "pixel_bbox": [
+        68,
+        224,
+        260,
+        746
+      ],
+      "orig_size": [
+        672,
+        1492
+      ]
+    },
+    "res://assets/characters/angel/rig/supplied_v3/crossed/wing_r.png": {
+      "source": "res://assets/characters/angel/rig/supplied_v3/crossed/wing_r.png",
+      "packed": "res://assets/characters/angel/rig/supplied_v3/packed/angel_crossed/wing_r.png",
+      "content_offset": [
+        412,
+        222
+      ],
+      "content_size": [
+        200,
+        736
+      ],
+      "pixel_bbox": [
+        412,
+        222,
+        200,
+        736
+      ],
+      "orig_size": [
+        672,
+        1492
+      ]
+    },
+    "res://assets/characters/angel/rig/supplied_v3/crossed/hair_back.png": {
+      "source": "res://assets/characters/angel/rig/supplied_v3/crossed/hair_back.png",
+      "packed": "res://assets/characters/angel/rig/supplied_v3/packed/angel_crossed/hair_back.png",
+      "content_offset": [
+        150,
+        192
+      ],
+      "content_size": [
+        412,
+        598
+      ],
+      "pixel_bbox": [
+        150,
+        192,
+        412,
+        598
+      ],
+      "orig_size": [
+        672,
+        1492
+      ]
+    },
+    "res://assets/characters/angel/rig/supplied_v3/crossed/legs.png": {
+      "source": "res://assets/characters/angel/rig/supplied_v3/crossed/legs.png",
+      "packed": "res://assets/characters/angel/rig/supplied_v3/packed/angel_crossed/legs.png",
+      "content_offset": [
+        74,
+        538
+      ],
+      "content_size": [
+        466,
+        896
+      ],
+      "pixel_bbox": [
+        74,
+        538,
+        466,
+        896
+      ],
+      "orig_size": [
+        672,
+        1492
+      ]
+    },
+    "res://assets/characters/angel/rig/supplied_v3/crossed/torso.png": {
+      "source": "res://assets/characters/angel/rig/supplied_v3/crossed/torso.png",
+      "packed": "res://assets/characters/angel/rig/supplied_v3/packed/angel_crossed/torso.png",
+      "content_offset": [
+        148,
+        198
+      ],
+      "content_size": [
+        320,
+        420
+      ],
+      "pixel_bbox": [
+        148,
+        198,
+        320,
+        420
+      ],
+      "orig_size": [
+        672,
+        1492
+      ]
+    },
+    "res://assets/characters/angel/rig/supplied_v3/crossed/arm_left.png": {
+      "source": "res://assets/characters/angel/rig/supplied_v3/crossed/arm_left.png",
+      "packed": "res://assets/characters/angel/rig/supplied_v3/packed/angel_crossed/arm_left.png",
+      "content_offset": [
+        160,
+        322
+      ],
+      "content_size": [
+        224,
+        220
+      ],
+      "pixel_bbox": [
+        160,
+        322,
+        224,
+        220
+      ],
+      "orig_size": [
+        672,
+        1492
+      ]
+    },
+    "res://assets/characters/angel/rig/supplied_v3/crossed/arm_right.png": {
+      "source": "res://assets/characters/angel/rig/supplied_v3/crossed/arm_right.png",
+      "packed": "res://assets/characters/angel/rig/supplied_v3/packed/angel_crossed/arm_right.png",
+      "content_offset": [
+        160,
+        308
+      ],
+      "content_size": [
+        308,
+        248
+      ],
+      "pixel_bbox": [
+        160,
+        308,
+        308,
+        248
+      ],
+      "orig_size": [
+        672,
+        1492
+      ]
+    },
+    "res://assets/characters/angel/rig/supplied_v3/crossed/head.png": {
+      "source": "res://assets/characters/angel/rig/supplied_v3/crossed/head.png",
+      "packed": "res://assets/characters/angel/rig/supplied_v3/packed/angel_crossed/head.png",
+      "content_offset": [
+        226,
+        130
+      ],
+      "content_size": [
+        204,
+        196
+      ],
+      "pixel_bbox": [
+        226,
+        130,
+        204,
+        196
+      ],
+      "orig_size": [
+        672,
+        1492
+      ]
+    },
+    "res://assets/characters/angel/rig/supplied_v3/crossed/hair.png": {
+      "source": "res://assets/characters/angel/rig/supplied_v3/crossed/hair.png",
+      "packed": "res://assets/characters/angel/rig/supplied_v3/packed/angel_crossed/hair.png",
+      "content_offset": [
+        150,
+        60
+      ],
+      "content_size": [
+        412,
+        700
+      ],
+      "pixel_bbox": [
+        150,
+        60,
+        412,
+        700
+      ],
+      "orig_size": [
+        672,
+        1492
+      ]
+    },
+    "res://assets/characters/angel/rig/supplied_v3/crossed/mouth.png": {
+      "source": "res://assets/characters/angel/rig/supplied_v3/crossed/mouth.png",
+      "packed": "res://assets/characters/angel/rig/supplied_v3/packed/angel_crossed/mouth.png",
+      "content_offset": [
+        280,
+        252
+      ],
+      "content_size": [
+        44,
+        28
+      ],
+      "pixel_bbox": [
+        280,
+        252,
+        44,
+        28
+      ],
+      "orig_size": [
+        672,
+        1492
+      ]
+    },
+    "res://assets/characters/angel/rig/supplied_v3/thinking/wing_l.png": {
+      "source": "res://assets/characters/angel/rig/supplied_v3/thinking/wing_l.png",
+      "packed": "res://assets/characters/angel/rig/supplied_v3/packed/angel_thinking/wing_l.png",
+      "content_offset": [
+        68,
+        230
+      ],
+      "content_size": [
+        156,
+        402
+      ],
+      "pixel_bbox": [
+        68,
+        230,
+        156,
+        402
+      ],
+      "orig_size": [
+        672,
+        1492
+      ]
+    },
+    "res://assets/characters/angel/rig/supplied_v3/thinking/wing_r.png": {
+      "source": "res://assets/characters/angel/rig/supplied_v3/thinking/wing_r.png",
+      "packed": "res://assets/characters/angel/rig/supplied_v3/packed/angel_thinking/wing_r.png",
+      "content_offset": [
+        418,
+        230
+      ],
+      "content_size": [
+        208,
+        738
+      ],
+      "pixel_bbox": [
+        418,
+        230,
+        208,
+        738
+      ],
+      "orig_size": [
+        672,
+        1492
+      ]
+    },
+    "res://assets/characters/angel/rig/supplied_v3/thinking/hair_back.png": {
+      "source": "res://assets/characters/angel/rig/supplied_v3/thinking/hair_back.png",
+      "packed": "res://assets/characters/angel/rig/supplied_v3/packed/angel_thinking/hair_back.png",
+      "content_offset": [
+        390,
+        284
+      ],
+      "content_size": [
+        198,
+        490
+      ],
+      "pixel_bbox": [
+        390,
+        284,
+        198,
+        490
+      ],
+      "orig_size": [
+        672,
+        1492
+      ]
+    },
+    "res://assets/characters/angel/rig/supplied_v3/thinking/legs.png": {
+      "source": "res://assets/characters/angel/rig/supplied_v3/thinking/legs.png",
+      "packed": "res://assets/characters/angel/rig/supplied_v3/packed/angel_thinking/legs.png",
+      "content_offset": [
+        76,
+        538
+      ],
+      "content_size": [
+        480,
+        940
+      ],
+      "pixel_bbox": [
+        76,
+        538,
+        480,
+        940
+      ],
+      "orig_size": [
+        672,
+        1492
+      ]
+    },
+    "res://assets/characters/angel/rig/supplied_v3/thinking/torso.png": {
+      "source": "res://assets/characters/angel/rig/supplied_v3/thinking/torso.png",
+      "packed": "res://assets/characters/angel/rig/supplied_v3/packed/angel_thinking/torso.png",
+      "content_offset": [
+        154,
+        282
+      ],
+      "content_size": [
+        266,
+        336
+      ],
+      "pixel_bbox": [
+        154,
+        282,
+        266,
+        336
+      ],
+      "orig_size": [
+        672,
+        1492
+      ]
+    },
+    "res://assets/characters/angel/rig/supplied_v3/thinking/arm_left.png": {
+      "source": "res://assets/characters/angel/rig/supplied_v3/thinking/arm_left.png",
+      "packed": "res://assets/characters/angel/rig/supplied_v3/packed/angel_thinking/arm_left.png",
+      "content_offset": [
+        152,
+        286
+      ],
+      "content_size": [
+        198,
+        284
+      ],
+      "pixel_bbox": [
+        152,
+        286,
+        198,
+        284
+      ],
+      "orig_size": [
+        672,
+        1492
+      ]
+    },
+    "res://assets/characters/angel/rig/supplied_v3/thinking/arm_right.png": {
+      "source": "res://assets/characters/angel/rig/supplied_v3/thinking/arm_right.png",
+      "packed": "res://assets/characters/angel/rig/supplied_v3/packed/angel_thinking/arm_right.png",
+      "content_offset": [
+        394,
+        310
+      ],
+      "content_size": [
+        110,
+        554
+      ],
+      "pixel_bbox": [
+        394,
+        310,
+        110,
+        554
+      ],
+      "orig_size": [
+        672,
+        1492
+      ]
+    },
+    "res://assets/characters/angel/rig/supplied_v3/thinking/head.png": {
+      "source": "res://assets/characters/angel/rig/supplied_v3/thinking/head.png",
+      "packed": "res://assets/characters/angel/rig/supplied_v3/packed/angel_thinking/head.png",
+      "content_offset": [
+        230,
+        98
+      ],
+      "content_size": [
+        198,
+        260
+      ],
+      "pixel_bbox": [
+        230,
+        98,
+        198,
+        260
+      ],
+      "orig_size": [
+        672,
+        1492
+      ]
+    },
+    "res://assets/characters/angel/rig/supplied_v3/thinking/hair.png": {
+      "source": "res://assets/characters/angel/rig/supplied_v3/thinking/hair.png",
+      "packed": "res://assets/characters/angel/rig/supplied_v3/packed/angel_thinking/hair.png",
+      "content_offset": [
+        144,
+        62
+      ],
+      "content_size": [
+        332,
+        406
+      ],
+      "pixel_bbox": [
+        144,
+        62,
+        332,
+        406
+      ],
+      "orig_size": [
+        672,
+        1492
+      ]
+    },
+    "res://assets/characters/angel/rig/supplied_v3/thinking/mouth.png": {
+      "source": "res://assets/characters/angel/rig/supplied_v3/thinking/mouth.png",
+      "packed": "res://assets/characters/angel/rig/supplied_v3/packed/angel_thinking/mouth.png",
+      "content_offset": [
+        292,
+        262
+      ],
+      "content_size": [
+        28,
+        26
+      ],
+      "pixel_bbox": [
+        292,
+        262,
+        28,
+        26
+      ],
+      "orig_size": [
+        672,
+        1492
+      ]
+    },
+    "res://assets/characters/angel/rig/supplied_v3/hair_touch/wing_l.png": {
+      "source": "res://assets/characters/angel/rig/supplied_v3/hair_touch/wing_l.png",
+      "packed": "res://assets/characters/angel/rig/supplied_v3/packed/angel_hair_touch/wing_l.png",
+      "content_offset": [
+        84,
+        200
+      ],
+      "content_size": [
+        156,
+        432
+      ],
+      "pixel_bbox": [
+        84,
+        200,
+        156,
+        432
+      ],
+      "orig_size": [
+        672,
+        1492
+      ]
+    },
+    "res://assets/characters/angel/rig/supplied_v3/hair_touch/wing_r.png": {
+      "source": "res://assets/characters/angel/rig/supplied_v3/hair_touch/wing_r.png",
+      "packed": "res://assets/characters/angel/rig/supplied_v3/packed/angel_hair_touch/wing_r.png",
+      "content_offset": [
+        434,
+        230
+      ],
+      "content_size": [
+        210,
+        738
+      ],
+      "pixel_bbox": [
+        434,
+        230,
+        210,
+        738
+      ],
+      "orig_size": [
+        672,
+        1492
+      ]
+    },
+    "res://assets/characters/angel/rig/supplied_v3/hair_touch/hair_back.png": {
+      "source": "res://assets/characters/angel/rig/supplied_v3/hair_touch/hair_back.png",
+      "packed": "res://assets/characters/angel/rig/supplied_v3/packed/angel_hair_touch/hair_back.png",
+      "content_offset": [
+        406,
+        284
+      ],
+      "content_size": [
+        200,
+        494
+      ],
+      "pixel_bbox": [
+        406,
+        284,
+        200,
+        494
+      ],
+      "orig_size": [
+        672,
+        1492
+      ]
+    },
+    "res://assets/characters/angel/rig/supplied_v3/hair_touch/legs.png": {
+      "source": "res://assets/characters/angel/rig/supplied_v3/hair_touch/legs.png",
+      "packed": "res://assets/characters/angel/rig/supplied_v3/packed/angel_hair_touch/legs.png",
+      "content_offset": [
+        96,
+        538
+      ],
+      "content_size": [
+        482,
+        942
+      ],
+      "pixel_bbox": [
+        96,
+        538,
+        482,
+        942
+      ],
+      "orig_size": [
+        672,
+        1492
+      ]
+    },
+    "res://assets/characters/angel/rig/supplied_v3/hair_touch/torso.png": {
+      "source": "res://assets/characters/angel/rig/supplied_v3/hair_touch/torso.png",
+      "packed": "res://assets/characters/angel/rig/supplied_v3/packed/angel_hair_touch/torso.png",
+      "content_offset": [
+        168,
+        282
+      ],
+      "content_size": [
+        268,
+        336
+      ],
+      "pixel_bbox": [
+        168,
+        282,
+        268,
+        336
+      ],
+      "orig_size": [
+        672,
+        1492
+      ]
+    },
+    "res://assets/characters/angel/rig/supplied_v3/hair_touch/arm_left.png": {
+      "source": "res://assets/characters/angel/rig/supplied_v3/hair_touch/arm_left.png",
+      "packed": "res://assets/characters/angel/rig/supplied_v3/packed/angel_hair_touch/arm_left.png",
+      "content_offset": [
+        90,
+        186
+      ],
+      "content_size": [
+        244,
+        240
+      ],
+      "pixel_bbox": [
+        90,
+        186,
+        244,
+        240
+      ],
+      "orig_size": [
+        672,
+        1492
+      ]
+    },
+    "res://assets/characters/angel/rig/supplied_v3/hair_touch/arm_right.png": {
+      "source": "res://assets/characters/angel/rig/supplied_v3/hair_touch/arm_right.png",
+      "packed": "res://assets/characters/angel/rig/supplied_v3/packed/angel_hair_touch/arm_right.png",
+      "content_offset": [
+        410,
+        310
+      ],
+      "content_size": [
+        110,
+        554
+      ],
+      "pixel_bbox": [
+        410,
+        310,
+        110,
+        554
+      ],
+      "orig_size": [
+        672,
+        1492
+      ]
+    },
+    "res://assets/characters/angel/rig/supplied_v3/hair_touch/head.png": {
+      "source": "res://assets/characters/angel/rig/supplied_v3/hair_touch/head.png",
+      "packed": "res://assets/characters/angel/rig/supplied_v3/packed/angel_hair_touch/head.png",
+      "content_offset": [
+        246,
+        96
+      ],
+      "content_size": [
+        204,
+        260
+      ],
+      "pixel_bbox": [
+        246,
+        96,
+        204,
+        260
+      ],
+      "orig_size": [
+        672,
+        1492
+      ]
+    },
+    "res://assets/characters/angel/rig/supplied_v3/hair_touch/hair.png": {
+      "source": "res://assets/characters/angel/rig/supplied_v3/hair_touch/hair.png",
+      "packed": "res://assets/characters/angel/rig/supplied_v3/packed/angel_hair_touch/hair.png",
+      "content_offset": [
+        160,
+        62
+      ],
+      "content_size": [
+        332,
+        406
+      ],
+      "pixel_bbox": [
+        160,
+        62,
+        332,
+        406
+      ],
+      "orig_size": [
+        672,
+        1492
+      ]
+    },
+    "res://assets/characters/angel/rig/supplied_v3/hair_touch/mouth.png": {
+      "source": "res://assets/characters/angel/rig/supplied_v3/hair_touch/mouth.png",
+      "packed": "res://assets/characters/angel/rig/supplied_v3/packed/angel_hair_touch/mouth.png",
+      "content_offset": [
+        314,
+        266
+      ],
+      "content_size": [
+        32,
+        24
+      ],
+      "pixel_bbox": [
+        314,
+        266,
+        32,
+        24
+      ],
+      "orig_size": [
+        672,
+        1492
+      ]
+    }
+  }
+}

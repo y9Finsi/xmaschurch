@@ -9,13 +9,13 @@ const GARDEN_WOOD := preload("res://assets/materials/grounds/yard_wood.tres")
 const MINERAL := preload("res://assets/materials/grounds/yard_stone_grain.tres")
 const SOIL := preload("res://assets/materials/grounds/yard_soil.tres")
 const CANOPY := preload("res://scenes/environment/winter_canopy.gd")
-# Existing licensed 3D Retro World author-built far crown models (not cards).
-const FAR_CROWNS := [
-	preload("res://assets/retroworld/3D_Retro_World 0.01/GLTF/Vegetation/Trees/Picea Abies/Picea_Abies_F.glb"),
-	preload("res://assets/retroworld/3D_Retro_World 0.01/GLTF/Vegetation/Trees/Picea Abies/Picea_Abies_E.glb"),
+# Exact author-built F/E LOD2 meshes, saved with their original material
+# resources and LODs. Keep the existing per-ridge batches and avoid loading
+# and instantiating the two full source GLTF scenes at every world entry.
+const FAR_CROWNS: Array[Mesh] = [
+	preload("res://assets/models/xmas_far_spruce_0.res"),
+	preload("res://assets/models/xmas_far_spruce_1.res"),
 ]
-const FAR_BARK := preload("res://assets/materials/grounds/picea_abies_a_barkalbedo.tres")
-const FAR_FOLIAGE := preload("res://assets/materials/grounds/picea_abies_a_atlasalbedo.tres")
 const GROUND := -0.2
 const CENTER := Vector2(2, 2)
 const HALF := Vector2(26, 36)
@@ -25,6 +25,8 @@ const SHELL := [-1.6, -0.45, 0.65, 2.7, 5.9, 9.4, 14.7, 21.9, 31.0, 44.0, 58.0]
 const GRID := 52
 const STEP := 116.0 / GRID
 const BASE_ORIGIN := Vector2(-56, -48)
+## Only the offline bake reads transform metadata (the Dummy renderer has no buffer).
+var capture_bake_transforms := false
 var _base: PackedFloat32Array
 var _verts: PackedVector3Array
 var _colors: PackedColorArray
@@ -45,6 +47,7 @@ func _ready() -> void:
 	_brush_mat.set_shader_parameter("relief_strength",.14)
 	_snow_vertex = SNOW.duplicate() as ShaderMaterial
 	_snow_vertex.set_shader_parameter("inherit_vertex_color", true)
+	_close_tree_lighting()
 	_index_bake()
 	_perimeter()
 	_windbreaks()
@@ -55,6 +58,22 @@ func _ready() -> void:
 	if not Engine.is_editor_hint():
 		GameState.state_changed.connect(_sync)
 	_sync()
+
+
+func _close_tree_lighting() -> void:
+	# Existing standalone yard trees in the playable compound; no lookups or
+	# changes to the ridge/woodline MultiMeshes, shapes, transforms or shadows.
+	var dressing: Node = get_parent()
+	var world: Node = dressing.get_parent() if dressing else null
+	if not world:
+		return
+	var grove := world.get_node_or_null("Окружение/Лес и камни")
+	if not grove:
+		return
+	for tree_name: String in ["SpruceA1", "SpruceA2", "SpruceA3", "SpruceA4", "SpruceB1", "SpruceB2", "SpruceB3", "PineA1", "PineA2"]:
+		var tree := grove.get_node_or_null(NodePath(tree_name)) as MeshInstance3D
+		if tree:
+			tree.set_instance_shader_parameter(&"near_light_response", .84)
 
 
 func _sync() -> void:
@@ -231,7 +250,6 @@ func _windbreaks() -> void:
 		var sample := (load(path) as PackedScene).instantiate() as MeshInstance3D
 		meshes.append(sample.mesh)
 		sample.free()
-	var distant_meshes: Array[Mesh] = [_authored_far_crown(0,&"F_LOD2"), _authored_far_crown(1,&"E_LOD2")]
 	for ix in stands.size():
 		var stand: Array = stands[ix]
 		var a: Vector2 = stand[0]
@@ -268,7 +286,7 @@ func _windbreaks() -> void:
 				var width := rng.randf_range(.78, 1.17)
 				var tilt := Basis.from_euler(Vector3(rng.randf_range(-.062, .062), rng.randf() * TAU, rng.randf_range(-.07, .07)))
 				var ground := Vector3(p.x, _seat(p) - .22, p.y)
-				var bounds := (meshes[variant] if near_detail else distant_meshes[variant]).get_aabb()
+				var bounds := (meshes[variant] if near_detail else FAR_CROWNS[variant]).get_aabb()
 				var h := height / bounds.size.y
 				var w := width * (h if near_detail else .70*height/maxf(bounds.size.x,bounds.size.z)) * (.91 if row == 0 else 1.0)
 				var basis := tilt.scaled_local(Vector3(w,h,w))
@@ -280,10 +298,12 @@ func _windbreaks() -> void:
 				continue
 			var batch := MultiMesh.new()
 			batch.transform_format = MultiMesh.TRANSFORM_3D
-			batch.mesh = meshes[variant - 2] if variant >= 2 else distant_meshes[variant]
+			batch.mesh = meshes[variant - 2] if variant >= 2 else FAR_CROWNS[variant]
 			batch.instance_count = copies[variant].size()
 			for i in batch.instance_count:
 				batch.set_instance_transform(i, copies[variant][i])
+			if capture_bake_transforms:
+				batch.set_meta(&"bake_transforms", copies[variant])
 			var draw := MultiMeshInstance3D.new()
 			draw.name = "Crown LOD %d" % variant
 			draw.multimesh = batch
@@ -313,18 +333,7 @@ func _north_court_silhouettes() -> void:
 	]:
 		var at := Vector2(site[0],site[1])
 		rooted.append([Vector3(at.x, _seat(at) - .17, at.y), site[2], site[3], site[4], site[5]])
-	CANOPY.plant(self, "NorthernGroveBehindFence", rooted)
-
-
-func _authored_far_crown(variant: int, child_name: StringName) -> Mesh:
-	var copy := (FAR_CROWNS[variant] as PackedScene).instantiate()
-	var mesh_source := copy.find_child(String(child_name), true, false) as MeshInstance3D
-	assert(is_instance_valid(mesh_source) and mesh_source.mesh.get_surface_count()==2)
-	var m := mesh_source.mesh.duplicate() as Mesh
-	m.surface_set_material(0,FAR_BARK)
-	m.surface_set_material(1,FAR_FOLIAGE)
-	copy.free()
-	return m
+	CANOPY.plant(self, "NorthernGroveBehindFence", rooted, false, capture_bake_transforms)
 
 
 func _cemetery_edge() -> void:

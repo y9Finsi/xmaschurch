@@ -6,6 +6,7 @@ const TALL := preload("res://assets/models/molefay_church_fence/iron_rail_tall.g
 const ARCH := preload("res://assets/models/molefay_church_fence/iron_rail_arch.glb")
 const PLAIN := preload("res://assets/models/molefay_church_fence/iron_rail_plain.glb")
 const LEAF := preload("res://assets/models/molefay_church_fence/hinged_leaf.glb")
+const CAST_ENTRANCE := preload("res://assets/models/parish_fixture_2026/large_iron_gate/large_iron_gate_1k.gltf")
 const PIER := preload("res://assets/models/molefay_church_fence/masonry_pier.glb")
 const MAIN_PIER := preload("res://assets/models/molefay_church_fence/masonry_pier_entry.glb")
 const PLINTH := preload("res://assets/models/molefay_church_fence/low_plinth.glb")
@@ -27,6 +28,7 @@ const GROUND := -.057
 const PLINTH_H := .53
 
 var _meshes := {}
+var _cast_leaves := {}
 var _groups := {}
 var _gates: Array[Node3D] = []
 var _closed := [false, false]
@@ -99,7 +101,7 @@ func _bay(a: Vector3,b: Vector3,left: float,right: float,height: float,front: bo
 	var start := a + along * (left*.5-.055)
 	var finish := b - along * (right*.5-.055)
 	_masonry(a,b,left,right,.49 if front else .46)
-	var profile := ARCH if front and index<2 else (TALL if front or index%5==0 else PLAIN)
+	var profile := ARCH if front and index<4 else (TALL if front or index%5==0 else PLAIN)
 	_put(profile,(start+finish)*.5+Vector3.UP*(GROUND+PLINTH_H-.025),_basis(along),
 		Vector3(start.distance_to(finish),height-(GROUND+PLINTH_H-.025),.145 if profile==TALL else .115))
 
@@ -114,7 +116,10 @@ func _gate(label: String, at: Vector3) -> void:
 		var hinge := Node3D.new()
 		gate.add_child(hinge)
 		hinge.position.x = side
-		_add_model(hinge,"Iron leaf",LEAF,Vector3(-side*.5,.1,0),Basis.IDENTITY,Vector3(.998,2.03,.11))
+		if label == "Main":
+			_add_cast_entrance_leaf(hinge, side)
+		else:
+			_add_model(hinge,"Iron leaf",LEAF,Vector3(-side*.5,.1,0),Basis.IDENTITY,Vector3(.998,2.03,.11))
 		hinge.rotation.y = -side * 1.68
 	var barrier := CollisionShape3D.new()
 	var box := BoxShape3D.new()
@@ -125,6 +130,46 @@ func _gate(label: String, at: Vector3) -> void:
 	gate.add_child(barrier)
 	if label == "Churchyard":
 		_build_bolt(gate)
+
+
+# Normalize the publisher's two distinct 3D leaves to the footprint of the
+# original hinged gate. The hinge pivots, barrier, state and timings are
+# untouched. Keep the rear gate and its playable bolt on the proven asset.
+func _add_cast_entrance_leaf(hinge: Node3D, side: int) -> void:
+	if _cast_leaves.is_empty():
+		var model := CAST_ENTRANCE.instantiate()
+		for m: MeshInstance3D in model.find_children("*","MeshInstance3D",true,false):
+			if not m.mesh or not str(m.name).ends_with("_door"):
+				continue
+			var mesh := m.mesh.duplicate() as Mesh
+			for j in mesh.get_surface_count():
+				var source := mesh.surface_get_material(j) as StandardMaterial3D
+				if not source:
+					continue
+				var finish := source.duplicate() as StandardMaterial3D
+				finish.resource_name = "Cast entrance / weathered iron"
+				finish.albedo_color = Color("#a6a8aa")
+				finish.texture_filter = BaseMaterial3D.TEXTURE_FILTER_LINEAR_WITH_MIPMAPS
+				finish.normal_scale = .40
+				finish.roughness = .97
+				finish.metallic = .48
+				finish.metallic_specular = .26
+				mesh.surface_set_material(j,finish)
+			_cast_leaves[1 if "right" in str(m.name) else -1] = mesh
+		model.free()
+	var actual: Mesh = _cast_leaves.get(side)
+	if not actual:
+		_add_model(hinge,"Iron leaf",LEAF,Vector3(-side*.5,.1,0),Basis.IDENTITY,Vector3(.998,2.03,.11))
+		return
+	var view := MeshInstance3D.new()
+	view.name = "Iron leaf"
+	view.mesh = actual
+	var bounds := actual.get_aabb()
+	var dims := Vector3(.998,2.03,.11)
+	var fit := dims / bounds.size
+	view.transform = Transform3D(Basis.from_scale(fit),Vector3(-side*.5,.1+dims.y*.5,0)-bounds.get_center()*fit)
+	view.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+	hinge.add_child(view)
 
 
 func _build_bolt(gate: Node3D) -> void:
@@ -280,6 +325,7 @@ func _mesh(source: PackedScene) -> Mesh:
 		mat.set_shader_parameter("footing_wetness",0.0 if iron else .58)
 		mat.set_shader_parameter("frost_amount",.035 if iron else .105)
 		mat.set_shader_parameter("sky_bounce",.068 if iron else .106)
+		mat.set_shader_parameter("near_physical_finish",true)
 		mesh.surface_set_material(i,mat)
 	_meshes[source]=mesh
 	return mesh

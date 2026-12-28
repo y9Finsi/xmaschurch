@@ -1,7 +1,8 @@
 extends Node3D
 
 const Cues := preload("res://scripts/game_cues.gd")
-## One optional, diegetic third-day beat: no camera, HUD or progression changes.
+## Historical optional beat, retained for an explicitly seeded legacy fixture.
+## The current Day 3 has no breakfast task; it must leave the fixture untouched.
 
 const SIGHT_DWELL := 0.20
 const TARGET_DEPTH := 0.72
@@ -25,6 +26,11 @@ var _impact: AudioStreamPlayer3D
 
 func _ready() -> void:
 	_rest_rotation = rotation
+	GameState.state_changed.connect(_update_gate)
+	_update_gate()
+
+
+func _prepare_legacy_beat() -> void:
 	# Marker gives line-of-sight/debug tools a world point; drawing is in the glass shader.
 	_figure = Marker3D.new()
 	_figure.name = "DemonessAtPane"
@@ -40,9 +46,6 @@ func _ready() -> void:
 	_impact.max_distance = 9.0
 	add_child(_impact)
 
-	GameState.state_changed.connect(_update_gate)
-	_update_gate()
-
 
 func _eligible() -> bool:
 	return GameState.day == 3 and GameState.phase == GameState.Phase.DAY and bool(GameState.current_tasks.get("cook", false))
@@ -50,6 +53,8 @@ func _eligible() -> bool:
 
 func _update_gate() -> void:
 	var armed := _eligible()
+	if armed and not is_instance_valid(_figure):
+		_prepare_legacy_beat()
 	set_physics_process(armed and not _played)
 	if not armed:
 		_watch_time = 0.0
@@ -176,6 +181,7 @@ func _finish_fall(cue: bool) -> void:
 
 
 func _set_figure(show_actor: bool) -> void:
-	_figure.visible = show_actor and is_instance_valid(_pane)
+	if is_instance_valid(_figure):
+		_figure.visible = show_actor and is_instance_valid(_pane)
 	if is_instance_valid(_pane):
 		_pane.set_instance_shader_parameter("window_actor", 1.0 if show_actor else 0.0)

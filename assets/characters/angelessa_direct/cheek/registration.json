@@ -1,0 +1,288 @@
+{
+  "order": [
+    "wing_l",
+    "wing_r",
+    "hair_far",
+    "legs",
+    "foot",
+    "lap",
+    "neckline",
+    "arm_right",
+    "arm_left",
+    "torso",
+    "hair_back",
+    "head"
+  ],
+  "layers": {
+    "wing_l": {
+      "source": "/Users/bogdan/Downloads/1797641807595.png",
+      "sha256": "f7187a5523a0a07002bbfec63cf62b0ca9d394490292033dd59193c984da6574",
+      "crop": [
+        389,
+        247,
+        998,
+        1717
+      ],
+      "offset": [
+        55.0,
+        107.54680534918276
+      ],
+      "size": [
+        304.5,
+        735.3640416047548
+      ],
+      "native_size": [
+        609,
+        1470
+      ],
+      "transform": [
+        0.5,
+        0.5002476473501734,
+        -139.5,
+        -16.014363546310054
+      ],
+      "omitted_dust": 0
+    },
+    "wing_r": {
+      "source": "/Users/bogdan/Downloads/1797641807595.png",
+      "sha256": "f7187a5523a0a07002bbfec63cf62b0ca9d394490292033dd59193c984da6574",
+      "crop": [
+        956,
+        153,
+        1412,
+        1738
+      ],
+      "offset": [
+        338.5,
+        60.52352649826648
+      ],
+      "size": [
+        228.0,
+        792.8925210500248
+      ],
+      "native_size": [
+        456,
+        1585
+      ],
+      "transform": [
+        0.5,
+        0.5002476473501734,
+        -139.5,
+        -16.014363546310054
+      ],
+      "omitted_dust": 70
+    },
+    "hair_far": {
+      "source": "/Users/bogdan/Downloads/1797641810966.png",
+      "sha256": "aef42086124b61508ccb85445d0069c36342663035ab8ea05d149ca630a25b8a",
+      "crop": [
+        468,
+        54,
+        1203,
+        1391
+      ],
+      "offset": [
+        94.5,
+        10.999009410599307
+      ],
+      "size": [
+        367.5,
+        668.8311045071817
+      ],
+      "native_size": [
+        735,
+        1337
+      ],
+      "transform": [
+        0.5,
+        0.5002476473501734,
+        -139.5,
+        -16.014363546310054
+      ],
+      "omitted_dust": 7
+    },
+    "legs": {
+      "source": "/Users/bogdan/Desktop/\u041f\u0440\u043e\u0435\u043a\u0442\u044b/xmaschurch/xmaschurch/assets/textures/characters/angelessa/sliced/cheek/legs.png",
+      "sha256": "52f7dc5a17eda4d4601b6b58695b8b82781e6a88064c3bba85c7910bdabf6bce",
+      "crop": [
+        117,
+        403,
+        461,
+        1027
+      ],
+      "offset": [
+        117,
+        403
+      ],
+      "size": [
+        344,
+        624
+      ],
+      "native_size": [
+        344,
+        624
+      ],
+      "transform": [
+        1,
+        1,
+        0,
+        0
+      ],
+      "omitted_dust": 0
+    },
+    "foot": {
+      "source": "/Users/bogdan/Desktop/\u041f\u0440\u043e\u0435\u043a\u0442\u044b/xmaschurch/xmaschurch/assets/textures/characters/angelessa/sliced/cheek/foot.png",
+      "sha256": "841208ed76355a417ed0feabe2327cad683669542fdda7d8130db3bf0a11095d",
+      "crop": [
+        28,
+        703,
+        174,
+        917
+      ],
+      "offset": [
+        28,
+        703
+      ],
+      "size": [
+        146,
+        214
+      ],
+      "native_size": [
+        146,
+        214
+      ],
+      "transform": [
+        1,
+        1,
+        0,
+        0
+      ],
+      "omitted_dust": 0
+    },
+    "lap": {
+      "empty": true
+    },
+    "neckline": {
+      "source": "/Users/bogdan/Desktop/\u041f\u0440\u043e\u0435\u043a\u0442\u044b/xmaschurch/xmaschurch/assets/textures/characters/angelessa/neckline.png",
+      "sha256": "617dea3ec19600bd9ab88a99cd0499b49b34138e2f26e9b3ae96ec760b01b29c",
+      "crop": [
+        312,
+        240,
+        374,
+        355
+      ],
+      "offset": [
+        311.51599999999996,
+        226.149
+      ],
+      "size": [
+        65.96800000000003,
+        142.94500000000002
+      ],
+      "native_size": [
+        62,
+        115
+      ],
+      "transform": [
+        1.0640000000000005,
+        1.243,
+        -20.45200000000017,
+        -72.17100000000005
+      ],
+      "omitted_dust": 0
+    },
+    "arm_right": {
+      "empty": true
+    },
+    "arm_left": {
+      "source": "/Users/bogdan/Downloads/1797641798477.png",
+      "sha256": "b5a9165e4ddf05eb696a2014c89832383408c11330bb44e336b4414c8ca91e46",
+      "crop": [
+        651,
+        342,
+        1238,
+        980
+      ],
+      "offset": [
+        186.0,
+        155.07033184744924
+      ],
+      "size": [
+        293.5,
+        319.1579990094106
+      ],
+      "native_size": [
+        587,
+        638
+      ],
+      "transform": [
+        0.5,
+        0.5002476473501734,
+        -139.5,
+        -16.014363546310054
+      ],
+      "omitted_dust": 4
+    },
+    "torso": {
+      "source": "/Users/bogdan/Downloads/1797641847654.png",
+      "sha256": "a3fb8f104e4f6672a3bdd6493a0b534fd5bad3bef31349f52db98efe5d3c9596",
+      "crop": [
+        437,
+        446,
+        1238,
+        1952
+      ],
+      "offset": [
+        79.0,
+        207.09608717186725
+      ],
+      "size": [
+        400.5,
+        753.372956909361
+      ],
+      "native_size": [
+        801,
+        1506
+      ],
+      "transform": [
+        0.5,
+        0.5002476473501734,
+        -139.5,
+        -16.014363546310054
+      ],
+      "omitted_dust": 0
+    },
+    "hair_back": {
+      "empty": true
+    },
+    "head": {
+      "source": "/Users/bogdan/Downloads/1797641798993.png",
+      "sha256": "243f8b9107a3c4137cd4350ce743921a82701bb96b643256cc93d050135178ac",
+      "crop": [
+        367,
+        169,
+        1524,
+        1535
+      ],
+      "offset": [
+        172.7665,
+        11.914962852897474
+      ],
+      "size": [
+        288.6715,
+        340.98580485388806
+      ],
+      "native_size": [
+        1157,
+        1366
+      ],
+      "transform": [
+        0.2495,
+        0.2496235760277365,
+        81.19999999999999,
+        -30.271421495789994
+      ],
+      "omitted_dust": 3
+    }
+  }
+}

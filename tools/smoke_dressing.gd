@@ -1,5 +1,7 @@
 extends "res://tools/smoke_roof.gd"
-## Regression for the landmarks added beside an active combat route.
+
+const ArchivedNight3 := preload("res://tools/archived_night3_fixture.gd")
+## Physical defeat/retry regression using the explicit archived combat fixture.
 const QALifecycle := preload("res://tools/qa_scene_lifecycle.gd")
 
 
@@ -25,7 +27,7 @@ func _ready() -> void:
 			first = counts
 		else:
 			assert(counts.z <= first.z and counts.w <= first.w, str([first, counts]))
-	print("DRESSING_RESULT fails=0 ending=bad cycles=", cycles)
+	print("DRESSING_RESULT fails=0 scope=archive-only ending=bad cycles=", cycles)
 	tree.quit()
 
 
@@ -57,7 +59,8 @@ func _cycle(probe: QALifecycle) -> void:
 	await tree.create_timer(0.2).timeout
 	assert(await walk([Vector2(-8, 16.5), Vector2(-5.86, 16.5), Vector2(-5.86, 21.1),
 		Vector2(-9.45, 21.1), Vector2(-9.45, 16.45), Vector2(0.0, 16.45), Vector2(0, 9.67)]))
-	var battlefield := world.get_node("Дни/День 3/Ночь/Финал")
+	var battlefield = ArchivedNight3.mount(world)
+	await tree.process_frame
 	assert(battlefield._stage == battlefield.Stage.LIGHT_CANDLES)
 	var world_finish := world.get_node("Системы/Эффекты экрана/PSXRect") as ColorRect
 	assert(world_finish.material == battlefield._vhs_mat)

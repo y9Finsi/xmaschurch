@@ -3,23 +3,17 @@ extends Node3D
 
 const GROUND := -0.2
 const SNOW := preload("res://assets/materials/grounds/snow.tres")
+const TRACK_SURFACE := preload("res://assets/shaders/yard_paths.gdshader")
 
 
 func _ready() -> void:
-	# Декорации без owner: не попадают в сохранённую сцену второй раз.
-	var surface := PlaneMesh.new()
-	surface.size = Vector2(46, 56)
-	var tracks := ShaderMaterial.new()
-	tracks.shader = preload("res://assets/shaders/yard_paths.gdshader")
-	tracks.set_shader_parameter("snow_grain", preload("res://assets/textures/pbr_refboard/snow_powder_color_roughness.png"))
-	tracks.set_shader_parameter("relief", preload("res://assets/textures/normal_pilot/snow_powder_n.png"))
-	tracks.set_shader_parameter("packed_grain", preload("res://assets/textures/pbr_refboard/snow_compacted_color_roughness.png"))
-	tracks.set_shader_parameter("packed_relief", preload("res://assets/textures/normal_pilot/snow_compacted_n.png"))
-	if not Engine.is_editor_hint():
+	# Тропинки теперь нарисованы на том же материале, что и снег. Банки и
+	# сюжетные следы остаются отдельными декорациями без сохранения owner.
+	var ground := get_node_or_null("../../Земля") as CSGBox3D
+	var tracks := ground.material as ShaderMaterial if ground else null
+	if not Engine.is_editor_hint() and tracks and tracks.shader == TRACK_SURFACE:
 		GameState.state_changed.connect(_sync_wear.bind(tracks))
 		_sync_wear(tracks)
-	surface.material = tracks
-	_place(self, surface, Vector3(2, GROUND + 0.004, 2)).cast_shadow = 0
 	_banks()
 	_footprints()
 

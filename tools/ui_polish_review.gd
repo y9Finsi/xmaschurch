@@ -39,7 +39,6 @@ func _ready() -> void:
 	var world := load("res://main.tscn").instantiate() as Node
 	add_child(world)
 	var actor := world.get_node("Игрок") as CharacterBody3D
-	var paper := world.get_node("Храм/Мебель/Аналой/Записка вступления/Записка") as Node3D
 	actor.global_position = world.get_node("Дни/День 0/Начальная сцена").INTERIOR_SPAWN
 	await get_tree().create_timer(.25).timeout
 	Input.mouse_mode = Input.MOUSE_MODE_CAPTURED
@@ -66,7 +65,7 @@ func _ready() -> void:
 	await _click(note._action.get_global_rect().get_center())
 	await get_tree().create_timer(.25).timeout
 	_check(not note.is_open and actor.can_move and actor._look_enabled and (_headless or Input.mouse_mode == Input.MOUSE_MODE_CAPTURED), "real mouse close restores play and camera capture")
-	_check(GameState.day0_stage == GameState.Day0Stage.ARRIVED and not paper.available, "note preview leaves Day 0 unchanged")
+	_check(GameState.day0_stage == GameState.Day0Stage.ARRIVED and not world.has_node("Храм/Мебель/Аналой/Записка вступления"), "note preview leaves Day 0 unchanged")
 
 	TapePreferences.text_scale = 1.30
 	var long_note: Array[String] = ["День 0."]

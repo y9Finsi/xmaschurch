@@ -227,15 +227,12 @@ func _dim_crowns(dark: bool) -> void:
 func refresh() -> void:
 	r.candle_total = total_count()
 	r.candle_out = out_count()
-	var old: bool = GameState.phase == GameState.Phase.NIGHT and r.get("route", "old") == "old"
-	visible = not old
-
 	for id: String in groups:
 		var g: Dictionary = groups[id]
-		var lit: bool = not old and id not in r.out
+		var lit: bool = id not in r.out
 		if is_instance_valid(g.native):
 			g.native.set_lit(lit)
-			if d.red_available() and r.get("red_read", false) and not old:
+			if d.red_available() and r.get("red_read", false):
 				g.native.collision_layer = 0
 			else:
 				g.native.collision_layer = 2
@@ -247,14 +244,14 @@ func refresh() -> void:
 				l.visible = lit
 
 	# Crowns go out automatically once all 7 floor stations are extinguished.
-	_dim_crowns(old or extinguished())
+	_dim_crowns(extinguished())
 
 	var ambient := d.world.get_node_or_null("Храм/Мебель/Стол со свечами/VotiveLight") as Light3D
 	var lectern := d.world.get_node_or_null("%Свет свечей") as Light3D
 	if lectern:
-		lectern.visible = not old and "Свеча на аналое" not in r.out
+		lectern.visible = "Свеча на аналое" not in r.out
 	if ambient:
-		ambient.visible = not old and ("Свеча слева" not in r.out or "Свеча справа" not in r.out)
+		ambient.visible = "Свеча слева" not in r.out or "Свеча справа" not in r.out
 
 	for t in targets:
 		t.sync()

@@ -28,7 +28,7 @@ enum Mode { HIDDEN, PRONE, INSPECT, WALK, PUSH }
 
 const AIR_MESHES := preload("res://scenes/environment/atmosphere_reset/air_meshes.gd")
 
-const HERO_SCENE := "res://assets/models/hero/Superhero_Male_FullBody.gltf"
+const HERO_SCENE := "res://assets/models/hero/Superhero_Male_FirstPerson.gltf"
 const UalRigDriver := preload("res://scenes/characters/ual_rig_driver.gd")
 const WradScene := preload("res://scenes/characters/wrad/wrad_arms.tscn")
 const BodyCutout := preload("res://scenes/characters/wrad/intro_body_cutout.gd")

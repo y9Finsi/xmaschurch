@@ -3,10 +3,11 @@ extends Node3D
 const S = GameState.Day2Stage
 const Target := preload("day2_target.gd")
 const MorningConsequences := preload("day2_morning_consequences.gd")
+const ViewHands := preload("day2_view_hands.gd")
 const Microphone := preload("day2_mic.gd")
 const Cues := preload("res://scripts/game_cues.gd")
-const WOMAN := preload("res://assets/characters/parishioners/day1_01_oldwoman/base.png")
-const OLD_WOMAN_RIG := preload("res://addons/sprite_rig/rig/character_sprite.gd")
+const OLD_WOMAN := preload("res://assets/characters/parishioners/day1_01_oldwoman/day1_01_oldwoman.character.tres")
+const DemonIdentity := preload("res://scenes/characters/demon_identity.gd")
 const GRAVE := preload("res://assets/models/winter_cemetery/Gravestone_Cross_01.glb")
 const STONE := preload("res://assets/materials/grounds/yard_stone_grain.tres")
 const DARK_STONE := preload("res://assets/materials/grounds/winter_rock.tres")
@@ -77,8 +78,11 @@ var _track_origin := Vector3.ZERO
 var _cut_gust: CPUParticles3D
 var _spawned := false
 var _built := false
+var _waiting_for_bath := false
 var _previous_stage := -1
 var _morning_art: Node3D
+var _story_ray := PhysicsRayQueryParameters3D.new()
+var _ray_owner := RID()
 
 
 func _ready() -> void:
@@ -111,6 +115,14 @@ func _sync() -> void:
 		return
 	_get_player()
 	if not _built:
+		var world := cemetery.get_parent()
+		if world.has_method("sauna_is_ready") and not world.sauna_is_ready():
+			# Normal Day 2 arrives with the bath already staged. A debug
+			# in-place day jump may need the same room from the local queue.
+			if not _waiting_for_bath:
+				_waiting_for_bath = true
+				_resume_after_bath.call_deferred(world)
+			return
 		_build()
 	if not is_instance_valid(_player) or not _built:
 		return
@@ -205,14 +217,10 @@ func _build() -> void:
 	_woman = _target("Day2MorningVisitor", Vector3(8.20,.055,-5.54), Vector3(.70,1.74,.42),
 		func(): return "[E] Поговорить" if _stage(S.MORNING) and not _locked else ("[E] Осмотреть кольцо" if _stage(S.RING) and not _locked else ""),
 		_morning_interact)
-	var visitor := Sprite3D.new()
-	visitor.texture = WOMAN
+	var visitor := OLD_WOMAN.create_sprite()
 	visitor.texture_filter = BaseMaterial3D.TEXTURE_FILTER_NEAREST
 	visitor.shaded = true
 	visitor.alpha_cut = SpriteBase3D.ALPHA_CUT_DISCARD
-	visitor.set_script(OLD_WOMAN_RIG)
-	visitor.base_texture = WOMAN
-	visitor.motion_profile = preload("res://scenes/characters/profiles/day1_01_oldwoman.tres")
 	visitor.height = 1.56
 	visitor.face_camera = true
 	visitor.animation = "breathing"
@@ -295,11 +303,12 @@ func _build() -> void:
 	_memorial_ring.name = "Кольцо у свечи"
 	_memorial_ring.position = Vector3(.36,.21,.258)
 	_memorial_ring.rotation.z = -.095
+	_memorial_ring.scale = Vector3.ONE * ViewHands.OFFERING_RING_SCALE
 	_grave.add_child(_memorial_ring)
 	_memorial_ring.hide()
 	_gate_target = _target("Засов калитки",to_local(Vector3(-14.,.73,-29.74)),Vector3(.51,.52,.24),
 		func(): return "[E] Закрыть калитку" if _stage(S.YARD_SAFE) and not _locked and not _gate_moving and _player.global_position.z > -30.05 else "",_close_yard_gate,0)
-	_hands = preload("res://scenes/events/day_02/day2_view_hands.gd").new()
+	_hands = ViewHands.new()
 	_hands.name = "Руки героя"
 	add_child(_hands)
 	_evening = preload("res://scenes/events/day_02/day2_evening.gd").new()
@@ -331,6 +340,13 @@ func _build() -> void:
 	_horror_ui.add_child(_cover)
 	_cover.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
 	_cover.hide()
+
+
+func _resume_after_bath(world: Node) -> void:
+	var complete: bool = is_instance_valid(world) and await world.ensure_sauna_ready()
+	_waiting_for_bath = false
+	if complete and is_inside_tree():
+		_sync()
 
 
 func _stage(value: int) -> bool:
@@ -526,6 +542,7 @@ func _spirit_on_tree(camera: Camera3D) -> void:
 	_lock()
 	_shade = Node3D.new()
 	_shade.name = "Рогатый силуэт"
+	_shade.set_meta(&"character_id", DemonIdentity.ID)
 	# The actor sits at the tip of a supported branch, closer than the
 	# surrounding needles. Calculate the tip from the authentic approach;
 	# the supporting branch is fixed once the player starts this beat.
@@ -548,7 +565,8 @@ func _spirit_on_tree(camera: Camera3D) -> void:
 	# sampled, so no face or colour leaks out of the branch-side shadow.
 	var tint := ShaderMaterial.new()
 	tint.shader = preload("res://scenes/events/day_02/day2_tree_spirit.gdshader")
-	tint.set_shader_parameter("portrait",preload("res://assets/characters/demon_girl/reference.png"))
+	tint.set_shader_parameter("portrait", DemonIdentity.FULL_ART)
+	_build_perched_rig(_shade,tint)
 	var painting := QuadMesh.new()
 	painting.size = Vector2(.755,1.68)
 	painting.subdivide_depth = 26
@@ -576,6 +594,36 @@ func _spirit_on_tree(camera: Camera3D) -> void:
 	_unlock()
 
 
+func _build_perched_rig(parent: Node3D, tint: ShaderMaterial) -> SubViewport:
+	# The branch's seated deformation receives the alpha of the same
+	# articulated Demoness rig; no source RGB is revealed in this encounter.
+	var silhouette_rig := preload("res://assets/characters/demon_girl/demon_girl.rig.tres") as SpriteRigDef
+	var vp := SubViewport.new()
+	vp.name = "PerchedRigViewport"
+	vp.size = Vector2i(461,1024)
+	vp.transparent_bg = true
+	vp.disable_3d = true
+	vp.gui_disable_input = true
+	vp.render_target_update_mode = SubViewport.UPDATE_WHEN_VISIBLE
+	parent.add_child(vp)
+	var puppet := SpriteRig.new()
+	puppet.name = "PerchedRig"
+	puppet.rig_def = silhouette_rig
+	puppet.ground_shadow = false
+	puppet.canvas_tilt = false
+	puppet.auto_orbit = false
+	puppet.use_normal_maps = false
+	puppet.breath_depth = 1.0
+	puppet.sway_amount = 1.0
+	puppet.depth_scale = 0.0
+	vp.add_child(puppet)
+	var canvas := Vector2(silhouette_rig.canvas_size)
+	var rig_scale := float(vp.size.y)/canvas.y
+	puppet.set_rig_transform(Vector2(vp.size)*.5-(canvas*.5-silhouette_rig.feet_pivot)*rig_scale,rig_scale)
+	tint.set_shader_parameter("portrait", vp.get_texture())
+	DemonIdentity.plate_profile(false).bind_paper(tint)
+	return vp
+
 func _put_mesh(parent: Node3D, mesh: Mesh, at: Vector3, tint: Material) -> MeshInstance3D:
 	var view := MeshInstance3D.new()
 	view.mesh = mesh
@@ -602,21 +650,14 @@ func _on_grave() -> void:
 		await _begin_litia()
 	elif _stage(S.LITIA) and not _locked:
 		_lock()
-		await _hands.present(get_viewport().get_camera_3d(),.16,true)
-		var drop := _ring_mesh()
-		_actor_root.add_child(drop)
-		var eye := get_viewport().get_camera_3d()
-		drop.global_position = eye.global_transform*Vector3(.13,-.12,-.31)
-		var arc := create_tween().set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_IN_OUT)
-		arc.tween_property(drop,"global_position",_memorial_ring.global_position+Vector3.UP*.08,.31)
-		arc.tween_property(drop,"global_position",_memorial_ring.global_position,.15)
-		await arc.finished
-		drop.queue_free()
-		GameState.day2_ring_placed = true
-		_memorial_ring.show()
-		_spatial(_memorial_ring.global_position,preload("res://assets/audio/foley_b/pendant_impact.ogg"),-16.,1.21,7.)
-		await _hands.lower()
+		await _hands.place_ring(get_viewport().get_camera_3d(), _memorial_ring.global_position, _place_memorial_ring)
 		_unlock()
+
+
+func _place_memorial_ring() -> void:
+	GameState.day2_ring_placed = true
+	_memorial_ring.show()
+	_spatial(_memorial_ring.global_position, preload("res://assets/audio/foley_b/pendant_impact.ogg"), -16., 1.21, 7.)
 
 
 func _begin_litia() -> void:
@@ -654,6 +695,7 @@ func _begin_litia() -> void:
 	_cut_gust.restart()
 	_cut_gust.emitting = true
 	await get_tree().create_timer(.53,false).timeout
+	await _say(["Ну и ветер… Такую ель завалил"])
 	await _say(["Получилось… А ведь раньше я никогда не был батюшкой."])
 	if _stage(S.LITIA):
 		GameState.set_day2_stage(S.SEARCH)
@@ -664,6 +706,7 @@ func _begin_litia() -> void:
 func _consent() -> void:
 	_player.set_scripted_pause_allowed(false)
 	var panel := PanelContainer.new()
+	panel.add_to_group(&"local_escape_overlay")
 	panel.mouse_filter = Control.MOUSE_FILTER_STOP
 	_horror_ui.add_child(panel)
 	panel.set_anchors_and_offsets_preset(Control.PRESET_CENTER)
@@ -844,7 +887,7 @@ func _physics_process(delta: float) -> void:
 	if _stage(S.ESCAPED) or _stage(S.CHASE):
 		# A real crossing of the churchyard plane wins a same-frame capture.
 		var at := _player.global_position
-		if _last_world.is_finite() and _last_world.z <= -30. and at.z > -30. and absf(at.x+14.) < 1.36:
+		if _stage(S.CHASE) and _last_world.is_finite() and _last_world.z <= -30. and at.z > -30. and absf(at.x+14.) < 1.36:
 			GameState.set_day2_stage(S.YARD_SAFE)
 			_gate_target.set_deferred("collision_layer",2)
 			return
@@ -854,7 +897,7 @@ func _physics_process(delta: float) -> void:
 			if d >= SILHOUETTE_STATION - 4.5 and absf(x) < 2.4:
 				_spirit_on_tree(camera)
 		S.SEARCH:
-			_search_by_statues(camera,delta,d,x)
+			_search_by_statues(camera,delta,d,x,gap_data)
 		S.ESCAPED, S.CHASE:
 			_walk_forest(camera,delta)
 		S.COMPLETE:
@@ -862,8 +905,7 @@ func _physics_process(delta: float) -> void:
 				projection.hide()
 
 
-func _search_by_statues(camera: Camera3D, delta: float, d: float, x: float) -> void:
-	var desc: Dictionary = cemetery.day2_breach_info()
+func _search_by_statues(camera: Camera3D, delta: float, d: float, x: float, desc: Dictionary) -> void:
 	var signed_x := x*float(desc.side)
 	if absf(d-float(desc.station)) < 1.02 and signed_x >16.15 and signed_x <18.: _inside_breach = true
 	elif absf(d-float(desc.station)) >1.39 or signed_x <15.8: _inside_breach = false
@@ -921,15 +963,16 @@ func _walk_forest(camera: Camera3D, delta: float) -> void:
 	var now := _player.global_position
 	if _trail.is_empty():
 		_trail.append(now)
-	if _trail.back().distance_to(now) >= .46:
-		_walked += _trail.back().distance_to(now)
+	var trail_step := now.distance_to(_trail.back())
+	if trail_step >= .46:
+		_walked += trail_step
 		_trail.append(now)
 		if _trail.size() > 350:
 			_trail.pop_front()
 			for actor in _angels:
 				actor.route_index = maxi(0,int(actor.route_index) - 1)
 	if _stage(S.ESCAPED):
-		if not _scare_shown and _walked >= REVEAL_WALK and now.distance_to(_track_origin)>3.6:
+		if not _scare_shown and not _behind_sound and _walked >= REVEAL_WALK and now.distance_to(_track_origin)>3.6:
 			var facing := -camera.global_transform.basis.z
 			facing.y = 0.
 			var reveal_spot := now+facing.normalized()*2.6
@@ -937,7 +980,9 @@ func _walk_forest(camera: Camera3D, delta: float) -> void:
 			if camera.is_position_in_frustum(reveal_spot+Vector3.UP*1.0) and _line_clear(camera.global_position,reveal_spot+Vector3.UP) and _line_clear(now+Vector3.UP*.62,reveal_spot+Vector3.UP*.62):
 				_scare_shown = true
 				_flash(reveal_spot)
-		if not _behind_sound and _scare_shown and _walked > REVEAL_WALK + 4.5 and _trail.size() > 8:
+		# The corridor triggers pursuit from actual footsteps. The forward flash
+		# is optional staging: looking away must not skip the pursuit.
+		if not _behind_sound and _walked > REVEAL_WALK + 4.5 and _trail.size() > 8:
 			_behind_sound = true
 			_reveal_point = _trail[maxi(0,_trail.size()-9)]
 			_spatial(_reveal_point,STONE_STEP,-7.8,.79)
@@ -967,13 +1012,15 @@ func _walk_forest(camera: Camera3D, delta: float) -> void:
 	var loud: float = _mic.level
 	for actor in _angels:
 		var node: Node3D = actor.node
-		var flat := node.global_position
-		flat.y = now.y
-		var gap := flat.distance_to(now)
-		if gap < 1.03 and _chase_age > 2.3 and _line_clear(now+Vector3.UP*.74,node.global_position+Vector3.UP*.74) and not _can_see(camera, node.global_position):
+		var at := node.global_position
+		var gap_squared := Vector2(at.x - now.x, at.z - now.z).length_squared()
+		# Current visibility is invariant across these two decisions in this
+		# physics tick; the proposed destination still gets its own test.
+		var watched := _can_see(camera, at)
+		if gap_squared < 1.03 * 1.03 and _chase_age > 2.3 and not watched and _line_clear(now + Vector3.UP * .74, at + Vector3.UP * .74):
 			_caught()
 			return
-		if _can_see(camera,node.global_position):
+		if watched:
 			if not actor.seen:
 				actor.seen = true
 				if not _spawned:
@@ -1041,28 +1088,39 @@ func _pursuer(at: Vector3, model_scale: float) -> Node3D:
 
 func _can_see(camera: Camera3D, base: Vector3) -> bool:
 	var eye := camera.global_position
-	var samples := [
-		base+Vector3.UP*.35,base+Vector3.UP*1.10,base+Vector3.UP*2.04,
-		base+Vector3.UP*1.55-camera.global_transform.basis.x*.74,
-		base+Vector3.UP*1.55+camera.global_transform.basis.x*.74,
-	]
-	for target: Vector3 in samples:
-		if camera.is_position_in_frustum(target) and _line_clear(eye,target):
-			return true
-	return false
+	# Keep the exact sample order and silhouette edge tests. Avoid creating a
+	# new array of five vectors for every current/proposed actor position.
+	if _visible_sample(camera, eye, base + Vector3.UP * .35) \
+			or _visible_sample(camera, eye, base + Vector3.UP * 1.10) \
+			or _visible_sample(camera, eye, base + Vector3.UP * 2.04):
+		return true
+	var side := camera.global_transform.basis.x * .74
+	var chest := base + Vector3.UP * 1.55
+	return _visible_sample(camera, eye, chest - side) or _visible_sample(camera, eye, chest + side)
+
+
+func _visible_sample(camera: Camera3D, eye: Vector3, target: Vector3) -> bool:
+	return camera.is_position_in_frustum(target) and _line_clear(eye, target)
+
+
+func _cast_story_ray(from: Vector3, to: Vector3) -> Dictionary:
+	var owner_rid := _player.get_rid()
+	if _ray_owner != owner_rid:
+		_ray_owner = owner_rid
+		_story_ray.exclude = [owner_rid]
+		_story_ray.collision_mask = 1
+	_story_ray.from = from
+	_story_ray.to = to
+	return get_world_3d().direct_space_state.intersect_ray(_story_ray)
 
 
 func _line_clear(from: Vector3, to: Vector3) -> bool:
-	var excluded: Array[RID] = [_player.get_rid()]
-	return get_world_3d().direct_space_state.intersect_ray(
-		PhysicsRayQueryParameters3D.create(from,to,1,excluded)).is_empty()
+	return _cast_story_ray(from, to).is_empty()
 
 
 func _ground_height(position_world: Vector3, fallback: float) -> float:
-	var ray := PhysicsRayQueryParameters3D.create(position_world+Vector3.UP*1.05,position_world+Vector3.DOWN*1.2,1,[_player.get_rid()])
-	var ground := get_world_3d().direct_space_state.intersect_ray(ray)
+	var ground := _cast_story_ray(position_world + Vector3.UP * 1.05, position_world + Vector3.DOWN * 1.2)
 	return ground.position.y if not ground.is_empty() and ground.normal.y > .54 else fallback
-
 
 func _next_pursuit_step(actor: Dictionary, delta: float) -> Vector3:
 	var node: Node3D = actor.node
@@ -1137,15 +1195,13 @@ func _play_return_thoughts() -> void:
 		"Господи, знал бы — взял бы крест у алтаря.",
 		"Да когда этот кошмар закончится?",
 	]
-	if GameState.day2_retry == 1:
-		for i in thoughts.size():
-			if not _stage(S.SEARCH) or _locked:
-				return
-			_player.show_temp_hint(thoughts[i], 3.2)
-			if i < thoughts.size() - 1:
-				await get_tree().create_timer(3.4, false).timeout
-	else:
-		_player.show_temp_hint(thoughts[clampi(GameState.day2_retry - 1, 0, thoughts.size() - 1)], 4.5)
+	var retry := GameState.day2_retry
+	for i in thoughts.size():
+		if not _stage(S.SEARCH) or _locked or GameState.day2_retry != retry:
+			return
+		_player.show_temp_hint(thoughts[i], 3.2)
+		if i < thoughts.size() - 1:
+			await get_tree().create_timer(3.4, false).timeout
 
 
 func _fade(alpha: float, time: float) -> void:
@@ -1171,8 +1227,6 @@ func _clear_angels() -> void:
 
 func _notice_blockade() -> void:
 	_lock()
-	await _say(["Ну и ветер… Такую ель завалил"])
-	await get_tree().create_timer(.26,false).timeout
 	await _say(["Здесь не пройти. Придётся искать другой выход"])
 	_unlock()
 

@@ -15,7 +15,7 @@ func _extra(output: String) -> void:
 	sampler_re.compile("uniform\\s+sampler2D\\s+(\\w+)\\s*([^;]*);")
 	GameState.reset_game()
 	GameState.day0_stage = GameState.Day0Stage.BEDROOM
-	var d: Node3D = load("res://scenes/dreams/dream_1.tscn").instantiate()
+	var d: Node3D = load("res://scenes/dreams/dream_0.tscn").instantiate()
 	add_child(d)
 	for i in 12:
 		await get_tree().process_frame
@@ -30,7 +30,7 @@ func _extra(output: String) -> void:
 	_shot("dream-1-trail-fixture", d, output)
 	d.queue_free()
 	await get_tree().process_frame
-	var finale := preload("res://scenes/dreams/dream_1/finale_room.gd").new()
+	var finale := preload("res://scenes/dreams/dream_0/finale_room.gd").new()
 	finale.name = "FinaleVoid"
 	add_child(finale)
 	finale.create(func(): return true, func(): pass)
@@ -40,7 +40,7 @@ func _extra(output: String) -> void:
 	_shot("dream-1-finale-fixture", finale, output)
 	finale.queue_free()
 	await get_tree().process_frame
-	var cards := preload("res://scenes/dreams/dream_1/finale_memory.gd").new()
+	var cards := preload("res://scenes/dreams/dream_0/finale_memory.gd").new()
 	cards.name = "FinaleMemories"
 	add_child(cards)
 	await get_tree().process_frame

@@ -1,0 +1,31 @@
+[gd_resource type="Resource" script_class="LivePaintingProfile" format=3]
+
+[ext_resource type="Script" path="res://addons/sprite_rig/live/profile.gd" id="1"]
+[ext_resource type="Resource" path="res://scenes/characters/cook/cook_rear_fields.res" id="2"]
+
+[resource]
+script = ExtResource("1")
+bright_trim = 0.52
+peak_scale = 0.81
+lock_exponent = 52
+pigment_detail = 0.98
+layer_fields = ExtResource("2")
+driver = "torso"
+center = Vector2(0.51,0.43)
+radius = Vector2(0.33,0.20)
+head_pivot = Vector2(0.50,0.18)
+line = 0.96
+relief = 1.44
+rim = 1.44
+highlights = 1.44
+moving_normals = true
+volume = 1.0
+breathing = 0.95
+tempo = 0.65
+inertia = 0.65
+curvature = 0.40
+follow = false
+feet = false
+paint_fps = 24
+lod = true
+layer_depths = {"leg_left": 0.18, "leg_right": 0.18, "hem": 0.30, "torso": 0.34, "head": 0.40, "arm_left": 0.45, "arm_right": 0.45}

@@ -1,14 +1,16 @@
 [gd_scene format=3]
 
+[ext_resource type="Script" path="res://scenes/environment/local_traces/local_traces.gd" id="atmos_local_traces"]
+
 [ext_resource type="Script" path="res://scenes/yard/sauna_interact.gd" id="1_sauna"]
 [ext_resource type="Texture2D" path="res://assets/characters/demon/base.png" id="6_scare_tex"]
-[ext_resource type="Texture2D" path="res://assets/textures/sauna/Weathered Brown Planks.png" id="7_planks_alb"]
+[ext_resource type="Texture2D" path="res://assets/models/three_cabins/Three Cabins/Textures/Weathered Brown Planks.png" id="7_planks_alb"]
 [ext_resource type="Texture2D" path="res://assets/textures/sauna/Weathered Brown Planks NM.png" id="8_planks_nm"]
-[ext_resource type="Texture2D" path="res://assets/textures/sauna/Worn Wood.png" id="9_worn_alb"]
+[ext_resource type="Texture2D" path="res://assets/models/three_cabins/Three Cabins/Textures/Worn Wood.png" id="9_worn_alb"]
 [ext_resource type="Texture2D" path="res://assets/textures/sauna/Worn Wood NM.png" id="10_worn_nm"]
-[ext_resource type="Texture2D" path="res://assets/textures/sauna/Log Wall.png" id="11_logs_alb"]
+[ext_resource type="Texture2D" path="res://assets/models/three_cabins/Three Cabins/Textures/Log Wall.png" id="11_logs_alb"]
 [ext_resource type="Texture2D" path="res://assets/textures/sauna/Log Wall NM.png" id="12_logs_nm"]
-[ext_resource type="Texture2D" path="res://assets/textures/sauna/Thatched Roof.png" id="13_roof_alb"]
+[ext_resource type="Texture2D" path="res://assets/models/three_cabins/Three Cabins/Textures/Thatched Roof.png" id="13_roof_alb"]
 [ext_resource type="Texture2D" path="res://assets/textures/sauna/Thatched Roof NM.png" id="14_roof_nm"]
 [ext_resource type="Script" path="res://addons/sprite_rig/rig/character_sprite.gd" id="chsp_script"]
 
@@ -74,6 +76,7 @@ shader_parameter/depth = 0.29
 shader_parameter/rough = 0.92
 shader_parameter/near_floor = 0.59
 shader_parameter/grain_y = true
+shader_parameter/join_log_courses = true
 
 [sub_resource type="ShaderMaterial" id="Mat_sauna_floor"]
 shader = ExtResource("timber_finish")
@@ -618,3 +621,6 @@ omni_attenuation = 1.38
 light_volumetric_fog_energy = 0.0
 light_specular = 0.08
 
+[node name="LocalSurfaceAndAir" type="Node3D" parent="."]
+script = ExtResource("atmos_local_traces")
+setting = 1

@@ -1,0 +1,37 @@
+[gd_resource type="Resource" script_class="LivePaintingProfile" format=3]
+
+[ext_resource type="Script" path="res://addons/sprite_rig/live/profile.gd" id="1"]
+[ext_resource type="Resource" path="res://scenes/characters/watchman/watchman_rig_v2_fields.res" id="2"]
+
+[resource]
+script = ExtResource("1")
+bright_trim = 0.32
+peak_scale = 0.82
+lock_exponent = 55
+pigment_detail = 0.89
+layer_fields = ExtResource("2")
+driver = "torso"
+head_pivot = Vector2(0.51, 0.27)
+center = Vector2(0.53, 0.44)
+radius = Vector2(0.24, 0.20)
+inertia = 0.62
+line = 0.96
+moving_normals = true
+relief = 1.44
+volume = 0.75
+bounce = 0.80
+highlights = 1.44
+rim = 1.44
+cel = 0.58
+contact = 0.72
+breathing = 0.78
+tempo = 0.85
+parallax = 1.05
+hair = 0.0
+gaze = 0.25
+curvature = 0.40
+feet = false
+follow = false
+paint_fps = 24
+lod = true
+layer_depths = {"legs": 0.24, "torso": 0.30, "head": 0.35, "arm_left": 0.49, "staff": 0.50}

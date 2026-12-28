@@ -1,0 +1,13 @@
+[gd_resource type="ShaderMaterial" format=3]
+
+[ext_resource type="Shader" path="res://scenes/cemetery/post_finish.gdshader" id="finish"]
+[ext_resource type="Texture2D" path="res://assets/models/polyhaven_street_lamp_01/textures/street_lamp_01_diff_1k.jpg" id="diffuse"]
+[ext_resource type="Texture2D" path="res://assets/models/polyhaven_street_lamp_01/textures/street_lamp_01_arm_1k.jpg" id="arm"]
+[ext_resource type="Texture2D" path="res://assets/models/polyhaven_street_lamp_01/textures/street_lamp_01_nor_gl_1k.jpg" id="normal"]
+
+[resource]
+resource_name = "Cemetery cast lamp - Poly Haven source PBR and frost"
+shader = ExtResource("finish")
+shader_parameter/atlas = ExtResource("diffuse")
+shader_parameter/iron_color_roughness = ExtResource("arm")
+shader_parameter/iron_normal = ExtResource("normal")

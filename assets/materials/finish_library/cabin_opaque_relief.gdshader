@@ -13,6 +13,7 @@ uniform float depth : hint_range(0.0,0.5) = .26;
 uniform vec2 grain_size = vec2(1.24,.47);
 uniform bool recover_uv = true;
 uniform bool metric_detail_only = false;
+uniform bool weather_exposed = false;
 varying vec3 cabin_p;
 varying vec3 cabin_local_normal;
 varying flat vec3 local_x_view;
@@ -53,6 +54,18 @@ void fragment() {
 	ROUGHNESS = clamp(rough + damp * .06,.84,.99);
 	METALLIC = metal;
 	SPECULAR = spec;
+	if (weather_exposed) {
+		// Pine reads by unbleached grain and cracks, not blue highlights. Use
+		// the lighter crown of the photographed log separately from its wet foot.
+		float grain = dot(base, vec3(.213,.715,.072));
+		float dry_wood = smoothstep(.028,.22,grain);
+		float waterline = 1.0 - smoothstep(.02,.53,cabin_world.y);
+		vec3 silvered = mix(ALBEDO, vec3(dot(ALBEDO,vec3(.213,.715,.072))), .13 * dry_wood);
+		ALBEDO = silvered * mix(1.04,1.19,dry_wood) * (1.0 - .09 * waterline);
+		ROUGHNESS = clamp(rough + (.5-dry_wood)*.09 - .10*waterline*dry_wood, .73,.98);
+		AO = mix(.91, 1.0, dry_wood);
+		SPECULAR = mix(spec, .32, waterline * dry_wood);
+	}
 	vec3 n = normalize(NORMAL);
 	if (has_frame && !metric_detail_only && fade>.01) {
 		vec2 encoded = texture(cabin_normal, UV).rg * 2. - 1.;

@@ -4,6 +4,10 @@ shader_type spatial;
 // material layers, not new overlay geometry or fake lamps in the yard.
 uniform sampler2D source_atlas : source_color, filter_nearest_mipmap, repeat_enable;
 uniform sampler2D relief_map : hint_normal, filter_linear_mipmap, repeat_enable;
+// Matched UV-space ORM for the original atlas; other yard families keep
+// their existing registered triplanar or authored roughness paths.
+uniform sampler2D source_orm : filter_nearest_mipmap, repeat_enable;
+uniform float source_orm_strength : hint_range(0.0, 1.0) = 0.0;
 uniform sampler2D registered_color : source_color, filter_linear_mipmap, repeat_enable;
 uniform sampler2D registered_data : filter_linear_mipmap, repeat_enable;
 uniform float registered_grain = 0.;
@@ -20,6 +24,8 @@ uniform float stone_contact = 0.;
 uniform float footing_wetness : hint_range(0.0, 1.0) = 0.;
 uniform float metric_grain = 0.;
 uniform float canopy_shadow = 0.;
+// Distant fence batches and all uninvolved props maintain their current look.
+uniform bool near_physical_finish = false;
 varying vec3 world_axis;
 varying vec3 finish_point;
 varying float up;
@@ -42,6 +48,13 @@ void fragment() {
 	vec3 triplanar = pow(abs(world_axis),vec3(5.));
 	triplanar /= max(.001,dot(triplanar,vec3(1.)));
 	float paired_matte = finish_roughness;
+	float close = 1.-smoothstep(8.,20.,length(VERTEX));
+	float physical = near_physical_finish ? close : 0.0;
+	if (source_orm_strength > .001 && registered_grain <= .001) {
+		vec2 data = texture(source_orm, UV).rg;
+		paired_matte = mix(paired_matte, clamp(.08 + .92 * data.g, .80, .99), source_orm_strength);
+		AO = mix(1.0, data.r, source_orm_strength);
+	}
 	if (registered_grain>.001) {
 		// Leave the original perimeter atlas as a small context layer,
 		// but opt the entire fence family in to the same photographed
@@ -62,8 +75,11 @@ void fragment() {
 			old_surface+=vec3(.60,.53,.50)*iron_variation;
 			paired_matte=clamp(detail.a,.76,.96);
 		} else if (packed_g_roughness) {
-			vec3 r=vec3(texture(registered_data,st_x).g,texture(registered_data,st_y).g,texture(registered_data,st_z).g);
-			paired_matte=clamp(dot(r,triplanar),.81,.97);
+			vec2 data=texture(registered_data,st_x).rg*triplanar.x
+				+texture(registered_data,st_y).rg*triplanar.y
+				+texture(registered_data,st_z).rg*triplanar.z;
+			paired_matte=clamp(data.g,.81,.97);
+			AO=mix(1.0, data.r, .63 * physical);
 		}
 	}
 	vec3 fog_lift = is_iron ? vec3(.021,.025,.03) : vec3(.045,.055,.067);
@@ -75,16 +91,18 @@ void fragment() {
 	float contact = (1.-smoothstep(.02,.42,finish_point.y-ground_level)) * stone_contact;
 	float shade = (1.-smoothstep(-.42,.91,up)) * canopy_shadow;
 	old_surface *= vec3(1.-contact*.99,1.-contact*.87,1.-contact*.69)*(1.-shade);
-	ALBEDO = mix(old_surface, vec3(.65,.73,.84), frost);
+	// Near masonry reflects the scene, not a boosted post-grade pigment.
+	old_surface *= mix(1.0, is_iron ? .95 : .85, physical);
+	ALBEDO = mix(old_surface, mix(vec3(.65,.73,.84),vec3(.67,.70,.73),physical), frost);
 	// Only the capillary zone at the stone/snow interface can get a wet
 	// dielectric lobe. The printed atlas does not control physical wetness;
 	// frost explicitly covers the film and restores its matte response.
 	float film = footing_wetness * (1. - smoothstep(.045,.41,finish_point.y-ground_level));
 	film *= (is_iron ? 0.0 : 1.0 - smoothstep(.035,.13,frost));
-	ROUGHNESS = mix(mix(paired_matte,registered_grain>.001 ? .51 : .48,film), .98, frost);
+	float wet_roughness = mix(registered_grain>.001 ? .51 : .48, .64, physical);
+	ROUGHNESS = mix(mix(paired_matte,wet_roughness,film), .98, frost);
 	SPECULAR = is_iron ? .28 : .18;
 	METALLIC = metallic_amount * (1.0 - frost);
-	float close = 1.-smoothstep(8.,20.,length(VERTEX));
 	if (relief_strength > .001 && metric_grain > 0. && close > .005) {
 		vec3 w = triplanar;
 		vec2 u = (texture(relief_map,finish_point.zy*metric_grain).rg*2.-1.)*vec2(1.,-1.);
@@ -99,5 +117,6 @@ void fragment() {
 		NORMAL_MAP_DEPTH = relief_strength * (1.0 - frost*.65) * (1.0 - film*.27);
 	}
 	// Low, cool fill only in the material. Lights and the phase grade are intact.
-	EMISSION = sky_bounce * (ALBEDO * .47 + fog_lift) * mix(.75,1.0,smoothstep(-.3,1.0,up));
+	EMISSION = sky_bounce * (ALBEDO * .47 + fog_lift)
+		* mix(.75,1.0,smoothstep(-.3,1.0,up)) * (1.0 - .95 * physical);
 }

@@ -1,0 +1,187 @@
+[gd_scene format=3]
+
+[sub_resource type="StandardMaterial3D" id="glass0"]
+albedo_color = Color(0.640, 0.506, 0.336, 1)
+roughness = 0.68
+emission_enabled = true
+emission = Color(1.0, 0.83, 0.59, 1)
+emission_energy_multiplier = 0.336
+
+[sub_resource type="QuadMesh" id="pane0"]
+material = SubResource("glass0")
+size = Vector2(0.2501,0.7486)
+
+[sub_resource type="StandardMaterial3D" id="glass1"]
+albedo_color = Color(0.640, 0.445, 0.245, 1)
+roughness = 0.68
+emission_enabled = true
+emission = Color(1.0, 0.73, 0.43, 1)
+emission_energy_multiplier = 0.560
+
+[sub_resource type="QuadMesh" id="pane1"]
+material = SubResource("glass1")
+size = Vector2(0.2501,0.7486)
+
+[sub_resource type="StandardMaterial3D" id="glass2"]
+albedo_color = Color(0.640, 0.506, 0.336, 1)
+roughness = 0.68
+emission_enabled = true
+emission = Color(1.0, 0.83, 0.59, 1)
+emission_energy_multiplier = 0.560
+
+[sub_resource type="QuadMesh" id="pane2"]
+material = SubResource("glass2")
+size = Vector2(0.2501,0.7486)
+
+[sub_resource type="StandardMaterial3D" id="glass3"]
+albedo_color = Color(0.640, 0.445, 0.245, 1)
+roughness = 0.68
+emission_enabled = true
+emission = Color(1.0, 0.73, 0.43, 1)
+emission_energy_multiplier = 0.336
+
+[sub_resource type="QuadMesh" id="pane3"]
+material = SubResource("glass3")
+size = Vector2(0.2501,0.7486)
+
+[sub_resource type="StandardMaterial3D" id="glass4"]
+albedo_color = Color(0.640, 0.506, 0.336, 1)
+roughness = 0.68
+emission_enabled = true
+emission = Color(1.0, 0.83, 0.59, 1)
+emission_energy_multiplier = 0.560
+
+[sub_resource type="QuadMesh" id="pane4"]
+material = SubResource("glass4")
+size = Vector2(0.2501,0.7486)
+
+[sub_resource type="StandardMaterial3D" id="glass5"]
+albedo_color = Color(0.640, 0.445, 0.245, 1)
+roughness = 0.68
+emission_enabled = true
+emission = Color(1.0, 0.73, 0.43, 1)
+emission_energy_multiplier = 0.560
+
+[sub_resource type="QuadMesh" id="pane5"]
+material = SubResource("glass5")
+size = Vector2(0.2501,0.7486)
+
+[sub_resource type="StandardMaterial3D" id="glass6"]
+albedo_color = Color(0.640, 0.506, 0.336, 1)
+roughness = 0.68
+emission_enabled = true
+emission = Color(1.0, 0.83, 0.59, 1)
+emission_energy_multiplier = 0.336
+
+[sub_resource type="QuadMesh" id="pane6"]
+material = SubResource("glass6")
+size = Vector2(0.2501,0.7486)
+
+[sub_resource type="StandardMaterial3D" id="glass7"]
+albedo_color = Color(0.640, 0.445, 0.245, 1)
+roughness = 0.68
+emission_enabled = true
+emission = Color(1.0, 0.73, 0.43, 1)
+emission_energy_multiplier = 0.560
+
+[sub_resource type="QuadMesh" id="pane7"]
+material = SubResource("glass7")
+size = Vector2(0.2501,0.7486)
+
+[node name="ExistingGlass" type="Node3D"]
+
+[node name="Room0Pane0" type="MeshInstance3D" parent="."]
+position = Vector3(-5.18490, 4.24140, -3.76750)
+rotation = Vector3(0, -1.5707963, 0)
+cast_shadow = 0
+mesh = SubResource("pane0")
+
+[node name="Room0Pane1" type="MeshInstance3D" parent="."]
+position = Vector3(-5.18490, 4.24140, -3.46890)
+rotation = Vector3(0, -1.5707963, 0)
+cast_shadow = 0
+mesh = SubResource("pane0")
+
+[node name="Room1Pane0" type="MeshInstance3D" parent="."]
+position = Vector3(-5.18470, 8.32620, -6.49640)
+rotation = Vector3(0, -1.5707963, 0)
+cast_shadow = 0
+mesh = SubResource("pane1")
+
+[node name="Room1Pane1" type="MeshInstance3D" parent="."]
+position = Vector3(-5.18470, 8.32620, -6.19790)
+rotation = Vector3(0, -1.5707963, 0)
+cast_shadow = 0
+mesh = SubResource("pane1")
+
+[node name="Room2Pane0" type="MeshInstance3D" parent="."]
+position = Vector3(-5.18460, 12.41100, -1.98540)
+rotation = Vector3(0, -1.5707963, 0)
+cast_shadow = 0
+mesh = SubResource("pane2")
+
+[node name="Room2Pane1" type="MeshInstance3D" parent="."]
+position = Vector3(-5.18460, 12.41100, -1.68690)
+rotation = Vector3(0, -1.5707963, 0)
+cast_shadow = 0
+mesh = SubResource("pane2")
+
+[node name="Room3Pane0" type="MeshInstance3D" parent="."]
+position = Vector3(-5.18480, 16.49610, -3.76730)
+rotation = Vector3(0, -1.5707963, 0)
+cast_shadow = 0
+mesh = SubResource("pane3")
+
+[node name="Room3Pane1" type="MeshInstance3D" parent="."]
+position = Vector3(-5.18480, 16.49610, -3.46880)
+rotation = Vector3(0, -1.5707963, 0)
+cast_shadow = 0
+mesh = SubResource("pane3")
+
+[node name="Room4Pane0" type="MeshInstance3D" parent="."]
+position = Vector3(0.12930, 6.28380, 6.19770)
+rotation = Vector3(0, -1.5707963, 0)
+cast_shadow = 0
+mesh = SubResource("pane4")
+
+[node name="Room4Pane1" type="MeshInstance3D" parent="."]
+position = Vector3(0.12930, 6.28380, 6.49630)
+rotation = Vector3(0, -1.5707963, 0)
+cast_shadow = 0
+mesh = SubResource("pane4")
+
+[node name="Room5Pane0" type="MeshInstance3D" parent="."]
+position = Vector3(0.12940, 14.45370, 6.19740)
+rotation = Vector3(0, -1.5707963, 0)
+cast_shadow = 0
+mesh = SubResource("pane5")
+
+[node name="Room5Pane1" type="MeshInstance3D" parent="."]
+position = Vector3(0.12940, 14.45370, 6.49590)
+rotation = Vector3(0, -1.5707963, 0)
+cast_shadow = 0
+mesh = SubResource("pane5")
+
+[node name="Room6Pane0" type="MeshInstance3D" parent="."]
+position = Vector3(-3.19140, 10.36860, 4.67240)
+rotation = Vector3(0, 0.0000000, 0)
+cast_shadow = 0
+mesh = SubResource("pane6")
+
+[node name="Room6Pane1" type="MeshInstance3D" parent="."]
+position = Vector3(-2.89280, 10.36860, 4.67240)
+rotation = Vector3(0, 0.0000000, 0)
+cast_shadow = 0
+mesh = SubResource("pane6")
+
+[node name="Room7Pane0" type="MeshInstance3D" parent="."]
+position = Vector3(-1.38040, 16.49610, 4.67190)
+rotation = Vector3(0, 0.0000000, 0)
+cast_shadow = 0
+mesh = SubResource("pane7")
+
+[node name="Room7Pane1" type="MeshInstance3D" parent="."]
+position = Vector3(-1.08190, 16.49610, 4.67190)
+rotation = Vector3(0, 0.0000000, 0)
+cast_shadow = 0
+mesh = SubResource("pane7")

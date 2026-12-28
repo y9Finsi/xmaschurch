@@ -1,5 +1,7 @@
 // One world-space optical profile. It is shared by opaque depth, the stained
 // bottle, and its paper. Render order gives each sample exactly one air path.
+global uniform float xmas_fog_multiplier;
+global uniform bool xmas_low_render;
 #ifdef SNOW_AIR_TEXTURE_PROFILE
 // All paper figures share one tiny 14×2 float field from MemoryPassage, not
 // twelve different mutable uniforms for every render instance.
@@ -25,6 +27,8 @@ vec3 snow_goal() { return father_goal; }
 const float SNOW_AIR_NEAR_END = 11.4;
 const float SNOW_NEAR_KNOTS[5] = float[5](1.45, 2.9, 5.05, 8.8, SNOW_AIR_NEAR_END);
 const float SNOW_FAR_KNOTS[5] = float[5](18.5, 29.5, 47.5, 82.0, 178.0);
+const float SNOW_NEAR_LOW[3] = float[3](2.9, 7.6, SNOW_AIR_NEAR_END);
+const float SNOW_FAR_LOW[3] = float[3](29.5, 67.0, 178.0);
 
 float snow_weather_hash(vec2 q) {
 	vec3 p = fract(vec3(q.x, q.y, q.x) * 0.1031);
@@ -50,6 +54,10 @@ vec2 snow_air_density(vec3 w, float metres, bool read_near_strands, vec4 state, 
 	float belt = 0.0;
 	for (int j = 0; j < 12; j++) {
 		vec4 center = snow_place(j);
+		// The ellipsoid has no influence outside its longitudinal extent.
+		// Reject exactly zero contributions before fetching the brush or
+		// normalizing across all three axes. Rooms and padded slots are sparse.
+		if (abs(w.z - center.z) >= center.w) { continue; }
 		vec4 brush = snow_brush(j);
 		vec3 q = (w - center.xyz) / vec3(brush.y, brush.z, center.w);
 		float shell = 1.0 - smoothstep(.23, 1.0, dot(q, q));
@@ -69,6 +77,12 @@ vec2 snow_air_density(vec3 w, float metres, bool read_near_strands, vec4 state, 
 		k += range * (.021 + .114 * strand);
 	}
 	k = k * (1.0 - .69 * clearing) + .021 * belt;
+	if (!read_near_strands) {
+		// Separate distant silhouettes without whitening the nearby track,
+		// clear memory pockets, or the staged glass/father handoff.
+		float far_air = smoothstep(14.0, 45.0, metres) * smoothstep(-338.0, -316.0, w.z);
+		k *= 1.0 + .16 * far_air * (1.0 - .85 * clearing);
+	}
 	// Local optical clearance at the bottle. Reversing the camera does not
 	// clear the earlier road. The father's trail keeps its own soft pocket.
 	float bottle = 1.0 - smoothstep(13.0, 32.0, distance(w.xz, vec2(0.0, -352.0)));
@@ -92,8 +106,9 @@ vec4 snow_air_along(vec3 cam, vec3 ray, float segment, int legacy_steps) {
 	vec3 goal = snow_goal();
 	float a = 0.0;
 	vec2 previous = vec2(0.0);
-	for (int i = 0; i < 5; i++) {
-		float b = SNOW_NEAR_KNOTS[i];
+	int knot_count = xmas_low_render ? 3 : 5;
+	for (int i = 0; i < knot_count; i++) {
+		float b = xmas_low_render ? SNOW_NEAR_LOW[i] : SNOW_NEAR_KNOTS[i];
 		vec2 next = snow_air_density(cam + ray * b, b, true, state, goal);
 		float length_in_segment = max(0.0, min(segment, b) - a);
 		optical += length_in_segment * mix(previous, next, .5 * length_in_segment / (b - a));
@@ -102,8 +117,8 @@ vec4 snow_air_along(vec3 cam, vec3 ray, float segment, int legacy_steps) {
 		if (segment <= b) { break; }
 	}
 	if (segment > SNOW_AIR_NEAR_END) {
-		for (int i = 0; i < 5; i++) {
-			float b = SNOW_FAR_KNOTS[i];
+		for (int i = 0; i < knot_count; i++) {
+			float b = xmas_low_render ? SNOW_FAR_LOW[i] : SNOW_FAR_KNOTS[i];
 			vec2 next = snow_air_density(cam + ray * b, b, false, state, goal);
 			float length_in_segment = max(0.0, min(segment, b) - a);
 			optical += length_in_segment * mix(previous, next, .5 * length_in_segment / (b - a));
@@ -117,5 +132,5 @@ vec4 snow_air_along(vec3 cam, vec3 ray, float segment, int legacy_steps) {
 	vec3 inscatter = mix(vec3(.018, .027, .040), vec3(.033, .052, .078), horizon) * (1.0 + .16 * glow);
 	float ash = state.x * .58 * clamp(optical.y / max(.001, optical.x), 0.0, 1.0);
 	inscatter = mix(inscatter, vec3(dot(inscatter, vec3(.22, .66, .12))) * vec3(.94, .98, 1.06), ash);
-	return vec4(inscatter, exp(-optical.x));
+	return vec4(inscatter, exp(-optical.x * xmas_fog_multiplier));
 }

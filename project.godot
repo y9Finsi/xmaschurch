@@ -13,7 +13,9 @@ config_version=5
 config/name="xmaschurch"
 run/main_scene="res://scenes/ui/startup.tscn"
 config/features=PackedStringArray("4.8", "Forward Plus")
-config/icon="res://icon.svg"
+config/icon="res://assets/ui/branding/xmaschurch_app.png"
+config/macos_native_icon="res://assets/ui/branding/xmaschurch_app.icns"
+config/windows_native_icon="res://assets/ui/branding/xmaschurch_app.ico"
 
 [audio]
 
@@ -30,11 +32,13 @@ ItchAuth="*res://addons/itch-oauth/OAuth Manager/oauth_manager.tscn"
 DebugTour="*res://scripts/debug_sound_tour.gd"
 DebugMenu="*res://scripts/debug_menu.gd"
 DialogueManager="*res://addons/dialogue_manager/dialogue_manager.gd"
+WorldCameraLook="*res://scripts/world_camera_look.gd"
 
 [display]
 
 window/size/viewport_width=1280
 window/size/viewport_height=720
+window/size/mode=3
 window/stretch/mode="canvas_items"
 window/stretch/aspect="expand"
 
@@ -211,5 +215,23 @@ locale/translations_pot_files=PackedStringArray("res://data/dialogues/night0_tes
 
 [rendering]
 
+textures/streaming/enabled=true
+textures/streaming/max_lod=1
 rendering_device/driver.windows="d3d12"
 lights_and_shadows/multi_bounce_occlusion/enabled=true
+
+[shader_globals]
+
+xmas_fog_multiplier={
+"type": "float",
+"value": 1.0
+}
+xmas_character_lite={
+"type": "bool",
+"value": false
+}
+
+xmas_low_render={
+"type": "bool",
+"value": false
+}

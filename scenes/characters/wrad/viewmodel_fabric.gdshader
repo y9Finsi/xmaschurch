@@ -33,7 +33,7 @@ void fragment() {
 	ROUGHNESS = mix(mix(.58, .28, skin_wetness), .91, sleeve);
 	SPECULAR = mix(mix(.25, .41, skin_wetness), .13, sleeve);
 	NORMAL_MAP = vec3(vec2(w.x, w.y) * .034 * sleeve * filter_strength + .5, 1.);
-	NORMAL_MAP_DEPTH = .65;
+	NORMAL_MAP_DEPTH = 1.44;
 }
 
 // Use the same local lights and depth as the world, but do not allow a

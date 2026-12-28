@@ -1,0 +1,26 @@
+[gd_resource type="Resource" script_class="LivePaintingProfile" format=3]
+
+[ext_resource type="Script" path="res://addons/sprite_rig/live/profile.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+moving_normals = true
+volume = 1.0
+bounce = 0.85
+relief = 1.44
+line = 0.96
+rim = 1.44
+contact = 0.85
+highlights = 1.44
+cel = 0.65
+parallax = 1.15
+hair = 0.85
+inertia = 0.65
+tempo = 0.65
+breathing = 0.95
+approach = 0.45
+curvature = 0.95
+paint_fps = 24
+lod = true
+follow = true
+feet = true

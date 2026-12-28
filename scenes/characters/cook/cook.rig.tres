@@ -1,49 +1,128 @@
 [gd_resource type="Resource" script_class="SpriteRigDef" format=3 uid="uid://du2r2sux5okwc"]
 
-[ext_resource type="Script" uid="uid://ceqbwdose1fxr" path="res://addons/sprite_rig/rig/sprite_rig_def.gd" id="1"]
-[ext_resource type="Script" uid="uid://cpxd56barirma" path="res://addons/sprite_rig/rig/sprite_rig_layer.gd" id="2"]
+[ext_resource type="Script" path="res://addons/sprite_rig/rig/sprite_rig_def.gd" id="1"]
+[ext_resource type="Script" path="res://addons/sprite_rig/rig/sprite_rig_layer.gd" id="2"]
 
-[sub_resource type="Resource" id="Pelvis"]
+[sub_resource type="Resource" id="planted"]
 script = ExtResource("2")
-key = "pelvis"
-node_name = "PlantedFeet"
+key = "planted"
+node_name = "Planted"
 pivot = Vector2(454, 2054)
+z_index = 0
+parallax = Vector2(0, 0)
+depth = 0
 
-[sub_resource type="Resource" id="Upper"]
+[sub_resource type="Resource" id="legs"]
 script = ExtResource("2")
-key = "upper"
-node_name = "BreathingTorso"
-parent = "pelvis"
-pivot = Vector2(443, 740)
+key = "legs"
+node_name = "Legs"
+parent = "planted"
+pivot = Vector2(454, 1790)
+z_index = 1
+parallax = Vector2(0, 0)
+depth = 0.1
+texture_path = "res://assets/textures/characters/cook/sliced/rig_v2/legs.png"
+packed_texture_path = "res://assets/characters/cook_rig_v2_opt/cook/legs.png"
+packed_normal_path = "res://assets/characters/cook_rig_v2_opt/cook/normals/legs_n.png"
+content_offset = Vector2(230, 1662)
+content_size = Vector2(468, 398)
+normal_path = "res://assets/textures/characters/cook/sliced/rig_v2/normals/legs_n.png"
 
-[sub_resource type="Resource" id="Head"]
-script = ExtResource("2")
-key = "head"
-node_name = "HeadAndGlasses"
-parent = "upper"
-pivot = Vector2(441, 381)
-
-[sub_resource type="Resource" id="Hands"]
-script = ExtResource("2")
-key = "hands"
-node_name = "HandsAndCuffs"
-parent = "upper"
-pivot = Vector2(441, 808)
-
-[sub_resource type="Resource" id="Skirt"]
+[sub_resource type="Resource" id="hem"]
 script = ExtResource("2")
 key = "hem"
-node_name = "Skirt"
-parent = "pelvis"
+node_name = "Hem"
+parent = "planted"
 pivot = Vector2(446, 1243)
+z_index = 2
+parallax = Vector2(0.65, 0.4)
+depth = 0.21
+texture_path = "res://assets/textures/characters/cook/sliced/rig_v2/hem.png"
+packed_texture_path = "res://assets/characters/cook_rig_v2_opt/cook/hem.png"
+packed_normal_path = "res://assets/characters/cook_rig_v2_opt/cook/normals/hem_n.png"
+content_offset = Vector2(132, 1044)
+content_size = Vector2(640, 670)
+normal_path = "res://assets/textures/characters/cook/sliced/rig_v2/normals/hem_n.png"
 
-[sub_resource type="Resource" id="Painting"]
+[sub_resource type="Resource" id="upper"]
 script = ExtResource("2")
-key = "painting"
-node_name = "SeamlessPainting"
-parent = "pelvis"
-pivot = Vector2(454, 2054)
-texture_path = "res://assets/textures/characters/cook/cook_albedo.png"
+key = "upper"
+node_name = "Upper"
+parent = "planted"
+pivot = Vector2(443, 1096)
+z_index = 3
+parallax = Vector2(1.5, 1.0)
+depth = 0.35
+texture_path = "res://assets/textures/characters/cook/sliced/rig_v2/upper.png"
+packed_texture_path = "res://assets/characters/cook_rig_v2_opt/cook/upper.png"
+packed_normal_path = "res://assets/characters/cook_rig_v2_opt/cook/normals/upper_n.png"
+content_offset = Vector2(122, 340)
+content_size = Vector2(638, 810)
+normal_path = "res://assets/textures/characters/cook/sliced/rig_v2/normals/upper_n.png"
+
+[sub_resource type="Resource" id="head"]
+script = ExtResource("2")
+key = "head"
+node_name = "Head"
+parent = "upper"
+pivot = Vector2(441, 381)
+z_index = 4
+parallax = Vector2(2.3, 1.25)
+depth = 0.49
+texture_path = "res://assets/textures/characters/cook/sliced/rig_v2/head.png"
+packed_texture_path = "res://assets/characters/cook_rig_v2_opt/cook/head.png"
+packed_normal_path = "res://assets/characters/cook_rig_v2_opt/cook/normals/head_n.png"
+content_offset = Vector2(198, 40)
+content_size = Vector2(470, 442)
+normal_path = "res://assets/textures/characters/cook/sliced/rig_v2/normals/head_n.png"
+
+[sub_resource type="Resource" id="arm_left"]
+script = ExtResource("2")
+key = "arm_left"
+node_name = "ArmLeft"
+parent = "upper"
+pivot = Vector2(176, 474)
+z_index = 5
+parallax = Vector2(2.8, 1.35)
+depth = 0.63
+texture_path = "res://assets/textures/characters/cook/sliced/rig_v2/arm_left.png"
+packed_texture_path = "res://assets/characters/cook_rig_v2_opt/cook/arm_left.png"
+packed_normal_path = "res://assets/characters/cook_rig_v2_opt/cook/normals/arm_left_n.png"
+content_offset = Vector2(46, 448)
+content_size = Vector2(306, 472)
+normal_path = "res://assets/textures/characters/cook/sliced/rig_v2/normals/arm_left_n.png"
+
+[sub_resource type="Resource" id="arm_right"]
+script = ExtResource("2")
+key = "arm_right"
+node_name = "ArmRight"
+parent = "upper"
+pivot = Vector2(697, 478)
+z_index = 6
+parallax = Vector2(2.8, 1.35)
+depth = 0.64
+texture_path = "res://assets/textures/characters/cook/sliced/rig_v2/arm_right.png"
+packed_texture_path = "res://assets/characters/cook_rig_v2_opt/cook/arm_right.png"
+packed_normal_path = "res://assets/characters/cook_rig_v2_opt/cook/normals/arm_right_n.png"
+content_offset = Vector2(532, 436)
+content_size = Vector2(302, 476)
+normal_path = "res://assets/textures/characters/cook/sliced/rig_v2/normals/arm_right_n.png"
+
+[sub_resource type="Resource" id="hands"]
+script = ExtResource("2")
+key = "hands"
+node_name = "Hands"
+parent = "upper"
+pivot = Vector2(441, 808)
+z_index = 7
+parallax = Vector2(2.8, 1.35)
+depth = 0.68
+texture_path = "res://assets/textures/characters/cook/sliced/rig_v2/hands.png"
+packed_texture_path = "res://assets/characters/cook_rig_v2_opt/cook/hands.png"
+packed_normal_path = "res://assets/characters/cook_rig_v2_opt/cook/normals/hands_n.png"
+content_offset = Vector2(298, 704)
+content_size = Vector2(290, 210)
+normal_path = "res://assets/textures/characters/cook/sliced/rig_v2/normals/hands_n.png"
 
 [resource]
 script = ExtResource("1")
@@ -52,6 +131,6 @@ display_name = "Кухарка"
 canvas_size = Vector2i(880, 2096)
 feet_pivot = Vector2(454, 2054)
 ground_pivot = Vector2(454, 2054)
-layers = Array[ExtResource("2")]([SubResource("Pelvis"), SubResource("Upper"), SubResource("Head"), SubResource("Hands"), SubResource("Skirt"), SubResource("Painting")])
+layers = Array[ExtResource("2")]([SubResource("planted"), SubResource("legs"), SubResource("hem"), SubResource("upper"), SubResource("head"), SubResource("arm_left"), SubResource("arm_right"), SubResource("hands")])
 reference_texture = "res://assets/textures/characters/cook/cook_albedo.png"
 composite_normal = "res://assets/textures/characters/cook/cook_normal.png"

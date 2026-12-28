@@ -5,12 +5,14 @@ const FestiveCampaign := preload("res://tools/festive_campaign_driver.gd")
 ## and destination scenes, without user saves or desktop focus.
 ## godot --headless --audio-driver Dummy --fixed-fps 60 --path . res://tools/smoke_dream3.tscn
 
-const SNOW := "res://scenes/dreams/dream_4.tscn"
+const SNOW := "res://scenes/dreams/dream_3.tscn"
 const CHURCH := "res://main.tscn"
 const ENDING := "res://scenes/ui/ending_screen.tscn"
 const FAST_LIMIT := 450.0
 const READ_LIMIT := 680.0
 
+var standalone := true
+var _campaign_attached := false
 var _bridge:RefCounted
 var _mcp_mode:=false
 var _queued:Array=[]
@@ -67,6 +69,9 @@ var _view_checks:Dictionary={}
 var _road_checks:Dictionary={}
 var _travel_taken:Dictionary={}
 var _hold_gate_checked:=false
+var _phone_escape_checked := false
+var _choice_escape_checked := false
+var _escape_round_trip_active := false
 var _output_time:=0
 var _issues: Array[String] = []
 var _root: Node
@@ -89,7 +94,8 @@ var _revisited_swing := false
 
 func _ready() -> void:
 	process_mode = Node.PROCESS_MODE_ALWAYS
-	_run.call_deferred()
+	if standalone:
+		_run.call_deferred()
 
 
 func _process(_delta:float)->void:
@@ -281,37 +287,13 @@ func _campaign(accept: bool) -> void:
 		_check(not jobs.bad and GameState.red_room_answer==answer and GameState.day==3 and GameState.snow_road_choice==GameState.SnowRoadChoice.UNSET,"bed branch did not preserve the preceding decisions")
 		print("DREAM3_CAMPAIGN answer=",answer," alternative=red-sheet bed destination=",get_tree().current_scene.scene_file_path)
 		jobs.queue_free();return
+	if not _check(jobs.d.data.route == "sleep" and not church.has_node("Дни/День 3/Ночь/Финал"), "ordinary night still selects the retired encounter"):
+		jobs.queue_free();return
+	await jobs.bed_to_dream()
+	var slept: bool = not jobs.bad
 	jobs.queue_free()
-	var finale := church.get_node_or_null("Дни/День 3/Ночь/Финал")
-	if not _check(is_instance_valid(finale), "production Night 3 controller missing"):
-		return
-	for candle in finale.get_node("Candles").get_children():
-		candle.hold_interact()
-	var cross := finale.get_node("CrossPickup")
-	cross.interact(_player)
-	var yard := finale.get_node("FrontYard") as Area3D
-	_player.global_position = yard.global_position + Vector3.DOWN * .99
-	_player.velocity = Vector3.ZERO
-	var deadline := _seconds + 20.0
-	var actor := finale.get_node("DemonFinalInteract") as Node3D
-	while not actor.visible and _seconds < deadline:
-		for shadow in finale.get_node("Shadows").get_children():
-			if bool(shadow.get("active")) and bool(shadow.get("_engaged")):
-				shadow.hold_interact()
-		await _qa_frame()
-	if not _check(actor.visible, "Night 3 events did not reach the altar after clearing the three waves"):
-		return
-	_player.global_position = actor.global_position + Vector3(0.0, -.07, 1.75)
-	_player.velocity = Vector3.ZERO
-	actor.interact(_player)
-	deadline = _seconds + 45.0
-	while is_instance_valid(church) and _seconds < deadline:
-		_caption()
-		await _qa_frame()
-	_stop_input()
-	await _wait_scene(SNOW, 25.0)
 	var destination := get_tree().current_scene
-	if not _check(is_instance_valid(destination) and destination.scene_file_path == SNOW, "successful Night 3 altar completion still failed to open the snow road"):
+	if not _check(slept and is_instance_valid(destination) and destination.scene_file_path == SNOW, "ordinary bed failed to open the snow road"):
 		return
 	var snow := destination.get_node("Dream3Story")
 	_check(snow.debug_red_room == 0 and GameState.red_room_answer == answer and GameState.day == 3
@@ -334,6 +316,20 @@ func _qa_frame() -> void:
 	_seconds += Engine.time_scale / Engine.physics_ticks_per_second
 
 
+# Continue from the Snow Road the campaign's bed actually entered. Do not
+# reset scores, use DebugMenu, seed plot flags or swap the active scene.
+func play_campaign(want_father: bool, clarify: bool, skip_cube: bool) -> bool:
+	assert(not standalone and is_instance_valid(get_tree().current_scene) and get_tree().current_scene.scene_file_path == SNOW)
+	_campaign_attached = true
+	while SceneHandoff.busy:
+		await get_tree().process_frame
+	var tempo := Engine.time_scale
+	Engine.time_scale = 3.0
+	await _case(GameState.red_room_answer == GameState.RedRoomAnswer.TRUST_DEMON, want_father, clarify, skip_cube, false)
+	Engine.time_scale = tempo
+	return _issues.is_empty()
+
+
 func _case(trust_demon: bool, want_father: bool, clarify: bool, skip_cube: bool, reading: bool) -> void:
 	_want_father = want_father
 	_want_clarify = clarify
@@ -341,47 +337,54 @@ func _case(trust_demon: bool, want_father: bool, clarify: bool, skip_cube: bool,
 	_reading = reading
 	_skip_cube = skip_cube
 	_pause_checked = false
+	_phone_escape_checked = false
+	_choice_escape_checked = false
+	_escape_round_trip_active = false
 	_revisited_swing = false
 	_line = -1
 	_wait_line = 0.0
 	_seconds = 0.0
 	_e_next = .1
 	_seen.clear()
-	GameState.reset_game()
-	# Exercise the debug override independently of true campaign state.
-	var campaign_answer: int = GameState.RedRoomAnswer.TRUST_ANGEL if trust_demon else GameState.RedRoomAnswer.TRUST_DEMON
-	GameState.red_room_answer = campaign_answer
-	GameState.temptation = 9 if not trust_demon else 0
-	GameState.faith = 9 if trust_demon else 0
-	var id := "dream_4_trust_demon" if trust_demon else "dream_4"
-	var entry: Dictionary = {}
-	for row in DebugMenu.get("_locations"):
-		if row.get("id") == id:
-			entry = row
-			break
-	if not _check(not entry.is_empty(), "F1 entry missing: " + id):
-		return
-	print("DREAM3_LAUNCH ", id, " F1 start")
-	if _mcp_mode:
-		if not DebugMenu._menu_open:
-			await _send_events([_evkey(KEY_F1,true),_evkey(KEY_F1,false)])
-		for f in 6:await get_tree().process_frame
-		var field:LineEdit=DebugMenu._search
-		await _send_events([{"event_type":"send_text","event_data":{"text":str(entry.title),"node_path":str(field.get_path())}}])
-		for f in 3:await get_tree().process_frame
-		var target:Button
-		for child in DebugMenu._list_vbox.find_children("*","Button",true,false):
-			if child.text==entry.title and child.is_visible_in_tree():target=child;break
-		if not _check(is_instance_valid(target),"F1 button not visible"):
+	var campaign_answer: int = GameState.red_room_answer
+	var id := "live campaign"
+	if not _campaign_attached:
+		GameState.reset_game()
+		# Exercise the debug override independently of true campaign state.
+		campaign_answer = GameState.RedRoomAnswer.TRUST_ANGEL if trust_demon else GameState.RedRoomAnswer.TRUST_DEMON
+		GameState.red_room_answer = campaign_answer
+		GameState.temptation = 9 if not trust_demon else 0
+		GameState.faith = 9 if trust_demon else 0
+		id = "dream_4_trust_demon" if trust_demon else "dream_4"
+		DebugMenu._ensure_debug_ui()
+		var entry: Dictionary = {}
+		for row in DebugMenu.get("_locations"):
+			if row.get("id") == id:
+				entry = row
+				break
+		if not _check(not entry.is_empty(), "F1 entry missing: " + id):
 			return
-		await _send_events([{"event_type":"click_node","event_data":{"node_path":str(target.get_path())}}])
-		await _wait_scene(SNOW,30)
-	else:
-		DebugMenu.toggle_menu(true)
-		await DebugMenu._go_to(entry)
-	print("DREAM3_LAUNCH ", id, " F1 done")
+		print("DREAM3_LAUNCH ", id, " F1 start")
+		if _mcp_mode:
+			if not DebugMenu._menu_open:
+				await _send_events([_evkey(KEY_F1,true),_evkey(KEY_F1,false)])
+			for f in 6:await get_tree().process_frame
+			var field:LineEdit=DebugMenu._search
+			await _send_events([{"event_type":"send_text","event_data":{"text":str(entry.title),"node_path":str(field.get_path())}}])
+			for f in 3:await get_tree().process_frame
+			var target:Button
+			for child in DebugMenu._list_vbox.find_children("*","Button",true,false):
+				if child.text==entry.title and child.is_visible_in_tree():target=child;break
+			if not _check(is_instance_valid(target),"F1 button not visible"):
+				return
+			await _send_events([{"event_type":"click_node","event_data":{"node_path":str(target.get_path())}}])
+			await _wait_scene(SNOW,30)
+		else:
+			DebugMenu.toggle_menu(true)
+			await DebugMenu._go_to(entry)
+		print("DREAM3_LAUNCH ", id, " F1 done")
 	_root = get_tree().current_scene
-	if not _check(is_instance_valid(_root) and _root.scene_file_path == SNOW, "F1 did not open snow road"):
+	if not _check(is_instance_valid(_root) and _root.scene_file_path == SNOW, "Selected route did not open Snow Road"):
 		return
 	_story = _root.get_node_or_null("Dream3Story")
 	_player = _root.get_node_or_null("Player")
@@ -407,9 +410,40 @@ func _case(trust_demon: bool, want_father: bool, clarify: bool, skip_cube: bool,
 	if _score_only:
 		_score_probe = preload("res://tools/dream3_score_probe.gd").new()
 		_score_probe.bind(_root.get_node("StoryStage/Dream3Score"))
+	var score: AudioStreamPlayer = _root.get_node("StoryStage/Dream3Score")
+	var garage_score: AudioStreamPlayer = score.get_node("GarageDistortion")
+	var score_before_contact: Array[AudioStreamPlayback] = []
 	_story.story_cue.connect(func(cue: StringName):
 		_seen[cue] = int(_seen.get(cue, 0)) + 1
 		print("DREAM3_CUE ", cue, " at ", int(_seconds), "s")
+		if cue == &"phone_pickup":
+			_check(not _player.can_move and _player._look_enabled, "phone must lock walking, not the camera")
+		if cue == &"cemetery_reveal":
+			_check(not is_instance_valid(_story._phone_gate) and _player.can_move, "phone route did not release on the reveal cue")
+		if cue == &"cemetery_start":
+			var barrier := _story._memory_gate as StaticBody3D
+			_check(is_instance_valid(barrier) and barrier.global_position.z < _mark(&"Cemetery").z, "cemetery barrier still blocks the approach")
+		if cue == &"cemetery_exit_open":
+			_check(not is_instance_valid(_story._memory_gate) and _player.can_move, "grave question finished without releasing the path")
+		if str(cue).begins_with("garage_line_done_") or cue in [&"garages_before_slam", &"garages_contact", &"bottle_reveal"]:
+			_check(not is_instance_valid(_story._memory_gate), "invisible garage barrier left active at " + str(cue))
+		if cue == &"garages_slam":
+			score_before_contact.assign([score.get_stream_playback(), garage_score.get_stream_playback()])
+		if cue in [&"garages_contact", &"bottle_reveal"]:
+			_check(score.playing and garage_score.playing and score_before_contact.size() == 2
+				and score_before_contact[0] == score.get_stream_playback()
+				and score_before_contact[1] == garage_score.get_stream_playback(),
+				"garage crossfade replaced a running score playback at " + str(cue))
+			var mix: Dictionary = score.mix_snapshot()
+			_check(is_equal_approx(float(mix.seal), 1.0) and float(mix.grit_db) > -30.0,
+				"garage/bottle reveal silenced the score early at " + str(cue))
+		if cue == &"bottle_reached":
+			var glass_delta: Vector3 = _player.global_position - _mark(&"Glass")
+			_check(Vector2(glass_delta.x, glass_delta.z).length() <= _story.RANGE + .01
+				and score._ended and float(score.mix_snapshot().seal) > .9,
+				"score fade must start at the actual bottle, without a hard cut")
+		if cue == &"glass_release":
+			_check(not score.playing and not garage_score.playing, "garage score restarted after bottle fade")
 		if _score_probe:
 			_score_probe.sample(_player.global_position.z, str(cue))
 		if _mcp_mode and not _score_only and cue==&"new_year_garland":_need_photo=true
@@ -456,9 +490,9 @@ func _case(trust_demon: bool, want_father: bool, clarify: bool, skip_cube: bool,
 	await get_tree().physics_frame
 	await get_tree().physics_frame
 	print("DREAM3_LAUNCH ", id, " physics ready")
-	_check(GameState.day == 3 and GameState.phase == GameState.Phase.NIGHT, "F1 failed to enter Day 3 / Night")
-	_check(_player.global_position.distance_to(_mark(&"Entry")) < .9, "F1 missed the road entrance")
-	_check(not get_tree().paused and _player.can_move, "F1 did not restore control")
+	_check(GameState.day == 3 and GameState.phase == GameState.Phase.NIGHT, "Snow Road did not retain Day 3 / Night")
+	_check(_player.global_position.distance_to(_mark(&"Entry")) < (4.0 if _campaign_attached else .9), "Route missed the road entrance")
+	_check(not get_tree().paused and _player.can_move, "Snow Road did not restore control")
 	var deadline := READ_LIMIT if _reading else FAST_LIMIT
 	while is_instance_valid(_story) and _story.is_inside_tree() and _player.is_inside_tree() and _seconds < deadline:
 		if _mcp_mode:
@@ -569,7 +603,7 @@ func _case(trust_demon: bool, want_father: bool, clarify: bool, skip_cube: bool,
 		await get_tree().process_frame
 	if _mcp_mode:
 		var expected:Array=[]
-		var ln:=preload("res://scenes/dreams/dream_4_lines.gd")
+		var ln:=preload("res://scenes/dreams/dream_3_lines.gd")
 		for block in [ln.APARTMENT,ln.SWING,ln.BUS_STOP,ln.NEW_YEAR,ln.PHONE,ln.AT_THE_GRAVE,ln.FIRST_DRINK,ln.DINNER,ln.GARAGES,ln.DAUGHTER,ln.GUILT,ln.DEMON_INTRO,ln.DEMON_TEMPT,ln.DEMON_OFFER,ln.CLARIFY if clarify else [],ln.FATHER if want_father else ln.FAMILY]:
 			for row in block:expected.append([row[0],row[1]])
 		_check(expected==_captions,"captions: actual %d expected %d; exact order and speaker must match"%[_captions.size(),expected.size()])
@@ -585,24 +619,46 @@ func _case(trust_demon: bool, want_father: bool, clarify: bool, skip_cube: bool,
 		_check(_revisited_swing, "missed the backwards walk through the swings")
 	_check(_seen.has(&"demon_frown") == clarify and _seen.has(&"demon_laugh") == clarify, "clarification availability or branch failed")
 	var dest := get_tree().current_scene
-	var expected_choice := GameState.SnowRoadChoice.FATHER if want_father else GameState.SnowRoadChoice.FAMILY
-	_check(is_instance_valid(dest) and dest.scene_file_path == CHURCH and GameState.last_ending.is_empty() and GameState.day == 4 and GameState.phase == GameState.Phase.DAY and GameState.snow_road_choice == expected_choice, "final road did not enter Morning 4 with the remembered choice")
 	_check(_seen.has(&"father_path_walk")==want_father, "path to the father opened for the wrong choice")
-	var morning := get_tree().get_first_node_in_group("player") as CharacterBody3D
-	if _check(is_instance_valid(morning) and morning.can_move and not bool(morning.get("is_fading")), "Morning 4 player cannot move"):
-		var spawn := dest.find_child("Пробуждение", true, false) as Node3D
-		_check(is_instance_valid(spawn) and morning.global_position.distance_to(spawn.global_position) < 1.5, "Morning 4 awakening not at the bed")
+	if want_father:
+		# The authored swing scene closes this branch on its own outcome card.
+		# Only the family's choice starts the domestic Morning 4 epilogue.
+		var proper_card := is_instance_valid(dest) and dest.scene_file_path == ENDING
+		_check(proper_card and GameState.last_ending == "father" and GameState.day == 3
+			and GameState.snow_road_choice == GameState.SnowRoadChoice.FATHER, "father's swing did not commit its ending card")
+		if proper_card:
+			_check(dest.get("title_label").text == str(dest.OUTCOMES["father"]["title"]), "father's ending card has the wrong title")
+	else:
+		var spirits: bool = _campaign_attached and GameState.day3_routine.get("route", "") == "gates" and GameState.day3_routine.get("praised", false)
+		var expected_phase := GameState.Phase.NIGHT if spirits else GameState.Phase.DAY
+		_check(is_instance_valid(dest) and dest.scene_file_path == CHURCH and GameState.last_ending.is_empty()
+			and GameState.day == 4 and GameState.phase == expected_phase and GameState.snow_road_choice == GameState.SnowRoadChoice.FAMILY,
+			"family branch did not enter Day 4 with the remembered choice and correct phase")
+		var morning := get_tree().get_first_node_in_group("player") as CharacterBody3D
+		if _check(is_instance_valid(morning) and morning.can_move and not bool(morning.get("is_fading")), "Morning 4 player cannot move"):
+			var spawn := dest.find_child("Пробуждение", true, false) as Node3D
+			_check(is_instance_valid(spawn) and morning.global_position.distance_to(spawn.global_position) < 1.5, "Morning 4 awakening not at the bed")
 	print("DREAM3_CASE trust=", "demon" if trust_demon else "angel", " father=", want_father,
 		" clarify=", clarify, " skip_cube=", skip_cube, " reading=", reading,
 		" time_sec=", int(_seconds), " cues=", _seen.keys())
 
 
 func _tick() -> void:
-	_caption()
+	if _escape_round_trip_active or get_tree().paused:
+		return
 	if not is_instance_valid(_story):
 		return
+	if not _phone_escape_checked and _seen.has(&"phone_pickup") and not _seen.has(&"phone_hangup") and bool(_player._hint_manual):
+		_phone_escape_checked = true
+		_escape_round_trip()
+		return
+	_caption()
 	var show_choices := _story.get_node_or_null("NarrativeChoices")
 	if is_instance_valid(show_choices) and show_choices.visible:
+		if not _choice_escape_checked:
+			_choice_escape_checked = true
+			_escape_round_trip(show_choices)
+			return
 		var options := show_choices.get_node("ChoiceRoot/BlackBacking/Choices")
 		var after_clarify := _asked
 		if _want_clarify and not after_clarify:
@@ -616,7 +672,7 @@ func _tick() -> void:
 		var hold_w:=_art_tag.contains("film62_held") and _seen.has(&"father_ending") and not _seen.has(&"father_path_walk")
 		_walk(hold_w)
 		return
-	if not _pause_checked and _seen.has(&"cemetery_start"):
+	if not _campaign_attached and not _pause_checked and _seen.has(&"cemetery_start"):
 		_pause_checked = true
 		_pause_round_trip()
 		return
@@ -820,6 +876,50 @@ func _click_option(options: Node, index: int) -> bool:
 	return true
 
 
+func _escape_round_trip(choice: Node = null) -> void:
+	_escape_round_trip_active = true
+	_walk(false)
+	if _mcp_mode:
+		while _sending:
+			await get_tree().process_frame
+		_sending = true
+	var mouse_before := Input.mouse_mode
+	var movable := bool(_player.can_move)
+	var look := bool(_player._look_enabled)
+	var cue_count := _seen.size()
+	var result := int(_story._outcome)
+	var caption := int(_player._hint_serial)
+	await _press_escape()
+	var pause_layer := get_tree().get_first_node_in_group(&"gameplay_pause_menu")
+	_check(get_tree().paused and is_instance_valid(pause_layer) and pause_layer.is_pause_open(), "physical Escape failed to open Dream 3 pause in a locked beat")
+	if get_tree().paused:
+		await _press_escape()
+	_check(not get_tree().paused and _player.can_move == movable and _player._look_enabled == look
+		and Input.mouse_mode == mouse_before, "Escape changed the dream control lock or mouse capture")
+	_check(_seen.size() == cue_count and int(_story._outcome) == result and int(_player._hint_serial) == caption,
+		"Escape advanced the dream dialogue/branch")
+	if choice != null:
+		_check(is_instance_valid(choice) and choice.visible, "Escape dismissed the mandatory Dream 3 choice")
+	if _mcp_mode:
+		_sending = false
+	_escape_round_trip_active = false
+
+
+func _press_escape() -> void:
+	if _mcp_mode:
+		await _send_events([_evkey(KEY_ESCAPE, true), _evkey(KEY_ESCAPE, false)])
+	else:
+		for down in [true, false]:
+			var key := InputEventKey.new()
+			key.keycode = KEY_ESCAPE
+			key.physical_keycode = KEY_ESCAPE
+			key.pressed = down
+			Input.parse_input_event(key)
+			await get_tree().process_frame
+	for frame in 2:
+		await get_tree().process_frame
+
+
 func _pause_round_trip() -> void:
 	_walk(false)
 	var before := _seen.size()
@@ -847,9 +947,9 @@ func _pause_round_trip() -> void:
 
 func _expect_cues(trust_demon: bool) -> void:
 	var required: Array = [&"apartment_start", &"cube_fall", &"swing_start", &"bus_stop_tea",
-		&"new_year_flash", &"phone_pickup", &"phone_hangup", &"cemetery_reveal",
+		&"new_year_flash", &"phone_pickup", &"phone_hangup", &"cemetery_reveal", &"cemetery_exit_open",
 		&"first_drink_start", &"bottle_distant", &"dinner_start", &"empty_hall_start",
-		&"garage_voice_7", &"garages_slam", &"bottle_reveal", &"glass_ready", &"glass_touch", &"bottle_guilt",
+		&"garage_voice_7", &"garages_slam", &"bottle_reveal", &"glass_ready", &"bottle_reached", &"glass_touch", &"bottle_guilt",
 		&"demon_start_demon" if trust_demon else &"demon_start_angel", &"father_offer",
 		&"father_ending" if _want_father else &"family_ending"]
 	for cue in required:
@@ -1173,7 +1273,7 @@ func _bake_print()->void:
 func _frame_print(boot:Node)->void:
 	# Isolated still of the actual photo resource in the Dream 0 apartment,
 	# separate from the two input-only route playthroughs and labeled as such.
-	var state:=preload("res://scenes/dreams/dream_1.tscn").get_state()
+	var state:=preload("res://scenes/dreams/dream_0.tscn").get_state()
 	var lighting:=WorldEnvironment.new()
 	for i in state.get_node_count():
 		if state.get_node_type(i)!=&"WorldEnvironment":continue
@@ -1181,7 +1281,7 @@ func _frame_print(boot:Node)->void:
 			if state.get_node_property_name(i,j)==&"environment":
 				lighting.environment=state.get_node_property_value(i,j)
 	boot.add_child(lighting)
-	var apartment:=preload("res://scenes/dreams/dream_1/apartment.tscn").instantiate()
+	var apartment:=preload("res://scenes/dreams/dream_0/apartment.tscn").instantiate()
 	boot.add_child(apartment)
 	var print_mesh:=apartment.get_node("FadedPhoto") as MeshInstance3D
 	var mat:ShaderMaterial=print_mesh.mesh.material
@@ -1224,7 +1324,7 @@ func _preview_photo_in_both_dreams(boot:Node)->void:
 	e.ambient_light_energy=.72
 	env.environment=e
 	boot.add_child(env)
-	var apartment:=preload("res://scenes/dreams/dream_1/apartment.tscn").instantiate()
+	var apartment:=preload("res://scenes/dreams/dream_0/apartment.tscn").instantiate()
 	boot.add_child(apartment)
 	var print_mesh:=apartment.get_node("FadedPhoto") as MeshInstance3D
 	var print_mat:=print_mesh.mesh.material.duplicate() as ShaderMaterial

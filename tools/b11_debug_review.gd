@@ -2,7 +2,7 @@ extends Node
 ## Regression. Launch with an isolated HOME; explicit test opt-in is required to
 ## avoid writing the player's F1 preference or using their story/checkpoints.
 const STARTUP := "res://scenes/ui/startup.tscn"
-const DREAM := "res://scenes/dreams/dream_1.tscn"
+const DREAM := "res://scenes/dreams/dream_0.tscn"
 const CHURCH := "res://main.tscn"
 const MCP := preload("res://tools/tape_mcp_probe.gd")
 var seen: Array[String] = []

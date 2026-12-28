@@ -21,6 +21,7 @@ SPECS = {
     "girl_home": ("1797903144625", .70, (.47,.29), (.65,.29,.65,.64,.59,.84), .61, {}),
     "girl_glass": ("1797902685553", 1.10, (.48,.22), (.66,.25,.72,.47,.56,.58), .60, {"eyes":(.48,.138), "star_grip":(.50,.48)}),
     "girl_glass_reach": (None, 1.10, (.47,.218), (.69,.252,.80,.384,.93,.258), .646, {"eyes":(.47,.144), "palm":(.916,.209), "star_grip":(.078,.593)}),
+    "girl_vision_down": (None, 1.10, (.51,.218), (.81,.245,.88,.445,.91,.595), .635, {"eyes":(.47,.136)}),
     "girl_star": ("1797904613781", .83, (.493,.245), (.455,.288,.255,.217,.078,.153), .666, {"palm":(.072,.143), "support":(.57,.647)}),
     "father_stand": ("1797907136554", 1.73, (.434,.147), (.64,.23,.73,.422,.66,.558), .528, {"eyes":(.426,.091)}),
     "father_push": (None, 1.44, (.673,.207), (.536,.306,.610,.494,.856,.64), .49, {"palm":(.929,.625)}),
@@ -235,6 +236,7 @@ def main():
         records[key]=build(src,key,spec)
         if key in ("swing_boy","boy_ground"):records[key]["pose_reference"]="1797904151814.png"
         if key=="holiday_hold":records[key]["pose_reference"]=["father_carry.png","1797904613781.png"]
+        if key=="girl_vision_down":records[key]["pose_reference"]=["girl_glass_reach.png","1797903144625.png"]
         print("BUILT",key,records[key]["canvas"],flush=True)
     record.write_text(json.dumps(records,ensure_ascii=False,indent=2)+"\n")
 if __name__=="__main__":main()

@@ -2,8 +2,13 @@
 
 [ext_resource type="Shader" path="res://scenes/cemetery/rime.gdshader" id="1"]
 [ext_resource type="Texture2D" path="res://assets/retroworld/3D_Retro_World 0.01/GLTF/Rocks/Rock_01_Rock_Material_01 Color.png" id="2"]
+[ext_resource type="Texture2D" path="res://assets/textures/refboard_stone_reset/worn_sandstone_gl.png" id="stone_detail"]
+[ext_resource type="Texture2D" path="res://assets/textures/refboard_stone_reset/worn_sandstone_arm.png" id="stone_data"]
 
 [resource]
 shader = ExtResource("1")
 shader_parameter/atlas = ExtResource("2")
 shader_parameter/snow = 0.92
+shader_parameter/pbr_rock = true
+shader_parameter/rock_relief = ExtResource("stone_detail")
+shader_parameter/rock_packed = ExtResource("stone_data")

@@ -33,6 +33,8 @@ var _finished_door_open := false
 var _saw_reach := false
 var _saw_steady_silent := false
 var _wrong_request_tested := false
+var _exercise_occupied_offer := ""
+var _offer_occupant: Node3D
 
 
 func _ready() -> void:
@@ -42,12 +44,16 @@ func _ready() -> void:
 	var capture := OS.get_environment("XMAS_QA_CAPTURE") == "1"
 	Engine.time_scale = 1.0 if capture else 7.0
 	var cases: Array = [[true, true]] if capture else [[false, false], [false, true], [true, false], [true, true]]
+	if not capture and args.has("occupied-log"):
+		cases = [[true, false], [true, true]]
 	for options: Array in cases:
 		_accept_log = options[0]
 		_offer_wood = options[1]
 		_accept_water = _accept_log != _offer_wood
 		_turn = _accept_log and _offer_wood and not args.has("silent-no-turn")
 		_candle_slot = 2 if _offer_wood else 1
+		if args.has("occupied-log") and _accept_log:
+			_exercise_occupied_offer = "scripted" if _offer_wood else "ordinary"
 		await _run()
 		if is_instance_valid(church):
 			church.queue_free()
@@ -80,6 +86,7 @@ func _reset_trace() -> void:
 	_saw_reach = false
 	_saw_steady_silent = false
 	_wrong_request_tested = false
+	_offer_occupant = null
 
 
 func _run() -> void:
@@ -171,6 +178,11 @@ func _tick(st: int) -> void:
 		var index := 0
 		if line.responses[0].text.begins_with("Принять полено"):
 			index = 0 if _accept_log else 1
+			if index == 0 and not _exercise_occupied_offer.is_empty():
+				_offer_occupant = queue.get_node_or_null("%Стакан воды") as Node3D
+				var occupied: bool = player.hold_item(_offer_occupant) if _exercise_occupied_offer == "ordinary" \
+						else player.claim_scripted_hands(_offer_occupant)
+				_expect(occupied, "test must occupy the real player hand before accepting Fedor's offer")
 		elif line.responses[0].text.begins_with("Возьми дрова"):
 			index = 0 if _offer_wood else 1
 		elif line.responses[0].text.begins_with("Принести воды"):
@@ -204,6 +216,22 @@ func _request() -> void:
 		"log":
 			_expect(_accept_log, "the log was given after refusal")
 			var log_item: Node3D = queue._day1_log
+			if is_instance_valid(_offer_occupant):
+				_expect(is_instance_valid(log_item) and log_item.get_parent() == queue.silhouette_sprite \
+						and not is_instance_valid(queue._log_marker), "rejected Fedor offer leaves exactly one original log with Fedor and no marker")
+				if _exercise_occupied_offer == "ordinary":
+					_expect(player.held_item == _offer_occupant, "refused offer must not discard the ordinary item")
+					player.drop_held_item()
+				else:
+					_expect(player.has_scripted_hands() and not is_instance_valid(player.held_item), "refused offer must not evict scripted occupancy")
+					player.release_scripted_hands(_offer_occupant)
+				var at := queue.global_position as Vector3
+				_put_player(Vector3(at.x - 1.25, 0.04, at.z + 0.13), at + Vector3.UP)
+				_expect(queue.get_prompt().contains("Взять полено"), "free hands expose a visible retry through the lectern")
+				player._call_interact(queue)
+				_expect(queue._day1_log == log_item and not player.hold_item(_offer_occupant), "retry takes the original log and protects placement-only custody")
+				print("DAY1_FEDOR_HANDS scenario=", _exercise_occupied_offer, " retry_log=", queue._day1_log == log_item)
+				_offer_occupant = null
 			_expect(is_instance_valid(log_item) and log_item == player.held_item and log_item.get_parent() == player.hand_slot,
 				"accepted log does not exist in exactly one place (the player hand)")
 			_expect(not GameState.day1_routine.has("fedor_gave_wood"), "taking the log incorrectly decided the firewood branch")

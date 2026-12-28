@@ -1,0 +1,43 @@
+[gd_scene format=4 uid="uid://dxjnvbxb125n6"]
+
+[ext_resource type="Script" uid="uid://dwfyf85eh5anp" path="res://scenes/dreams/dream_0_flow.gd" id="1_base"]
+[ext_resource type="PackedScene" uid="uid://s11bgofq382e" path="res://scenes/characters/player.tscn" id="3_player"]
+[ext_resource type="PackedScene" path="res://scenes/characters/angel/angel_3d.tscn" id="angel_rig_scene"]
+[ext_resource type="PackedScene" path="res://scenes/dreams/dream_0/apartment.tscn" id="apt_scene"]
+[ext_resource type="Script" uid="uid://m6r0326hhqoj" path="res://scenes/dreams/dream_0/outdoor_lullaby.gd" id="outdoor_lullaby"]
+[ext_resource type="PackedScene" path="res://scenes/ui/pause_menu.tscn" id="pause"]
+[ext_resource type="PackedScene" path="res://scenes/dreams/dream_0/yard.tscn" id="yard_scene"]
+[ext_resource type="PackedScene" path="res://scenes/dreams/dream_0/forest_clearing.tscn" id="forest_clearing"]
+
+[node name="Dream1" instance=ExtResource("forest_clearing") unique_id=220932753 node_paths=PackedStringArray("angel_sprite")]
+script = ExtResource("1_base")
+angel_sprite = NodePath("AngelSprite")
+
+[node name="OutdoorLullaby" type="AudioStreamPlayer" parent="." unique_id=803950203]
+process_physics_priority = 1
+volume_db = -80.0
+script = ExtResource("outdoor_lullaby")
+
+[node name="AngelLight" type="OmniLight3D" parent="." unique_id=1667848741]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.8, -11.5)
+light_color = Color(1, 0.9, 0.72, 1)
+light_energy = 0.0
+omni_range = 14.0
+
+[node name="AngelSprite" parent="." unique_id=156640670 instance=ExtResource("angel_rig_scene")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.5696892, 0, -11.633252)
+visible = false
+glow_strength = 0.9
+
+[node name="Apartment" parent="." unique_id=470139231 instance=ExtResource("apt_scene")]
+position = Vector3(100, 0, 0)
+
+[node name="Yard" parent="." unique_id=702098976 instance=ExtResource("yard_scene")]
+
+[node name="StoryCamera" type="Camera3D" parent="." unique_id=238024873]
+near = 0.045
+
+[node name="PauseMenu" parent="." unique_id=424343597 instance=ExtResource("pause")]
+
+[node name="Player" parent="." unique_id=1994160991 instance=ExtResource("3_player")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.1, 4)

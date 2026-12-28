@@ -53,17 +53,19 @@ func _check() -> void:
 	church.queue_free()
 	await get_tree().process_frame
 
-	var service := _spawn("res://scenes/dreams/dream_1/service_rooms.tscn")
+	var service := _spawn("res://scenes/dreams/dream_0/service_rooms.tscn")
 	var table := service.get_node("Kitchen/BreakfastTable")
 	var table_parts := table.find_children("*", "MeshInstance3D", true, false)
+	if table is MeshInstance3D:
+		table_parts.push_front(table)
+	_expect(table_parts.size() == 1 and service.has_node("Kitchen/ColTable/Shape"), "replacement table/collision missing")
 	for part: MeshInstance3D in table_parts:
-		_wood(part, false)
-		var finish := part.get_surface_override_material(0) as ShaderMaterial
-		_expect(finish and finish.get_shader_parameter("grain_along_vertical") == String(part.name).begins_with("Leg"), "wood direction changed")
-	_expect(table_parts.size() == 9 and service.has_node("Kitchen/ColTable/Shape"), "table scope/collision changed")
+		var finish := part.get_active_material(0) as StandardMaterial3D
+		_expect(finish and finish.albedo_texture and finish.normal_enabled and finish.normal_texture, "table color/normal unbound")
+		_expect(finish and finish.roughness_texture and finish.ao_enabled and finish.ao_texture and is_zero_approx(finish.metallic), "table non-metal roughness/occlusion unbound")
 	service.queue_free()
 
-	var yard := _spawn("res://scenes/dreams/dream_1/yard.tscn")
+	var yard := _spawn("res://scenes/dreams/dream_0/yard.tscn")
 	var facades := 0
 	for batch: MultiMeshInstance3D in yard.find_children("Close*Details", "MultiMeshInstance3D", true, false):
 		facades += batch.multimesh.instance_count

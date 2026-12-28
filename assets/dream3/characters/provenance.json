@@ -301,5 +301,25 @@
       "father_carry.png",
       "1797904613781.png"
     ]
+  },
+  "girl_vision_down": {
+    "source": "girl_vision_down.png",
+    "author_drawing": false,
+    "sha256": "2ef3ac945a42964f95d9a287b6805e0490431ae4a4d703f20919ac6f25e9be25",
+    "canvas": [
+      300,
+      1036
+    ],
+    "height_m": 1.1,
+    "pins": {
+      "eyes": [
+        0.47,
+        0.136
+      ]
+    },
+    "pose_reference": [
+      "girl_glass_reach.png",
+      "1797903144625.png"
+    ]
   }
 }

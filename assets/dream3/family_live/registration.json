@@ -1,0 +1,117 @@
+{
+  "liza_neutral": {
+    "reference": "res://assets/dream3/shadow_cast/liza_neutral/drawing.png",
+    "inputs": {
+      "Gemini_Generated_Image_3e874d521eab886c.png": "2ec9cf5ce349815e15ccfac06260d14ce98d754d91bcd2c15ac61f70273c235a",
+      "Gemini_Generated_Image_3e874d521eab886c 2.png": "ce4a852a34d07a8e649e56f39ad86f512e8c65708d68de95f7e50b6cb3a11543",
+      "Gemini_Generated_Image_3e874d521eab886c 3.png": "ca6c58ecef5723b749c69c400b0bdc0a8d5d49d480f97509d33dfe4054e54ad7",
+      "Gemini_Generated_Image_3e874d521eab886c 4.png": "4edbb26a48cafe44f4749b9bb3b6c4cb9e66842348d22ab798f28925ad944fc9",
+      "Gemini_Generated_Image_3e874d521eab886c 5.png": "2648e9d2a80280464ab6fc44e61ae0b51eb5ab885ae936f86eb51dcad5991eab",
+      "Gemini_Generated_Image_3e874d521eab886c 7.png": "e5256a6e352dd82c80be727015dd472fd4f0e92fc2ae4cda27dedff12855916c",
+      "Gemini_Generated_Image_3e874d521eab886c 6.png": "f7efae9e57f371195023898a4e85fdf2362470b8df446d706546ea11669c58ef"
+    },
+    "raw_silhouette_iou": 0.97709,
+    "exact_rgba_mismatch": 0,
+    "visible_pixels": {
+      "legs": 86445,
+      "torso": 32615,
+      "arm_right": 5407,
+      "arm_left": 16398,
+      "head": 8162,
+      "eyes": 260,
+      "hair": 10984
+    }
+  },
+  "liza_arms": {
+    "reference": "res://assets/dream3/shadow_cast/liza_arms/drawing.png",
+    "inputs": {
+      "Gemini_Generated_Image_3e874d521eab886c.png": "2ec9cf5ce349815e15ccfac06260d14ce98d754d91bcd2c15ac61f70273c235a",
+      "Gemini_Generated_Image_3e874d521eab886c 2.png": "ce4a852a34d07a8e649e56f39ad86f512e8c65708d68de95f7e50b6cb3a11543",
+      "Gemini_Generated_Image_7d91729995fbbffc.png": "7316779f536cb16cecf251d5745c34becf649e9f60a54cd7baccb04f8621d5a6",
+      "Gemini_Generated_Image_7d91729995fbbffc 2.png": "ded4a992fbb72080d91b670e6532fc069ddfe9031228323ea98d7ee87f2885e8",
+      "Gemini_Generated_Image_3e874d521eab886c 5.png": "2648e9d2a80280464ab6fc44e61ae0b51eb5ab885ae936f86eb51dcad5991eab",
+      "Gemini_Generated_Image_3e874d521eab886c 7.png": "e5256a6e352dd82c80be727015dd472fd4f0e92fc2ae4cda27dedff12855916c",
+      "Gemini_Generated_Image_3e874d521eab886c 6.png": "f7efae9e57f371195023898a4e85fdf2362470b8df446d706546ea11669c58ef"
+    },
+    "raw_silhouette_iou": 0.97586,
+    "exact_rgba_mismatch": 0,
+    "visible_pixels": {
+      "legs": 87354,
+      "torso": 30056,
+      "arm_right": 10793,
+      "arm_left": 14926,
+      "head": 8127,
+      "eyes": 258,
+      "hair": 10983
+    }
+  },
+  "girl_home": {
+    "reference": "res://assets/dream3/characters/girl_home/drawing.png",
+    "inputs": {
+      "Gemini_Generated_Image_ad9b1fd97ab1e0a4.png": "da4c32df3ff3e9c6bee5184ba2ac3cf2ad31e0b0e75d55d8949f76201806fb4f",
+      "Gemini_Generated_Image_ad9b1fd97ab1e0a4 2.png": "2c5e19da83eb5fdc2be9d19301674156df4d2f0bdfa2d4880a6036c4ec8b81a9",
+      "Gemini_Generated_Image_ad9b1fd97ab1e0a4 3.png": "e2bf12a0ad2d35cf42844ca3a3ea76d6dbc905133d280bd51695afe009f7dd73",
+      "Gemini_Generated_Image_ad9b1fd97ab1e0a4 4.png": "7f576e5baaf8565cfd897e28d0ac1742148eb6437eac678475eeb6f0be713430",
+      "Gemini_Generated_Image_ad9b1fd97ab1e0a4 5.png": "15dc5d8461a7f73b8af57d017646d8f9781317018b423de5201c414323999708",
+      "Gemini_Generated_Image_ad9b1fd97ab1e0a4 7.png": "18079f52f102ea12118ef1d38d15b03770469a09ee8fc2d40c295fda676d29cd",
+      "Gemini_Generated_Image_ad9b1fd97ab1e0a4 6.png": "284721211091e7e9c98be85fe0216b7307db34da824d1a88b77e354f4370b2a9"
+    },
+    "raw_silhouette_iou": 0.99634,
+    "exact_rgba_mismatch": 0,
+    "visible_pixels": {
+      "legs": 89196,
+      "torso": 65155,
+      "arm_right": 66884,
+      "arm_left": 59359,
+      "head": 17395,
+      "eyes": 2062,
+      "hair": 63905
+    }
+  },
+  "girl_glass": {
+    "reference": "res://assets/dream3/characters/girl_glass/drawing.png",
+    "inputs": {
+      "Gemini_Generated_Image_143d97dfeac1d301.png": "4409ae532e89c008e573f7dbe73ab04936162f4a1d30a5bdc86a3c4d16a2e002",
+      "Gemini_Generated_Image_143d97dfeac1d301 2.png": "87ee87bcb288b07f06408a53a18209aac1efba5ef1026fb17bf63892414f6ed3",
+      "Gemini_Generated_Image_143d97dfeac1d301 3.png": "a773ce19c4aa1655c8227d8160665d06a35b43a6bd9216e379153e2fa9a063d0",
+      "Gemini_Generated_Image_143d97dfeac1d301 4.png": "beb55af4bab43a5e1682d4eaa97145ee5cb1b45f66fa7ce08c6608a4ad261212",
+      "Gemini_Generated_Image_143d97dfeac1d301 5.png": "8a360acae343132243c682cd42d9853b0a72ecba50eb7ec7bb2454688c1c6d40",
+      "Gemini_Generated_Image_143d97dfeac1d301 7.png": "48730eaed36ce116eeac39de0724cf0630aa4cac87ce3d223a74bc18bf9a08c3",
+      "Gemini_Generated_Image_143d97dfeac1d301 6.png": "e77f57293cb314b53ec11f03443be9297e69d810f5449f324932dea03752aca5"
+    },
+    "raw_silhouette_iou": 0.99534,
+    "exact_rgba_mismatch": 0,
+    "visible_pixels": {
+      "legs": 60152,
+      "torso": 45369,
+      "arm_right": 28698,
+      "arm_left": 26392,
+      "head": 10300,
+      "eyes": 1055,
+      "hair": 26912
+    }
+  },
+  "father_stand": {
+    "reference": "res://assets/dream3/characters/father_stand/drawing.png",
+    "inputs": {
+      "Gemini_Generated_Image_56c7cd83bcb79065.png": "faabd2f54e63a5aef3eda452ee733da1018e6ead5d815aedde7d4d6df4de2144",
+      "Gemini_Generated_Image_56c7cd83bcb79065 2.png": "eea0f994cd5bc50c13320570883e891b7ef8d162c44f82512ac8112d8b08df26",
+      "Gemini_Generated_Image_56c7cd83bcb79065 3.png": "caec5347593d5c264d299acec56ed0f801b1de019bd2059bc69fa164e10d172a",
+      "Gemini_Generated_Image_56c7cd83bcb79065 4.png": "83b58b483e9d48120b07a777b0035e5fb7fd4ddc80d1b997acd2933a4a8ad230",
+      "Gemini_Generated_Image_56c7cd83bcb79065 5.png": "ea1576be25cd36310caea1d908b6590610caf1ac64c1ce6f10c8f8c8447454f7",
+      "Gemini_Generated_Image_56c7cd83bcb79065 7.png": "c830b2b78f56e363c1bad8e238d871acc43cbdb346573f3869904cf7e0f4e840",
+      "Gemini_Generated_Image_56c7cd83bcb79065 6.png": "1f709d28bccedd5b4bac250128043cb5cdcf029091c38ed29d44974381a3fc3d"
+    },
+    "raw_silhouette_iou": 0.99642,
+    "exact_rgba_mismatch": 0,
+    "visible_pixels": {
+      "legs": 102393,
+      "torso": 59892,
+      "arm_right": 22998,
+      "arm_left": 18792,
+      "head": 10748,
+      "eyes": 88,
+      "beard": 2459
+    }
+  }
+}

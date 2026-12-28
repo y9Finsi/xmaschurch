@@ -4,33 +4,23 @@ extends Node3D
 const DRIFT := preload("res://assets/world_rework_art/final_rooms/yard_drift.glb")
 const LIMB := preload("res://assets/world_rework_art/final_rooms/yard_branch.glb")
 const PAIL := preload("res://assets/world_rework_art/final_rooms/bucket.glb")
-const HATCHET := preload("res://assets/world_rework_art/dream_1/dimon_wolf_psx_hatchet_2.glb")
-const HATCHET_TEX := preload("res://assets/world_rework_art/dream_1/dimon_wolf_psx_hatchet_2_hatchet.png")
+const Woodwork := preload("res://scenes/dreams/dream_0/woodwork_art.gd")
 const SPADE := preload("res://scenes/events/day_01/yard_art/snow_shovel.glb")
-const BILLET := preload("res://scenes/events/day_01/yard_art/split_billet.glb")
-const ROUND := preload("res://scenes/events/day_01/yard_art/chopping_round.glb")
 const ROPE_TEXTURE := preload("res://assets/textures/finish_library/wood.png")
 const SNOW := preload("res://assets/materials/grounds/snow.tres")
 const STONE := preload("res://assets/materials/grounds/well_limestone.tres")
 const LAMP := preload("res://assets/final_church_assets/snow_bracket_lantern.glb")
 const FINISH := preload("res://scenes/church/opaque_fixture_finish.gd")
 const WOOD := preload("res://assets/materials/grounds/yard_wood.tres")
-@export var old_axe_and_stump: Node3D
 
 var _spade_finish := ShaderMaterial.new()
 var _rope: MeshInstance3D
-var _hatchet_mat := StandardMaterial3D.new()
 var _water := ShaderMaterial.new()
 var _placed: Node3D
 var _splits: Array[Node3D] = []
 var _pile: Array[Node3D] = []
 
 func _ready() -> void:
-	_hatchet_mat.albedo_texture = HATCHET_TEX
-	_hatchet_mat.albedo_color = Color(.72,.70,.66)
-	_hatchet_mat.roughness = .88
-	_hatchet_mat.metallic = .04
-	_hatchet_mat.texture_filter = BaseMaterial3D.TEXTURE_FILTER_NEAREST_WITH_MIPMAPS
 	_spade_finish.shader=preload("res://scenes/events/day_01/yard_art/tool_finish.gdshader")
 	_spade_finish.set_shader_parameter("original",preload("res://scenes/events/day_01/yard_art/snow_shovel_shovel_paint.png"))
 	_spade_finish.set_shader_parameter("chip_detail",preload("res://assets/textures/final_world/rusty_iron_n.png"))
@@ -81,15 +71,18 @@ func _ready() -> void:
 	set_split_count(0)
 	set_block_log(false)
 	set_well_progress(0)
-	# World dressing is independent from event staging and still serves all other days.
-	if not old_axe_and_stump:
-		old_axe_and_stump = get_node_or_null("../../../Двор/Сруб/Топор и пень")
-	GameState.state_changed.connect(_sync_old)
-	_sync_old()
+	# Only the well subtree owns the live shaft/gear; the canonical masonry
+	# and collider stay in the shared world even when this branch is hidden.
+	$Well.add_to_group(&"interactive_well_art")
+	$Well.visibility_changed.connect(_refresh_well_dressing)
+	_refresh_well_dressing()
 
-func _sync_old() -> void:
-	if is_instance_valid(old_axe_and_stump):
-		old_axe_and_stump.visible = GameState.day not in [1,3]
+func _exit_tree() -> void:
+	# After removal/reparent, rescan the group in its new scene-tree state.
+	get_tree().call_group_flags(SceneTree.GROUP_CALL_DEFERRED | SceneTree.GROUP_CALL_UNIQUE, &"shared_well_dressing", &"_sync_well_visual")
+
+func _refresh_well_dressing() -> void:
+	get_tree().call_group(&"shared_well_dressing", &"_sync_well_visual")
 
 func _obj(parent: Node, scene: PackedScene, at: Vector3, sz: Vector3, yaw := 0.0, mat: Material = null) -> Node3D:
 	var o := scene.instantiate() as Node3D
@@ -189,24 +182,21 @@ func _cyl(p: Node, at: Vector3, bottom: float, top: float, h: float, mat: Materi
 	return _mesh(p,m,at,mat)
 
 func _round(p: Node, r: float, h: float, base: float = 0.0) -> Node3D:
-	var node := Node3D.new()
-	p.add_child(node)
-	_obj(node,ROUND,Vector3(0,base,0),Vector3(r/.316,h/.50,r/.322))
-	return node
+	return Woodwork.piece(p,Woodwork.LOG,Vector3(2*r,h,2*r),Vector3(0,base,0))
 
-func _axe(p: Node, held: bool) -> Node3D:
-	var axe := _obj(p,HATCHET,Vector3.ZERO,Vector3.ONE*1.54,0.,_hatchet_mat)
+func _axe(p: Node3D, held: bool) -> Node3D:
 	if held:
-		axe.position = Vector3(.008,-.18,.0)
-		axe.rotation = Vector3(.24,-.85,-.14)
-	else:
-		# Embed only the iron head; the freestanding grip leans over the grass.
-		axe.rotation = Vector3(-.04,-.21,2.15)
-		axe.position = Vector3(.46,.23,-.03)
+		return Woodwork.held_axe(p)
+	var axe := Woodwork.HATCHET.instantiate() as Node3D
+	axe.name = "EmbeddedHatchet"
+	p.add_child(axe)
+	var cut_point: Vector3 = $ChopBlock.to_global(Vector3(-.085,.57-.018,-.015))
+	Woodwork.embedded_axe(axe,cut_point,Vector3(-.94,-.23,-.24),Woodwork.HELD_SCALE)
 	return axe
 
 func _build_woodwork() -> void:
-	_round($ChopBlock,.31,.57)
+	var block := Woodwork.piece($ChopBlock,Woodwork.STUMP,Vector3(.62,.57,.62))
+	block.name = "ChoppingBlockWood"
 	_axe($Axe,false)
 	for i in 4:
 		var holder := get_node("Logs/Log%d" % [i+1])
@@ -215,16 +205,33 @@ func _build_woodwork() -> void:
 		log_.rotation = Vector3(PI*.5,[.25,-.23,.67,-.50][i],0.)
 		log_.position=Vector3(0,r,-.22)
 	_placed = _round($ChopBlock,.136,.48)
-	_placed.position.y=.581
+	_placed.name="PlacedLog"
+	_placed.position.y=.57
 	for i in 8:
 		var tier: int = i/4
-		var billet := _obj($Stack,BILLET,Vector3(.12*tier,.104*tier,(i%4-.5)*.164-.18*tier),Vector3.ONE*1.13,.09*(i%3)-.085)
+		var billet := Woodwork.piece($Stack,Woodwork.SPLIT,Vector3(.52+.024*(i%3),.104,.145),Vector3(.12*tier,.104*tier,(i%4-.5)*.164-.18*tier))
+		billet.rotation.y=.055*(i%3)-.045
 		_splits.append(billet)
-	# A handful of old slivers on the snow cue the chopping place even after taking the tool.
+	# Real wood slivers from the same cut mesh, not whole uncut logs.
 	for i in 6:
 		var th := i*2.39996
-		var m := _obj($ChopBlock,BILLET,Vector3(cos(th)*(.41+.028*i),.006,sin(th)*(.41+.025*i)),Vector3(.18+.018*(i%3),.095,.14),th+.27)
-		m.rotation.x=.045
+		var m := Woodwork.piece($ChopBlock,Woodwork.SPLIT,Vector3(.10+.018*(i%3),.018,.042),Vector3(cos(th)*(.41+.028*i),.003,sin(th)*(.41+.025*i)))
+		m.rotation.y=th+.27
+
+func axe_strike_pose(held: Node3D) -> Transform3D:
+	# The real placed log has a base-centred unit-height mesh; transformed
+	# geometry gives the actual cut contact, including the block's elevation.
+	var target: Vector3 = _placed.to_global(Vector3(0.,1.,0.)) if is_instance_valid(_placed) else $ChopBlock.to_global(Vector3(0.,.57,0.))
+	return Woodwork.strike_pose(held,target - Vector3.UP*.018)
+
+func axe_swing_step(progress: float, held: Node3D, start: Transform3D) -> void:
+	# Keep contact accurate if the player changes position/look during the
+	# original swing. The grip remains the same measured shaft point.
+	if is_instance_valid(held):
+		held.transform = start.interpolate_with(axe_strike_pose(held),clampf(progress,0.,1.))
+
+func axe_windup_pose() -> Transform3D:
+	return Woodwork.windup_pose()
 
 func _build_well() -> void:
 	# Back-facing lining runs below the real ground aperture; flared at the collar.

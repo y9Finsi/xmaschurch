@@ -1,0 +1,17 @@
+[gd_resource type="ShaderMaterial" format=3]
+
+[ext_resource type="Shader" path="res://assets/materials/temple_structure/parish_metric_stone.gdshader" id="1"]
+[ext_resource type="Texture2D" path="res://assets/textures/parish_detail_2026/monastery_flags_color.jpg" id="2"]
+[ext_resource type="Texture2D" path="res://assets/textures/parish_detail_2026/monastery_flags_normal.png" id="3"]
+[ext_resource type="Texture2D" path="res://assets/textures/parish_detail_2026/monastery_flags_orm.png" id="4"]
+
+[resource]
+resource_name = "Bedroom ceiling / old limestone"
+shader = ExtResource("1")
+shader_parameter/pigment = ExtResource("2")
+shader_parameter/relief = ExtResource("3")
+shader_parameter/orm = ExtResource("4")
+shader_parameter/span_metres = 1.8
+shader_parameter/floor_stone = true
+shader_parameter/relief_strength = 0.26
+shader_parameter/pigment_gain = Vector3(0.80, 0.83, 0.86)

@@ -10,7 +10,7 @@ const HAND_LIGHT_LAYER := 1 << 17
 const FACETS := 64
 const LIFT_SECONDS := 1.06
 const LOWER_SECONDS := .77
-const GLASS_CLEARANCE := .006
+const GLASS_CLEARANCE := .009
 const STANCE_DISTANCE := .525
 const DIGITS_AT_REST := [.52, .60, .70, .76, .80]
 const DIGITS_AT_GLASS := [.028, -.038, -.059, -.032, .021]
@@ -366,8 +366,9 @@ func _process(dt: float) -> void:
 
 	var next := _through_glass(eye.global_position, _palm_pin())
 	var smoothing := 1. - exp(-dt * (9. if _beat == Beat.HOLD else 17.))
-	_solid.point = _solid.point.lerp(next.point, smoothing)
-	_solid.normal = _solid.normal.slerp(next.normal, smoothing).normalized()
+	# A blend between two facets lies inside the bottle. Smooth the target
+	# position, then project back to the real supporting facet every frame.
+	_solid = glass_surface(_solid.point.lerp(next.point, smoothing))
 	var pad := _solid.point
 	var outward := _solid.normal
 	var right := _stance_right
@@ -377,7 +378,7 @@ func _process(dt: float) -> void:
 	_staged_head(opening,give)
 	var motion := smoothstep(.065,.96,opening)
 	var shift := smoothstep(.29,.90,opening)
-	var near_glass := pad + outward*.015
+	var near_glass := pad + outward*.017
 	var rest_normal := (-outward + Vector3.DOWN*.87 - right*.21).normalized()
 	var fingers := Vector3.UP.lerp((Vector3.UP+right*.19).normalized(),shift)
 	# Across the tiny tilt of the pane, a slight yielding wrist brings the
@@ -399,16 +400,20 @@ func _process(dt: float) -> void:
 	var desired: Transform3D = _rig.wrist_for_pad(SIDE, aim, facing, fingers)
 	var digits := _articulation(opening,give)
 	_plant_hand(shoulder,elbow,desired,digits)
-	if opening > .80 and give < .26:
-		_gap = _rig.minimum_pad_clearance(SIDE,pad,outward)
-		var required := lerpf(.022,GLASS_CLEARANCE,smoothstep(.80,.985,opening)) + smoothstep(.025,.26,give)*.018
-		var correction := clampf(required-_gap,-.055,.077)
-		if absf(correction) > .001:
-			desired.origin += outward*correction
-			aim += outward*correction
-			_plant_hand(shoulder,elbow,desired,digits)
-			_gap = _rig.minimum_pad_clearance(SIDE,pad,outward)
-		_palm_gap = _rig.minimum_pad_clearance(SIDE,pad,outward,true)
+	if opening > .72 and give < .32:
+		_gap = _rig.minimum_pad_clearance(SIDE, pad, outward, false, true)
+		var required := lerpf(.022, GLASS_CLEARANCE, smoothstep(.72, .985, opening)) + smoothstep(.025, .32, give)*.018
+		# Correct out of the pane only. Pulling in the other direction causes
+		# the skin edge to flash through it as the camera follows the hand.
+		for pass_index in 2:
+			var correction := clampf(required - _gap, 0., .085)
+			if correction <= .0005:
+				break
+			desired.origin += outward * correction
+			aim += outward * correction
+			_plant_hand(shoulder, elbow, desired, digits)
+			_gap = _rig.minimum_pad_clearance(SIDE, pad, outward, false, true)
+		_palm_gap = _rig.minimum_pad_clearance(SIDE, pad, outward, true)
 	else:
 		_gap = INF
 		_palm_gap = INF

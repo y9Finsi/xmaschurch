@@ -66,13 +66,13 @@ func _spawn_test_speaker(_scene: Node) -> void:
 	_speaker.billboard = BaseMaterial3D.BILLBOARD_FIXED_Y
 	_speaker.texture_filter = BaseMaterial3D.TEXTURE_FILTER_NEAREST
 	_speaker.pixel_size = DEMO_CARD.height / 256.0
-	_speaker.global_position = feet
 	if _speaker.texture:
 		var rect := _speaker.texture.get_image().get_used_rect()
 		if rect.size.y > 0:
 			_speaker.pixel_size = DEMO_CARD.height / rect.size.y
 			_speaker.offset.y = rect.size.y * 0.5
 	add_child(_speaker)
+	_speaker.global_position = feet
 
 
 func _build_overlay() -> void:

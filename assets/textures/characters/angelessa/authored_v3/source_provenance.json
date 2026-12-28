@@ -1,0 +1,85 @@
+{
+  "opening": {
+    "visible_source": "1797643797743.png",
+    "visible_source_size": [
+      1856,
+      2122
+    ],
+    "files_sha256": {
+      "1797643797743.png": "d100eb824bbafec994744c171dddd9ff2bd09e94a2c1e79bcdb9cca29b1ed332",
+      "1797643903638.png": "18cacb45d947c7f70b3c1d9f7073ddc9048038a3f45e99b19876d42ed5650826",
+      "1797643905340.png": "5ebd3170f12d9080d6e803af112030b6f0e1dc14ed3133bce606b9e55a4ccc6c",
+      "1797643906509.png": "903c08e6fa42b7771c51bc3b2367680c357e5b52f9a0676c81892df50c901dec",
+      "1797643907758.png": "d3f40fa4fb633147d24ec199ab293aab436638196d58043e3a69a6edc3a996dd",
+      "1797643908610.png": "a5752cc608f1539aba1045ff6c96d0ea9a0123b5ab2e106027902619b246ca25",
+      "1797643909411.png": "fa9c2979853f69971f669cf024fd10a55195a5b016871e5b900dafecb218bcd1"
+    },
+    "hidden_cutout_pixels": {
+      "wing_l": 58326,
+      "wing_r": 37481,
+      "torso": 2374,
+      "legs": 67,
+      "foot": 117,
+      "lap": 1010,
+      "arm_right": 113,
+      "arm_left": 44,
+      "hair_back": 327,
+      "head": 0
+    },
+    "staging_silhouette_iou": 0.9978519982153101,
+    "aligned_visible_RGBA_delta_over_8": 44293,
+    "original_to_canvas": [
+      0.5207667731629393,
+      0.5174206968278731,
+      -149.26198083067092,
+      -61.78731149245969
+    ],
+    "feet_pivot": [
+      380,
+      1016
+    ],
+    "neutral_RGBA_parity_to_registered_source": true
+  },
+  "cheek": {
+    "visible_source": "1797641244310.png",
+    "visible_source_size": [
+      1856,
+      2122
+    ],
+    "files_sha256": {
+      "1797641244310.png": "e0a79503b2e87c4f95fe233f261f6887a4634512d608160ba12ce3bfb0b60852",
+      "1797641798477.png": "b5a9165e4ddf05eb696a2014c89832383408c11330bb44e336b4414c8ca91e46",
+      "1797641798993.png": "243f8b9107a3c4137cd4350ce743921a82701bb96b643256cc93d050135178ac",
+      "1797641807595.png": "f7187a5523a0a07002bbfec63cf62b0ca9d394490292033dd59193c984da6574",
+      "1797641810966.png": "aef42086124b61508ccb85445d0069c36342663035ab8ea05d149ca630a25b8a",
+      "1797641846687.png": "885973391f87319ae6095e5d696145007234d65119f35ea6487f2d526cae295b",
+      "1797641847654.png": "a3fb8f104e4f6672a3bdd6493a0b534fd5bad3bef31349f52db98efe5d3c9596"
+    },
+    "hidden_cutout_pixels": {
+      "wing_l": 71403,
+      "wing_r": 44360,
+      "legs": 73326,
+      "foot": 107,
+      "torso": 4043,
+      "lap": 624,
+      "arm_right": 0,
+      "arm_left": 729,
+      "hair_back": 193,
+      "head": 136,
+      "neckline": 0
+    },
+    "staging_silhouette_iou": 0.9947342018722186,
+    "aligned_visible_RGBA_delta_over_8": 64967,
+    "original_to_canvas": [
+      0.5,
+      0.5002476473501734,
+      -139.5,
+      -16.014363546310054
+    ],
+    "feet_pivot": [
+      380,
+      1016
+    ],
+    "neutral_RGBA_parity_to_registered_source": true
+  }
+}

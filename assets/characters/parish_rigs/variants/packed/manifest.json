@@ -1,0 +1,1898 @@
+{
+  "fields_out": "res://assets/characters/parish_rigs/variants/variant_fields.res",
+  "fields": {
+    "res://assets/characters/parish_rigs/variants/guest_cap_rear/legs.png": {
+      "field_path": "res://assets/characters/parish_rigs/variants/packed/fields/guest_cap_rear_legs_f.png",
+      "bounds": [
+        66,
+        592,
+        346,
+        442
+      ]
+    },
+    "res://assets/characters/parish_rigs/variants/guest_cap_rear/torso.png": {
+      "field_path": "res://assets/characters/parish_rigs/variants/packed/fields/guest_cap_rear_torso_f.png",
+      "bounds": [
+        66,
+        152,
+        392,
+        456
+      ]
+    },
+    "res://assets/characters/parish_rigs/variants/guest_cap_rear/arm_left.png": {
+      "field_path": "res://assets/characters/parish_rigs/variants/packed/fields/guest_cap_rear_arm_left_f.png",
+      "bounds": [
+        8,
+        238,
+        168,
+        308
+      ]
+    },
+    "res://assets/characters/parish_rigs/variants/guest_cap_rear/arm_right.png": {
+      "field_path": "res://assets/characters/parish_rigs/variants/packed/fields/guest_cap_rear_arm_right_f.png",
+      "bounds": [
+        390,
+        238,
+        110,
+        306
+      ]
+    },
+    "res://assets/characters/parish_rigs/variants/guest_cap_rear/cane.png": {
+      "field_path": "res://assets/characters/parish_rigs/variants/packed/fields/guest_cap_rear_cane_f.png",
+      "bounds": [
+        8,
+        534,
+        72,
+        492
+      ]
+    },
+    "res://assets/characters/parish_rigs/variants/guest_cap_rear/head.png": {
+      "field_path": "res://assets/characters/parish_rigs/variants/packed/fields/guest_cap_rear_head_f.png",
+      "bounds": [
+        186,
+        96,
+        200,
+        68
+      ]
+    },
+    "res://assets/characters/parish_rigs/variants/guest_cap_rear/hair.png": {
+      "field_path": "res://assets/characters/parish_rigs/variants/packed/fields/guest_cap_rear_hair_f.png",
+      "bounds": [
+        230,
+        2,
+        158,
+        106
+      ]
+    },
+    "res://assets/characters/parish_rigs/variants/guest_scarf_rear/legs.png": {
+      "field_path": "res://assets/characters/parish_rigs/variants/packed/fields/guest_scarf_rear_legs_f.png",
+      "bounds": [
+        14,
+        540,
+        190,
+        494
+      ]
+    },
+    "res://assets/characters/parish_rigs/variants/guest_scarf_rear/torso.png": {
+      "field_path": "res://assets/characters/parish_rigs/variants/packed/fields/guest_scarf_rear_torso_f.png",
+      "bounds": [
+        2,
+        182,
+        216,
+        372
+      ]
+    },
+    "res://assets/characters/parish_rigs/variants/guest_scarf_rear/arm_left.png": {
+      "field_path": "res://assets/characters/parish_rigs/variants/packed/fields/guest_scarf_rear_arm_left_f.png",
+      "bounds": [
+        0,
+        268,
+        64,
+        276
+      ]
+    },
+    "res://assets/characters/parish_rigs/variants/guest_scarf_rear/arm_right.png": {
+      "field_path": "res://assets/characters/parish_rigs/variants/packed/fields/guest_scarf_rear_arm_right_f.png",
+      "bounds": [
+        158,
+        268,
+        62,
+        276
+      ]
+    },
+    "res://assets/characters/parish_rigs/variants/guest_scarf_rear/head.png": {
+      "field_path": "res://assets/characters/parish_rigs/variants/packed/fields/guest_scarf_rear_head_f.png",
+      "bounds": [
+        28,
+        150,
+        158,
+        46
+      ]
+    },
+    "res://assets/characters/parish_rigs/variants/guest_scarf_rear/hair.png": {
+      "field_path": "res://assets/characters/parish_rigs/variants/packed/fields/guest_scarf_rear_hair_f.png",
+      "bounds": [
+        36,
+        2,
+        140,
+        160
+      ]
+    },
+    "res://assets/characters/parish_rigs/variants/guest_man_rear/legs.png": {
+      "field_path": "res://assets/characters/parish_rigs/variants/packed/fields/guest_man_rear_legs_f.png",
+      "bounds": [
+        16,
+        858,
+        348,
+        176
+      ]
+    },
+    "res://assets/characters/parish_rigs/variants/guest_man_rear/torso.png": {
+      "field_path": "res://assets/characters/parish_rigs/variants/packed/fields/guest_man_rear_torso_f.png",
+      "bounds": [
+        6,
+        250,
+        420,
+        622
+      ]
+    },
+    "res://assets/characters/parish_rigs/variants/guest_man_rear/arm_left.png": {
+      "field_path": "res://assets/characters/parish_rigs/variants/packed/fields/guest_man_rear_arm_left_f.png",
+      "bounds": [
+        24,
+        294,
+        106,
+        250
+      ]
+    },
+    "res://assets/characters/parish_rigs/variants/guest_man_rear/arm_right.png": {
+      "field_path": "res://assets/characters/parish_rigs/variants/packed/fields/guest_man_rear_arm_right_f.png",
+      "bounds": [
+        302,
+        294,
+        96,
+        250
+      ]
+    },
+    "res://assets/characters/parish_rigs/variants/guest_man_rear/head.png": {
+      "field_path": "res://assets/characters/parish_rigs/variants/packed/fields/guest_man_rear_head_f.png",
+      "bounds": [
+        60,
+        204,
+        244,
+        58
+      ]
+    },
+    "res://assets/characters/parish_rigs/variants/guest_man_rear/hair.png": {
+      "field_path": "res://assets/characters/parish_rigs/variants/packed/fields/guest_man_rear_hair_f.png",
+      "bounds": [
+        84,
+        2,
+        194,
+        216
+      ]
+    },
+    "res://assets/characters/parish_rigs/variants/guest_woman_rear/legs.png": {
+      "field_path": "res://assets/characters/parish_rigs/variants/packed/fields/guest_woman_rear_legs_f.png",
+      "bounds": [
+        4,
+        796,
+        456,
+        238
+      ]
+    },
+    "res://assets/characters/parish_rigs/variants/guest_woman_rear/torso.png": {
+      "field_path": "res://assets/characters/parish_rigs/variants/packed/fields/guest_woman_rear_torso_f.png",
+      "bounds": [
+        14,
+        244,
+        438,
+        566
+      ]
+    },
+    "res://assets/characters/parish_rigs/variants/guest_woman_rear/arm_left.png": {
+      "field_path": "res://assets/characters/parish_rigs/variants/packed/fields/guest_woman_rear_arm_left_f.png",
+      "bounds": [
+        54,
+        288,
+        84,
+        256
+      ]
+    },
+    "res://assets/characters/parish_rigs/variants/guest_woman_rear/arm_right.png": {
+      "field_path": "res://assets/characters/parish_rigs/variants/packed/fields/guest_woman_rear_arm_right_f.png",
+      "bounds": [
+        328,
+        288,
+        80,
+        256
+      ]
+    },
+    "res://assets/characters/parish_rigs/variants/guest_woman_rear/head.png": {
+      "field_path": "res://assets/characters/parish_rigs/variants/packed/fields/guest_woman_rear_head_f.png",
+      "bounds": [
+        110,
+        200,
+        232,
+        56
+      ]
+    },
+    "res://assets/characters/parish_rigs/variants/guest_woman_rear/hair.png": {
+      "field_path": "res://assets/characters/parish_rigs/variants/packed/fields/guest_woman_rear_hair_f.png",
+      "bounds": [
+        126,
+        2,
+        190,
+        210
+      ]
+    },
+    "res://assets/characters/parish_rigs/variants/young_stand_rear/legs.png": {
+      "field_path": "res://assets/characters/parish_rigs/variants/packed/fields/young_stand_rear_legs_f.png",
+      "bounds": [
+        124,
+        406,
+        258,
+        456
+      ]
+    },
+    "res://assets/characters/parish_rigs/variants/young_stand_rear/torso.png": {
+      "field_path": "res://assets/characters/parish_rigs/variants/packed/fields/young_stand_rear_torso_f.png",
+      "bounds": [
+        158,
+        134,
+        210,
+        286
+      ]
+    },
+    "res://assets/characters/parish_rigs/variants/young_stand_rear/arm_left.png": {
+      "field_path": "res://assets/characters/parish_rigs/variants/packed/fields/young_stand_rear_arm_left_f.png",
+      "bounds": [
+        6,
+        232,
+        166,
+        188
+      ]
+    },
+    "res://assets/characters/parish_rigs/variants/young_stand_rear/arm_right.png": {
+      "field_path": "res://assets/characters/parish_rigs/variants/packed/fields/young_stand_rear_arm_right_f.png",
+      "bounds": [
+        328,
+        190,
+        80,
+        230
+      ]
+    },
+    "res://assets/characters/parish_rigs/variants/young_stand_rear/head.png": {
+      "field_path": "res://assets/characters/parish_rigs/variants/packed/fields/young_stand_rear_head_f.png",
+      "bounds": [
+        200,
+        88,
+        114,
+        60
+      ]
+    },
+    "res://assets/characters/parish_rigs/variants/young_stand_rear/hair.png": {
+      "field_path": "res://assets/characters/parish_rigs/variants/packed/fields/young_stand_rear_hair_f.png",
+      "bounds": [
+        174,
+        2,
+        136,
+        100
+      ]
+    },
+    "res://assets/characters/parish_rigs/variants/guest_spirit/legs.png": {
+      "field_path": "res://assets/characters/parish_rigs/variants/packed/fields/guest_spirit_legs_f.png",
+      "bounds": [
+        8,
+        290,
+        244,
+        94
+      ]
+    },
+    "res://assets/characters/parish_rigs/variants/guest_spirit/torso.png": {
+      "field_path": "res://assets/characters/parish_rigs/variants/packed/fields/guest_spirit_torso_f.png",
+      "bounds": [
+        32,
+        128,
+        196,
+        174
+      ]
+    },
+    "res://assets/characters/parish_rigs/variants/guest_spirit/arm_left.png": {
+      "field_path": "res://assets/characters/parish_rigs/variants/packed/fields/guest_spirit_arm_left_f.png",
+      "bounds": [
+        56,
+        148,
+        28,
+        76
+      ]
+    },
+    "res://assets/characters/parish_rigs/variants/guest_spirit/arm_right.png": {
+      "field_path": "res://assets/characters/parish_rigs/variants/packed/fields/guest_spirit_arm_right_f.png",
+      "bounds": [
+        178,
+        148,
+        26,
+        76
+      ]
+    },
+    "res://assets/characters/parish_rigs/variants/guest_spirit/head.png": {
+      "field_path": "res://assets/characters/parish_rigs/variants/packed/fields/guest_spirit_head_f.png",
+      "bounds": [
+        52,
+        84,
+        156,
+        58
+      ]
+    },
+    "res://assets/characters/parish_rigs/variants/guest_spirit/hair.png": {
+      "field_path": "res://assets/characters/parish_rigs/variants/packed/fields/guest_spirit_hair_f.png",
+      "bounds": [
+        56,
+        36,
+        148,
+        60
+      ]
+    },
+    "res://assets/characters/parish_rigs/variants/guest_jacket_rear/legs.png": {
+      "field_path": "res://assets/characters/parish_rigs/variants/packed/fields/guest_jacket_rear_legs_f.png",
+      "bounds": [
+        44,
+        448,
+        204,
+        586
+      ]
+    },
+    "res://assets/characters/parish_rigs/variants/guest_jacket_rear/torso.png": {
+      "field_path": "res://assets/characters/parish_rigs/variants/packed/fields/guest_jacket_rear_torso_f.png",
+      "bounds": [
+        40,
+        152,
+        196,
+        310
+      ]
+    },
+    "res://assets/characters/parish_rigs/variants/guest_jacket_rear/arm_left.png": {
+      "field_path": "res://assets/characters/parish_rigs/variants/packed/fields/guest_jacket_rear_arm_left_f.png",
+      "bounds": [
+        10,
+        228,
+        76,
+        234
+      ]
+    },
+    "res://assets/characters/parish_rigs/variants/guest_jacket_rear/arm_right.png": {
+      "field_path": "res://assets/characters/parish_rigs/variants/packed/fields/guest_jacket_rear_arm_right_f.png",
+      "bounds": [
+        178,
+        228,
+        76,
+        234
+      ]
+    },
+    "res://assets/characters/parish_rigs/variants/guest_jacket_rear/head.png": {
+      "field_path": "res://assets/characters/parish_rigs/variants/packed/fields/guest_jacket_rear_head_f.png",
+      "bounds": [
+        94,
+        120,
+        96,
+        44
+      ]
+    },
+    "res://assets/characters/parish_rigs/variants/guest_jacket_rear/hair.png": {
+      "field_path": "res://assets/characters/parish_rigs/variants/packed/fields/guest_jacket_rear_hair_f.png",
+      "bounds": [
+        66,
+        2,
+        138,
+        132
+      ]
+    },
+    "res://assets/characters/parish_rigs/variants/guest_man_distorted/legs.png": {
+      "field_path": "res://assets/characters/parish_rigs/variants/packed/fields/guest_man_distorted_legs_f.png",
+      "bounds": [
+        12,
+        300,
+        204,
+        84
+      ]
+    },
+    "res://assets/characters/parish_rigs/variants/guest_man_distorted/torso.png": {
+      "field_path": "res://assets/characters/parish_rigs/variants/packed/fields/guest_man_distorted_torso_f.png",
+      "bounds": [
+        24,
+        114,
+        154,
+        202
+      ]
+    },
+    "res://assets/characters/parish_rigs/variants/guest_man_distorted/arm_left.png": {
+      "field_path": "res://assets/characters/parish_rigs/variants/packed/fields/guest_man_distorted_arm_left_f.png",
+      "bounds": [
+        24,
+        168,
+        54,
+        138
+      ]
+    },
+    "res://assets/characters/parish_rigs/variants/guest_man_distorted/arm_right.png": {
+      "field_path": "res://assets/characters/parish_rigs/variants/packed/fields/guest_man_distorted_arm_right_f.png",
+      "bounds": [
+        162,
+        146,
+        70,
+        216
+      ]
+    },
+    "res://assets/characters/parish_rigs/variants/guest_man_distorted/head.png": {
+      "field_path": "res://assets/characters/parish_rigs/variants/packed/fields/guest_man_distorted_head_f.png",
+      "bounds": [
+        84,
+        64,
+        168,
+        96
+      ]
+    },
+    "res://assets/characters/parish_rigs/variants/guest_man_distorted/hair.png": {
+      "field_path": "res://assets/characters/parish_rigs/variants/packed/fields/guest_man_distorted_hair_f.png",
+      "bounds": [
+        142,
+        32,
+        114,
+        54
+      ]
+    },
+    "res://assets/characters/parish_rigs/variants/guest_braid_rear/legs.png": {
+      "field_path": "res://assets/characters/parish_rigs/variants/packed/fields/guest_braid_rear_legs_f.png",
+      "bounds": [
+        28,
+        582,
+        190,
+        452
+      ]
+    },
+    "res://assets/characters/parish_rigs/variants/guest_braid_rear/torso.png": {
+      "field_path": "res://assets/characters/parish_rigs/variants/packed/fields/guest_braid_rear_torso_f.png",
+      "bounds": [
+        22,
+        202,
+        208,
+        392
+      ]
+    },
+    "res://assets/characters/parish_rigs/variants/guest_braid_rear/arm_left.png": {
+      "field_path": "res://assets/characters/parish_rigs/variants/packed/fields/guest_braid_rear_arm_left_f.png",
+      "bounds": [
+        6,
+        238,
+        84,
+        306
+      ]
+    },
+    "res://assets/characters/parish_rigs/variants/guest_braid_rear/arm_right.png": {
+      "field_path": "res://assets/characters/parish_rigs/variants/packed/fields/guest_braid_rear_arm_right_f.png",
+      "bounds": [
+        176,
+        238,
+        74,
+        306
+      ]
+    },
+    "res://assets/characters/parish_rigs/variants/guest_braid_rear/head.png": {
+      "field_path": "res://assets/characters/parish_rigs/variants/packed/fields/guest_braid_rear_head_f.png",
+      "bounds": [
+        32,
+        166,
+        188,
+        50
+      ]
+    },
+    "res://assets/characters/parish_rigs/variants/guest_braid_rear/hair.png": {
+      "field_path": "res://assets/characters/parish_rigs/variants/packed/fields/guest_braid_rear_hair_f.png",
+      "bounds": [
+        46,
+        2,
+        168,
+        176
+      ]
+    },
+    "res://assets/characters/parish_rigs/variants/guest_spirit_flip/legs.png": {
+      "field_path": "res://assets/characters/parish_rigs/variants/packed/fields/guest_spirit_flip_legs_f.png",
+      "bounds": [
+        4,
+        290,
+        244,
+        94
+      ]
+    },
+    "res://assets/characters/parish_rigs/variants/guest_spirit_flip/torso.png": {
+      "field_path": "res://assets/characters/parish_rigs/variants/packed/fields/guest_spirit_flip_torso_f.png",
+      "bounds": [
+        28,
+        128,
+        196,
+        174
+      ]
+    },
+    "res://assets/characters/parish_rigs/variants/guest_spirit_flip/arm_left.png": {
+      "field_path": "res://assets/characters/parish_rigs/variants/packed/fields/guest_spirit_flip_arm_left_f.png",
+      "bounds": [
+        52,
+        148,
+        28,
+        76
+      ]
+    },
+    "res://assets/characters/parish_rigs/variants/guest_spirit_flip/arm_right.png": {
+      "field_path": "res://assets/characters/parish_rigs/variants/packed/fields/guest_spirit_flip_arm_right_f.png",
+      "bounds": [
+        174,
+        148,
+        26,
+        76
+      ]
+    },
+    "res://assets/characters/parish_rigs/variants/guest_spirit_flip/head.png": {
+      "field_path": "res://assets/characters/parish_rigs/variants/packed/fields/guest_spirit_flip_head_f.png",
+      "bounds": [
+        48,
+        84,
+        156,
+        58
+      ]
+    },
+    "res://assets/characters/parish_rigs/variants/guest_spirit_flip/hair.png": {
+      "field_path": "res://assets/characters/parish_rigs/variants/packed/fields/guest_spirit_flip_hair_f.png",
+      "bounds": [
+        52,
+        36,
+        148,
+        60
+      ]
+    }
+  },
+  "layers": {
+    "res://assets/characters/parish_rigs/variants/guest_cap_rear/legs.png": {
+      "source": "res://assets/characters/parish_rigs/variants/guest_cap_rear/legs.png",
+      "packed": "res://assets/characters/parish_rigs/variants/packed/guest_cap_rear/legs.png",
+      "content_offset": [
+        66,
+        592
+      ],
+      "content_size": [
+        346,
+        442
+      ],
+      "pixel_bbox": [
+        66,
+        592,
+        346,
+        442
+      ],
+      "orig_size": [
+        508,
+        1036
+      ]
+    },
+    "res://assets/characters/parish_rigs/variants/guest_cap_rear/torso.png": {
+      "source": "res://assets/characters/parish_rigs/variants/guest_cap_rear/torso.png",
+      "packed": "res://assets/characters/parish_rigs/variants/packed/guest_cap_rear/torso.png",
+      "content_offset": [
+        66,
+        152
+      ],
+      "content_size": [
+        392,
+        456
+      ],
+      "pixel_bbox": [
+        66,
+        152,
+        392,
+        456
+      ],
+      "orig_size": [
+        508,
+        1036
+      ]
+    },
+    "res://assets/characters/parish_rigs/variants/guest_cap_rear/arm_left.png": {
+      "source": "res://assets/characters/parish_rigs/variants/guest_cap_rear/arm_left.png",
+      "packed": "res://assets/characters/parish_rigs/variants/packed/guest_cap_rear/arm_left.png",
+      "content_offset": [
+        8,
+        238
+      ],
+      "content_size": [
+        168,
+        308
+      ],
+      "pixel_bbox": [
+        8,
+        238,
+        168,
+        308
+      ],
+      "orig_size": [
+        508,
+        1036
+      ]
+    },
+    "res://assets/characters/parish_rigs/variants/guest_cap_rear/arm_right.png": {
+      "source": "res://assets/characters/parish_rigs/variants/guest_cap_rear/arm_right.png",
+      "packed": "res://assets/characters/parish_rigs/variants/packed/guest_cap_rear/arm_right.png",
+      "content_offset": [
+        390,
+        238
+      ],
+      "content_size": [
+        110,
+        306
+      ],
+      "pixel_bbox": [
+        390,
+        238,
+        110,
+        306
+      ],
+      "orig_size": [
+        508,
+        1036
+      ]
+    },
+    "res://assets/characters/parish_rigs/variants/guest_cap_rear/cane.png": {
+      "source": "res://assets/characters/parish_rigs/variants/guest_cap_rear/cane.png",
+      "packed": "res://assets/characters/parish_rigs/variants/packed/guest_cap_rear/cane.png",
+      "content_offset": [
+        8,
+        534
+      ],
+      "content_size": [
+        72,
+        492
+      ],
+      "pixel_bbox": [
+        8,
+        534,
+        72,
+        492
+      ],
+      "orig_size": [
+        508,
+        1036
+      ]
+    },
+    "res://assets/characters/parish_rigs/variants/guest_cap_rear/head.png": {
+      "source": "res://assets/characters/parish_rigs/variants/guest_cap_rear/head.png",
+      "packed": "res://assets/characters/parish_rigs/variants/packed/guest_cap_rear/head.png",
+      "content_offset": [
+        186,
+        96
+      ],
+      "content_size": [
+        200,
+        68
+      ],
+      "pixel_bbox": [
+        186,
+        96,
+        200,
+        68
+      ],
+      "orig_size": [
+        508,
+        1036
+      ]
+    },
+    "res://assets/characters/parish_rigs/variants/guest_cap_rear/hair.png": {
+      "source": "res://assets/characters/parish_rigs/variants/guest_cap_rear/hair.png",
+      "packed": "res://assets/characters/parish_rigs/variants/packed/guest_cap_rear/hair.png",
+      "content_offset": [
+        230,
+        2
+      ],
+      "content_size": [
+        158,
+        106
+      ],
+      "pixel_bbox": [
+        230,
+        2,
+        158,
+        106
+      ],
+      "orig_size": [
+        508,
+        1036
+      ]
+    },
+    "res://assets/characters/parish_rigs/variants/guest_scarf_rear/legs.png": {
+      "source": "res://assets/characters/parish_rigs/variants/guest_scarf_rear/legs.png",
+      "packed": "res://assets/characters/parish_rigs/variants/packed/guest_scarf_rear/legs.png",
+      "content_offset": [
+        14,
+        540
+      ],
+      "content_size": [
+        190,
+        494
+      ],
+      "pixel_bbox": [
+        14,
+        540,
+        190,
+        494
+      ],
+      "orig_size": [
+        221,
+        1036
+      ]
+    },
+    "res://assets/characters/parish_rigs/variants/guest_scarf_rear/torso.png": {
+      "source": "res://assets/characters/parish_rigs/variants/guest_scarf_rear/torso.png",
+      "packed": "res://assets/characters/parish_rigs/variants/packed/guest_scarf_rear/torso.png",
+      "content_offset": [
+        2,
+        182
+      ],
+      "content_size": [
+        216,
+        372
+      ],
+      "pixel_bbox": [
+        2,
+        182,
+        216,
+        372
+      ],
+      "orig_size": [
+        221,
+        1036
+      ]
+    },
+    "res://assets/characters/parish_rigs/variants/guest_scarf_rear/arm_left.png": {
+      "source": "res://assets/characters/parish_rigs/variants/guest_scarf_rear/arm_left.png",
+      "packed": "res://assets/characters/parish_rigs/variants/packed/guest_scarf_rear/arm_left.png",
+      "content_offset": [
+        0,
+        268
+      ],
+      "content_size": [
+        64,
+        276
+      ],
+      "pixel_bbox": [
+        0,
+        268,
+        64,
+        276
+      ],
+      "orig_size": [
+        221,
+        1036
+      ]
+    },
+    "res://assets/characters/parish_rigs/variants/guest_scarf_rear/arm_right.png": {
+      "source": "res://assets/characters/parish_rigs/variants/guest_scarf_rear/arm_right.png",
+      "packed": "res://assets/characters/parish_rigs/variants/packed/guest_scarf_rear/arm_right.png",
+      "content_offset": [
+        158,
+        268
+      ],
+      "content_size": [
+        62,
+        276
+      ],
+      "pixel_bbox": [
+        158,
+        268,
+        62,
+        276
+      ],
+      "orig_size": [
+        221,
+        1036
+      ]
+    },
+    "res://assets/characters/parish_rigs/variants/guest_scarf_rear/head.png": {
+      "source": "res://assets/characters/parish_rigs/variants/guest_scarf_rear/head.png",
+      "packed": "res://assets/characters/parish_rigs/variants/packed/guest_scarf_rear/head.png",
+      "content_offset": [
+        28,
+        150
+      ],
+      "content_size": [
+        158,
+        46
+      ],
+      "pixel_bbox": [
+        28,
+        150,
+        158,
+        46
+      ],
+      "orig_size": [
+        221,
+        1036
+      ]
+    },
+    "res://assets/characters/parish_rigs/variants/guest_scarf_rear/hair.png": {
+      "source": "res://assets/characters/parish_rigs/variants/guest_scarf_rear/hair.png",
+      "packed": "res://assets/characters/parish_rigs/variants/packed/guest_scarf_rear/hair.png",
+      "content_offset": [
+        36,
+        2
+      ],
+      "content_size": [
+        140,
+        160
+      ],
+      "pixel_bbox": [
+        36,
+        2,
+        140,
+        160
+      ],
+      "orig_size": [
+        221,
+        1036
+      ]
+    },
+    "res://assets/characters/parish_rigs/variants/guest_man_rear/legs.png": {
+      "source": "res://assets/characters/parish_rigs/variants/guest_man_rear/legs.png",
+      "packed": "res://assets/characters/parish_rigs/variants/packed/guest_man_rear/legs.png",
+      "content_offset": [
+        16,
+        858
+      ],
+      "content_size": [
+        348,
+        176
+      ],
+      "pixel_bbox": [
+        16,
+        858,
+        348,
+        176
+      ],
+      "orig_size": [
+        430,
+        1036
+      ]
+    },
+    "res://assets/characters/parish_rigs/variants/guest_man_rear/torso.png": {
+      "source": "res://assets/characters/parish_rigs/variants/guest_man_rear/torso.png",
+      "packed": "res://assets/characters/parish_rigs/variants/packed/guest_man_rear/torso.png",
+      "content_offset": [
+        6,
+        250
+      ],
+      "content_size": [
+        420,
+        622
+      ],
+      "pixel_bbox": [
+        6,
+        250,
+        420,
+        622
+      ],
+      "orig_size": [
+        430,
+        1036
+      ]
+    },
+    "res://assets/characters/parish_rigs/variants/guest_man_rear/arm_left.png": {
+      "source": "res://assets/characters/parish_rigs/variants/guest_man_rear/arm_left.png",
+      "packed": "res://assets/characters/parish_rigs/variants/packed/guest_man_rear/arm_left.png",
+      "content_offset": [
+        24,
+        294
+      ],
+      "content_size": [
+        106,
+        250
+      ],
+      "pixel_bbox": [
+        24,
+        294,
+        106,
+        250
+      ],
+      "orig_size": [
+        430,
+        1036
+      ]
+    },
+    "res://assets/characters/parish_rigs/variants/guest_man_rear/arm_right.png": {
+      "source": "res://assets/characters/parish_rigs/variants/guest_man_rear/arm_right.png",
+      "packed": "res://assets/characters/parish_rigs/variants/packed/guest_man_rear/arm_right.png",
+      "content_offset": [
+        302,
+        294
+      ],
+      "content_size": [
+        96,
+        250
+      ],
+      "pixel_bbox": [
+        302,
+        294,
+        96,
+        250
+      ],
+      "orig_size": [
+        430,
+        1036
+      ]
+    },
+    "res://assets/characters/parish_rigs/variants/guest_man_rear/head.png": {
+      "source": "res://assets/characters/parish_rigs/variants/guest_man_rear/head.png",
+      "packed": "res://assets/characters/parish_rigs/variants/packed/guest_man_rear/head.png",
+      "content_offset": [
+        60,
+        204
+      ],
+      "content_size": [
+        244,
+        58
+      ],
+      "pixel_bbox": [
+        60,
+        204,
+        244,
+        58
+      ],
+      "orig_size": [
+        430,
+        1036
+      ]
+    },
+    "res://assets/characters/parish_rigs/variants/guest_man_rear/hair.png": {
+      "source": "res://assets/characters/parish_rigs/variants/guest_man_rear/hair.png",
+      "packed": "res://assets/characters/parish_rigs/variants/packed/guest_man_rear/hair.png",
+      "content_offset": [
+        84,
+        2
+      ],
+      "content_size": [
+        194,
+        216
+      ],
+      "pixel_bbox": [
+        84,
+        2,
+        194,
+        216
+      ],
+      "orig_size": [
+        430,
+        1036
+      ]
+    },
+    "res://assets/characters/parish_rigs/variants/guest_woman_rear/legs.png": {
+      "source": "res://assets/characters/parish_rigs/variants/guest_woman_rear/legs.png",
+      "packed": "res://assets/characters/parish_rigs/variants/packed/guest_woman_rear/legs.png",
+      "content_offset": [
+        4,
+        796
+      ],
+      "content_size": [
+        456,
+        238
+      ],
+      "pixel_bbox": [
+        4,
+        796,
+        456,
+        238
+      ],
+      "orig_size": [
+        464,
+        1036
+      ]
+    },
+    "res://assets/characters/parish_rigs/variants/guest_woman_rear/torso.png": {
+      "source": "res://assets/characters/parish_rigs/variants/guest_woman_rear/torso.png",
+      "packed": "res://assets/characters/parish_rigs/variants/packed/guest_woman_rear/torso.png",
+      "content_offset": [
+        14,
+        244
+      ],
+      "content_size": [
+        438,
+        566
+      ],
+      "pixel_bbox": [
+        14,
+        244,
+        438,
+        566
+      ],
+      "orig_size": [
+        464,
+        1036
+      ]
+    },
+    "res://assets/characters/parish_rigs/variants/guest_woman_rear/arm_left.png": {
+      "source": "res://assets/characters/parish_rigs/variants/guest_woman_rear/arm_left.png",
+      "packed": "res://assets/characters/parish_rigs/variants/packed/guest_woman_rear/arm_left.png",
+      "content_offset": [
+        54,
+        288
+      ],
+      "content_size": [
+        84,
+        256
+      ],
+      "pixel_bbox": [
+        54,
+        288,
+        84,
+        256
+      ],
+      "orig_size": [
+        464,
+        1036
+      ]
+    },
+    "res://assets/characters/parish_rigs/variants/guest_woman_rear/arm_right.png": {
+      "source": "res://assets/characters/parish_rigs/variants/guest_woman_rear/arm_right.png",
+      "packed": "res://assets/characters/parish_rigs/variants/packed/guest_woman_rear/arm_right.png",
+      "content_offset": [
+        328,
+        288
+      ],
+      "content_size": [
+        80,
+        256
+      ],
+      "pixel_bbox": [
+        328,
+        288,
+        80,
+        256
+      ],
+      "orig_size": [
+        464,
+        1036
+      ]
+    },
+    "res://assets/characters/parish_rigs/variants/guest_woman_rear/head.png": {
+      "source": "res://assets/characters/parish_rigs/variants/guest_woman_rear/head.png",
+      "packed": "res://assets/characters/parish_rigs/variants/packed/guest_woman_rear/head.png",
+      "content_offset": [
+        110,
+        200
+      ],
+      "content_size": [
+        232,
+        56
+      ],
+      "pixel_bbox": [
+        110,
+        200,
+        232,
+        56
+      ],
+      "orig_size": [
+        464,
+        1036
+      ]
+    },
+    "res://assets/characters/parish_rigs/variants/guest_woman_rear/hair.png": {
+      "source": "res://assets/characters/parish_rigs/variants/guest_woman_rear/hair.png",
+      "packed": "res://assets/characters/parish_rigs/variants/packed/guest_woman_rear/hair.png",
+      "content_offset": [
+        126,
+        2
+      ],
+      "content_size": [
+        190,
+        210
+      ],
+      "pixel_bbox": [
+        126,
+        2,
+        190,
+        210
+      ],
+      "orig_size": [
+        464,
+        1036
+      ]
+    },
+    "res://assets/characters/parish_rigs/variants/young_stand_rear/legs.png": {
+      "source": "res://assets/characters/parish_rigs/variants/young_stand_rear/legs.png",
+      "packed": "res://assets/characters/parish_rigs/variants/packed/young_stand_rear/legs.png",
+      "content_offset": [
+        124,
+        406
+      ],
+      "content_size": [
+        258,
+        456
+      ],
+      "pixel_bbox": [
+        124,
+        406,
+        258,
+        456
+      ],
+      "orig_size": [
+        413,
+        864
+      ]
+    },
+    "res://assets/characters/parish_rigs/variants/young_stand_rear/torso.png": {
+      "source": "res://assets/characters/parish_rigs/variants/young_stand_rear/torso.png",
+      "packed": "res://assets/characters/parish_rigs/variants/packed/young_stand_rear/torso.png",
+      "content_offset": [
+        158,
+        134
+      ],
+      "content_size": [
+        210,
+        286
+      ],
+      "pixel_bbox": [
+        158,
+        134,
+        210,
+        286
+      ],
+      "orig_size": [
+        413,
+        864
+      ]
+    },
+    "res://assets/characters/parish_rigs/variants/young_stand_rear/arm_left.png": {
+      "source": "res://assets/characters/parish_rigs/variants/young_stand_rear/arm_left.png",
+      "packed": "res://assets/characters/parish_rigs/variants/packed/young_stand_rear/arm_left.png",
+      "content_offset": [
+        6,
+        232
+      ],
+      "content_size": [
+        166,
+        188
+      ],
+      "pixel_bbox": [
+        6,
+        232,
+        166,
+        188
+      ],
+      "orig_size": [
+        413,
+        864
+      ]
+    },
+    "res://assets/characters/parish_rigs/variants/young_stand_rear/arm_right.png": {
+      "source": "res://assets/characters/parish_rigs/variants/young_stand_rear/arm_right.png",
+      "packed": "res://assets/characters/parish_rigs/variants/packed/young_stand_rear/arm_right.png",
+      "content_offset": [
+        328,
+        190
+      ],
+      "content_size": [
+        80,
+        230
+      ],
+      "pixel_bbox": [
+        328,
+        190,
+        80,
+        230
+      ],
+      "orig_size": [
+        413,
+        864
+      ]
+    },
+    "res://assets/characters/parish_rigs/variants/young_stand_rear/head.png": {
+      "source": "res://assets/characters/parish_rigs/variants/young_stand_rear/head.png",
+      "packed": "res://assets/characters/parish_rigs/variants/packed/young_stand_rear/head.png",
+      "content_offset": [
+        200,
+        88
+      ],
+      "content_size": [
+        114,
+        60
+      ],
+      "pixel_bbox": [
+        200,
+        88,
+        114,
+        60
+      ],
+      "orig_size": [
+        413,
+        864
+      ]
+    },
+    "res://assets/characters/parish_rigs/variants/young_stand_rear/hair.png": {
+      "source": "res://assets/characters/parish_rigs/variants/young_stand_rear/hair.png",
+      "packed": "res://assets/characters/parish_rigs/variants/packed/young_stand_rear/hair.png",
+      "content_offset": [
+        174,
+        2
+      ],
+      "content_size": [
+        136,
+        100
+      ],
+      "pixel_bbox": [
+        174,
+        2,
+        136,
+        100
+      ],
+      "orig_size": [
+        413,
+        864
+      ]
+    },
+    "res://assets/characters/parish_rigs/variants/guest_spirit/legs.png": {
+      "source": "res://assets/characters/parish_rigs/variants/guest_spirit/legs.png",
+      "packed": "res://assets/characters/parish_rigs/variants/packed/guest_spirit/legs.png",
+      "content_offset": [
+        8,
+        290
+      ],
+      "content_size": [
+        244,
+        94
+      ],
+      "pixel_bbox": [
+        8,
+        290,
+        244,
+        94
+      ],
+      "orig_size": [
+        256,
+        384
+      ]
+    },
+    "res://assets/characters/parish_rigs/variants/guest_spirit/torso.png": {
+      "source": "res://assets/characters/parish_rigs/variants/guest_spirit/torso.png",
+      "packed": "res://assets/characters/parish_rigs/variants/packed/guest_spirit/torso.png",
+      "content_offset": [
+        32,
+        128
+      ],
+      "content_size": [
+        196,
+        174
+      ],
+      "pixel_bbox": [
+        32,
+        128,
+        196,
+        174
+      ],
+      "orig_size": [
+        256,
+        384
+      ]
+    },
+    "res://assets/characters/parish_rigs/variants/guest_spirit/arm_left.png": {
+      "source": "res://assets/characters/parish_rigs/variants/guest_spirit/arm_left.png",
+      "packed": "res://assets/characters/parish_rigs/variants/packed/guest_spirit/arm_left.png",
+      "content_offset": [
+        56,
+        148
+      ],
+      "content_size": [
+        28,
+        76
+      ],
+      "pixel_bbox": [
+        56,
+        148,
+        28,
+        76
+      ],
+      "orig_size": [
+        256,
+        384
+      ]
+    },
+    "res://assets/characters/parish_rigs/variants/guest_spirit/arm_right.png": {
+      "source": "res://assets/characters/parish_rigs/variants/guest_spirit/arm_right.png",
+      "packed": "res://assets/characters/parish_rigs/variants/packed/guest_spirit/arm_right.png",
+      "content_offset": [
+        178,
+        148
+      ],
+      "content_size": [
+        26,
+        76
+      ],
+      "pixel_bbox": [
+        178,
+        148,
+        26,
+        76
+      ],
+      "orig_size": [
+        256,
+        384
+      ]
+    },
+    "res://assets/characters/parish_rigs/variants/guest_spirit/head.png": {
+      "source": "res://assets/characters/parish_rigs/variants/guest_spirit/head.png",
+      "packed": "res://assets/characters/parish_rigs/variants/packed/guest_spirit/head.png",
+      "content_offset": [
+        52,
+        84
+      ],
+      "content_size": [
+        156,
+        58
+      ],
+      "pixel_bbox": [
+        52,
+        84,
+        156,
+        58
+      ],
+      "orig_size": [
+        256,
+        384
+      ]
+    },
+    "res://assets/characters/parish_rigs/variants/guest_spirit/hair.png": {
+      "source": "res://assets/characters/parish_rigs/variants/guest_spirit/hair.png",
+      "packed": "res://assets/characters/parish_rigs/variants/packed/guest_spirit/hair.png",
+      "content_offset": [
+        56,
+        36
+      ],
+      "content_size": [
+        148,
+        60
+      ],
+      "pixel_bbox": [
+        56,
+        36,
+        148,
+        60
+      ],
+      "orig_size": [
+        256,
+        384
+      ]
+    },
+    "res://assets/characters/parish_rigs/variants/guest_jacket_rear/legs.png": {
+      "source": "res://assets/characters/parish_rigs/variants/guest_jacket_rear/legs.png",
+      "packed": "res://assets/characters/parish_rigs/variants/packed/guest_jacket_rear/legs.png",
+      "content_offset": [
+        44,
+        448
+      ],
+      "content_size": [
+        204,
+        586
+      ],
+      "pixel_bbox": [
+        44,
+        448,
+        204,
+        586
+      ],
+      "orig_size": [
+        266,
+        1036
+      ]
+    },
+    "res://assets/characters/parish_rigs/variants/guest_jacket_rear/torso.png": {
+      "source": "res://assets/characters/parish_rigs/variants/guest_jacket_rear/torso.png",
+      "packed": "res://assets/characters/parish_rigs/variants/packed/guest_jacket_rear/torso.png",
+      "content_offset": [
+        40,
+        152
+      ],
+      "content_size": [
+        196,
+        310
+      ],
+      "pixel_bbox": [
+        40,
+        152,
+        196,
+        310
+      ],
+      "orig_size": [
+        266,
+        1036
+      ]
+    },
+    "res://assets/characters/parish_rigs/variants/guest_jacket_rear/arm_left.png": {
+      "source": "res://assets/characters/parish_rigs/variants/guest_jacket_rear/arm_left.png",
+      "packed": "res://assets/characters/parish_rigs/variants/packed/guest_jacket_rear/arm_left.png",
+      "content_offset": [
+        10,
+        228
+      ],
+      "content_size": [
+        76,
+        234
+      ],
+      "pixel_bbox": [
+        10,
+        228,
+        76,
+        234
+      ],
+      "orig_size": [
+        266,
+        1036
+      ]
+    },
+    "res://assets/characters/parish_rigs/variants/guest_jacket_rear/arm_right.png": {
+      "source": "res://assets/characters/parish_rigs/variants/guest_jacket_rear/arm_right.png",
+      "packed": "res://assets/characters/parish_rigs/variants/packed/guest_jacket_rear/arm_right.png",
+      "content_offset": [
+        178,
+        228
+      ],
+      "content_size": [
+        76,
+        234
+      ],
+      "pixel_bbox": [
+        178,
+        228,
+        76,
+        234
+      ],
+      "orig_size": [
+        266,
+        1036
+      ]
+    },
+    "res://assets/characters/parish_rigs/variants/guest_jacket_rear/head.png": {
+      "source": "res://assets/characters/parish_rigs/variants/guest_jacket_rear/head.png",
+      "packed": "res://assets/characters/parish_rigs/variants/packed/guest_jacket_rear/head.png",
+      "content_offset": [
+        94,
+        120
+      ],
+      "content_size": [
+        96,
+        44
+      ],
+      "pixel_bbox": [
+        94,
+        120,
+        96,
+        44
+      ],
+      "orig_size": [
+        266,
+        1036
+      ]
+    },
+    "res://assets/characters/parish_rigs/variants/guest_jacket_rear/hair.png": {
+      "source": "res://assets/characters/parish_rigs/variants/guest_jacket_rear/hair.png",
+      "packed": "res://assets/characters/parish_rigs/variants/packed/guest_jacket_rear/hair.png",
+      "content_offset": [
+        66,
+        2
+      ],
+      "content_size": [
+        138,
+        132
+      ],
+      "pixel_bbox": [
+        66,
+        2,
+        138,
+        132
+      ],
+      "orig_size": [
+        266,
+        1036
+      ]
+    },
+    "res://assets/characters/parish_rigs/variants/guest_man_distorted/legs.png": {
+      "source": "res://assets/characters/parish_rigs/variants/guest_man_distorted/legs.png",
+      "packed": "res://assets/characters/parish_rigs/variants/packed/guest_man_distorted/legs.png",
+      "content_offset": [
+        12,
+        300
+      ],
+      "content_size": [
+        204,
+        84
+      ],
+      "pixel_bbox": [
+        12,
+        300,
+        204,
+        84
+      ],
+      "orig_size": [
+        256,
+        384
+      ]
+    },
+    "res://assets/characters/parish_rigs/variants/guest_man_distorted/torso.png": {
+      "source": "res://assets/characters/parish_rigs/variants/guest_man_distorted/torso.png",
+      "packed": "res://assets/characters/parish_rigs/variants/packed/guest_man_distorted/torso.png",
+      "content_offset": [
+        24,
+        114
+      ],
+      "content_size": [
+        154,
+        202
+      ],
+      "pixel_bbox": [
+        24,
+        114,
+        154,
+        202
+      ],
+      "orig_size": [
+        256,
+        384
+      ]
+    },
+    "res://assets/characters/parish_rigs/variants/guest_man_distorted/arm_left.png": {
+      "source": "res://assets/characters/parish_rigs/variants/guest_man_distorted/arm_left.png",
+      "packed": "res://assets/characters/parish_rigs/variants/packed/guest_man_distorted/arm_left.png",
+      "content_offset": [
+        24,
+        168
+      ],
+      "content_size": [
+        54,
+        138
+      ],
+      "pixel_bbox": [
+        24,
+        168,
+        54,
+        138
+      ],
+      "orig_size": [
+        256,
+        384
+      ]
+    },
+    "res://assets/characters/parish_rigs/variants/guest_man_distorted/arm_right.png": {
+      "source": "res://assets/characters/parish_rigs/variants/guest_man_distorted/arm_right.png",
+      "packed": "res://assets/characters/parish_rigs/variants/packed/guest_man_distorted/arm_right.png",
+      "content_offset": [
+        162,
+        146
+      ],
+      "content_size": [
+        70,
+        216
+      ],
+      "pixel_bbox": [
+        162,
+        146,
+        70,
+        216
+      ],
+      "orig_size": [
+        256,
+        384
+      ]
+    },
+    "res://assets/characters/parish_rigs/variants/guest_man_distorted/head.png": {
+      "source": "res://assets/characters/parish_rigs/variants/guest_man_distorted/head.png",
+      "packed": "res://assets/characters/parish_rigs/variants/packed/guest_man_distorted/head.png",
+      "content_offset": [
+        84,
+        64
+      ],
+      "content_size": [
+        168,
+        96
+      ],
+      "pixel_bbox": [
+        84,
+        64,
+        168,
+        96
+      ],
+      "orig_size": [
+        256,
+        384
+      ]
+    },
+    "res://assets/characters/parish_rigs/variants/guest_man_distorted/hair.png": {
+      "source": "res://assets/characters/parish_rigs/variants/guest_man_distorted/hair.png",
+      "packed": "res://assets/characters/parish_rigs/variants/packed/guest_man_distorted/hair.png",
+      "content_offset": [
+        142,
+        32
+      ],
+      "content_size": [
+        114,
+        54
+      ],
+      "pixel_bbox": [
+        142,
+        32,
+        114,
+        54
+      ],
+      "orig_size": [
+        256,
+        384
+      ]
+    },
+    "res://assets/characters/parish_rigs/variants/guest_braid_rear/legs.png": {
+      "source": "res://assets/characters/parish_rigs/variants/guest_braid_rear/legs.png",
+      "packed": "res://assets/characters/parish_rigs/variants/packed/guest_braid_rear/legs.png",
+      "content_offset": [
+        28,
+        582
+      ],
+      "content_size": [
+        190,
+        452
+      ],
+      "pixel_bbox": [
+        28,
+        582,
+        190,
+        452
+      ],
+      "orig_size": [
+        255,
+        1036
+      ]
+    },
+    "res://assets/characters/parish_rigs/variants/guest_braid_rear/torso.png": {
+      "source": "res://assets/characters/parish_rigs/variants/guest_braid_rear/torso.png",
+      "packed": "res://assets/characters/parish_rigs/variants/packed/guest_braid_rear/torso.png",
+      "content_offset": [
+        22,
+        202
+      ],
+      "content_size": [
+        208,
+        392
+      ],
+      "pixel_bbox": [
+        22,
+        202,
+        208,
+        392
+      ],
+      "orig_size": [
+        255,
+        1036
+      ]
+    },
+    "res://assets/characters/parish_rigs/variants/guest_braid_rear/arm_left.png": {
+      "source": "res://assets/characters/parish_rigs/variants/guest_braid_rear/arm_left.png",
+      "packed": "res://assets/characters/parish_rigs/variants/packed/guest_braid_rear/arm_left.png",
+      "content_offset": [
+        6,
+        238
+      ],
+      "content_size": [
+        84,
+        306
+      ],
+      "pixel_bbox": [
+        6,
+        238,
+        84,
+        306
+      ],
+      "orig_size": [
+        255,
+        1036
+      ]
+    },
+    "res://assets/characters/parish_rigs/variants/guest_braid_rear/arm_right.png": {
+      "source": "res://assets/characters/parish_rigs/variants/guest_braid_rear/arm_right.png",
+      "packed": "res://assets/characters/parish_rigs/variants/packed/guest_braid_rear/arm_right.png",
+      "content_offset": [
+        176,
+        238
+      ],
+      "content_size": [
+        74,
+        306
+      ],
+      "pixel_bbox": [
+        176,
+        238,
+        74,
+        306
+      ],
+      "orig_size": [
+        255,
+        1036
+      ]
+    },
+    "res://assets/characters/parish_rigs/variants/guest_braid_rear/head.png": {
+      "source": "res://assets/characters/parish_rigs/variants/guest_braid_rear/head.png",
+      "packed": "res://assets/characters/parish_rigs/variants/packed/guest_braid_rear/head.png",
+      "content_offset": [
+        32,
+        166
+      ],
+      "content_size": [
+        188,
+        50
+      ],
+      "pixel_bbox": [
+        32,
+        166,
+        188,
+        50
+      ],
+      "orig_size": [
+        255,
+        1036
+      ]
+    },
+    "res://assets/characters/parish_rigs/variants/guest_braid_rear/hair.png": {
+      "source": "res://assets/characters/parish_rigs/variants/guest_braid_rear/hair.png",
+      "packed": "res://assets/characters/parish_rigs/variants/packed/guest_braid_rear/hair.png",
+      "content_offset": [
+        46,
+        2
+      ],
+      "content_size": [
+        168,
+        176
+      ],
+      "pixel_bbox": [
+        46,
+        2,
+        168,
+        176
+      ],
+      "orig_size": [
+        255,
+        1036
+      ]
+    },
+    "res://assets/characters/parish_rigs/variants/guest_spirit_flip/legs.png": {
+      "source": "res://assets/characters/parish_rigs/variants/guest_spirit_flip/legs.png",
+      "packed": "res://assets/characters/parish_rigs/variants/packed/guest_spirit_flip/legs.png",
+      "content_offset": [
+        4,
+        290
+      ],
+      "content_size": [
+        244,
+        94
+      ],
+      "pixel_bbox": [
+        4,
+        290,
+        244,
+        94
+      ],
+      "orig_size": [
+        256,
+        384
+      ]
+    },
+    "res://assets/characters/parish_rigs/variants/guest_spirit_flip/torso.png": {
+      "source": "res://assets/characters/parish_rigs/variants/guest_spirit_flip/torso.png",
+      "packed": "res://assets/characters/parish_rigs/variants/packed/guest_spirit_flip/torso.png",
+      "content_offset": [
+        28,
+        128
+      ],
+      "content_size": [
+        196,
+        174
+      ],
+      "pixel_bbox": [
+        28,
+        128,
+        196,
+        174
+      ],
+      "orig_size": [
+        256,
+        384
+      ]
+    },
+    "res://assets/characters/parish_rigs/variants/guest_spirit_flip/arm_left.png": {
+      "source": "res://assets/characters/parish_rigs/variants/guest_spirit_flip/arm_left.png",
+      "packed": "res://assets/characters/parish_rigs/variants/packed/guest_spirit_flip/arm_left.png",
+      "content_offset": [
+        52,
+        148
+      ],
+      "content_size": [
+        28,
+        76
+      ],
+      "pixel_bbox": [
+        52,
+        148,
+        28,
+        76
+      ],
+      "orig_size": [
+        256,
+        384
+      ]
+    },
+    "res://assets/characters/parish_rigs/variants/guest_spirit_flip/arm_right.png": {
+      "source": "res://assets/characters/parish_rigs/variants/guest_spirit_flip/arm_right.png",
+      "packed": "res://assets/characters/parish_rigs/variants/packed/guest_spirit_flip/arm_right.png",
+      "content_offset": [
+        174,
+        148
+      ],
+      "content_size": [
+        26,
+        76
+      ],
+      "pixel_bbox": [
+        174,
+        148,
+        26,
+        76
+      ],
+      "orig_size": [
+        256,
+        384
+      ]
+    },
+    "res://assets/characters/parish_rigs/variants/guest_spirit_flip/head.png": {
+      "source": "res://assets/characters/parish_rigs/variants/guest_spirit_flip/head.png",
+      "packed": "res://assets/characters/parish_rigs/variants/packed/guest_spirit_flip/head.png",
+      "content_offset": [
+        48,
+        84
+      ],
+      "content_size": [
+        156,
+        58
+      ],
+      "pixel_bbox": [
+        48,
+        84,
+        156,
+        58
+      ],
+      "orig_size": [
+        256,
+        384
+      ]
+    },
+    "res://assets/characters/parish_rigs/variants/guest_spirit_flip/hair.png": {
+      "source": "res://assets/characters/parish_rigs/variants/guest_spirit_flip/hair.png",
+      "packed": "res://assets/characters/parish_rigs/variants/packed/guest_spirit_flip/hair.png",
+      "content_offset": [
+        52,
+        36
+      ],
+      "content_size": [
+        148,
+        60
+      ],
+      "pixel_bbox": [
+        52,
+        36,
+        148,
+        60
+      ],
+      "orig_size": [
+        256,
+        384
+      ]
+    }
+  }
+}

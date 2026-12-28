@@ -29,26 +29,20 @@ const LIGHT_NAMES := [
 	"OrganChapelLight", "WingHallLight", "KitchenLight", "CellLight", "ApseDayLight",
 ]
 
-@export var note_path: NodePath = ^"%Аналой/Записка вступления/Записка"
 @export var parishioner_path: NodePath = ^"Parishioner"
-@export var wet_trail_path: NodePath = ^"WetTrail"
 @export var side_candles_path: NodePath = ^"SideCandles"
 @export var column_candles_path: NodePath = ^"ColumnCandles"
 @export var bedroom_lamp_path: NodePath = ^"%Общий свет и звук/BedroomLamp"
 @export var door_cold_light_path: NodePath = ^"%Общий свет и звук/DoorColdLight"
-@export var light_steps_path: NodePath = ^"LightSteps"
 ## Маркеры-точки огоньков свечей (дети — Node3D, позиция = место огонька).
 @export var flames_side_path: NodePath = ^"Flames/Side"
 @export var flames_columns_path: NodePath = ^"Flames/Columns"
 
-var _note: Node3D
 var _parishioner: Node3D
-var _wet_trail: Node3D
 var _side_candles: Node3D
 var _column_candles: Node3D
 var _bedroom_lamp: Light3D
 var _door_cold_light: Light3D
-var _steps: Array[Node] = []
 var _flames_side: Node3D
 var _flames_columns: Node3D
 
@@ -86,11 +80,6 @@ var _priest_hint := false
 func _ready() -> void:
 	_resolve_nodes()
 	_build_candle_flames()
-	_note.hide()
-	_note.set_available(false)
-	_wet_trail.hide_all()
-	for step in _steps:
-		step.set_available(false)
 	for light in _flicker_nodes.values():
 		_set_light(light, 0.0, true)
 	_set_light(_door_cold_light, 0.0, false)
@@ -102,9 +91,7 @@ func _ready() -> void:
 
 
 func _resolve_nodes() -> void:
-	_note = get_node_or_null(note_path)
 	_parishioner = get_node_or_null(parishioner_path)
-	_wet_trail = get_node_or_null(wet_trail_path)
 	_side_candles = get_node_or_null(side_candles_path)
 	_column_candles = get_node_or_null(column_candles_path)
 	_bedroom_lamp = get_node_or_null(bedroom_lamp_path) as Light3D
@@ -137,11 +124,6 @@ func _resolve_nodes() -> void:
 	if _column_candles:
 		_flicker_nodes["col_l"] = _column_candles.get_node_or_null("Light_L")
 		_flicker_nodes["col_r"] = _column_candles.get_node_or_null("Light_R")
-	var steps_root := get_node_or_null(light_steps_path)
-	if steps_root:
-		for c in steps_root.get_children():
-			if "step_key" in c and c.has_signal("activated"):
-				_steps.append(c)
 
 
 func _build_candle_flames() -> void:

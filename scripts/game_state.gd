@@ -12,6 +12,8 @@ signal confessions_finished
 enum Phase { DAY, EVENING, NIGHT }
 enum RedRoomAnswer { UNSET, TRUST_ANGEL, TRUST_DEMON }
 enum SnowRoadChoice { UNSET, FAMILY, FATHER }
+## Position at the last axe strike in Dream 0. Direct chapter starts use the clearing marker.
+var tree_impact := Vector3.INF
 ## Kept independently of the Red Room answer, for Day 4 consequences.
 var snow_road_choice: SnowRoadChoice = SnowRoadChoice.UNSET
 
@@ -76,7 +78,11 @@ var temptation: int = 0
 var faith: int = 0
 var washed_night_two := false
 var confession_results: Dictionary = {}
+const ENDING_SCREEN := "res://scenes/ui/ending_screen.tscn"
 var last_ending: String = ""
+# Stays in this autoload across the forest -> ending scene swap. Never seek
+# back to the start or reparent the stream player when the credits arrive.
+var _family_ending_music: AudioStreamPlayer
 ## Холодный старт: герой уже вошёл в храм.
 var has_entered_church: bool = false
 ## День 0: этап знакомства в храме.
@@ -90,11 +96,13 @@ var skip_day_spawn: bool = false
 
 
 func reset_game() -> void:
+	stop_family_ending_music()
 	day = 0
 	phase = Phase.EVENING
 	temptation = 0
 	faith = 0
 	red_room_answer = RedRoomAnswer.UNSET
+	tree_impact = Vector3.INF
 	snow_road_choice = SnowRoadChoice.UNSET
 	washed_night_two = false
 	confession_results.clear()
@@ -120,7 +128,7 @@ func reset_game() -> void:
 
 ## Сторож запирает главные ворота перед первым сном.
 func front_gate_closed() -> bool:
-	if day == 3 and phase == Phase.NIGHT and day3_routine.get("main_open", false):
+	if day == 3 and day3_routine.get("cross_straight", false) and day3_routine.get("main_open", false):
 		return false
 	return day > 0 or (has_entered_church and day0_stage == Day0Stage.BEDROOM)
 
@@ -161,8 +169,9 @@ func day0_objective() -> String:
 	return ""
 
 
-## The family branch opens the playable test morning, not an old ending.
+## Keep both snow road choices distinct when loading the church.
 func wake_after_snow_road(choice: SnowRoadChoice = SnowRoadChoice.FAMILY) -> void:
+	stop_family_ending_music()
 	snow_road_choice = choice
 	day = 4
 	phase = Phase.DAY
@@ -172,9 +181,43 @@ func wake_after_snow_road(choice: SnowRoadChoice = SnowRoadChoice.FAMILY) -> voi
 	state_changed.emit()
 
 
-func trigger_ending(kind: String) -> void:
-	var remember := func(): last_ending = kind
-	await SceneHandoff.go("res://scenes/ui/ending_screen.tscn", SceneHandoff.NORMAL, remember)
+func begin_family_ending_music() -> void:
+	if is_instance_valid(_family_ending_music):
+		return
+	var score := AudioStreamPlayer.new()
+	score.name = "FamilyEndingMusic"
+	score.stream = preload("res://assets/audio/story_a/ending_memory.ogg")
+	score.volume_db = -28.0
+	_family_ending_music = score
+	add_child(score)
+	score.play()
+	score.create_tween().tween_property(score, "volume_db", -10.0, .62)
+	var origin := get_tree().current_scene
+	if is_instance_valid(origin) and origin.scene_file_path != ENDING_SCREEN:
+		get_tree().scene_changed.connect(_guard_family_score.bind(score.get_instance_id()), CONNECT_ONE_SHOT)
+
+
+func _guard_family_score(score_id: int) -> void:
+	if not is_instance_valid(_family_ending_music) or _family_ending_music.get_instance_id() != score_id:
+		return
+	var arrival := get_tree().current_scene
+	if not is_instance_valid(arrival) or arrival.scene_file_path != ENDING_SCREEN or last_ending != "family":
+		stop_family_ending_music()
+
+
+func stop_family_ending_music() -> void:
+	if is_instance_valid(_family_ending_music):
+		_family_ending_music.stop()
+		_family_ending_music.queue_free()
+	_family_ending_music = null
+
+
+func trigger_ending(kind: String) -> Error:
+	var remember := func():
+		if kind != "family":
+			stop_family_ending_music()
+		last_ending = kind
+	return await SceneHandoff.go(ENDING_SCREEN, SceneHandoff.NORMAL, remember)
 
 func _ready() -> void:
 	_load_tasks_for_day(day)
@@ -289,6 +332,12 @@ func roof_work_open() -> bool:
 	return day == 3 and phase == Phase.DAY and day3_routine.get("cross_news", false)
 
 
+func day3_waiting_for_praise() -> bool:
+	return day == 3 and phase == Phase.NIGHT and day3_routine.get("route", "") == "gates" \
+		and not day3_routine.get("praised", false) \
+		and (day3_routine.get("both_gates", false) or day3_routine.get("praise_started", false))
+
+
 func day3_requests() -> Array:
 	var candle_label := "Погасить все свечи"
 	var total := int(day3_routine.get("candle_total", 0))
@@ -297,7 +346,7 @@ func day3_requests() -> Array:
 	return [
 		[day3_routine.get("door_stably_open", false), "Оставить входные двери храма открытыми"],
 		[day3_routine.get("all_dark", false), candle_label],
-		[day3_routine.get("both_gates", false), "Ночью открыть главные ворота и калитку"],
+		[day3_routine.get("both_gates", false), "К ночи оставить главные ворота и калитку открытыми"],
 	]
 
 func start_day2_story() -> void:

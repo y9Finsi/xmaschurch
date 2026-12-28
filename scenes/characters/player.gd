@@ -4,16 +4,23 @@ const UI := preload("res://scenes/ui/tape_ui.gd")
 const ObjectiveHUD := preload("res://scenes/ui/objective_hud.gd")
 const TextReveal := preload("res://scenes/ui/tape_text_reveal.gd")
 const StepMix := preload("res://scripts/player_step_mix.gd")
+const FirstPersonGait := preload("res://scenes/characters/first_person_gait.gd")
+const MotionProfile := preload("res://scenes/characters/first_person_motion_profile.gd")
+const DEFAULT_MOTION := preload("res://scenes/characters/first_person_motion_default.tres")
 
 @export var speed: float = 3.5
 @export var jump_velocity: float = 4.5
 @export var mouse_sensitivity: float = 0.0025
+## Optional per-scene movement and gait preset; free roam uses the shared default.
+@export var first_person_motion: MotionProfile
 ## The church composes its PSX/VHS on a dedicated layer before the HUD.
 @export var use_personal_post := false
 
 @onready var status_label: ObjectiveHUD = $CanvasLayer/StatusLabel
 @onready var fade_rect: ColorRect = $CanvasLayer/FadeRect
 @onready var head: Node3D = $Head
+@onready var _player_lens: Node3D = $Head/PlayerPhantomCamera
+@onready var _lens_rest: Transform3D = _player_lens.transform
 @onready var raycast: RayCast3D = $Head/RayCast3D
 @onready var hand_slot: Node3D = $Head/HandSlot
 @onready var prompt_label: Label = $CanvasLayer/PromptLabel
@@ -180,6 +187,8 @@ func set_interaction_hidden(hidden: bool) -> void:
 ## Разрешить/запретить обзор мышью (поворот камеры в катсцене).
 func set_look_enabled(enabled: bool) -> void:
 	_look_enabled = enabled
+	if not enabled:
+		_reset_camera_gait()
 
 
 func set_phase_thoughts_enabled(enabled: bool) -> void:
@@ -224,15 +233,26 @@ func _check_phase_thought() -> void:
 	if thoughts.has(key):
 		show_temp_hint(thoughts[key], 3.4)
 
-var is_fading: bool = false
+var is_fading: bool = false:
+	set(value):
+		is_fading = value
+		if value:
+			_reset_camera_gait()
 
-func sleep_fade(on_midpoint: Callable) -> void:
+func sleep_fade(on_midpoint: Callable, await_midpoint := false) -> void:
 	if is_fading:
 		return
 	is_fading = true
 	var tween := create_tween()
 	tween.tween_property(fade_rect, "color:a", 1.0, 0.4)
-	tween.tween_callback(on_midpoint)
+	if await_midpoint:
+		await tween.finished
+		await on_midpoint.call()
+		if not is_inside_tree():
+			return
+		tween = create_tween()
+	else:
+		tween.tween_callback(on_midpoint)
 	tween.tween_interval(0.25)
 	tween.tween_property(fade_rect, "color:a", 0.0, 0.4)
 	tween.tween_callback(func(): is_fading = false)
@@ -362,9 +382,20 @@ var _scripted_interaction: Node
 var _interact_release_gate := false
 var _scripted_pause_allowed := false
 
-var can_move: bool = true
+var can_move: bool = true:
+	set(value):
+		if can_move == value:
+			return
+		can_move = value
+		if not value:
+			_reset_ground_velocity = true
+			_reset_camera_gait()
+signal hand_occupancy_changed
 var held_item: Node = null
-var _step_timer: float = 0.0
+var _scripted_hand_owner: Node
+var _gait := FirstPersonGait.new()
+var _gait_applied := false
+var _reset_ground_velocity := false
 enum FootSurface {SNOW, WOOD, STONE}
 var _step_player: AudioStreamPlayer3D
 var _footstep_wind: AudioStreamPlayer3D
@@ -391,32 +422,91 @@ var _look_enabled: bool = true
 var phase_thoughts_enabled: bool = true
 
 
-func hold_item(item: Node) -> void:
-	if held_item != null and is_instance_valid(held_item):
+## Scripted inventory props and ordinary pickups share one occupancy decision.
+## An owner may replace its own tool, never somebody else's payload.
+func has_scripted_hands() -> bool:
+	return is_instance_valid(_scripted_hand_owner) and not _scripted_hand_owner.is_queued_for_deletion()
+
+
+func hands_available(owner: Node = null) -> bool:
+	return not is_instance_valid(held_item) and (not has_scripted_hands() or _scripted_hand_owner == owner)
+
+
+func claim_scripted_hands(owner: Node) -> bool:
+	if not is_instance_valid(owner) or not hands_available(owner):
+		return false
+	if _scripted_hand_owner != owner:
+		_scripted_hand_owner = owner
+		hand_occupancy_changed.emit()
+	return true
+
+
+func release_scripted_hands(owner: Node) -> void:
+	if _scripted_hand_owner == owner:
+		_scripted_hand_owner = null
+		hand_occupancy_changed.emit()
+
+
+func hold_item(item: Node3D) -> bool:
+	return _receive_hand_item(item, true)
+
+
+## A scripted gift must never silently discard the item the player is using.
+## Its caller keeps the original node and can offer it again when hands are free.
+func give_new_item(item: Node3D) -> bool:
+	return _receive_hand_item(item, false)
+
+
+func _receive_hand_item(item: Node3D, allow_ordinary_swap: bool) -> bool:
+	if not is_instance_valid(item) or item.is_queued_for_deletion() or has_scripted_hands():
+		return false
+	if held_item == item:
+		return true
+	if is_instance_valid(held_item):
+		# Placement-only items must reach their authored destination; a second
+		# pickup cannot treat them as normal trash or invoke their drop callback.
+		if not allow_ordinary_swap or held_item.has_method("placement_prompt"):
+			return false
 		drop_held_item()
+		if not hands_available() or not is_instance_valid(item) or item.is_queued_for_deletion():
+			return false
 	held_item = item
 	if item.has_method("on_picked_up"):
 		item.on_picked_up(hand_slot)
+	else:
+		if item.get_parent() == null:
+			hand_slot.add_child(item)
+		elif item.get_parent() != hand_slot:
+			item.reparent(hand_slot, false)
+		if item is RigidBody3D:
+			item.freeze = true
+			item.collision_layer = 0
+			item.collision_mask = 0
+		if "is_held" in item:
+			item.is_held = true
+		item.transform = Transform3D.IDENTITY
+	hand_occupancy_changed.emit()
+	return true
 
 
-func give_new_item(item: Node) -> void:
-	if held_item != null and is_instance_valid(held_item):
-		drop_held_item()
-	held_item = item
-	hand_slot.add_child(item)
-	if item is RigidBody3D:
-		item.freeze = true
-		item.collision_layer = 0
-		item.collision_mask = 0
-	if "is_held" in item:
-		item.is_held = true
-	item.transform = Transform3D.IDENTITY
+func hand_item_to(item: Node3D, recipient: Node3D) -> bool:
+	if not is_instance_valid(item) or item.is_queued_for_deletion() or held_item != item \
+			or not is_instance_valid(recipient) or not recipient.is_inside_tree() \
+			or recipient.is_queued_for_deletion() or item.get_parent() != hand_slot \
+			or recipient == item or recipient == hand_slot or item.is_ancestor_of(recipient):
+		return false
+	item.reparent(recipient, false)
+	held_item = null
+	hand_occupancy_changed.emit()
+	return true
 
 
 func consume_held_item() -> void:
-	if held_item != null and is_instance_valid(held_item):
-		held_item.queue_free()
+	var item := held_item
 	held_item = null
+	if is_instance_valid(item):
+		item.queue_free()
+		hand_occupancy_changed.emit()
 
 
 func drop_held_item() -> void:
@@ -435,6 +525,7 @@ func drop_held_item() -> void:
 			item.get_parent().remove_child(item)
 		root.add_child(item)
 		item.global_transform = drop_xform
+	hand_occupancy_changed.emit()
 
 
 func update_toast_bar(progress: float, min_spot: float, max_spot: float, show_bar: bool, kind := "toast") -> void:
@@ -536,6 +627,7 @@ func _call_interact(target: Node) -> void:
 func _stop_hold() -> void:
 	var ending := _hold_target
 	_hold_time = 0.0
+	_drop_hold_time = 0.0
 	_hold_target = null
 	hold_bar.visible = false
 	if is_instance_valid(ending) and ending.has_method("end_hold"):
@@ -596,31 +688,65 @@ func _physics_process(delta: float) -> void:
 
 
 func _move_player(delta: float) -> void:
-	if not is_on_floor():
+	var profile: MotionProfile = first_person_motion if first_person_motion else DEFAULT_MOTION
+	var grounded := is_on_floor()
+	var jumping := grounded and Input.is_action_just_pressed("ui_accept")
+	if not grounded:
 		velocity.y -= gravity * delta
-
-	if Input.is_action_just_pressed("ui_accept") and is_on_floor():
+	elif jumping:
 		velocity.y = jump_velocity
 
 	var input_dir := Input.get_vector("move_left", "move_right", "move_forward", "move_back")
-	var direction := (transform.basis * Vector3(input_dir.x, 0, input_dir.y)).normalized()
-
-	if direction:
-		velocity.x = direction.x * speed
-		velocity.z = direction.z * speed
-	else:
-		velocity.x = move_toward(velocity.x, 0, speed)
-		velocity.z = move_toward(velocity.z, 0, speed)
-
+	var world_dir := transform.basis * Vector3(input_dir.x, 0, input_dir.y)
+	var intent := Vector2(world_dir.x, world_dir.z).normalized() * input_dir.length()
+	var ground_speed := speed * profile.walk_speed_scale
+	# Keep the authored takeoff/air control and range, including the roof and Christmas tree.
+	var ground_walk := grounded and not jumping
+	var desired := intent * (ground_speed if ground_walk else speed)
+	var planar := Vector2(velocity.x, velocity.z)
+	if _reset_ground_velocity:
+		planar = Vector2.ZERO
+		_reset_ground_velocity = false
+	var rate := profile.braking if intent.is_zero_approx() else profile.acceleration
+	planar = planar.move_toward(desired, rate * delta) if ground_walk and rate > 0.0 else desired
+	velocity.x = planar.x
+	velocity.z = planar.y
 	move_and_slide()
 
-	if is_on_floor() and Vector2(velocity.x, velocity.z).length() > 0.5:
-		_step_timer -= delta
-		if _step_timer <= 0.0:
-			_step_timer = 0.45
-			_play_ground_step()
+	var pace := 0.0
+	if ground_walk and is_on_floor() and not intent.is_zero_approx():
+		# Measure actual travel relative to the floor: no steps or sway into a wall,
+		# in the air or while simply riding a moving platform.
+		var floor_relative := get_real_velocity() - get_platform_velocity()
+		pace = minf(Vector2(floor_relative.x, floor_relative.z).length(), ground_speed)
+	var stepped := _gait.advance(delta, pace, ground_speed, profile)
+	if stepped:
+		_play_ground_step()
+	if _look_enabled:
+		_apply_camera_gait()
 	else:
-		_step_timer = 0.05
+		_restore_lens()
+
+
+func _apply_camera_gait() -> void:
+	if _gait.offset.is_zero_approx() and _gait.angles.is_zero_approx():
+		_restore_lens()
+		return
+	# Keep Head/RayCast3D/HandSlot stable; this is only PhantomCamera's player lens.
+	_player_lens.transform = _lens_rest * Transform3D(Basis.from_euler(_gait.angles), _gait.offset)
+	_gait_applied = true
+
+
+func _restore_lens() -> void:
+	if _gait_applied and is_instance_valid(_player_lens):
+		_player_lens.transform = _lens_rest
+	_gait_applied = false
+
+
+func _reset_camera_gait() -> void:
+	if _gait:
+		_gait.reset()
+	_restore_lens()
 
 
 func _update_interaction(delta: float) -> void:

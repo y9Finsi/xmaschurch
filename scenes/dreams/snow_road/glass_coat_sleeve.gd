@@ -73,4 +73,32 @@ func drape(wrist: Transform3D, elbow: Vector3, shoulder: Vector3, fold: float) -
 				_tube.surface_set_uv(Vector2(float(jj)/SIDES,seam[ii]))
 				_tube.surface_set_normal(normals[ii][jj])
 				_tube.surface_add_vertex(rings[ii][jj])
+	# Turn the front edge inwards to form a real cuff lip. This covers the
+	# clipped edge of the old skinned forearm without painting over the hand.
+	var trim := rings[0]
+	var cuff_center := centers[0]
+	for j in SIDES:
+		var a := trim[j]
+		var b := trim[j + 1]
+		var inset := cuff_center - toward_hand * .003
+		var inner_a := inset + (a - cuff_center) * .73
+		var inner_b := inset + (b - cuff_center) * .73
+		_edge_triangle(a, b, inner_b, toward_hand, float(j) / SIDES, 0.)
+		_edge_triangle(a, inner_b, inner_a, toward_hand, float(j) / SIDES, 0.)
+	# Close the back as well: an oblique approach cannot see into the mesh.
+	var back := rings[-1]
+	for j in SIDES:
+		_edge_triangle(back[j + 1], back[j], centers[-1], -toward_elbow, float(j) / SIDES, seam[-1])
 	_tube.surface_end()
+
+
+func _edge_triangle(a: Vector3, b: Vector3, c: Vector3, normal: Vector3, u: float, v: float) -> void:
+	_tube.surface_set_uv(Vector2(u, v))
+	_tube.surface_set_normal(normal)
+	_tube.surface_add_vertex(a)
+	_tube.surface_set_uv(Vector2(u + 1. / SIDES, v))
+	_tube.surface_set_normal(normal)
+	_tube.surface_add_vertex(b)
+	_tube.surface_set_uv(Vector2(u + .5 / SIDES, v + .004))
+	_tube.surface_set_normal(normal)
+	_tube.surface_add_vertex(c)

@@ -42,6 +42,9 @@ func _ready() -> void:
 		var fir := SPRUCE.instantiate() as Node3D
 		fir.scale *= spot.y
 		trunk.add_child(fir)
+		var tree_view := fir as GeometryInstance3D
+		if tree_view:
+			tree_view.set_instance_shader_parameter(&"near_light_response", .76)
 
 func _fixture(at: Vector3, yaw: float, size: Vector3) -> StaticBody3D:
 	var root := StaticBody3D.new()

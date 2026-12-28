@@ -3,11 +3,19 @@ extends Node3D
 ## Cosmetic rails only. The fitted structural/interaction bodies stay in sauna.tscn.
 const FORM := preload("res://scenes/props/crafted_fixture_mesh.gd")
 const LOOK := preload("res://scenes/yard/sauna_timber_finish.gdshader")
-const TIMBER := preload("res://assets/textures/sauna/Worn Wood.png")
+const TIMBER := preload("res://assets/models/three_cabins/Three Cabins/Textures/Worn Wood.png")
 const RELIEF := preload("res://assets/textures/sauna/Worn Wood NM.png")
 const IRON := preload("res://assets/materials/finish_library/forged_iron.tres")
 
 func _ready() -> void:
+	# Shared cabin-space grain across full wall, above the door and around the
+	# partition. Instance data avoids rephasing a second sauna via a shared .tres.
+	var cabin := get_parent() as Node3D
+	for child: Node in cabin.find_children("*", "CSGBox3D", true, false):
+		var panel := child as CSGBox3D
+		var surface := panel.material as ShaderMaterial
+		if surface and surface.shader == LOOK and surface.get_shader_parameter(&"join_log_courses") == true:
+			panel.set_instance_shader_parameter(&"sauna_shell_origin", cabin.global_position)
 	if not Engine.is_editor_hint():
 		_finish.call_deferred()
 

@@ -1,13 +1,16 @@
 [gd_resource type="ShaderMaterial" format=3]
 
-[ext_resource type="Shader" path="res://assets/materials/refboard_b4/nave_flagstone.gdshader" id="layer"]
-[ext_resource type="Texture2D" path="res://assets/textures/refboard_world/church_nave_pavers_color.png" id="color"]
-[ext_resource type="Texture2D" path="res://assets/LoafbrrAssets/GothicLikeStructures/textures/FloorBricks_A/Floor_Brick_A_Normal_1K.png" id="relief"]
-[ext_resource type="Texture2D" path="res://assets/LoafbrrAssets/GothicLikeStructures/textures/FloorBricks_A/Floor_Brick_A_ORM_%RESOLUTION%.png" id="orm"]
+[ext_resource type="Shader" path="res://assets/materials/temple_structure/parish_metric_stone.gdshader" id="1"]
+[ext_resource type="Texture2D" path="res://assets/textures/parish_detail_2026/monastery_flags_color.jpg" id="2"]
+[ext_resource type="Texture2D" path="res://assets/textures/parish_detail_2026/monastery_flags_normal.png" id="3"]
+[ext_resource type="Texture2D" path="res://assets/textures/parish_detail_2026/monastery_flags_orm.png" id="4"]
 
 [resource]
-resource_name = "Nave flagstone / honed walkway, matte mortar"
-shader = ExtResource("layer")
-shader_parameter/color_map = ExtResource("color")
-shader_parameter/relief_map = ExtResource("relief")
-shader_parameter/orm_map = ExtResource("orm")
+resource_name = "Honed nave flagstone / metric scan"
+shader = ExtResource("1")
+shader_parameter/pigment = ExtResource("2")
+shader_parameter/relief = ExtResource("3")
+shader_parameter/orm = ExtResource("4")
+shader_parameter/span_metres = 1.8
+shader_parameter/floor_stone = true
+shader_parameter/relief_strength = 0.3

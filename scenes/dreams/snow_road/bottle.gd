@@ -416,15 +416,8 @@ func _apply_optical_materials(sil:float, glass:float, paper:float, flotsam:float
 	_glass_reflection.intensity=.58*glass*stay
 
 
-func set_world_weather(locations: PackedVector4Array, brushes: PackedVector4Array, grade: float, last_stretch: float, swell: float, clearing: float, goal: Vector3)->void:
-	for mat in [_glaze,_paper]:
-		mat.set_shader_parameter("memory_places",locations)
-		mat.set_shader_parameter("memory_brushes",brushes)
-		mat.set_shader_parameter("grave_grade",grade)
-		mat.set_shader_parameter("finale",last_stretch)
-		mat.set_shader_parameter("father_swell",swell)
-		mat.set_shader_parameter("father_clear",clearing)
-		mat.set_shader_parameter("father_goal",goal)
+func world_weather_materials() -> Array[ShaderMaterial]:
+	return [_glaze, _paper]
 
 func _sample_camera_distance(dt:float,eye:Camera3D)->void:
 	var front:=global_position+Vector3(0.,0.,7.7)

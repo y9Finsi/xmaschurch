@@ -9,4 +9,5 @@
 script = ExtResource("1_rig3d")
 motion_profile = ExtResource("live")
 rig_def = ExtResource("2_def")
-parallax_depth = 1.15
+parallax_depth = 1.0
+adaptive_paint_resolution = false

@@ -6,6 +6,13 @@ const AIR := preload("res://scenes/dreams/marusia_festive_dream/shaders/festive_
 const ALPINE := preload("res://scenes/dreams/marusia_festive_dream/shaders/winter_ridge.gdshader")
 const POWDER := preload("res://assets/textures/pbr_refboard/snow_powder_color_roughness.png")
 const STONE := preload("res://assets/textures/refboard_stone_reset/worn_sandstone_color.png")
+const MainMountainRidges := preload("res://scenes/environment/mountain_ridges.gd")
+const MainLighting := preload("res://scripts/day_night_lighting.gd")
+const MainGrade := preload("res://scripts/church_world_lut.gd")
+# Use the parish's Filmic baseline. Dream progression only changes the
+# scene's light, exposure and existing airborne scattering.
+const CHURCH_EXPOSURE := 1.0
+const CHURCH_WHITE := 2.8
 const LIFT_SECONDS := 2.55
 
 var _env: Environment
@@ -13,13 +20,14 @@ var _sky: ShaderMaterial
 var _key: DirectionalLight3D
 var _rim: DirectionalLight3D
 var _air := ShaderMaterial.new()
+var _grade := MainGrade.new()
 var _lattice: ImageTexture
 var _noise := FastNoiseLite.new()
 var _lift_time := 0.0
 var _started := false
 
 func _init() -> void:
-	# Same ridged source as the author's early continuous alpine valley.
+	# Deterministic low basin under the forest; the skyline comes from main.
 	_noise.seed = 723
 	_noise.frequency = .006
 	_noise.fractal_type = FastNoiseLite.FRACTAL_RIDGED
@@ -34,10 +42,7 @@ func install(host: Node3D, env: Environment, sky: ShaderMaterial, key: Direction
 	# Don't multiply a second optical depth over the Snow Road style pass.
 	_env.fog_enabled = false
 	_env.volumetric_fog_enabled = false
-	_env.adjustment_enabled = true
-	_env.adjustment_color_correction = null
-	_env.tonemap_mode = Environment.TONE_MAPPER_FILMIC
-	_env.tonemap_white = 3.5
+	_install_church_response(host)
 	var carrier := MeshInstance3D.new()
 	carrier.name = "ValleyAir"
 	var quad := QuadMesh.new()
@@ -56,28 +61,62 @@ func install(host: Node3D, env: Environment, sky: ShaderMaterial, key: Direction
 	host.add_child(carrier)
 	set_climb(0.)
 
+func _install_church_response(host: Node3D) -> void:
+	_env.tonemap_mode = Environment.TONE_MAPPER_FILMIC
+	_env.tonemap_white = CHURCH_WHITE
+	_env.reflected_light_source = Environment.REFLECTION_SOURCE_DISABLED
+	# Same restrained bloom and contact shading as main.tscn. Native fog
+	# stays disabled because ValleyAir already integrates the dense bank.
+	_env.glow_enabled = true
+	_env.glow_intensity = .61
+	_env.glow_strength = .78
+	_env.glow_hdr_scale = 1.29
+	_env.glow_hdr_luminance_cap = 2.0
+	var glow_levels := [0.0, .80, .40, .10, 0.0, 0.0, 0.0]
+	for i in glow_levels.size():
+		_env.set_glow_level(i, glow_levels[i])
+	_env.ssao_enabled = true
+	_env.ssao_radius = .76
+	_env.ssao_intensity = 2.35
+	_env.ssao_power = 1.5
+	_env.ssao_detail = .50
+	_env.ssao_horizon = .06
+	_env.ssao_sharpness = .98
+	_env.ssao_light_affect = .23
+	# One native night grade at the same strength as the church, not a
+	# fullscreen screen tint stacked with a second contrast/saturation grade.
+	_grade.retarget(host, _env, -1.0, 0.0, true)
+
+
 func set_climb(steady: float) -> void:
 	# The route supplies only a time-smoothed, already-earned climb. Camera
 	# position, speed, jumps and render delta never enter this film response.
 	var t := smoothstep(0., 1., clampf(steady,0.,1.))
-	_env.tonemap_exposure = lerpf(.93, .57, t)
-	_env.adjustment_contrast = lerpf(1.025, .94, t)
-	_env.adjustment_saturation = lerpf(1., .67, t)
-	_env.adjustment_brightness = lerpf(1., .87, t)
-	_env.ambient_light_color = Color("#d7dfe3").lerp(Color("#9eb2c8"), t)
+	var dusk: Dictionary = MainLighting.PROFILES[GameState.Phase.EVENING]
+	var night: Dictionary = MainLighting.PROFILES[GameState.Phase.NIGHT]
+	var toward_night := lerpf(.80, 1.0, t)
+	var fog_tint := (dusk.fog as Color).lerp(night.fog, toward_night)
+	var horizon := (dusk.horizon as Color).lerp(night.horizon, toward_night)
+	var sky_fill := (dusk.ambient_tint as Color).lerp(night.ambient_tint, toward_night)
+	_env.tonemap_exposure = CHURCH_EXPOSURE * lerpf(1.0, .72, t)
+	# Warm practicals still lead to the first jump, with neutral fill
+	# supporting the cold upper route. Fade smoothly by earned height.
+	_env.ambient_light_color = sky_fill.lerp(Color.WHITE, lerpf(.70, .53, t))
 	_env.ambient_light_energy = lerpf(.61, .42, t)
-	_key.light_color = Color("#ffe4bb").lerp(Color("#bed0dd"), t)
+	_key.light_color = Color("#ffe4bb").lerp(night.sun_color, .79 * t)
 	_key.light_energy = lerpf(1.05, .49, t)
 	_key.shadow_opacity = lerpf(.51, .28, t)
-	_rim.light_color = Color("#cbd9ee").lerp(Color("#9abbd1"), t)
+	_rim.light_color = (night.sun_color as Color).lerp(Color.WHITE, lerpf(.55, .20, t))
 	_rim.light_energy = lerpf(.30, .23, t)
-	_air.set_shader_parameter(&"bank_light", Color("#899aa6").lerp(Color("#425363"),t))
-	_air.set_shader_parameter(&"high_light", Color("#c0aea2").lerp(Color("#606e80"),t))
-	_sky.set_shader_parameter(&"zenith", Color("#567b95").lerp(Color("#1e3146"),t))
-	_sky.set_shader_parameter(&"horizon", Color("#c5bdaf").lerp(Color("#4b5969"),t))
-	_sky.set_shader_parameter(&"nadir", Color("#8295a1").lerp(Color("#3a4b5a"),t))
-	_sky.set_shader_parameter(&"cloud_weight", lerpf(.52,.79,t))
-	_sky.set_shader_parameter(&"horizon_blush", .14 * (1.-t))
+	# The bank uses the same sky/fog colors, but density, lift timing and
+	# visibility around the route remain the dream's own.
+	_air.set_shader_parameter(&"bank_light", fog_tint.lerp(Color.WHITE, lerpf(.42, .19, t)))
+	_air.set_shader_parameter(&"high_light", fog_tint.lerp(horizon, .45).lerp(Color.WHITE, lerpf(.55, .29, t)))
+	_sky.set_shader_parameter(&"zenith", (dusk.top as Color).lerp(night.top, toward_night))
+	_sky.set_shader_parameter(&"horizon", horizon)
+	_sky.set_shader_parameter(&"nadir", (dusk.bottom as Color).lerp(night.bottom, toward_night))
+	_sky.set_shader_parameter(&"cloud_weight", lerpf(dusk.cloud, night.cloud, toward_night))
+	_sky.set_shader_parameter(&"horizon_blush", lerpf(dusk.blush, night.blush, toward_night))
 
 func advance_reveal(delta: float, on_axe: bool) -> float:
 	_started = _started or on_axe
@@ -94,27 +133,14 @@ func advance_reveal(delta: float, on_axe: bool) -> float:
 	return revealed
 
 func ground_at(x: float, z: float) -> float:
-	var p := Vector2(x, (z+39.)*.80)
-	var r := p.length()
-	var a := atan2(p.y,p.x)
-	var noise := _noise.get_noise_2d(x,z)
-	var base := -28. + 8.5 * noise
-	# Two interlocking, unequal ridgelines: visible saddles, valleys and
-	# snowy shoulder in front of slate behind, rather than a necklace of props.
-	var spur := r + 12.*sin(a*3.+.54) + 10.*sin(a*5.-.7)
-	var near_mass := smoothstep(43.,103.,spur) * (1.-smoothstep(122.,168.,spur))
-	var far_mass := smoothstep(99.,172.,r) * (1.-smoothstep(202.,278.,r))
-	var shoulder := 36. + 35.*noise + 12.*sin(2.*a-.8) + 7.*sin(5.*a+.32)
-	var skyline := 72. + 49.*noise + 14.*sin(3.*a-.32) + 11.*cos(5.*a-.80)
-	return base + near_mass*shoulder + far_mass*skyline - 60.*smoothstep(235.,286.,r)
+	var radius := Vector2(x, (z + 39.0) * .80).length()
+	return -28.0 + 8.5 * _noise.get_noise_2d(x, z) - 60.0 * smoothstep(235.0, 286.0, radius)
 
 func build_valley(host: Node3D) -> void:
-	# The player sees mostly the slopes, not a 595 x 675 m square. Spend
-	# vertices along their silhouette; hide the sparse central fan in the
-	# deep bank and drop the outer ring beyond both ranges. Watertight: each
-	# ring shares its vertices with both neighbours, including the wrap.
-	const SECTORS := 112
-	const RADII := [33.,47.,58.,68.,78.,87.,96.,104.,112.,120.,128.,136.,144.,152.,160.,168.,176.,184.,192.,201.,211.,224.,240.,265.,300.]
+	# Only the low basin is local. Both visible mountain layers use the
+	# main church scene's original mountain generator, not a copy.
+	const SECTORS := 72
+	const RADII := [25.,45.,64.,83.,106.,130.,160.,197.,235.,262.,300.]
 	var rings := RADII.size()
 	var vertices := PackedVector3Array()
 	var normals := PackedVector3Array()
@@ -163,6 +189,17 @@ func build_valley(host: Node3D) -> void:
 	landscape.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
 	landscape.gi_mode = GeometryInstance3D.GI_MODE_DISABLED
 	host.add_child(landscape)
+
+	var ridges := MainMountainRidges.new()
+	ridges.name = "MainSceneMountainRidges"
+	ridges.position = Vector3(0.0, -6.0, -39.0)
+	ridges.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+	ridges.gi_mode = GeometryInstance3D.GI_MODE_DISABLED
+	var ridge_material := StandardMaterial3D.new()
+	ridge_material.vertex_color_use_as_albedo = true
+	ridge_material.roughness = 1.0
+	ridges.material_override = ridge_material
+	host.add_child(ridges)
 
 func _weather_lattice() -> ImageTexture:
 	# Hardware-linear read from a deterministic wrapped field. One texture

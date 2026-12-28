@@ -2,6 +2,8 @@ extends StaticBody3D
 
 ## Тостер с мини-игрой: положить хлеб (E) -> вовремя остановить (E) -> забрать тост (E).
 
+const Breakfast := preload("res://scenes/living_wing/breakfast_rules.gd")
+
 enum State { IDLE, TOASTING, READY, BURNT }
 
 @export var toast_scene: PackedScene
@@ -22,6 +24,8 @@ var _portion: Node3D
 
 
 func _ready() -> void:
+	set_process(false)
+	GameState.state_changed.connect(_on_state_changed)
 	if _bread_point:
 		for child in _bread_point.get_children():
 			if child is Node3D and child.get("item_id") == "toast":
@@ -29,10 +33,22 @@ func _ready() -> void:
 				break
 
 
-func _process(delta: float) -> void:
-	if state != State.TOASTING:
+func _on_state_changed() -> void:
+	if Breakfast.is_open() or state == State.IDLE:
 		return
-	progress += toast_speed * (1.25 if GameState.day == 3 else 1.0) * delta
+	state = State.IDLE
+	progress = 0.0
+	set_process(false)
+	_clear_slot_mesh()
+	if is_instance_valid(_player) and _player.has_method("update_toast_bar"):
+		_player.update_toast_bar(0.0, sweet_spot_min, sweet_spot_max, false)
+
+
+func _process(delta: float) -> void:
+	if not Breakfast.is_open():
+		_on_state_changed()
+		return
+	progress += toast_speed * delta
 	if is_instance_valid(_player) and _player.has_method("update_toast_bar"):
 		_player.update_toast_bar(progress, _window().x, _window().y, true)
 	if progress >= 1.0:
@@ -40,7 +56,7 @@ func _process(delta: float) -> void:
 
 
 func get_prompt() -> String:
-	if GameState.day in [1, 3] or (GameState.day2_cemetery_pending() and GameState.day2_stage < GameState.Day2Stage.BREAKFAST):
+	if not Breakfast.is_open():
 		return ""
 	match state:
 		State.IDLE:
@@ -55,7 +71,7 @@ func get_prompt() -> String:
 
 
 func interact(player: Node = null) -> void:
-	if GameState.day in [1, 3] or (GameState.day2_cemetery_pending() and GameState.day2_stage < GameState.Day2Stage.BREAKFAST):
+	if not Breakfast.is_open():
 		return
 	if player:
 		_player = player
@@ -82,12 +98,15 @@ func interact(player: Node = null) -> void:
 				var item := toasted_scene.instantiate() as Node3D
 				if not item:
 					return
-				_clear_slot_mesh()
 				# PickupItem remembers its parent in _ready(). Start it at the
 				# counter so a dropped toast is never reattached to HandSlot.
 				_bread_point.add_child(item)
+				if not player.hold_item(item):
+					_bread_point.remove_child(item)
+					item.queue_free()
+					return
+				_clear_slot_mesh()
 				_portion = item
-				player.hold_item(item)
 				state = State.IDLE
 		State.BURNT:
 			_clear_slot_mesh()
@@ -98,9 +117,7 @@ func interact(player: Node = null) -> void:
 
 
 func _empty_slot_can_be_restocked() -> bool:
-	if not _bread_point or not toast_scene or GameState.phase != GameState.Phase.DAY:
-		return false
-	if not GameState.current_tasks.has("cook") or GameState.current_tasks.get("cook", false):
+	if not _bread_point or not toast_scene or not Breakfast.is_open():
 		return false
 	if not is_instance_valid(_portion) or _portion.is_queued_for_deletion():
 		return true
@@ -125,12 +142,12 @@ func _restock() -> void:
 	_portion = slice
 
 func _window() -> Vector2:
-	# Familiar on the third morning: shorter repeat, not a tighter challenge.
-	return Vector2(sweet_spot_min - .04, sweet_spot_max + .04) if GameState.day == 3 else Vector2(sweet_spot_min, sweet_spot_max)
+	return Vector2(sweet_spot_min, sweet_spot_max)
 
 
 func _start_toasting() -> void:
 	state = State.TOASTING
+	set_process(true)
 	progress = 0.0
 	_spawn_slot_mesh(toast_scene, Color.WHITE)
 	if is_instance_valid(_player) and _player.has_method("update_toast_bar"):
@@ -139,6 +156,7 @@ func _start_toasting() -> void:
 
 func _finish_toast() -> void:
 	state = State.READY
+	set_process(false)
 	if is_instance_valid(_player) and _player.has_method("update_toast_bar"):
 		_player.update_toast_bar(0.0, sweet_spot_min, sweet_spot_max, false)
 	_spawn_slot_mesh(toasted_scene, Color.WHITE)
@@ -148,6 +166,7 @@ func _finish_toast() -> void:
 
 func _burn_toast() -> void:
 	state = State.BURNT
+	set_process(false)
 	if is_instance_valid(_player) and _player.has_method("update_toast_bar"):
 		_player.update_toast_bar(0.0, sweet_spot_min, sweet_spot_max, false)
 	_spawn_slot_mesh(toasted_scene, Color(0.18, 0.14, 0.12))

@@ -1,0 +1,38 @@
+{
+  "fields_out": "res://scenes/characters/cook/cook_fields.res",
+  "fields": {
+    "res://assets/textures/characters/cook/cook_albedo.png": {
+      "field_path": "res://assets/characters/cook_opt/fields/cook_cook_albedo_f.png",
+      "bounds": [
+        46,
+        40,
+        788,
+        2020
+      ]
+    }
+  },
+  "layers": {
+    "res://assets/textures/characters/cook/cook_albedo.png": {
+      "source": "res://assets/textures/characters/cook/cook_albedo.png",
+      "packed": "res://assets/characters/cook_opt/cook/cook_albedo.png",
+      "content_offset": [
+        46,
+        40
+      ],
+      "content_size": [
+        788,
+        2020
+      ],
+      "pixel_bbox": [
+        46,
+        40,
+        788,
+        2020
+      ],
+      "orig_size": [
+        880,
+        2096
+      ]
+    }
+  }
+}

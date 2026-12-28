@@ -1,7 +1,7 @@
 extends Node
 ## Optional profile: match the old and new clearing cameras, never mutate game source.
 const MCP := preload("res://tools/tape_mcp_probe.gd")
-const DREAM := "res://scenes/dreams/dream_1.tscn"
+const DREAM := "res://scenes/dreams/dream_0.tscn"
 var _mcp := MCP.new()
 var _rid: RID
 

@@ -263,7 +263,7 @@ func get_prompt() -> String:
 		return ""
 	if _state == State.REQUEST:
 		if is_request_active("log"):
-			return ""
+			return "[E] Взять полено у Фёдора" if _can_take_fedor_log() else ""
 		if _needs_water() and _holds_water():
 			return "[E] Подать воду"
 		if _condition_met():
@@ -296,6 +296,10 @@ func interact() -> void:
 	if not _is_gate_open() or not _is_phase_allowed():
 		return
 	if _state == State.REQUEST:
+		if is_request_active("log"):
+			if _can_take_fedor_log() and _take_fedor_log():
+				_update_request()
+			return
 		_return_to_dialogue()
 	elif _day1_waiting_for_player:
 		_resume_day1_queue()
@@ -511,6 +515,8 @@ func _pose(sprite: Sprite3D, data: ConfessionData, feet: Vector3) -> void:
 	sprite.show()
 
 
+const PARISH_CAST := preload("res://scenes/characters/parish_cast.gd")
+
 func _walk(sprite: Sprite3D, destination: Vector3, duration: float, outward := false) -> void:
 	var tw := sprite.create_tween().set_parallel()
 	# С края ряда сначала выйти на ковёр. Уходящий держится другой
@@ -523,11 +529,17 @@ func _walk(sprite: Sprite3D, destination: Vector3, duration: float, outward := f
 		var length := start.distance_to(near) + near.distance_to(far) + far.distance_to(destination)
 		var first := duration * start.distance_to(near) / length
 		var last := duration * far.distance_to(destination) / length
+		PARISH_CAST.face_travel(sprite, near - start)
 		tw.tween_property(sprite, "global_position", near, first)
+		tw.tween_callback(PARISH_CAST.face_travel.bind(sprite, far - near)).set_delay(first)
 		tw.tween_property(sprite, "global_position", far, duration - first - last).from(near).set_delay(first)
+		tw.tween_callback(PARISH_CAST.face_travel.bind(sprite, destination - far)).set_delay(duration - last)
 		tw.tween_property(sprite, "global_position", destination, last).from(far).set_delay(duration - last)
 	else:
+		PARISH_CAST.face_travel(sprite, destination - start)
 		tw.tween_property(sprite, "global_position", destination, duration)
+	if not outward:
+		tw.tween_callback(PARISH_CAST.face_travel.bind(sprite, Vector3.ZERO)).set_delay(duration)
 	var count := maxi(1, roundi(duration / 0.51))
 	var beat := duration / count
 	for i in count:
@@ -702,6 +714,8 @@ func _update_request() -> void:
 	var prompt := str(_request.prompt)
 	if complete:
 		prompt = "Вернитесь к аналою и продолжите исповедь"
+	elif is_request_active("log") and _log_is_with_visitor():
+		prompt = "Освободите руки и возьмите полено у аналоя"
 	elif _needs_water() and _holds_water():
 		prompt = "Вернитесь к аналою и подайте воду"
 	elif not _request.required:
@@ -1220,7 +1234,7 @@ func _attach_visitor_log(person: Sprite3D) -> void:
 		if not yard:
 			var root := get_tree().get_first_node_in_group("player")
 			var world := root.get_parent() if root else null
-			yard = world.get_node_or_null("Дни/День 1/YardArt") if world else null
+			yard = world.get_node_or_null(preload("res://scripts/world_scene_stream.gd").SHARED_YARD_NODE) if world else null
 		if not yard or not yard.has_method("make_held_item"):
 			push_error("Day 1 confession needs the existing Day 1 yard log model.")
 			return
@@ -1237,8 +1251,8 @@ func _attach_visitor_log(person: Sprite3D) -> void:
 
 func _sync_visitor_log(person: CharacterSprite, presenting: bool) -> void:
 	var waist := person.height * (person.visible_part - (0.5 if presenting else 0.43))
-	_day1_log.position = Vector3(0.0 if presenting else -0.22, maxf(waist, 0.075), 0.105)
-	_day1_log.rotation = Vector3(0.0, 0.16, 1.05 if presenting else -0.18)
+	_day1_log.position = Vector3(-.15 if presenting else -.22, maxf(waist, .075), .18 if presenting else .105)
+	_day1_log.rotation = Vector3(0., .96 if presenting else .16, .26 if presenting else -.18)
 	_day1_log.scale = Vector3.ONE * 0.89
 
 
@@ -1247,17 +1261,25 @@ func _log_destination() -> Vector3:
 	return _point("StoolPlace") + Vector3(-0.15, 0.105, -0.55)
 
 
-func _take_fedor_log() -> void:
+func _log_is_with_visitor() -> bool:
+	return _is_day1_visitor(DAY1_FEDOR) and (not is_instance_valid(_day1_log) \
+			or _day1_log.get_parent() == silhouette_sprite)
+
+
+func _can_take_fedor_log() -> bool:
 	var player := _get_player()
-	if not player:
-		return
+	return _log_is_with_visitor() and is_instance_valid(player) and player.hands_available()
+
+
+func _take_fedor_log() -> bool:
+	if not _can_take_fedor_log():
+		return false
 	if not is_instance_valid(_day1_log):
 		_attach_visitor_log(silhouette_sprite)
-	if not is_instance_valid(_day1_log):
-		return
-	# Same node / same frame: no log is left in the silhouette.
-	silhouette_sprite.remove_child(_day1_log)
-	player.give_new_item(_day1_log)
+	# Transfer the same node only after the player accepts it. A rejected
+	# first offer leaves the prop on the visitor and the request retriable.
+	if not is_instance_valid(_day1_log) or not _get_player().give_new_item(_day1_log):
+		return false
 	_day1_log.rotation = Vector3(0.0, -0.15, 0.48)
 	_day1_log.position = Vector3(0.04, -0.07, -0.11)
 	set_pose("waiting")
@@ -1276,6 +1298,7 @@ func _take_fedor_log() -> void:
 	_log_marker.mesh = ring
 	add_child(_log_marker)
 	_log_marker.global_position = _log_destination() - Vector3.UP * 0.105
+	return true
 
 
 func can_place_fedor_log(player: Node3D) -> bool:
@@ -1301,10 +1324,11 @@ func place_fedor_log(log_item: Node3D) -> void:
 func _deliver_request_water() -> void:
 	var player := _get_player()
 	if _is_day1_visitor(DAY1_BOY):
-		_boy_glass = player.held_item as RigidBody3D
-		player.held_item = null
-		_boy_glass.reparent(silhouette_sprite, false)
-		_boy_glass.position = Vector3(0.0, 0.60, 0.115)
+		var glass := player.get("held_item") as RigidBody3D
+		if not player.hand_item_to(glass, silhouette_sprite):
+			return
+		_boy_glass = glass
+		_boy_glass.position = Vector3(.105, .686, .085)
 		_boy_glass.rotation = Vector3.ZERO
 		set_pose("reach_2")
 		_sound(silhouette_sprite, BLESS_FABRIC_SFX, 1.28, -21.0)

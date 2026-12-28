@@ -1,0 +1,7 @@
+# Additional exterior: Khrushchevka
+
+- Original: **Khrushchevka** (Russian panel house) by **quizzes**, https://sketchfab.com/3d-models/khrushchevka-4c759da8b8914ec4924f68ee9cc3cbd5.
+- License: Creative Commons Attribution 4.0 International, https://creativecommons.org/licenses/by/4.0/. Original Sketchfab page identifies this as CC Attribution and the public Objaverse metadata confirms `license: by`, `displayName: quizzes`.
+- Source redistribution: Allen Institute for AI's publicly licensed Objaverse 1.0, https://huggingface.co/datasets/allenai/objaverse; https://objaverse.allenai.org/docs/objaverse-1.0/. Licensed model retrieved from https://huggingface.co/datasets/allenai/objaverse/resolve/main/glbs/000-010/4c759da8b8914ec4924f68ee9cc3cbd5.glb with metadata shard `metadata/000-010.json.gz`. This asset is the original model and original textures, not an AI-generated model.
+- Our modifications: preserved the author geometry, embedded photographic textures, and UVs, baked original object transforms into the mesh; rotated the balcony facade to +Z, scaled to architectural size (2.42×), centered horizontally, grounded at y=0, reduced specular/metallic and clearcoat response to match a worn winter facade. Exported five meshes into a Godot-ready GLB.
+- Export: 1,925 nondegenerate triangles, 5 embedded images, 5 materials, 1,777,184 bytes. Godot AABB min (-16.0742, 0, -6.6580), max (16.0742, 15.8571, 6.6580) meters; full dimensions 32.1484 × 15.8571 × 13.3160 m. Front +Z.

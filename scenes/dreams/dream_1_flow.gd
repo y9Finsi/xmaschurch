@@ -1,1302 +1,1087 @@
 extends "res://scenes/dreams/dream_base.gd"
-## Local player/camera/scoring flow: this dream never mutates the main game until
-## the handoff from its finale to the existing DreamBase return to morning.
-
-signal stairwell_exited
-signal stage_changed(stage_name: String)
-signal finale_flash(beat: StringName)
-enum Stage { INTRO, CASH, EXIT, WALK, MEET, GARAGE, WAKE, DIG, REVEAL, TRAIL, AXE, CHOP, FALL, MEMORY, ANGEL, VOID_WALK, SEATED, FINAL_DROP, END }
-const Cues := preload("res://scripts/game_cues.gd")
+## Сон 1 keeps its original red room and internal dream_1.tscn route.
+## Both real telephone interactions converge only at the verified scene handoff.
+const Copy := preload("res://data/dialogues/dream_2_phone_lines.gd")
 const UI := preload("res://scenes/ui/tape_ui.gd")
-const BALLOON := preload("res://scenes/ui/confession_balloon.tscn")
-const PROP := preload("res://scenes/dreams/dream_1/interactable.gd")
-const DREAM_DISTORT := preload("res://assets/shaders/dream_tape_fx.gdshader")
-const DAWN := preload("res://scenes/dreams/dream_1/dawn_effect.gd")
-## Can be set off per Dream 1 scene without changing the shared safe handoff.
-@export var stylized_dawn := true
+const Phone := preload("res://scenes/dreams/dream_1_phone.gd")
+const Ring := preload("res://assets/audio/dream_2/rotary_ring.wav")
+const Busy := preload("res://assets/audio/dream_2/rotary_busy.wav")
+const Line := preload("res://assets/audio/dream_2/rotary_line.wav")
+const Ambience := preload("res://assets/audio/story_a/dream_2_red_room.ogg")
+const Click := preload("res://assets/audio/foley_b/cassette_click.ogg")
+const SeatCreak := preload("res://assets/audio/foley_b/pew_creak.ogg")
+const Arrival := preload("res://assets/audio/story_a/dream_angel_arrives.wav")
+const Cloth := preload("res://assets/audio/foley_b/cloth_layers.ogg")
+const Breath := preload("res://assets/audio/dream_2/handset_breath.ogg")
+const Chuckle := preload("res://assets/audio/dream_2/handset_chuckle.ogg")
+const Laugh := preload("res://assets/audio/dream_2/handset_laugh.ogg")
+const DarkLaugh := preload("res://assets/audio/sfx/it_laughs_at_you.wav")
+const Apartment := preload("res://assets/audio/dream_2/handset_apartment.ogg")
+const Drop := preload("res://assets/audio/foley_b/wind_gust.ogg")
+const Demoness := preload("res://scenes/characters/demon_identity.gd")
+const Drapes := preload("res://scenes/dreams/red_room_curtain.gd")
+const CurtainSurface := preload("res://assets/materials/finish_library/red_room_cloth.tres")
+const SeatedAngel := preload("res://scenes/characters/angelessa/angelessa_3d.gd")
 
-const FINALE_ROOM := preload("res://scenes/dreams/dream_1/finale_room.gd")
-const ANGELESSA_DIALOGUE := "res://data/dialogues/dream_1_angelessa.dialogue"
-const GARAGE_DIALOGUE := "res://data/dialogues/dream_1_garage.dialogue"
-const WIFE_LINE := "Всё лежишь... Так весь Новый год пропустишь, лёжа на диване. Я деньги положила на тумбочку, возьми их и ёлку купи, да мандаринов захвати."
-const CLEARING_LINE := "Вот в самый раз... и топорик рядом.. как странно"
-const GOALS := {
-	Stage.CASH: "Возьмите деньги со стола",
-	Stage.WALK: "Найти магазин",
-	Stage.DIG: "Поищите деньги в сугробе рядом",
-	Stage.TRAIL: "Найти елку в лесу",
-	Stage.AXE: "Возьмите топор у пня",
-	Stage.CHOP: "Срубите ёлку",
-}
-const PAPER := preload("res://assets/audio/foley_b/paper_fold.ogg")
-const HALL_DOOR := preload("res://assets/audio/foley_b/door_inner_open.ogg")
-const SNOW_BRUSH := preload("res://assets/audio/foley_b/snow_weight.ogg")
-const AXE_PICKUP := preload("res://assets/audio/foley_b/branch_lift.ogg")
-const WIND := preload("res://assets/audio/foley_b/wind_forest.ogg")
-const DREAM_GARAGE := preload("res://assets/audio/story_a/threshold_chord.ogg")
+const RING_SECONDS := 2.40
+const RING_LIMIT := 5
+const STARTED_KEY := "dream1_ring_started_msec"
+const RESULT_KEY := "dream1_phone_answered"
+const PORTAL_Z := 2.64
+const FACE_POINTS := [Vector3(.66, 1.69, 6.98),Vector3(-.95, 1.69, -6.98)]
+const WEST_SLIT := Vector3(-5.49,1.18,-.024)
+const SEAT_EYE := 1.17
+const STANDING_EYE := 1.70
+const SLIT_CLOSED := Color("#0a0307")
+const SLIT_OPEN := Color("#331319")
+const INTRO_READ_TIME := 1.46
+const LOOK_WINDOW := 4.6
+const DEPARTURE_TRIES := 3
+const DEPARTURE_RETRY_GOAL := "Не удалось проснуться. [E] Повторить переход"
+var _handset_hold := Transform3D(Basis.from_euler(Vector3(-.35,.05,-1.13)),Vector3(.42,-.28,-.42))
 
-@export_enum("Intro", "Walk", "Wake", "Axe") var debug_start: int = 0
+enum Sighting { NONE, DAY, NIGHT, BOTH }
+enum Seam { CLOSED, EYE, OPEN, GRIN, SLAM, DARK }
+enum Stage { FIRST_RING, FAMILY_CALL, ANGEL_REVEAL, CHAIR, SEATING, QUESTION_MENU, TOPIC, WARNING,
+	SECOND_RING, STRANGER_CALL, TURN, IGNORE, DEPARTURE }
 
-@onready var apartment: Node3D = $Apartment
-@onready var yard: Node3D = $Yard
-@onready var approach: Node3D = $Approach
-@onready var story_camera: Camera3D = $StoryCamera
-@onready var tree_interact: StaticBody3D = $TreeInteract
+var stage := Stage.FIRST_RING
+var second_ring_count := 0
+var asked_topics: Dictionary = {}
+var face_seen := false
+var silhouette_played := false
+var portal_passes := 0
 
-var stage: Stage = Stage.INTRO
-var garage_branch := -1
-var money_taken := false
-var axe_taken := false
-var _input_armed := false
-var _run_id := 0
-var _camera_tween: Tween
-var _fade_tween: Tween
-var _outdoor: Environment
-var _indoors: Environment
-var _after: Environment
-var _mist: MeshInstance3D
-const LOCAL_AIR := preload("res://scenes/environment/atmosphere_reset/local_scatter.gd")
-var _garage_air: MeshInstance3D
-var _mist_material: ShaderMaterial
-var _residential_environment: Environment
-var _fade: ColorRect
-var _warp: ColorRect
-var _warp_copy: BackBufferCopy
-var _warp_material: ShaderMaterial
-var _warp_amount := 0.0
-var _tape_amount := 0.0
-var _tape_phase := 0.0
-var _tape_tween: Tween
-var _walk_camera: Camera3D
+var _decision_elapsed := 0.
+var _turn_elapsed := 0.
+var _question_buttons: Dictionary = {}
+var _choice_panel: Control
+var _answer_audio: AudioStreamPlayer3D
+var _room_audio: AudioStreamPlayer
+var _phone_audio: AudioStreamPlayer3D
+var _band_audio: AudioStreamPlayer3D
+var _family_audio: AudioStreamPlayer3D
+var _curtain_cover: ColorRect
+var _drop_streaks: ColorRect
+var _turn_start_yaw := 0.
+var _turn_caption_closed := false
+var _face_beat_done := false
+var _seam_beat := Seam.CLOSED
+var _seam_black: ColorRect
+var _intro_started := false
+var _intro_readable := 0.
+var _angel_speaking := false
+var _clock := 0.
+var _passing := false
+var _curtains: Array[MeshInstance3D] = []
+var _slit_face: Marker3D
+var _faces: Array[Marker3D] = []
+var _peek_card: MeshInstance3D
+var _face_lips: Dictionary = {}
+var _face_backings: Dictionary = {}
+var _seat_exception := false
+var _angel_pose: Tween
+var _slit_shadow: Sprite3D
+var _west_lip: MeshInstance3D
+var _west_backing: StandardMaterial3D
+var _shadow_anchor: Marker3D
+var _game_camera: Camera3D
 var _head: Node3D
-var _cash: StaticBody3D
-var _exit: StaticBody3D
-var _drift: StaticBody3D
-var _axe: StaticBody3D
-var _bottle: Node3D
-var _axe_visual: Node3D
-var _meet_area: Area3D
-var _tunnel_passed := false
-var _lamp: Light3D
-var _wind: AudioStreamPlayer
-var _wind_outdoors_db := -26.0
-var _wind_stair: Node3D
-var _wind_garage_end: Node3D
-var _shovel: AudioStreamPlayer3D
-var _walking_fov := 75.0
-var _roll_phase := 0.0
-var _outer_open := false
-var _in_stairwell := false
-var _clearing_grade := false
-var _sleep_nodes: Dictionary = {}
-var _finale_room: Node3D
-var _void_walk_camera: Camera3D
-var _flash_tween: Tween
-var _church_warm_cache: PackedScene
-var _church_requested := false
+var _ring_started_msec := 0
+var _closing := false
+var _answered := false
+var _departing := false
+var _departure_retry_ready := false
+var _fall_camera: Camera3D
+var _room_environment: Environment
+var _fall_reveals: Dictionary = {}
+
+@onready var phone: Phone = $TableSet/Phone
+@onready var phone_target: StaticBody3D = $TableSet/PhoneInteract
+@onready var chair_target: StaticBody3D = $HeroChair
+@onready var _angel: SeatedAngel = $AngelChair/Angelessa
+@onready var _angel_voice: Marker3D = $AngelChair/VoiceAnchor
+@onready var _key: SpotLight3D = $TableSet/PhonePractical
+@onready var _angel_lighting: Node3D = $AngelChair/AngelLighting
+@onready var _seat_center: Marker3D = $HeroChair/SeatCenter
+@onready var _seat_apron: Marker3D = $HeroChair/SeatApron
 
 
 func _ready() -> void:
 	super._ready()
-	_head = _player.get_node("Head")
-	_walk_camera = _player.get_node("Camera3D")
-	_init_environments()
-	_install_kitchen_window_air()
-	_setup_forest_needles()
-	_install_garage_practical()
-	_build_ui()
-	_install_interactions()
+	_ring_started_msec = int(GameState.day1_routine.get(STARTED_KEY, 0))
+	GameState.day1_routine.erase(STARTED_KEY)
 	_player.set_dream_conventions(true, true)
-	_lock(true)
 	_player.set_hud_suppressed(false)
-	_switch_set(true, false, false)
-	_set_stage(Stage.INTRO)
-	_player.crosshair.hide()
-	var screen := apartment.get_node("TV").global_position as Vector3
-	screen += Vector3(0, .78, .29)
-	_set_story_camera(_looking_from(screen + Vector3(.02,.02,.57), screen))
-	_boot.call_deferred()
-
-
-func _boot() -> void:
-	# DebugMenu applies scene flags after changing to the scene. Keep the first
-	# shot paused for that handoff, with no overlapping narration or animation.
-	await _seconds(0.28)
-	if stage != Stage.INTRO:
-		return
-	if tree_interact.auto_play_cutscene:
-		tree_interact._check_start()
-		return
-	if debug_start > 0:
-		_check_start()
-		return
-	await _introduction(_run_id)
-
-
-func _check_start() -> void:
-	if stage != Stage.INTRO or debug_start == 0:
-		return
-	_run_id += 1
-	match debug_start:
-		1:
-			money_taken = true
-			_switch_set(false, true, false)
-			_set_stage(Stage.WALK)
-			_enter_stairwell()
-			_start_wind(-26.0)
-			_meet_area.set_deferred("monitoring", true)
-			_unlock()
-		2:
-			_switch_set(false, true, false, true)
-			_warp_player(_marker_transform(yard, "WakeSpawn"))
-			_aim_player(_node_point(yard, "WakeLook", Vector3(20, 1.9, 21)))
-			_set_stage(Stage.WAKE)
-			_set_story_camera(_head.global_transform)
-			_wake_beat(_run_id)
-		3:
-			_switch_set(false, false, true)
-			_warp_player(Transform3D(Basis.IDENTITY, Vector3(-0.7, 0.035, -8.2)))
-			_aim_player(_axe.global_position)
-			_set_stage(Stage.AXE)
-			_start_wind(-30.0)
-			_unlock()
-
-
-func prepare_fast_tree() -> void:
-	_run_id += 1
-	_cancel_camera()
-	_lock(true)
-	_set_black(0.0)
-	_set_warp(0.0)
-	_hide_hint()
-	_switch_set(false, false, true)
-	_warp_player(Transform3D(Basis.IDENTITY, Vector3(0.0, 0.07, -10.2)))
-	_walk_camera.global_transform = _head.global_transform
-	_walk_camera.make_current()
-	_set_stage(Stage.FALL)
-	$Approach/PineRim.hide()
-	_mist.hide()
-	$WorldEnvironment.environment = _outdoor
-
-
-func _init_environments() -> void:
-	var snowfall := $SnowParticles.process_material.duplicate() as ParticleProcessMaterial
-	snowfall.emission_box_extents = Vector3(13.,.65,16.)
-	$SnowParticles.process_material = snowfall
-	_outdoor = $WorldEnvironment.environment
-	LOCAL_AIR.apply_native_glow_fallback(_outdoor)
-	_indoors = _outdoor.duplicate() as Environment
-	# A sky used for the exterior should not be painted into the room.
-	_indoors.background_mode = Environment.BG_COLOR
-	_indoors.background_color = Color(.022,.032,.058)
-	_indoors.fog_enabled = false
-	_indoors.volumetric_fog_enabled = false
-	const Air := preload("res://scripts/winter_air.gd")
-	Air.bank($Forest, Vector3(-4,1.2,-18), Vector3(31,7,9), .39, true)
-	Air.bank($Forest, Vector3(8,1.35,-15), Vector3(13,6,17), .28, true)
-	Air.bank($Forest, Vector3(-7,.45,1), Vector3(13,4.3,23), .25, true)
-	Air.bank($Forest, Vector3(-3,.17,-14.65), Vector3(14,1.7,3.4), .24, true)
-	Air.bank($Forest, Vector3(5,.15,6), Vector3(9,2.5,11), .14)
-	Air.bank(yard, Vector3(19,.3,55), Vector3(21,3.8,24), .086)
-	Air.bank(yard, Vector3(21,.4,24), Vector3(19,2.4,9), .085)
-	_indoors.glow_enabled = true
-	_indoors.glow_intensity = .29
-	_indoors.tonemap_white = 1.0
-	_indoors.ambient_light_source = Environment.AMBIENT_SOURCE_COLOR
-	_indoors.ambient_light_color = Color(.42,.35,.32)
-	_indoors.ambient_light_energy = .21
-	_residential_environment = _outdoor.duplicate() as Environment
-	_residential_environment.fog_density = .022
-	_residential_environment.ambient_light_color = Color(.49,.55,.65)
-	_residential_environment.ambient_light_energy = .19
-	_residential_environment.fog_light_color = Color(.145,.178,.236)
-	_after = _outdoor.duplicate() as Environment
-	# Distant silhouettes remain in the cold air. The view-opening shader,
-	# not a background swap, thins the nearer fog along the ForestLook axis.
-	_after.fog_density = .0215
-	_after.ambient_light_color = Color(.425,.49,.60)
-	_after.ambient_light_energy = .175
-	_after.fog_light_color = Color(.09,.125,.165)
-	_mist_material = ShaderMaterial.new()
-	_mist_material.shader = preload("res://scenes/dreams/dream_1/directional_mist.gdshader")
-	_mist_material.render_priority = 112
-	var quad := QuadMesh.new()
-	quad.size = Vector2(2, 2)
-	_mist = MeshInstance3D.new()
-	_mist.name = "YardMist"
-	_mist.mesh = quad
-	_mist.material_override = _mist_material
-	_mist.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
-	_mist.extra_cull_margin = 16384.0
-	_mist.hide()
-	add_child(_mist)
-
-
-func _install_kitchen_window_air() -> void:
-	var kitchen := apartment.get_node_or_null("ServiceRooms/Kitchen") as Node3D
-	if kitchen == null or not kitchen.has_node("Window") or not kitchen.has_node("KitchenDusk"):
-		return
-	var ray := LOCAL_AIR.install(kitchen,&"KitchenApertureAir",Vector3(-2.462,1.58,-3.53),
-		Vector3(-.68,1.10,-4.93),Vector2(.31,.36),Vector2(.45,.58),
-		Color(.50,.60,.77),.074,.067,Vector2(4.,7.5),Vector2(.56,.71))
-	LOCAL_AIR.aperture_dust(ray,Vector2(.17,.16),Color(.55,.65,.79),11,2.35)
-
-
-func _setup_forest_needles() -> void:
-	# Draw the cutout needle cards in the depth-writing pass. A transparent
-	# edge drawn against the fog's distant ground depth was erasing near
-	# boughs. This is a Dream 1 override only; the source spruces stay intact.
-	$TreeInteract/TreeVisual/Spruce.set_instance_shader_parameter(&"fixed_frost", true)
-	var finishes: Dictionary = {}
-	for stand: Node in [$Approach/ForestPassage, $Approach/PineRim, $Forest, $Yard/AfterLandscape]:
-		for tree: MeshInstance3D in stand.find_children("*", "MeshInstance3D", true, false):
-			if not tree.mesh:
-				continue
-			for slot in tree.mesh.get_surface_count():
-				var source := tree.get_active_material(slot) as StandardMaterial3D
-				if not source or "picea_abies_branch" not in source.resource_name.to_lower():
-					continue
-				if not finishes.has(source):
-					var cutout := source.duplicate() as StandardMaterial3D
-					cutout.transparency = BaseMaterial3D.TRANSPARENCY_ALPHA_SCISSOR
-					cutout.alpha_scissor_threshold = .34
-					finishes[source] = cutout
-				tree.set_surface_override_material(slot, finishes[source])
-
-
-func _install_interactions() -> void:
-	_bind(apartment.get_node("Family/Child/Talk") as StaticBody3D, &"child")
-	_cash = _bind(apartment.get_node("Cash") as StaticBody3D, &"cash")
-	_exit = _bind(apartment.get_node("ExitDoor") as StaticBody3D, &"exit")
-	_drift = _bind(yard.get_node("DigDrift") as StaticBody3D, &"dig")
-	_bottle = yard.get_node("Bottle")
-	_bottle.hide()
-	_meet_area = yard.get_node("Residential/MeetArea")
-	_meet_area.body_entered.connect(_on_meet_area)
-	_lamp = yard.get_node_or_null("Lamp/LampLight") as Light3D
-	if not _lamp:
-		_lamp = yard.get_node("Lamp").find_children("*", "Light3D", true, false).front() if not yard.get_node("Lamp").find_children("*", "Light3D", true, false).is_empty() else null
-	_axe_visual = approach.get_node_or_null("AxePose") as Node3D
-	var axe_body := approach.get_node_or_null("AxePickup") as StaticBody3D
-	if not axe_body:
-		axe_body = StaticBody3D.new()
-		axe_body.name = "AxePickup"
-		axe_body.collision_layer = 2
-		axe_body.collision_mask = 0
-		approach.add_child(axe_body)
-		axe_body.global_position = _axe_visual.global_position if _axe_visual else Vector3(-1.6, 0.86, -11.0)
-		var collision := CollisionShape3D.new()
-		var box := BoxShape3D.new()
-		box.size = Vector3(0.68, 0.49, 0.55)
-		collision.shape = box
-		axe_body.add_child(collision)
-	_axe = _bind(axe_body, &"axe")
-
-
-func _bind(body: StaticBody3D, key: StringName) -> StaticBody3D:
-	body.set_script(PROP)
-	body.setup(self, key)
-	return body
-
-
-func _build_ui() -> void:
-	var fx_layer := CanvasLayer.new()
-	fx_layer.name = "DreamWorldEffects"
-	fx_layer.layer = -1
-	add_child(fx_layer)
-	_warp_copy = BackBufferCopy.new()
-	_warp_copy.name = "OpticsScreenCopy"
-	_warp_copy.copy_mode = BackBufferCopy.COPY_MODE_DISABLED
-	fx_layer.add_child(_warp_copy)
-	_warp = _full_rect(fx_layer)
-	_warp_material = ShaderMaterial.new()
-	_warp_material.shader = DREAM_DISTORT
-	_warp.material = _warp_material
-	_warp.hide()
-
-	var fade_layer := CanvasLayer.new()
-	fade_layer.name = "DreamFade"
-	fade_layer.layer = 21
-	add_child(fade_layer)
-	_fade = _full_rect(fade_layer)
-	_fade.color = Color(0, 0, 0, 0)
-	_fade.hide()
-
-
-func _full_rect(on_layer: CanvasLayer) -> ColorRect:
-	var rect := ColorRect.new()
-	rect.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
-	rect.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	on_layer.add_child(rect)
-	return rect
-
-
-func _set_stage(next: Stage) -> void:
-	stage = next
-	if _mist_material:
-		# Keep the low banks away from the axe during play and from the
-		# authored fall/angel camera's own atmosphere choreography.
-		_mist_material.set_shader_parameter(&"clearing_banks", next in [Stage.TRAIL, Stage.AXE, Stage.CHOP, Stage.FALL])
-	_update_tape_profile()
-	# The shop goal starts only after crossing the outside threshold.
-	_player.set_dream_objective("" if next == Stage.WALK else GOALS.get(next, ""))
-	if next != Stage.WALK and _meet_area:
-		_meet_area.set_deferred("monitoring", false)
-	stage_changed.emit(Stage.keys()[next])
-
-
-func _switch_set(in_room: bool, in_yard: bool, on_trail: bool, after_garage := false) -> void:
-	_set_active(apartment, in_room)
-	_set_active(yard, in_yard)
-	_set_active(yard.get_node("Residential"), in_yard and not after_garage)
-	var after_bounds := yard.get_node_or_null("AfterBounds") as Node3D
-	if after_bounds:
-		_set_active(after_bounds, in_yard and after_garage)
-	# When the garage goes dark, load the entire route before the player
-	# opens their eyes. The bottle beat must never swap its geometry in.
-	var forest_present := on_trail or after_garage
-	_set_active(approach, forest_present)
-	_mist.visible = after_garage
-	if after_garage:
-		_set_mist_opening(0.0)
-	if after_garage and in_yard and yard.has_method("transition_after_garage"):
-		yard.transition_after_garage()
-	_set_active($Floor, forest_present)
-	$Forest.visible = forest_present
-	$TreeInteract/TreeVisual.visible = forest_present
-	var moon := $MoonLight as DirectionalLight3D
-	moon.visible = not in_room
-	moon.light_energy = .20 if forest_present else .16
-	# Woods-only: preserve the authored courtyard lighting when leaving the trail.
-	moon.directional_shadow_mode = DirectionalLight3D.SHADOW_PARALLEL_2_SPLITS if forest_present else DirectionalLight3D.SHADOW_PARALLEL_4_SPLITS
-	$SnowParticles.visible = not in_room
-	$SnowParticles.emitting = not in_room
-	$SnowParticles.position = Vector3(14,8,32) if in_yard else Vector3(0,9,0)
-	$SnowParticles.amount_ratio = .62 if after_garage else .85
-	$SnowParticles.speed_scale = .82 if after_garage else 1.0
-	_player.set_dream_conventions(true, in_room)
-	$WorldEnvironment.environment = _indoors if in_room else (_after if after_garage else (_residential_environment if in_yard else _outdoor))
-
-
-func _set_active(node: Node3D, active: bool) -> void:
-	node.visible = active
-	node.process_mode = Node.PROCESS_MODE_INHERIT if active else Node.PROCESS_MODE_DISABLED
-	# Capture every authored value *before* its first disabled write. An
-	# inactive→active switch must never cache its own zero as the baseline.
-	if node is CollisionObject3D:
-		_mask_cached(node, &"collision_layer", active, 0)
-		_mask_cached(node, &"collision_mask", active, 0)
-	for child in node.find_children("*", "CollisionObject3D", true, false):
-		_mask_cached(child, &"collision_layer", active, 0)
-		_mask_cached(child, &"collision_mask", active, 0)
-		if child is Area3D:
-			_mask_cached(child, &"monitoring", active, false)
-			_mask_cached(child, &"monitorable", active, false)
-	for child in node.find_children("*", "CSGShape3D", true, false):
-		_mask_cached(child, &"use_collision", active, false)
-	for child in node.find_children("*", "GPUParticles3D", true, false):
-		_mask_cached(child, &"emitting", active, false)
-	for child in node.find_children("*", "CPUParticles3D", true, false):
-		_mask_cached(child, &"emitting", active, false)
-	for child in node.find_children("*", "AudioStreamPlayer3D", true, false):
-		child.stream_paused = not active
-	for child in node.find_children("*", "AudioStreamPlayer", true, false):
-		child.stream_paused = not active
-
-
-func _mask_cached(node: Node, key: StringName, active: bool, disabled: Variant) -> void:
-	var original: Variant = _authored(node, key)
-	node.set_deferred(key, original if active else disabled)
-
-
-func _authored(node: Node, key: StringName) -> Variant:
-	var id := str(node.get_instance_id()) + ":" + str(key)
-	if not _sleep_nodes.has(id):
-		_sleep_nodes[id] = node.get(key)
-	return _sleep_nodes[id]
-
-
-func _lock(locked: bool) -> void:
-	_input_armed = false
-	_player.can_move = not locked
-	_player.set_look_enabled(not locked)
-	_player.set_interaction_hidden(locked)
-	_player.crosshair.visible = TapePreferences.aim and not locked and not _player.is_world_hud_masked()
-	_player.velocity = Vector3.ZERO
-	if not get_tree().paused:
-		Input.mouse_mode = Input.MOUSE_MODE_CAPTURED
-
-
-func allows_locked_pause() -> bool:
-	return stage not in [Stage.FINAL_DROP, Stage.END]
-
-
-func set_player_locked(locked: bool) -> void:
-	# DreamBase asks to unlock before changing scenes; keep this finale locked
-	# until the next scene owns input, including the hidden interaction ray.
-	if stage != Stage.END or locked:
-		_lock(locked)
-
-
-func _unlock() -> void:
-	_walk_camera.global_transform = _head.global_transform
-	_walk_camera.fov = _walking_fov
-	_walk_camera.make_current()
-	_lock(false)
-	# Press used by the previous frame must not fall into a newly armed target.
-	_input_armed = not Input.is_action_pressed("interact")
-
-
-func _physics_process(_delta: float) -> void:
-	if stage == Stage.WALK and _player.can_move:
-		var feet: Vector3 = _player.global_position
-		$SnowParticles.position.z = clampf(feet.z, 34., 84.)
-		if not _tunnel_passed and feet.z < 79. and feet.z > 73. and absf(feet.x-5.) < 1.7:
-			_tunnel_passed = true
-			_audio_at(preload("res://assets/audio/foley_b/door_inner_close.ogg"),Vector3(5,1.6,83),-8.)
-			var lamp := yard.get_node("Residential/ArchBlock/TunnelLamp") as OmniLight3D
-			var surge := lamp.create_tween()
-			for energy in [.04,1.7,.0,.0,2.85]:
-				surge.tween_property(lamp,"light_energy",energy,.095)
-	if stage == Stage.WALK and _player.can_move and _in_stairwell:
-		var entry := yard.get_node("Residential/Entrance") as Node3D
-		var local := entry.to_local(_player.global_position)
-		if not _outer_open and local.z < 2.35:
-			_outer_open = true
-			_audio_at(HALL_DOOR, entry.global_position, -19.0)
-			create_tween().tween_property(entry.get_node("Hinge"), "rotation:y", 1.63, .39).set_trans(Tween.TRANS_SINE)
-		if local.z < 0.0:
-			_in_stairwell = false
-			stairwell_exited.emit()
-			_player.set_dream_objective(GOALS[Stage.WALK])
-			_player.set_dream_conventions(true,false)
-	if _player.can_move and not _input_armed and not Input.is_action_pressed("interact"):
-		_input_armed = true
-	if stage in [Stage.TRAIL, Stage.AXE, Stage.CHOP]:
-		# World-space flakes already in flight keep their trajectories.
-		var feet: Vector3 = _player.global_position
-		$SnowParticles.position = Vector3(feet.x,8.,feet.z - 4.)
-		$SnowParticles.amount_ratio = .94
-	if stage == Stage.TRAIL and not _clearing_grade and _player.global_position.z < 11.0:
-		_clearing_grade = true
-		var blend := create_tween().set_parallel(true)
-		# The short open patch is lit mostly by the gap from the right,
-		# not by gradually raising the ambient fill over the whole clearing.
-		blend.tween_property(_after, "ambient_light_energy", .104, 2.4)
-		blend.tween_property(_after, "ambient_light_color", Color(.46,.49,.54), 2.4)
-		blend.tween_property($MoonLight, "light_energy", .093, 2.4)
-	if stage == Stage.TRAIL and _player.can_move:
-		_check_clearing_arrival()
-
-
-func _check_clearing_arrival() -> void:
-	# The player can arrive from either side and look at the tree OR its stump.
-	# Don't strand them in TRAIL if they walk by while watching the snow.
-	var foot: Vector3 = _player.global_position
-	var cue := approach.get_node("ClearingCue") as Marker3D
-	if foot.z > cue.global_position.z or absf(foot.x - cue.global_position.x) > 5.5:
-		return
-	var view := get_viewport().get_camera_3d()
-	var tree_view := tree_interact.global_position + Vector3.UP * 2.2
-	var close := Vector2(foot.x - _axe.global_position.x, foot.z - _axe.global_position.z).length_squared() < 8.0
-	close = close or foot.z < tree_interact.global_position.z - 1.0
-	if close or (view and (_visible_point(view, _axe.global_position, _axe) or _visible_point(view, tree_view, tree_interact))):
-		_set_stage(Stage.AXE)
-		say(CLEARING_LINE, 2.05)
-
-
-func _visible_point(cam: Camera3D, point: Vector3, target: Node) -> bool:
-	if not cam.is_position_in_frustum(point):
-		return false
-	var p := point.lerp(cam.global_position, 0.007)
-	var query := PhysicsRayQueryParameters3D.create(cam.global_position, p, 3, [_player.get_rid()])
-	var hit := get_world_3d().direct_space_state.intersect_ray(query)
-	return hit.is_empty() or hit.collider == target
-
-
-func can_chop_tree() -> bool:
-	return stage == Stage.CHOP and axe_taken and _input_armed and _player.can_move
-
-
-func note_tree_fall() -> void:
-	_set_stage(Stage.FALL)
-	_hide_hint()
-	_lock(true)
-
-
-# Called only under the impact blackout. Keep the same Environment object
-# that the tree cached for the under-branch and angel beats.
-func cover_forest_lights() -> void:
-	$Approach/PineRim.hide()
-	_mist.hide()
-	for child in $Forest.get_children():
-		if child is FogVolume:
-			child.hide()
-	$MoonLight.light_energy = .20
-	_set_tape_amount(0.0)
-
-
-func note_memory_started() -> void:
-	_set_stage(Stage.MEMORY)
-	_request_church()
-
-
-func _request_church() -> void:
-	if _church_requested or _church_warm_cache:
-		return
-	# Start loading the morning while the player is still reading. Hold the
-	# result until DreamBase uses it, rather than blocking during the bell tail.
-	var request := ResourceLoader.load_threaded_request(CHURCH_SCENE, "PackedScene")
-	_church_requested = request == OK or request == ERR_BUSY
-
-
-func _keep_church_ready() -> void:
-	if not _church_requested or _church_warm_cache:
-		return
-	match ResourceLoader.load_threaded_get_status(CHURCH_SCENE):
-		ResourceLoader.THREAD_LOAD_LOADED:
-			_church_warm_cache = ResourceLoader.load_threaded_get(CHURCH_SCENE) as PackedScene
-			_church_requested = false
-		ResourceLoader.THREAD_LOAD_FAILED, ResourceLoader.THREAD_LOAD_INVALID_RESOURCE:
-			_church_requested = false
-
-
-func flash_finale(beat: StringName) -> void:
-	if _flash_tween and _flash_tween.is_running():
-		_flash_tween.kill()
-	var pitch := Color("#e5d8c3") if beat == &"forest" else Color("#d9ccba")
-	_fade.color = pitch
-	_fade.show()
-	finale_flash.emit(beat)
-	_flash_tween = create_tween()
-	_flash_tween.tween_interval(.095)
-	_flash_tween.tween_property(_fade, "color:a", 0.0, .83).set_trans(Tween.TRANS_CUBIC).set_ease(Tween.EASE_OUT)
-	_flash_tween.tween_callback(func():
-		_fade.color = Color(0.0, 0.0, 0.0, 0.0)
-		_fade.hide())
-
-
-func run_finale_void(forest_sequence: Node) -> void:
-	if stage != Stage.ANGEL or is_instance_valid(_finale_room):
-		return
-	_lock(true)
-	flash_finale(&"transfer")
-	_cancel_camera()
-	_stop_wind()
-	forest_sequence.retire_forest_cutscene()
-	_switch_set(false, false, false)
-	$MoonLight.hide()
-	$SnowParticles.emitting = false
-	$SnowParticles.hide()
-	_finale_room = FINALE_ROOM.new()
-	_finale_room.name = "FinaleVoid"
-	_finale_room.position = Vector3(0.0, 0.0, 175.0)
-	add_child(_finale_room)
-	_finale_room.create(_can_sit_finale, _sit_finale)
-	$WorldEnvironment.environment = _finale_room.environment()
-	var room_spawn: Vector3 = _finale_room.to_global(FINALE_ROOM.SPAWN)
-	_warp_player(Transform3D(Basis.IDENTITY, room_spawn))
-	_player.set_dream_conventions(true, true)
-	_aim_player(_finale_room.to_global(Vector3(0.0, .56, 0.0)))
-	# An actual camera on Head avoids the Phantom host briefly blending across
-	# the 175 m set split. This camera is local to the void and never affects outdoors.
-	_void_walk_camera = Camera3D.new()
-	_void_walk_camera.name = "FinaleWalkCamera"
-	_void_walk_camera.fov = _walking_fov
-	_void_walk_camera.near = .035
-	_void_walk_camera.far = 18.0
-	_head.add_child(_void_walk_camera)
-	_void_walk_camera.reset_physics_interpolation()
-	_void_walk_camera.make_current()
-	await _flash_tween.finished
-	_set_stage(Stage.VOID_WALK)
-	_lock(false)
-	_input_armed = not Input.is_action_pressed("interact")
-
-
-func _can_sit_finale() -> bool:
-	if stage != Stage.VOID_WALK or not _input_armed or not _player.can_move:
-		return false
-	var offset: Vector3 = _finale_room.wood_chair.global_position - _player.global_position
-	return Vector2(offset.x, offset.z).length_squared() <= 1.6 * 1.6
-
-
-func _sit_finale() -> void:
-	_keep_church_ready()
-	if not _can_sit_finale():
-		return
-	_lock(true)
-	_set_stage(Stage.SEATED)
-	_sit_finale_beat.call_deferred(_run_id)
-
-
-func _sit_finale_beat(run: int) -> void:
-	_set_story_camera(_void_walk_camera.global_transform)
-	var at: Vector3 = _finale_room.to_global(FINALE_ROOM.SEATED_EYE)
-	var target: Vector3 = _finale_room.to_global(FINALE_ROOM.FOCUS)
-	var seated_lens := create_tween()
-	seated_lens.tween_property(story_camera, "fov", 64.0, .95).set_trans(Tween.TRANS_SINE)
-	await _move_camera(_looking_from(at, target), .95)
-	if not _still(run, Stage.SEATED):
-		return
-	flash_finale(&"seat")
-	await _finale_room.reveal()
-	if not _still(run, Stage.SEATED):
-		return
-	await get_tree().create_timer(.47,false).timeout
-	var dialogue := load(ANGELESSA_DIALOGUE) as DialogueResource
-	if dialogue:
-		var balloon := DialogueManager.show_dialogue_balloon_scene(BALLOON, dialogue, "start")
-		_finale_room.bind_angelessa_dialogue(balloon)
-		while true:
-			var ended: DialogueResource = await DialogueManager.dialogue_ended
-			if ended == dialogue:
-				break
-	if not _still(run, Stage.SEATED):
-		return
-	_request_church() # A debug start can bypass the memory scene.
-	_set_stage(Stage.FINAL_DROP)
-	var dark := create_tween()
-	dark.tween_interval(FINALE_ROOM.DROP_SECONDS - FINALE_ROOM.CLOSE_SECONDS - .025)
-	if stylized_dawn:
-		var closing := DAWN.close_material()
-		dark.tween_callback(func():
-			_fade.color = Color.WHITE
-			_fade.material = closing
-			_fade.show())
-		dark.tween_method(func(value: float): closing.set_shader_parameter("progress", value),
-			0.0, 1.0, FINALE_ROOM.CLOSE_SECONDS).set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_IN_OUT)
-	else:
-		dark.tween_method(_set_black, 0.0, 1.0, FINALE_ROOM.CLOSE_SECONDS).set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_IN_OUT)
-	await _finale_room.drop(story_camera, _player)
-	if _still(run, Stage.FINAL_DROP):
-		# The local aperture has fully closed. The persistent cover takes
-		# over opaque black before the dream and its CanvasLayer are freed.
-		await finish_dream()
-
-
-func note_angel_appeared() -> void:
-	_set_stage(Stage.ANGEL)
-
-
-func finish_dream() -> void:
-	if stage==Stage.END:
-		return
-	_set_stage(Stage.END)
-	_request_church()
-	# Slow storage may outlast the fall. Keep drawing the opaque cover and
-	# processing audio until the worker finishes. Never join a pending load.
-	while _church_requested:
-		_keep_church_ready()
-		if _church_requested:
-			await get_tree().process_frame
-	var style := SceneHandoff.DREAM_DAWN if stylized_dawn else SceneHandoff.MORNING
-	var origin_day := GameState.day
-	var origin_phase := GameState.phase
-	var advance := func():
-		if GameState.day == origin_day and GameState.phase == origin_phase:
-			GameState.advance_phase()
-	# END prevents replaying the finale, not retrying its handoff. Keep
-	# the same covered shot while a competing transition releases it.
-	var result := ERR_BUSY
-	while result == ERR_BUSY and is_inside_tree() and get_tree().current_scene == self:
-		result = await SceneHandoff.go(CHURCH_SCENE, style, advance, true, _church_warm_cache)
-		while result == ERR_BUSY and is_inside_tree() and SceneHandoff.busy:
-			await get_tree().process_frame
-	if is_inside_tree():
-		_fade.material = null
-		_set_black(0.0)
-		_lock(false)
-
-
-func can_use_prop(key: StringName) -> bool:
-	if not _input_armed or not _player.can_move:
-		return false
-	match key:
-		&"child": return stage in [Stage.CASH, Stage.EXIT]
-		&"cash": return stage == Stage.CASH
-		&"exit": return stage == Stage.EXIT and money_taken
-		&"dig": return stage == Stage.DIG
-		&"axe": return stage == Stage.AXE
-	return false
-
-
-func use_prop(key: StringName) -> void:
-	if not can_use_prop(key):
-		return
-	_input_armed = false
-	match key:
-		&"child":
-			var run := _run_id
-			_lock(true)
-			await _say_and_wait("Папа, а Дед Мороз правда подарит подарки? Я себя весь год хорошо вёл!", "Ребёнок")
-			if run == _run_id and stage in [Stage.CASH, Stage.EXIT]:
-				_unlock()
-		&"cash":
-			money_taken = true
-			_set_stage(Stage.EXIT)
-			_set_active(_cash, false)
-			_audio_at(PAPER, _cash.global_position, -15.0)
-		&"exit":
-			_set_stage(Stage.WALK)
-			_lock(true)
-			_leave_apartment.call_deferred(_run_id)
-		&"dig":
-			_set_stage(Stage.REVEAL)
-			_lock(true)
-			_reveal_bottle.call_deferred(_run_id)
-		&"axe":
-			axe_taken = true
-			_set_stage(Stage.CHOP)
-			_set_active(_axe, false)
-			if _axe_visual:
-				_axe_visual.hide()
-			var glint := approach.get_node_or_null("AxeGlint") as Node3D
-			if glint:
-				glint.hide()
-			_audio_at(AXE_PICKUP, _axe.global_position, -13.0)
-
-
-func play_dig_sfx() -> void:
-	if not can_use_prop(&"dig") or is_instance_valid(_shovel):
-		return
-	_shovel = _audio_at(SNOW_BRUSH, _drift.global_position, -13.0)
-
-
-func stop_dig_sfx() -> void:
-	if is_instance_valid(_shovel):
-		_shovel.queue_free()
-		_shovel = null
-
-
-func _introduction(run: int) -> void:
-	var tv := AudioStreamPlayer3D.new()
-	tv.stream = preload("res://assets/audio/story_a/old_tv.wav")
-	tv.volume_db = -7.
-	tv.unit_size = 1.5
-	apartment.get_node("TV").add_child(tv)
-	tv.position = Vector3(0, .78, .34)
-	tv.finished.connect(tv.queue_free)
-	tv.play()
-	var sofa := _marker_transform(apartment, "SofaView")
-	var screen: Vector3 = tv.global_position
-	await _move_camera(_looking_from(sofa.origin, screen), 4.15)
-	if not _still(run, Stage.INTRO):
-		return
-	await _seconds(2.45)
-	if not _still(run, Stage.INTRO):
-		return
-	var target := _node_point(apartment, "WifeLook", _head.global_position + Vector3(1.3, -0.17, -2.3))
-	var entrance: Variant = apartment.call("play_wife_entrance") if apartment.has_method("play_wife_entrance") else null
-	await _move_camera(_looking_from(story_camera.global_position, target), 1.05)
-	if not _still(run, Stage.INTRO):
-		return
-	if entrance is Tween and entrance.is_running():
-		await entrance.finished
-	elif not entrance:
-		await _seconds(1.2)
-	if not _still(run, Stage.INTRO):
-		return
-	if apartment.has_method("wife_gesture"):
-		apartment.wife_gesture()
-	await _say_and_wait(WIFE_LINE, "Жена")
-	if not _still(run, Stage.INTRO):
-		return
-	_warp_player(_marker_transform(apartment, "StandPoint"))
-	_walking_fov = _walk_camera.fov
-	await _move_camera(_head.global_transform, 0.63)
-	if not _still(run, Stage.INTRO):
-		return
-	_set_stage(Stage.CASH)
-	_unlock()
-
-
-func _enter_stairwell() -> void:
-	_in_stairwell = true
-	_player.set_dream_conventions(true,true)
-	_warp_player(_marker_transform(yard, "ExitSpawn"))
-	_aim_player(yard.get_node("Residential/Entrance").global_position + Vector3(0, 1.48, 0))
-
-
-func _leave_apartment(run: int) -> void:
-	_audio_at(HALL_DOOR, _exit.global_position, -14.0)
-	await _fade_to(1.0, 0.40)
-	if not _still(run, Stage.WALK):
-		return
-	_switch_set(false, true, false)
-	_enter_stairwell()
-	_walk_camera.global_transform = _head.global_transform
-	_walk_camera.make_current()
-	_meet_area.set_deferred("monitoring", true)
-	_start_wind(-26.0)
-	await _fade_to(0.0, 0.5)
-	if _still(run, Stage.WALK):
-		_unlock()
-
-
-func _on_meet_area(body: Node3D) -> void:
-	if body != _player or stage != Stage.WALK:
-		return
-	_set_stage(Stage.MEET)
-	_lock(true)
-	_meet_beat.call_deferred(_run_id)
-
-
-func _meet_beat(run: int) -> void:
-	_set_story_camera(_walk_camera.global_transform)
-	var who := _node_point(yard, "Residential/MeetLook", _node_point(yard, "Residential/Companions", Vector3(15, 0.0, 41)) + Vector3.UP * 1.55)
-	# A short step to the side separates all three silhouettes, even from the curb.
-	var framing := yard.get_node("Residential/MeetView") as Marker3D
-	await _move_camera(_looking_from(framing.global_position, who), .84)
-	if not _still(run, Stage.MEET):
-		return
-	var res: DialogueResource = load(GARAGE_DIALOGUE)
-	if res == null:
-		push_error("Dream 1: garage dialogue is not imported.")
-		return
-	var companions := yard.get_node_or_null("Residential/Companions")
-	if companions and companions.has_method("play_invitation"):
-		companions.play_invitation()
-	var balloon := DialogueManager.show_dialogue_balloon_scene(BALLOON, res, "start", [self])
-	while is_instance_valid(balloon) and balloon.is_inside_tree() == false:
+	_player.set_scripted_pause_allowed(true)
+	_player.lock_interact_until_released()
+	_head = _player.head
+	_game_camera = _player.get_node("Camera3D")
+	_game_camera.global_transform = _head.global_transform
+	_game_camera.make_current()
+	_game_camera.fov = 68.
+	_angel.hide()
+	_angel_lighting.hide()
+	# Keep the bright table practical/general rake off the actor card, while
+	# retaining the shared environment, existing chair and local red bounce.
+	var angel_card := _angel.get_node("Quad") as MeshInstance3D
+	angel_card.layers = 2
+	_prepare_ui()
+	_prepare_curtains()
+	_prepare_audio()
+	# Reuse the bedroom ring's actual sample position, not just its pitch.
+	var offset := 0. if _ring_started_msec == 0 else fposmod((Time.get_ticks_msec()-_ring_started_msec)*.001,RING_SECONDS)
+	_phone_audio.stream = _loop(Ring)
+	_phone_audio.play(offset)
+	_room_audio.play()
+	create_tween().tween_property(_room_audio,"volume_db",-23.,1.1)
+	_start_caption.call_deferred()
+
+
+func _start_caption() -> void:
+	while SceneHandoff.busy and is_inside_tree():
 		await get_tree().process_frame
-		if not _still(run, Stage.MEET):
-			return
-	if not _still(run, Stage.MEET):
+	if is_inside_tree():
+		_ensure_intro()
+
+
+func _ensure_intro() -> void:
+	if _intro_started or stage not in [Stage.FIRST_RING,Stage.FAMILY_CALL]:
 		return
-	while true:
-		var completed: DialogueResource = await DialogueManager.dialogue_ended
-		if completed == res:
-			break
-	if not _still(run, Stage.MEET):
-		return
-	_input_armed = false
-	_set_stage(Stage.GARAGE)
-	await _garage_beat(run)
+	_intro_started = true
+	say(Copy.INTRO,3.6)
 
 
-func dream1_garage_choice(which: int) -> void:
-	if stage == Stage.MEET and garage_branch == -1 and which in [0, 1]:
-		garage_branch = which
+func _leave_intro_room_to_read() -> void:
+	# Accept E and start the whole lift/reception beat immediately. Only the
+	# first new caption has to wait, and only if the thought was still typing.
+	while _player.has_active_hint() and _intro_readable < INTRO_READ_TIME:
+		await get_tree().process_frame
 
 
-func _install_garage_practical() -> void:
-	var bay := yard.get_node("Residential/Garages/OpenTransitionBay")
-	var aperture := bay.get_node("WhitePortal") as MeshInstance3D
-	# Keep the veil just behind the sourced jambs. The visible fixture is deeper
-	# inside the bay, in front of the veil at the top of the player's sightline.
-	preload("res://scenes/dreams/dream_1/garage_shell.gd").dress(bay)
-	aperture.position.z = -1.18
-	var rig := Node3D.new()
-	rig.name = "GaragePracticals"
-	rig.position = Vector3(0.10, 2.09, -0.77)
-	bay.add_child(rig)
-	var body := BoxMesh.new()
-	body.size = Vector3(0.50, 0.075, 0.16)
-	var enamel := ShaderMaterial.new()
-	enamel.shader = preload("res://scenes/dreams/dream_1/handcrafted_finish.gdshader")
-	enamel.set_shader_parameter(&"finish_tex", preload("res://assets/textures/finish_library/iron.png"))
-	enamel.set_shader_parameter(&"relief_tex", preload("res://assets/textures/final_world/rusty_iron_n.png"))
-	enamel.set_shader_parameter(&"base_tone", Color(.19,.155,.11))
-	enamel.set_shader_parameter(&"tiling", Vector2(4.1,4.1))
-	enamel.set_shader_parameter(&"grain", .85)
-	enamel.set_shader_parameter(&"relief", .11)
-	enamel.set_shader_parameter(&"matte", .83)
-	body.material = enamel
-	var housing := MeshInstance3D.new()
-	housing.mesh = body
-	rig.add_child(housing)
-	var lug_mesh := BoxMesh.new()
-	lug_mesh.size = Vector3(.040,.044,.13)
-	lug_mesh.material = preload("res://assets/materials/finish_library/forged_iron.tres")
-	for side: float in [-1.0,1.0]:
-		var lug := MeshInstance3D.new()
-		lug.mesh = lug_mesh
-		lug.position = Vector3(side*.233,.025,.006)
-		rig.add_child(lug)
-	var lens := BoxMesh.new()
-	lens.size = Vector3(0.43, 0.022, 0.10)
-	var warm := StandardMaterial3D.new()
-	warm.shading_mode = BaseMaterial3D.SHADING_MODE_UNSHADED
-	warm.albedo_color = Color(0.84, 0.58, 0.30)
-	warm.emission_enabled = true
-	warm.emission = Color(1.0, 0.69, 0.34)
-	warm.emission_energy_multiplier = 1.38
-	lens.material = warm
-	var tube := MeshInstance3D.new()
-	tube.mesh = lens
-	tube.position.y = -0.044
-	tube.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
-	rig.add_child(tube)
-	var overhead := SpotLight3D.new()
-	overhead.name = "WarmBounce"
-	overhead.light_color = Color(1.0, 0.73, 0.46)
-	overhead.light_energy = 0.72
-	overhead.spot_range = 5.45
-	overhead.spot_angle = 48.0
-	overhead.shadow_enabled = true
-	overhead.light_volumetric_fog_energy = 2.4
-	overhead.spot_angle_attenuation = .78
-	overhead.rotation = Vector3(-.86, PI, 0.)
-	overhead.spot_attenuation = 1.40
-	overhead.light_specular = 0.22
-	overhead.position = Vector3(0.0, -0.25, 0.22)
-	rig.add_child(overhead)
-	var threshold := OmniLight3D.new()
-	threshold.name = "ThresholdBounce"
-	threshold.position = Vector3(-.66,1.68,.43)
-	threshold.light_color = Color("ffb069")
-	threshold.light_energy = .64
-	threshold.omni_range = 4.4
-	threshold.light_size = .24
-	threshold.light_specular = .42
-	bay.add_child(threshold)
-	var edge := SpotLight3D.new()
-	edge.name = "CompanionRim"
-	edge.position = Vector3(12.9,3.15,36.2)
-	edge.light_color = Color("97bded")
-	edge.light_energy = 2.40
-	edge.spot_range = 6.5
-	edge.spot_angle = 38.
-	edge.light_volumetric_fog_energy = 1.4
-	yard.get_node("Residential").add_child(edge)
-	edge.look_at(yard.to_global(Vector3(15,.3,34.7)))
-	# Amber haze comes off the actual lamp. Ease it back as the lens passes under the fixture.
-	_garage_air = LOCAL_AIR.install(rig,&"PracticalDustAir",Vector3(.0,-.072,.012),
-		Vector3(-.07,-1.45,.83), Vector2(.26,.079),Vector2(.56,.52),
-		Color(.85,.66,.43),.196,.193,Vector2(6.,10.),Vector2(.38,0.))
-
-	var spill := bay.get_node("RevealSpill") as SpotLight3D
-	spill.spot_range = 5.05
-	spill.spot_attenuation = 1.32
-	_grade_garage(0.0, aperture, spill, overhead)
+func _prepare_audio() -> void:
+	_room_audio = AudioStreamPlayer.new()
+	_room_audio.name = "RedRoomMemory"
+	_room_audio.stream = _loop(Ambience)
+	_room_audio.volume_db = -50.
+	add_child(_room_audio)
+	_phone_audio = _emitter("TelephoneBell",phone,Vector3(0,.12,0),2.8,14.,-5.)
+	_answer_audio = _emitter("HandsetVoice",phone.receiver,Vector3(.13,-.015,0),.55,4.,-11.)
+	_band_audio = _emitter("HandsetLine",phone.receiver,Vector3(.13,-.015,0),.54,4.,-20.)
+	_family_audio = _emitter("HandsetApartment",phone.receiver,Vector3(.13,-.015,0),.68,4.,-14.)
 
 
-func _grade_garage(progress: float, aperture: MeshInstance3D, spill: SpotLight3D, overhead: SpotLight3D) -> void:
-	var color_shift := smoothstep(0.32, 0.82, progress)
-	var glare := smoothstep(0.78, 1.0, progress)
-	aperture.set_instance_shader_parameter(&"exposure", progress)
-	spill.light_color = Color(1.0, 0.76, 0.50).lerp(Color(0.68, 0.83, 1.0), color_shift)
-	spill.light_energy = .52 + .18 * color_shift - .22 * glare
-	overhead.light_energy = 1.5 - .6 * glare
-	if is_instance_valid(_garage_air):
-		_garage_air.set_instance_shader_parameter(&"strength",1.-.84*smoothstep(.56,.97,progress))
-
-
-
-func _garage_beat(run: int) -> void:
-	_hide_hint()
-	var garage_light := _node_point(yard, "Residential/GarageLook", Vector3(13.7, 1.56, 38.0))
-	var start := _marker_transform(yard, "Residential/GarageCameraStart", _looking_from(Vector3(18.7, 1.65, 39.5), garage_light))
-	var mid := _marker_transform(yard, "Residential/GarageCameraMid", _looking_from(start.origin.lerp(garage_light, .4), garage_light))
-	var end := _marker_transform(yard, "Residential/GarageCameraEnd", _looking_from(Vector3(14.22, 1.62, 38.05), garage_light))
-	var bay := yard.get_node("Residential/Garages/OpenTransitionBay")
-	var aperture := bay.get_node("WhitePortal") as MeshInstance3D
-	var spill := bay.get_node("RevealSpill") as SpotLight3D
-	var overhead := bay.get_node("GaragePracticals/WarmBounce") as SpotLight3D
-	var exposure := create_tween().set_pause_mode(Tween.TWEEN_PAUSE_BOUND)
-	# Light follows the same 2.31 s rail. The interior dims before the cut.
-	exposure.tween_method(_grade_garage.bind(aperture, spill, overhead), 0.0, 1.0, 2.31)
-	var track := create_tween().set_pause_mode(Tween.TWEEN_PAUSE_BOUND)
-	_cancel_camera()
-	_camera_tween = track
-	track.tween_property(story_camera, "global_transform", start, 0.53).set_trans(Tween.TRANS_SINE)
-	track.tween_property(story_camera, "global_transform", mid, 0.82).set_trans(Tween.TRANS_SINE)
-	track.tween_property(story_camera, "global_transform", end, 0.96).set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_OUT)
-	await track.finished
-	if not _still(run, Stage.GARAGE):
-		return
-	_stop_wind()
-	_audio_at(DREAM_GARAGE, end.origin, -19.0)
-	await _fade_to(1.0, 0.26)
-	if not _still(run, Stage.GARAGE):
-		return
-	money_taken = false
-	_switch_set(false, true, false, true)
-	_warp_player(_marker_transform(yard, "WakeSpawn"))
-	_aim_player(_node_point(yard, "WakeLook", Vector3(20.5, 2.05, 21.0)))
-	_set_story_camera(_head.global_transform)
-	_set_stage(Stage.WAKE)
-	await _seconds(0.58)
-	if _still(run, Stage.WAKE):
-		await _wake_beat(run)
-
-
-func _wake_beat(run: int) -> void:
-	_set_warp(.72)
-	var original := _lamp.light_energy if is_instance_valid(_lamp) else 0.0
-	var flicker: Tween
-	if is_instance_valid(_lamp):
-		flicker = create_tween()
-		flicker.tween_interval(0.46)
-		flicker.tween_property(_lamp, "light_energy", original * 0.64, 0.10)
-		flicker.tween_property(_lamp, "light_energy", original, 0.17)
-		flicker.tween_interval(1.1)
-		flicker.tween_property(_lamp, "light_energy", original * 0.78, 0.12)
-		flicker.tween_property(_lamp, "light_energy", original, 0.21)
-	_start_wind(-30.0)
-	await _fade_to(0.0, 0.54)
-	if not _still(run, Stage.WAKE):
-		return
-	await _say_and_wait("Ну.. *ик* и повселились мы с васьком..", "ГГ")
-	if not _still(run, Stage.WAKE):
-		return
-	await _say_and_wait("эээ.. Елка.. точно!! Нузжа куплюю *ик*", "ГГ")
-	if not _still(run, Stage.WAKE):
-		return
-	_player.show_manual_caption("Стоп! Где мои деньги... божеее")
-	var sober := create_tween()
-	sober.tween_method(_set_warp, _warp_amount, 0.0, 0.46).set_trans(Tween.TRANS_SINE)
-	var dip := _looking_from(story_camera.global_position, _drift.global_position + Vector3.UP * 0.20)
-	await _move_camera(dip, 0.58)
-	if not _still(run, Stage.WAKE):
-		return
-	await _player.wait_for_manual_caption()
-	if not _still(run, Stage.WAKE):
-		return
-	_sync_head_to(story_camera.global_transform)
-	_set_stage(Stage.DIG)
-	_unlock()
-
-
-func _reveal_bottle(run: int) -> void:
-	stop_dig_sfx()
-	_set_story_camera(_walk_camera.global_transform)
-	_set_active(_drift, false)
-	_bottle.show()
-	yard.show_disturbed_snow()
-	Cues.snow(self)
-	_audio_at(SNOW_BRUSH, _bottle.global_position, -10.0)
-	var body := _bottle.global_position + Vector3.UP * 0.07
-	await _move_camera(_looking_from(story_camera.global_position, body), 0.24)
-	if not _still(run, Stage.REVEAL):
-		return
-	_player.show_manual_caption("Жена убьет...")
-	await _player.wait_for_manual_caption()
-	if not _still(run, Stage.REVEAL):
-		return
-	_player.show_manual_caption("Хотя...")
-	var target := _node_point(yard, "ForestLook", Vector3(8, 1.5, 21))
-	var direction := target - story_camera.global_position
-	direction.y = 0.0
-	_mist_material.set_shader_parameter(&"trail_direction", direction.normalized())
-	# As the look settles, gradually clear only its forward sector. Near
-	# foliage, the snowfall, the sky colour and the rest of the yard stay put.
-	var clear := create_tween().set_pause_mode(Tween.TWEEN_PAUSE_BOUND)
-	clear.tween_method(_set_mist_opening, 0.0, 1.0, 3.8).set_delay(.75).set_trans(Tween.TRANS_SINE)
-	await _move_camera(_looking_from(story_camera.global_position, target), 1.82)
-	if not _still(run, Stage.REVEAL):
-		return
-	await _player.wait_for_manual_caption()
-	if not _still(run, Stage.REVEAL):
-		return
-	_sync_head_to(story_camera.global_transform)
-	_set_stage(Stage.TRAIL)
-	_unlock()
-
-
-func _set_mist_opening(amount: float) -> void:
-	_mist_material.set_shader_parameter(&"opening", amount)
-
-
-func _warp_player(target: Transform3D) -> void:
-	_player.global_position = target.origin
-	var yxz := target.basis.orthonormalized().get_euler(EULER_ORDER_YXZ)
-	_player.rotation = Vector3(0.0, yxz.y, 0.0)
-	_head.rotation = Vector3(yxz.x, 0.0, 0.0)
-	_player.velocity = Vector3.ZERO
-	_player.reset_physics_interpolation()
-
-
-func _aim_player(target: Vector3) -> void:
-	_sync_head_to(_looking_from(_head.global_position, target))
-
-
-func _sync_head_to(target: Transform3D) -> void:
-	var orientation := target.basis.orthonormalized().get_euler(EULER_ORDER_YXZ)
-	_player.rotation = Vector3(0.0, orientation.y, 0.0)
-	_head.rotation = Vector3(clampf(orientation.x, -1.39, 1.39), 0.0, 0.0)
-
-
-func _marker_transform(from: Node, path: String, fallback: Transform3D = Transform3D.IDENTITY) -> Transform3D:
-	var n := from.get_node_or_null(path) as Node3D
-	return n.global_transform if n else fallback
-
-
-func _node_point(from: Node, path: String, fallback: Vector3) -> Vector3:
-	var n := from.get_node_or_null(path) as Node3D
-	return n.global_position if n else fallback
-
-
-func _looking_from(at: Vector3, target: Vector3) -> Transform3D:
-	if at.distance_squared_to(target) < 0.00001:
-		return Transform3D(Basis.IDENTITY, at)
-	return Transform3D(Basis.IDENTITY, at).looking_at(target, Vector3.UP)
-
-
-func _set_story_camera(world: Transform3D) -> void:
-	story_camera.global_transform = world
-	story_camera.fov = _walk_camera.fov
-	story_camera.h_offset = 0.0
-	story_camera.v_offset = 0.0
-	story_camera.make_current()
-
-
-func _cancel_camera() -> void:
-	if _camera_tween and _camera_tween.is_running():
-		_camera_tween.kill()
-
-
-func _move_camera(target: Transform3D, seconds: float) -> void:
-	_cancel_camera()
-	_camera_tween = create_tween().set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_IN_OUT)
-	_camera_tween.tween_property(story_camera, "global_transform", target, seconds)
-	await _camera_tween.finished
-
-
-func _set_black(alpha: float) -> void:
-	_fade.color.a = alpha
-	_fade.visible = alpha > 0.0
-
-
-func _fade_to(alpha: float, duration: float) -> void:
-	if _fade_tween and _fade_tween.is_running():
-		_fade_tween.kill()
-	_fade.visible = true
-	_fade_tween = create_tween()
-	_fade_tween.tween_method(_set_black, _fade.color.a, alpha, duration)
-	await _fade_tween.finished
-
-
-func _set_warp(amount: float) -> void:
-	_warp_amount = amount
-	_sync_tape_pass()
-	_warp_material.set_shader_parameter("amount", amount)
-	if amount < .001:
-		story_camera.h_offset = 0.0
-		story_camera.v_offset = 0.0
-
-
-
-func _update_tape_profile() -> void:
-	if _warp_material == null:
-		return
-	var level := 0.0
-	match stage:
-		Stage.INTRO, Stage.CASH, Stage.EXIT, Stage.WALK, Stage.MEET:
-			level = .34
-		Stage.GARAGE, Stage.WAKE:
-			level = .51
-		Stage.DIG, Stage.REVEAL, Stage.TRAIL, Stage.AXE, Stage.CHOP, Stage.FALL:
-			level = .39
-	if _tape_tween and _tape_tween.is_running():
-		_tape_tween.kill()
-	_tape_tween = create_tween()
-	_tape_tween.tween_method(_set_tape_amount, _tape_amount, level, .32)
-
-
-func _set_tape_amount(value: float) -> void:
-	_tape_amount = value
-	_warp_material.set_shader_parameter(&"tape_amount", value)
-	_sync_tape_pass()
-
-
-func _sync_tape_pass() -> void:
-	var running := _warp_amount > .001 or _tape_amount > .001
-	_warp.visible = running
-	# One screen copy for tape + awakening sway, under the HUD and fade.
-	_warp_copy.copy_mode = BackBufferCopy.COPY_MODE_VIEWPORT if running else BackBufferCopy.COPY_MODE_DISABLED
-
-
-func _process(delta: float) -> void:
-	_update_wind(delta)
-	if _church_requested:
-		_keep_church_ready()
-	if _warp and _warp.visible:
-		_tape_phase += delta
-		_warp_material.set_shader_parameter(&"tape_phase", _tape_phase)
-	if _warp_amount < 0.001:
-		return
-	_roll_phase += delta
-	_warp_material.set_shader_parameter("phase", _roll_phase)
-	story_camera.h_offset = sin(_roll_phase * 1.5) * 0.045 * _warp_amount
-	story_camera.v_offset = cos(_roll_phase * 2.1) * 0.028 * _warp_amount
-
-
-func _say_and_wait(line: String, speaker := UI.HERO_THOUGHT) -> void:
-	await _player.say_manual_line(line, speaker)
-
-
-func _hide_hint() -> void:
-	_player.clear_temp_hint()
-
-
-func _still(run: int, expected: Stage) -> bool:
-	return run == _run_id and stage == expected and is_inside_tree()
-
-
-func _seconds(seconds: float) -> void:
-	await get_tree().create_timer(seconds, false, true).timeout
-
-
-func _audio_at(stream: AudioStream, position: Vector3, db: float) -> AudioStreamPlayer3D:
+func _emitter(label: String, parent: Node3D, at: Vector3, unit: float, reach: float, level: float) -> AudioStreamPlayer3D:
 	var player := AudioStreamPlayer3D.new()
-	player.stream = stream
-	player.volume_db = db
-	player.unit_size = 2.0
-	player.max_distance = 18.0
-	add_child(player)
-	player.global_position = position
-	player.finished.connect(player.queue_free, CONNECT_ONE_SHOT)
-	player.play()
+	player.name = label
+	player.position = at
+	player.unit_size = unit
+	player.max_distance = reach
+	player.volume_db = level
+	parent.add_child(player)
 	return player
 
 
-func _start_wind(db: float) -> void:
-	_stop_wind()
-	_wind = AudioStreamPlayer.new()
-	_wind.name = "DreamOutdoorWind"
-	_wind_outdoors_db = db
-	_wind_stair = yard.get_node_or_null("Residential/Entrance") as Node3D
-	_wind_garage_end = yard.get_node_or_null("Residential/GarageCameraEnd") as Node3D
-	var track := WIND.duplicate() as AudioStreamOggVorbis
-	track.loop = true
-	_wind.stream = track
-	_wind.volume_db = -65.0
-	add_child(_wind)
-	_wind.play()
+func _loop(sample: AudioStream) -> AudioStream:
+	var stream := sample.duplicate() as AudioStream
+	if stream is AudioStreamWAV:
+		stream.loop_mode = AudioStreamWAV.LOOP_FORWARD
+		stream.loop_end = roundi(stream.get_length()*stream.mix_rate)
+	elif stream is AudioStreamOggVorbis:
+		stream.loop = true
+	return stream
 
 
-func _update_wind(delta: float) -> void:
-	if get_tree().paused or not is_instance_valid(_wind):
+func _play(player: AudioStreamPlayer3D, sample: AudioStream, level: float, repeat := false) -> void:
+	player.stop()
+	player.stream = _loop(sample) if repeat else sample
+	player.volume_db = level
+	player.play()
+
+
+func _room_cue(parent: Node3D, sample: AudioStream, level: float, reach := 8., shift := 1.) -> AudioStreamPlayer3D:
+	var cue := _emitter("Foley",parent,Vector3.ZERO,1.5,reach,level)
+	cue.stream = sample
+	cue.pitch_scale = shift
+	cue.finished.connect(cue.queue_free,CONNECT_ONE_SHOT)
+	cue.play()
+	return cue
+
+
+func _fade_out(sound: Node, seconds: float) -> void:
+	if not is_instance_valid(sound) or not sound.playing:
 		return
-	var listener := get_viewport().get_camera_3d()
-	if not listener:
+	var t := create_tween().set_trans(Tween.TRANS_SINE)
+	t.tween_property(sound,"volume_db",-60.,seconds)
+	await t.finished
+	if is_instance_valid(sound):
+		sound.stop()
+
+
+func _tail(sample: AudioStream, level: float, pitch := 1.) -> AudioStreamPlayer:
+	var sound := AudioStreamPlayer.new()
+	sound.stream = sample
+	sound.volume_db = level
+	sound.pitch_scale = pitch
+	add_child(sound)
+	sound.play()
+	return sound
+
+
+func _prepare_ui() -> void:
+	# A turn during typing may finish before the player dismisses the line.
+	# Drop the set to black *below* the player's caption layer in that case.
+	var seam_layer := CanvasLayer.new()
+	seam_layer.name = "CurtainBlackBelowCaptions"
+	seam_layer.layer = 0
+	add_child(seam_layer)
+	_seam_black = ColorRect.new()
+	_seam_black.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	seam_layer.add_child(_seam_black)
+	_seam_black.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+	_seam_black.color = Color.BLACK
+	_seam_black.hide()
+	var layer := CanvasLayer.new()
+	layer.name = "DreamPhoneCovers"
+	layer.layer = 21
+	add_child(layer)
+	_curtain_cover = ColorRect.new()
+	_curtain_cover.name = "OpaqueCurtainCover"
+	_curtain_cover.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	layer.add_child(_curtain_cover)
+	_curtain_cover.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+	_curtain_cover.color = Color(0,0,0,0)
+	_drop_streaks = ColorRect.new()
+	_drop_streaks.name = "FallingThroughDark"
+	_drop_streaks.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	layer.add_child(_drop_streaks)
+	_drop_streaks.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+	var air := ShaderMaterial.new()
+	air.shader = preload("res://assets/shaders/dream_1_fall_streaks.gdshader")
+	air.set_shader_parameter("intensity",0.)
+	_drop_streaks.material = air
+	_drop_streaks.hide()
+
+	var menu := CanvasLayer.new()
+	menu.name = "QuestionsUI"
+	menu.layer = 13
+	add_child(menu)
+	_choice_panel = Control.new()
+	_choice_panel.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	menu.add_child(_choice_panel)
+	_choice_panel.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+	_choice_panel.hide()
+
+
+func _prepare_curtains() -> void:
+	for n in [$PleatsBack,$PleatsLeft,$PleatsRight,$PleatsReturn]:
+		_curtains.append(n)
+	for side: float in [-1.,1.]:
+		var x := side*5.22
+		var y_turn := -side*PI*.5
+		_cloth_strip("PassageInner",Vector3(x,0,PORTAL_Z-.75),y_turn,.96,2.1)
+		_cloth_strip("PassageOuter",Vector3(x,0,PORTAL_Z+.76),y_turn,.95,4.5)
+		_seam_dark(Vector3(side*5.31,2.56,PORTAL_Z),y_turn,.59,5.12)
+
+	# Whichever side the caller approached, the second handset cue uses
+	# the more distant eyeline. Both openings are part of the room.
+	for i in FACE_POINTS.size():
+		var mouth: Vector3 = FACE_POINTS[i]
+		var wall_sign := signf(mouth.z)
+		var yaw := PI if wall_sign > 0. else 0.
+		var lip_z := mouth.z-wall_sign*.073
+		var left := _cloth_strip("FaceSlitLeft",Vector3(mouth.x-.595,0,lip_z),yaw,1.2,.41)
+		var right := _cloth_strip("FaceSlitRight",Vector3(mouth.x+.595,0,lip_z),yaw,1.2,2.21)
+		var backing := _seam_dark(Vector3(mouth.x,2.60,mouth.z+wall_sign*.21),yaw,1.93,5.20)
+		# Only the selected opening gets the actor. These are sound/eyeline
+		# markers, not rival copies of the demoness.
+		var face := Marker3D.new()
+		face.name = "CurtainGaze"
+		face.position = mouth
+		face.rotation.y = yaw
+		left.extra_cull_margin = .45
+		right.extra_cull_margin = .45
+		face.hide()
+		add_child(face,true)
+		_faces.append(face)
+		_face_lips[face] = [left,right]
+		_face_backings[face] = backing
+	_slit_face = _faces[0]
+	_peek_card = Demoness.curtain_card()
+	_peek_card.hide()
+	add_child(_peek_card)
+
+	# Keep the rim light and passing figure physically behind the west seam.
+	_cloth_strip("WestSlitLeft",Vector3(-5.40,0,-.66),PI*.5,.90,4.6)
+	_west_lip = _cloth_strip("WestSlitRight",Vector3(-5.40,0,.64),PI*.5,.91,6.1)
+	_west_backing = _seam_dark(Vector3(-5.61,2.60,-.024),PI*.5,.76,5.20)
+	_shadow_anchor = Marker3D.new()
+	_shadow_anchor.name = "WestCurtainVoice"
+	_shadow_anchor.position = WEST_SLIT
+	add_child(_shadow_anchor)
+	_slit_shadow = Sprite3D.new()
+	_slit_shadow.name = "FigureBehindCurtain"
+	_slit_shadow.position = Vector3(-5.50,1.09,-.91)
+	_slit_shadow.rotation.y = PI*.5
+	_slit_shadow.pixel_size = 1.74 / float(Demoness.CURTAIN_SILHOUETTE.get_height())
+	_slit_shadow.texture_filter = BaseMaterial3D.TEXTURE_FILTER_NEAREST
+	_slit_shadow.texture = Demoness.CURTAIN_SILHOUETTE
+	_slit_shadow.set_meta(&"character_id", Demoness.ID)
+	preload("res://addons/sprite_rig/live/cutout.gd").attach(_slit_shadow, .48, Demoness.plate_profile(false))
+	_slit_shadow.modulate = Color(.27,.20,.22,.92)
+	_slit_shadow.hide()
+	add_child(_slit_shadow)
+
+func _cloth_strip(label: String, at: Vector3, yaw: float, width: float, folds: float) -> MeshInstance3D:
+	var c := Drapes.new() as MeshInstance3D
+	c.name = label
+	c.position = at
+	c.rotation.y = yaw
+	c.set("span", width)
+	c.set("fold_phase", folds)
+	c.set("articulated_seam", label.begins_with("FaceSlit"))
+	c.material_override = CurtainSurface
+	add_child(c,true)
+	return c
+
+
+func _seam_dark(at: Vector3, yaw: float, width: float, height: float) -> StandardMaterial3D:
+	var panel := MeshInstance3D.new()
+	panel.name = "UnlitClothOverlap"
+	var quad := QuadMesh.new()
+	quad.size = Vector2(width,height)
+	panel.mesh = quad
+	var mat := StandardMaterial3D.new()
+	mat.shading_mode = BaseMaterial3D.SHADING_MODE_UNSHADED
+	mat.albedo_color = Color("#0a0307")
+	panel.material_override = mat
+	panel.position = at
+	panel.rotation.y = yaw
+	add_child(panel,true)
+	return mat
+
+
+func _process(delta: float) -> void:
+	_clock += delta
+	if _closing:
 		return
-	var db := _wind_outdoors_db
-	match stage:
-		Stage.WALK:
-			if _wind_stair:
-				var at_door := _wind_stair.to_local(listener.global_position)
-				# Enough outside wind leaks into the stairwell to cue
-				# the upcoming exit, without the exposed courtyard's loudness.
-				var width := 1.0 - smoothstep(1.15, 2.20, absf(at_door.x))
-				var depth := smoothstep(-.55, 2.05, at_door.z)
-				var back := 1.0 - smoothstep(6.10, 6.65, at_door.z)
-				db -= 16.0 * width * depth * back
-		Stage.GARAGE:
-			if _wind_garage_end:
-				var distance := listener.global_position.distance_to(_wind_garage_end.global_position)
-				db -= 31.0 * (1.0 - smoothstep(.30, 3.9, distance))
-		Stage.TRAIL, Stage.AXE, Stage.CHOP:
-			db -= 3.4 * (1.0 - smoothstep(8.0, 26.0, listener.global_position.z))
-	# Neither blend takes ownership of story sounds or changes stage timing.
-	_wind.volume_db = lerpf(_wind.volume_db, db, 1.0 - exp(-delta / 0.26))
+	if _intro_started and _intro_readable < INTRO_READ_TIME and _player.has_active_hint():
+		var intro: Label = _player.hint_label
+		if intro.visible and intro.visible_ratio >= 1.:
+			_intro_readable += delta
+	# Slow cloth breath moves along its own normal without changing the weave
+	# or the existing backing geometry.
+	for i in range(_curtains.size()):
+		_curtains[i].rotation.x = .0035*sin(_clock*.58+i*1.65)
+	$StrobeLight.light_energy = 1.24 + .10*sin(_clock*.89)
+	if _angel.visible:
+		var speaking: bool = _angel_speaking and _player.hint_label.visible_characters < _player.hint_label.get_total_character_count()
+		_angel.set_mouth_open(.45+.43*sin(_clock*24.) if speaking else 0.)
 
 
-func _stop_wind() -> void:
-	if is_instance_valid(_wind):
-		_wind.stop()
-		remove_child(_wind)
-		_wind.queue_free()
-		_wind = null
+func _physics_process(delta: float) -> void:
+	if _seat_exception and _player.can_move and _clear_of_chair():
+		_ignore_only_hero_chair(false)
+	if stage == Stage.SECOND_RING:
+		_decision_elapsed += delta
+		second_ring_count = mini(RING_LIMIT,floori((_decision_elapsed+.0001)/RING_SECONDS))
+		if second_ring_count == RING_LIMIT:
+			stage = Stage.IGNORE
+			_ignore_call.call_deferred()
+	if stage == Stage.TURN:
+		_update_turn(delta)
+	if stage in [Stage.FIRST_RING,Stage.CHAIR,Stage.SECOND_RING] and not _passing and _player.can_move:
+		var p: Vector3 = _player.global_position
+		var v: Vector3 = _player.velocity
+		if absf(p.z-PORTAL_Z) < .54 and absf(p.x) > 5.22 and p.x*v.x > 1.:
+			_passing = true
+			_cross_curtain.call_deferred(signf(p.x))
+
+
+func _cross_curtain(side: float) -> void:
+	_room_cue(_player,Cloth,-15.,3.)
+	await _cover(.96,.16)
+	if not _player.can_move:
+		_passing = false
+		await _cover(0.,.16)
+		return
+	_player.global_position = Vector3(-side*5.10,.018,PORTAL_Z)
+	_player.rotation.y = -side*PI*.5
+	_player.velocity = Vector3.ZERO
+	_player.reset_physics_interpolation()
+	portal_passes += 1
+	await _cover(0.,.27)
+	_passing = false
+
+
+func _cover(alpha: float, seconds: float) -> void:
+	var t := create_tween().set_trans(Tween.TRANS_SINE)
+	t.tween_property(_curtain_cover,"color:a",alpha,seconds)
+	await t.finished
+
+
+func interaction_prompt(kind: String) -> String:
+	if _passing:
+		return ""
+	if kind == "phone" and stage in [Stage.FIRST_RING,Stage.SECOND_RING] \
+			and _head.global_position.distance_to(phone.receiver.global_position) < 2.30:
+		return "[E] Снять трубку"
+	if kind == "chair" and stage == Stage.CHAIR:
+		# Front, left diagonal or right diagonal; the rear/arms aren't an
+		# entrance. The normal Player ray must already hit the fixture.
+		var here := chair_target.to_local(_player.global_position)
+		if absf(here.x) < 1.11 and here.z >= .34 and here.z < 1.39 and absf(here.y) < .10:
+			return "[E] Сесть"
+	return ""
+
+
+func use_fixture(kind: String) -> void:
+	if interaction_prompt(kind).is_empty():
+		return
+	_player.lock_interact_until_released()
+	if kind == "chair":
+		stage = Stage.SEATING
+		_take_seat.call_deferred()
+	elif stage == Stage.FIRST_RING:
+		stage = Stage.FAMILY_CALL
+		_first_call.call_deferred()
+	elif stage == Stage.SECOND_RING:
+		stage = Stage.STRANGER_CALL
+		_second_call.call_deferred()
+
+
+func _controls(move: bool, look: bool, interaction: bool, visible_cursor := false) -> void:
+	_player.can_move = move
+	_player.set_look_enabled(look)
+	_player.set_interaction_hidden(not interaction)
+	_player.crosshair.visible = interaction and TapePreferences.aim
+	if not move:
+		_player.velocity = Vector3.ZERO
+	Input.mouse_mode = Input.MOUSE_MODE_VISIBLE if visible_cursor else Input.MOUSE_MODE_CAPTURED
+
+
+func _delay(seconds: float) -> void:
+	await get_tree().create_timer(seconds,false,true).timeout
+
+
+func _look_reaches(target: Vector3, cone: float) -> bool:
+	var eye := _head.global_position
+	if (-_head.global_basis.z).dot((target-eye).normalized()) < cone:
+		return false
+	var actor := _player as CharacterBody3D
+	var query := PhysicsRayQueryParameters3D.create(eye,target,1,[actor.get_rid()])
+	return get_world_3d().direct_space_state.intersect_ray(query).is_empty()
+
+
+func _lift() -> void:
+	_controls(false,true,false)
+	_fade_out(_phone_audio,.09)
+	_room_cue(phone,Click,-7.5,4.)
+	# Only the prop moves. The capsule and player's look stay where the
+	# ordinary raycast accepted E, even on the far side of the table.
+	await phone.lift_to(_head,_handset_hold)
+
+
+func _rest_receiver() -> void:
+	phone.receiver.reparent(phone,true)
+	await phone.put_down()
+	_room_cue(phone,Click,-12.,4.,.9)
+
+
+func _at_foot_height(marker: Marker3D) -> Vector3:
+	var result := marker.global_position
+	result.y = _player.global_position.y
+	return result
+
+
+func _seat_leg(goal: Vector3, seconds: float, eye_height: float, face_angel: bool) -> bool:
+	var actor := _player as CharacterBody3D
+	var from := actor.global_position
+	var from_eye := _head.position.y
+	var from_yaw := actor.rotation.y
+	var from_pitch := _head.rotation.x
+	var offset := _angel_voice.global_position - (goal + Vector3.UP*eye_height)
+	var end_yaw := atan2(-offset.x,-offset.z)
+	var end_pitch := atan2(offset.y,Vector2(offset.x,offset.z).length())
+	var motion := create_tween().set_process_mode(Tween.TWEEN_PROCESS_PHYSICS)
+	motion.set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_IN_OUT)
+	motion.tween_method(func(t: float):
+		# Move the real capsule through physical sweeps rather than teleporting
+		# or animating an independent camera. All other fixtures stay solid.
+		var step := from.lerp(goal,t)-actor.global_position
+		if step.length_squared() > .00000004:
+			actor.move_and_collide(step,false,.001)
+		_head.position.y = lerpf(from_eye,eye_height,t)
+		if face_angel:
+			actor.rotation.y = lerp_angle(from_yaw,end_yaw,t)
+			_head.rotation.x = lerpf(from_pitch,end_pitch,t)
+	,0.,1.,seconds)
+	await motion.finished
+	return actor.global_position.distance_to(goal) < .016
+
+
+func _ignore_only_hero_chair(ignore: bool) -> void:
+	if ignore == _seat_exception:
+		return
+	if ignore:
+		_player.add_collision_exception_with(chair_target)
+	else:
+		_player.remove_collision_exception_with(chair_target)
+	_seat_exception = ignore
+
+
+func _clear_of_chair() -> bool:
+	# Chair half-extents plus standing player radius and a small margin.
+	var here := chair_target.to_local(_player.global_position)
+	return absf(here.x) > .75 or absf(here.z) > .72
+
+
+func _leave_seat() -> void:
+	# The reserve apron remains empty while this menu owns all movement.
+	# Restore normal chair collision only after clearing the box and capsule.
+	var apron := _at_foot_height(_seat_apron)
+	if not await _seat_leg(apron,.54,STANDING_EYE,false):
+		await _seat_leg(apron,.32,STANDING_EYE,false)
+	# If a later level edit obstructs the apron, never re-enable a collider
+	# around the avatar. Let them stand up and step free around the arm.
+	if _clear_of_chair():
+		_ignore_only_hero_chair(false)
+	_player.lock_interact_until_released()
+
+
+func _line(line: Array) -> void:
+	_angel_speaking = line[0] == Copy.ANGEL
+	await say_manual(line[1],line[0])
+	_angel_speaking = false
+
+
+func _lines(lines: Array) -> void:
+	for line in lines:
+		await _line(line)
+
+
+func _first_call() -> void:
+	_ensure_intro()
+	await _lift()
+	_play(_band_audio,Line,-20.,true)
+	await _delay(.40)
+	_play(_family_audio,Apartment,-45.,true)
+	var reception := create_tween().set_parallel(true)
+	reception.tween_property(_room_audio,"volume_db",-30.,1.20)
+	reception.tween_property(_band_audio,"volume_db",-34.,1.45)
+	reception.tween_property(_family_audio,"volume_db",-4.,1.55)
+	await reception.finished
+	await _leave_intro_room_to_read()
+	for i in range(Copy.FAMILY.size()):
+		if i == 6:
+			await _delay(.56)
+		await _line(Copy.FAMILY[i])
+	_fade_out(_family_audio,.26)
+	await _fade_out(_band_audio,.13)
+	_room_cue(phone.receiver,Click,-8.,3.,1.15)
+	_play(_band_audio,Busy,-11.5,true)
+	await _delay(.86)
+	await _lines(Copy.DISCONNECTED)
+	stage = Stage.ANGEL_REVEAL
+	_angel.show()
+	_angel.set_arrival(1.)
+	_angel_lighting.show()
+	_fade_out(_band_audio,.24)
+	_room_cue(_angel_voice,Arrival,-21.,8.)
+	# Her voice sits at the actual chair. Let the player notice or turn
+	# during the line, not after the camera has already shown them the answer.
+	await _line(Copy.BEHIND)
+	await _rest_receiver()
+	create_tween().tween_property(_room_audio,"volume_db",-23.,.9)
+	_controls(true,true,false)
+	var elapsed := 0.
+	var visible_time := 0.
+	while elapsed < 3.4 and visible_time < .30:
+		await get_tree().physics_frame
+		var tick := get_physics_process_delta_time()
+		elapsed += tick
+		if _look_reaches(_angel_voice.global_position,.84):
+			visible_time += tick
+		else:
+			visible_time = 0.
+		if elapsed >= 1.3 and elapsed < 1.3 + tick and visible_time == 0.:
+			_room_cue(_angel_voice,Cloth,-18.,8.)
+	# If they still choose not to look, the conversation continues off-screen.
+	await _lines(Copy.ARRIVAL)
+	_invite()
+	stage = Stage.CHAIR
+	_player.lock_interact_until_released()
+	_controls(true,true,true)
+
+func _invite() -> void:
+	var t := create_tween().set_trans(Tween.TRANS_SINE)
+	t.tween_property(_angel,"rotation:z",-.063,.35)
+	t.tween_property(_angel,"rotation:z",.0,.48)
+
+
+func _take_seat() -> void:
+	_controls(false,false,false)
+	var local := chair_target.to_local(_player.global_position)
+	var apron := _at_foot_height(_seat_apron)
+	# Back out in the same outside lane if we approached near an arm. Align
+	# ahead of the apron first; the diagonal won't clip the table or arm.
+	var outer := chair_target.to_global(Vector3(local.x,local.y,maxf(local.z,_seat_apron.position.z)))
+	if _player.global_position.distance_to(outer) > .03:
+		if not await _seat_leg(outer,.21,STANDING_EYE,false):
+			_cancel_seat()
+			return
+	if _player.global_position.distance_to(apron) > .03:
+		if not await _seat_leg(apron,.31,STANDING_EYE,false):
+			_cancel_seat()
+			return
+	_ignore_only_hero_chair(true)
+	_room_cue(chair_target,SeatCreak,-13.,4.)
+	if not await _seat_leg(_at_foot_height(_seat_center),.63,SEAT_EYE,true):
+		await _leave_seat()
+		_cancel_seat()
+		return
+	_show_topics()
+
+
+func _cancel_seat() -> void:
+	stage = Stage.CHAIR
+	_player.lock_interact_until_released()
+	_controls(true,true,true)
+
+
+func _show_topics() -> void:
+	stage = Stage.QUESTION_MENU
+	_controls(false,false,false,true)
+	for child in _choice_panel.get_children():
+		_choice_panel.remove_child(child)
+		child.queue_free()
+	_question_buttons.clear()
+	var lower := MarginContainer.new()
+	lower.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	lower.anchor_left = .19
+	lower.anchor_right = .79
+	lower.anchor_top = .94
+	lower.anchor_bottom = .94
+	lower.grow_vertical = Control.GROW_DIRECTION_BEGIN
+	_choice_panel.add_child(lower)
+	var list := VBoxContainer.new()
+	list.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	list.add_theme_constant_override("separation",1)
+	lower.add_child(list)
+	var order: Array[Control] = []
+	for key in Copy.TOPICS:
+		if not asked_topics.has(key):
+			order.append(_make_topic(list,key,Copy.TOPICS[key][0]))
+	order.append(_make_topic(list,"continue",warning_option(GameState.day1_routine)))
+	UI.vertical_navigation(order)
+	_choice_panel.show()
+	order[0].grab_focus()
+
+
+func _make_topic(parent: VBoxContainer,key: String,label: String) -> Button:
+	var button := Button.new()
+	button.name = key.capitalize().replace(" ","")
+	parent.add_child(button)
+	UI.choice_button(button,label,0.,true)
+	_question_buttons[key] = button
+	button.pressed.connect(_choose_topic.bind(key))
+	return button
+
+
+func _choose_topic(key: String) -> void:
+	if stage != Stage.QUESTION_MENU:
+		return
+	_choice_panel.hide()
+	stage = Stage.TOPIC
+	_controls(false,false,false)
+	if key == "continue":
+		_warning.call_deferred()
+	elif Copy.TOPICS.has(key) and not asked_topics.has(key):
+		asked_topics[key] = true
+		_speak_topic.call_deferred(key)
+
+
+func _angel_react(rotation: Vector3, lean: Vector3, duration: float) -> void:
+	if _angel_pose and _angel_pose.is_running():
+		_angel_pose.kill()
+	_angel_pose = create_tween().set_parallel(true).set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_IN_OUT)
+	_angel_pose.tween_property(_angel,"rotation",rotation,duration)
+	_angel_pose.tween_property(_angel,"position",Vector3(.039,.012,.559)+lean,duration)
+
+
+func _speak_topic(key: String) -> void:
+	if key == "why":
+		_angel.relax_to_cheek()
+	if key in ["body","search"]:
+		# Don't use a faked mouth/expression frame; the original hand-to-cheek
+		# rig has a real joint shift. Her shoulders turn and close in afterward.
+		_angel.relax_to_cheek()
+		_angel_react(Vector3(-.09,.10,.087),Vector3(-.042,.0,.041),.42)
+	for word in Copy.TOPICS[key][1]:
+		if key == "search" and word[1] == "Я не знаю.":
+			_angel_react(Vector3(-.32,-.19,-.079),Vector3(.039,-.011,-.055),.50)
+			await _delay(.52)
+		await _line(word)
+	if key in ["body","search"]:
+		_angel_react(Vector3(-.20,0.,0.),Vector3.ZERO,.45)
+	_show_topics()
+
+
+static func sighting(flags: Dictionary) -> Sighting:
+	# These keys require actual visibility in their source beat. A completed
+	# investigation, a closed curtain, and any generic task do not count.
+	var day_seen := bool(flags.get("woman_kitchen_seen",false)) or bool(flags.get("woman_forest_seen",false)) \
+			or bool(flags.get("woman_yard_seen",false))
+	var night_seen := bool(flags.get("woman_bedroom_distant_seen",false)) or bool(flags.get("woman_bedroom_seen",false))
+	if day_seen:
+		return Sighting.BOTH if night_seen else Sighting.DAY
+	return Sighting.NIGHT if night_seen else Sighting.NONE
+
+
+static func warning_option(flags: Dictionary) -> String:
+	match sighting(flags):
+		Sighting.BOTH: return Copy.CONTINUE_TOPIC
+		Sighting.DAY: return Copy.WARN_DAY
+		Sighting.NIGHT: return Copy.WARN_BED
+	return Copy.CONTINUE_NEUTRAL
+
+
+static func warning_lines(flags: Dictionary) -> Array:
+	match sighting(flags):
+		Sighting.BOTH: return [[Copy.HERO,Copy.CONTINUE_TOPIC],[Copy.HERO,Copy.WARN_DAY_AND_BED]]+Copy.WARNING
+		Sighting.DAY: return [[Copy.HERO,Copy.WARN_DAY]]+Copy.WARNING
+		Sighting.NIGHT: return [[Copy.HERO,Copy.WARN_BED]]+Copy.WARNING_NIGHT_START+Copy.WARNING.slice(4)
+	return Copy.WARNING_UNSEEN
+
+
+func _warning() -> void:
+	stage = Stage.WARNING
+	_angel.relax_to_cheek()
+	_angel.set_mouth_open(0.)
+	_angel_react(Vector3(-.09,.13,.073),Vector3(-.037,.0,.038),.48)
+	for row in warning_lines(GameState.day1_routine):
+		if row[0] == Copy.ANGEL and row[1].contains("ничего ей не обещай"):
+			_angel_react(Vector3(-.23,-.24,-.086),Vector3(.033,-.008,.02),.47)
+			await _delay(.48)
+		await _line(row)
+	await _fade_out(_room_audio,.52)
+	await _delay(.38)
+	_play(_phone_audio,Ring,-5.)
+	await _delay(.20)
+	for i in range(Copy.DONT_ANSWER.size()):
+		if i == 3:
+			await _delay(.55)
+		await _line(Copy.DONT_ANSWER[i])
+	await _leave_seat()
+	await _fade_out(_phone_audio,.10)
+	# Five complete repeating 2.40s cycles, counted only once control returns.
+	# Holding the final caption's E cannot become an answer at the fixture.
+	_decision_elapsed = 0.
+	second_ring_count = 0
+	_player.lock_interact_until_released()
+	stage = Stage.SECOND_RING
+	_controls(true,true,true)
+	_play(_phone_audio,Ring,-4.7,true)
+
+
+func _second_call() -> void:
+	_answered = true
+	await _lift()
+	_play(_band_audio,Line,-31.,true)
+	_play(_answer_audio,Breath,-1.)
+	await _delay(1.02)
+	await _line(Copy.STRANGER[0])
+	await _fade_out(_answer_audio,.13)
+	_play(_answer_audio,Chuckle,-3.5)
+	await _delay(.88)
+	await _line(Copy.STRANGER[1])
+	await _fade_out(_answer_audio,.13)
+	_play(_answer_audio,Laugh,-.8)
+	await _delay(.71)
+
+	# Arm the detector before the very first printed glyph. The post-caption
+	# timer is a separate beat and never consumes the player's reading time.
+	_turn_start_yaw = _player.rotation.y
+	_slit_face = _faces[0]
+	var gaze := -_head.global_basis.z
+	for face in _faces:
+		if gaze.dot((_head.global_position.direction_to(face.global_position))) \
+				< gaze.dot(_head.global_position.direction_to(_slit_face.global_position)):
+			_slit_face = face
+	_turn_elapsed = 0.
+	_turn_caption_closed = false
+	_face_beat_done = false
+	stage = Stage.TURN
+	_room_cue(_slit_face,Cloth,-20.,13.,.82)
+	var turn: Array = Copy.STRANGER[2]
+	_player.show_manual_caption(turn[1],turn[0])
+	await _player.wait_for_manual_caption()
+	_turn_caption_closed = true
+
+
+func _update_turn(delta: float) -> void:
+	if not face_seen:
+		var yaw := absf(angle_difference(_turn_start_yaw,_player.rotation.y))
+		if yaw >= deg_to_rad(24.) and _look_reaches(_slit_face.global_position,.92):
+			face_seen = true
+			_face_after_turn.call_deferred()
+	if not _turn_caption_closed:
+		return
+	if face_seen:
+		if _face_beat_done:
+			stage = Stage.DEPARTURE
+			_end_dream.call_deferred(true,true)
+	else:
+		_turn_elapsed += delta
+		if _turn_elapsed >= LOOK_WINDOW:
+			stage = Stage.DEPARTURE
+			_end_dream.call_deferred(true,false)
+
+
+func _face_after_turn() -> void:
+	var socket := _slit_face
+	var backing := _face_backings[socket] as StandardMaterial3D
+	# Follow the cloth edge with the near eye first. There is only one portrait
+	# with a torso and head, and it never gets in front of either curtain lip.
+	socket.show()
+	_peek_card.show()
+	var tucked := Vector4(-.146, -.036, -.375, .21)
+	var eye_at := Vector4(-.035, -.005, -.157, .08)
+	var lean_at := Vector4(-.014, -.020, -.133, -.06)
+	var grin_at := Vector4(-.009, -.012, -.115, -.09)
+	var one_eye := Vector2(.028,.046)
+	var glimpse := Vector2(.076,.166)
+	_place_peek(tucked, socket)
+	_set_peek_lips(Vector2.ZERO, socket)
+	_peek_expression(0.,.055)
+	_seam_beat = Seam.EYE
+	_room_cue(socket,Cloth,-14.,12.,.88)
+	_fade_out(_answer_audio,.40)
+	_fade_out(_band_audio,.22)
+	var eye := create_tween().set_parallel(true).set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_IN_OUT)
+	eye.tween_method(_set_peek_lips.bind(socket),Vector2.ZERO,one_eye,.18)
+	eye.tween_method(_place_peek.bind(socket),tucked,eye_at,.19)
+	await eye.finished
+	await _delay(.22)
+
+	_seam_beat = Seam.OPEN
+	var split := create_tween().set_parallel(true).set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_IN_OUT)
+	split.tween_method(_set_peek_lips.bind(socket),one_eye,glimpse,.26)
+	split.tween_method(_place_peek.bind(socket),eye_at,lean_at,.26)
+	split.tween_property(backing,"albedo_color",SLIT_OPEN,.26)
+	await split.finished
+	await _delay(.11)
+
+	_seam_beat = Seam.GRIN
+	var grin := create_tween().set_parallel(true).set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_IN_OUT)
+	grin.tween_method(_place_peek.bind(socket),lean_at,grin_at,.29)
+	grin.tween_method(_peek_grin,0.,1.,.29)
+	await grin.finished
+	await _delay(.27)
+
+	_seam_beat = Seam.SLAM
+	_room_cue(socket,Cloth,-8.,12.,.71)
+	var slam := create_tween().set_parallel(true).set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_IN)
+	slam.tween_method(_place_peek.bind(socket),grin_at,tucked,.145).set_ease(Tween.EASE_OUT)
+	slam.tween_method(_set_peek_lips.bind(socket),glimpse,Vector2.ZERO,.119).set_delay(.028)
+	slam.tween_property(backing,"albedo_color",SLIT_CLOSED,.145)
+	await slam.finished
+	_peek_card.hide()
+	socket.hide()
+	_seam_black.show()
+	_seam_beat = Seam.DARK
+	_face_beat_done = true
+
+
+func _place_peek(pose: Vector4, socket: Marker3D) -> void:
+	_peek_card.position = socket.position + socket.basis * Vector3(pose.x,pose.y,pose.z)
+	_peek_card.rotation = Vector3(0.,socket.rotation.y + pose.w,0.)
+
+
+func _peek_expression(expression: float, head_roll: float) -> void:
+	var art := _peek_card.material_override as ShaderMaterial
+	art.set_shader_parameter("expression", expression)
+	art.set_shader_parameter("head_roll", head_roll)
+
+
+func _peek_grin(amount: float) -> void:
+	_peek_expression(amount,lerpf(.055,-.192,amount))
+
+
+func _set_peek_lips(opening: Vector2, socket: Marker3D) -> void:
+	var lips: Array = _face_lips[socket]
+	var side := signf(socket.basis.x.x)
+	var left := lips[0] as MeshInstance3D
+	var right := lips[1] as MeshInstance3D
+	var left_gap := opening.x if side > 0 else opening.y
+	var right_gap := opening.y if side > 0 else opening.x
+	left.set_instance_shader_parameter(&"peek_seam",Vector4(-side*left_gap,1.2,left_gap*.34,1.72))
+	right.set_instance_shader_parameter(&"peek_seam",Vector4(side*right_gap,1.2,right_gap*.34,1.75))
+
+
+func _ignore_call() -> void:
+	_fade_out(_phone_audio,.09)
+	_answered = false
+	_controls(true,true,false)
+	await _delay(.45)
+	_room_cue(_shadow_anchor,Cloth,-13.,16.,.82)
+	var elapsed := 0.
+	var watched := 0.
+	while elapsed < 3.2:
+		await get_tree().physics_frame
+		var tick := get_physics_process_delta_time()
+		elapsed += tick
+		if _look_reaches(_shadow_anchor.global_position,.85):
+			watched += tick
+			if watched >= .16:
+				await _shadow_passage()
+				break
+		else:
+			watched = 0.
+	# Off-axis players can follow the cloth cue or miss her altogether.
+	# Either way the Angel speaks from her chair; there is no camera snap.
+	_room_cue(_angel_voice,Cloth,-19.,12.,.93)
+	await _lines(Copy.WAKE)
+	await _end_dream(false,false)
+
+
+func _shadow_passage() -> void:
+	var lip_home := _west_lip.position.z
+	var rim := create_tween().set_parallel(true).set_trans(Tween.TRANS_SINE)
+	rim.tween_property(_west_lip,"position:z",lip_home+.16,.30)
+	rim.tween_property(_west_backing,"albedo_color",Color("#5b2834"),.33)
+	await rim.finished
+	_slit_shadow.show()
+	silhouette_played = true
+	_room_cue(_shadow_anchor,Cloth,-17.,11.,.88)
+	var passage := create_tween().set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_IN_OUT)
+	passage.tween_property(_slit_shadow,"position:z",.02,.59)
+	passage.tween_interval(.32)
+	passage.tween_property(_slit_shadow,"position:z",.96,.58)
+	await passage.finished
+	_slit_shadow.hide()
+	var close := create_tween().set_parallel(true).set_trans(Tween.TRANS_SINE)
+	close.tween_property(_west_lip,"position:z",lip_home,.32)
+	close.tween_property(_west_backing,"albedo_color",Color("#0a0307"),.32)
+	await close.finished
+
+
+func _end_dream(answered: bool, saw_face: bool) -> void:
+	if _closing:
+		return
+	_closing = true
+	_answered = answered
+	stage = Stage.DEPARTURE
+	SceneHandoff.prepare(CHURCH_SCENE)
+	_controls(false,false,false)
+	_player.clear_temp_hint()
+	if answered:
+		# The cut for seeing her stays sharp; its audio edge is short but
+		# not a waveform jump. The no-look cut is held and fades in place.
+		var cut := .12 if saw_face else .31
+		for sound in [_answer_audio,_band_audio,_room_audio]:
+			_fade_out(sound,cut)
+		await _cover(1.,cut)
+		await _delay(.53 if saw_face else .66)
+	else:
+		await _fall()
+	await _depart()
+
+func _fall() -> void:
+	for item in [$ReturnHemRake,$LinenRake,$CoolFloorBounce,$StrobeLight,_key,_angel_lighting,_angel]:
+		_fall_reveals[item] = item.visible
+		item.hide()
+	var env: WorldEnvironment = $WorldEnvironment
+	_room_environment = env.environment
+	env.environment = env.environment.duplicate()
+	env.environment.ambient_light_energy = .0
+	env.environment.fog_enabled = false
+	var fall := Camera3D.new()
+	_fall_camera = fall
+	fall.name = "DropCamera"
+	fall.fov = _game_camera.fov
+	add_child(fall)
+	fall.global_transform = _head.global_transform
+	fall.make_current()
+	_drop_streaks.show()
+	var wind := _tail(Drop,-10.,.78)
+	var t := create_tween().set_parallel(true)
+	var mat := _drop_streaks.material as ShaderMaterial
+	t.tween_property(fall,"position:y",-5.50,.91).set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_IN)
+	t.tween_property(fall,"rotation:z",.18,.84)
+	t.tween_property(fall,"rotation:x",minf(fall.rotation.x-.39,-.30),.82)
+	t.tween_method(func(value: float): mat.set_shader_parameter("intensity",value),0.,.78,.28)
+	t.tween_method(func(value: float): mat.set_shader_parameter("progress",value),0.,1.,.91)
+	t.tween_property(_curtain_cover,"color:a",1.,.67)
+	await t.finished
+	_drop_streaks.hide()
+	# Laughter begins in complete darkness, under the receding fall.
+	# Let the source's decay finish before freeing the room on handoff.
+	_fade_out(wind,.48)
+	var laugh := _tail(DarkLaugh,-14.,.97)
+	var end := DarkLaugh.get_length()/laugh.pitch_scale
+	await _delay(maxf(.12,end-.34))
+	await _fade_out(laugh,.29)
+
+
+func _unhandled_input(event: InputEvent) -> void:
+	if not _departure_retry_ready or _departing or event.is_echo() or not event.is_action_pressed(&"interact"):
+		return
+	get_viewport().set_input_as_handled()
+	_departure_retry_ready = false
+	_depart.call_deferred()
+
+
+func _commit_departure() -> void:
+	var scored := not GameState.day1_routine.has(RESULT_KEY)
+	if scored:
+		GameState.day1_routine[RESULT_KEY] = _answered
+		GameState.temptation += int(_answered)
+		GameState.faith += int(not _answered)
+	if GameState.day == 1 and GameState.phase == GameState.Phase.NIGHT:
+		# Publish the new day and the phone outcome together to observers.
+		GameState.advance_phase()
+	elif scored:
+		GameState.state_changed.emit()
+
+
+func _request_departure() -> Error:
+	return await SceneHandoff.go(CHURCH_SCENE, SceneHandoff.MORNING, _commit_departure, true)
+
+
+func _depart() -> void:
+	if _departing:
+		return
+	_departing = true
+	_departure_retry_ready = false
+	_player.set_dream_objective("")
+	_controls(false, false, false)
+	if _curtain_cover.color.a < 1.0:
+		await _cover(1., .22)
+	for attempt in DEPARTURE_TRIES:
+		var result := await _request_departure()
+		if result == OK or not is_inside_tree() or get_tree().current_scene != self:
+			return
+		if result != ERR_BUSY or attempt == DEPARTURE_TRIES - 1:
+			break
+		# Only another in-flight cover is automatically retried; a broken
+		# destination must return control and wait for an explicit new try.
+		await _delay(.4)
+	_departing = false
+	if _room_environment != null:
+		$WorldEnvironment.environment = _room_environment
+		_room_environment = null
+	for item in _fall_reveals:
+		if is_instance_valid(item):
+			item.visible = _fall_reveals[item]
+	_fall_reveals.clear()
+	if is_instance_valid(_fall_camera):
+		_game_camera.make_current()
+		_fall_camera.queue_free()
+		_fall_camera = null
+	_seam_black.hide()
+	await _cover(0., .22)
+	_controls(false, true, false)
+	_player.lock_interact_until_released()
+	_player.set_dream_objective(DEPARTURE_RETRY_GOAL)
+	_departure_retry_ready = true

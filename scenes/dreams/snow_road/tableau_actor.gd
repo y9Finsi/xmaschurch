@@ -1,6 +1,6 @@
 extends Node3D
-## Snow Road exclusively. Original Dream 0/1 and primary character rigs are untouched.
-## A four-bone SpriteRigDef is evaluated on one quad to keep twenty-four mourners
+## Shared painted cast for Snow Road, the apartment and recurring characters.
+## A layered SpriteRigDef is evaluated on one quad to keep twenty-four mourners
 ## cheap, while retaining the smooth curves of the full-size source illustrations.
 var role:=0
 var still_pose:=0
@@ -23,9 +23,43 @@ var _motion:=preload("res://addons/sprite_rig/live/motion.gd").new()
 const DIR:="res://assets/dream3/shadow_cast/"
 const AUTHOR_DIR:="res://assets/dream3/characters/"
 const PROFILES:=[ "guest_woman","guest_cap","guest_scarf","guest_man","guest_jacket","guest_braid" ]
+const ACTING := preload("res://scenes/characters/painted_motion.gd")
 const FINISH := preload("res://scenes/dreams/snow_road/cast_finish.gd")
+const FAMILY_LIVE := preload("res://scenes/dreams/snow_road/family_live.gd")
+const FAMILY_ART := "res://assets/dream3/family_live/"
+const MOURNER_ART := "res://assets/dream3/mourner_opt/"
+const FAMILY_POSES := ["liza_neutral", "liza_arms", "girl_home", "girl_glass", "father_stand"]
+const TABLEAU_ART := "res://assets/dream3/tableau_live/"
+const SOURCE_OWNED_RELIEF := FAMILY_ART + "detail/"
+# Only the two fitted hybrid cards that keep opaque support on every sampled
+# phase. Props, lap, ropes and hands keep the original actor transform.
+const CONTACT_BREATH := {
+	"swing_boy": Vector4(.481,.486,.115,.082),
+	"holiday_hold": Vector4(.254,.323,.077,.101),
+}
+const PARISH_ART := "res://assets/characters/parish_rigs/"
+const CONSTRAINED_POSES := ["boy_ground","swing_boy","father_push","father_seat","liza_seat",
+	"young_tea","holiday_hold","liza_camera","hero_seat","hero_lying","hero_listen","father_carry",
+	"girl_star","girl_glass_reach","father_floor"]
+const FAMILY_ENTER := 5.65
+const FAMILY_EXIT := 6.35
+var _family_live: FAMILY_LIVE
+var _family_warm_frames := 0
+var _family_missed := 0.0
+var _front_materials: Texture2D
+var _detail_normal_path := ""
+var _breath_window := Vector4.ZERO
+var _hybrid_live := false
+var _sampling_pin := false
+
 # Only the studio overrides the casting call; the game always uses _select().
 var studio_pose := ""
+# Explicit close presentation in the isolated character review studio.
+var studio_detail := false
+# Explicit casting for the shared apartment, independent of the Snow Road names.
+var apartment_pose := ""
+## An explicit canonical pose for a recurring actor in a different scene.
+@export var cast_pose := ""
 var motion_profile:LivePaintingProfile
 var _tick_bank := 0.
 var _late_crease := Vector2.ZERO
@@ -41,6 +75,9 @@ var sip_phase:=0.
 var scarf_external:=false
 var gesture_body:=0.
 var gesture_arm:=0.
+var gait_weight := 0.0
+var _footfall := 0.0
+var _walking_phase := 0.0
 var standing_knees:=0. # metres in the actor's picture space; boot soles stay planted
 var standing_depth:=0.
 var cup_reach:=0.
@@ -79,6 +116,8 @@ var scene_opacity := 1.:
 			if is_instance_valid(mark):mark.modulate.a=scene_opacity
 var _hinges := Vector3.ZERO
 var _breathing_pixels := 0.
+var _timing := Vector3(4.28,.92,.92)
+var _presentation_clock := 0.
 var look_beat:=0.
 
 func _ready()->void:
@@ -102,10 +141,14 @@ func _ready()->void:
 
 func _visibility_schedule()->void:
 	set_process(is_visible_in_tree())
-	if not is_processing():_tick_bank=0.
+	if not is_processing():
+		_tick_bank=0.
+		_release_family_detail()
 
 func _select()->String:
 	if studio_pose!="":return studio_pose
+	if apartment_pose!="":return apartment_pose
+	if cast_pose!="":return cast_pose
 	var who:=str(name)
 	if _crowd:return PROFILES[int(who.trim_prefix("Mourner"))%PROFILES.size()]
 	match who:
@@ -129,6 +172,7 @@ func _select()->String:
 func refresh_drawings()->void:
 	var new_key:=_select()
 	if new_key=="" or new_key==_key:return
+	_release_family_detail()
 	_key=new_key
 	var author_path:=AUTHOR_DIR+_key+"/"+_key+".rig.tres"
 	_author_rig=ResourceLoader.exists(author_path)
@@ -138,7 +182,9 @@ func refresh_drawings()->void:
 	if current==null:
 		push_error("Missing Snow Road rig: "+_key);return
 	motion_profile=FINISH.make(current,_key,_crowd)
+	_timing=ACTING.style(_key)
 	FINISH.bind(_mat,motion_profile,_key,_crowd)
+	_bind_card_materials()
 	var canvas:=Vector2(current.canvas_size)
 	var texels:float=float(current.get_meta(&"texels_per_m",512.))
 	_height=canvas.y/texels
@@ -152,12 +198,12 @@ func refresh_drawings()->void:
 	_paper.extra_cull_margin=.10
 	for l in current.layers:
 		var tname:={"legs":"legs_art","torso":"trunk_art","head":"head_art","arm_right":"arm_art"}
-		_mat.set_shader_parameter(tname[l.key],load(l.texture_path))
+		_mat.set_shader_parameter(tname[l.key],_read_cast_texture(l.texture_path))
 		if l.key!="legs":
 			var pin:={"torso":"trunk_pin","head":"neck_pin","arm_right":"shoulder_pin"}
 			_mat.set_shader_parameter(pin[l.key],l.pivot)
 	_mat.set_shader_parameter("canvas",canvas)
-	_mat.set_shader_parameter("rest_drawing",load(current.reference_texture))
+	_mat.set_shader_parameter("rest_drawing",_read_cast_texture(current.reference_texture))
 	_mat.set_shader_parameter("sofa_sit",false)
 	_mat.set_shader_parameter("tea_is_flask",_key=="young_tea")
 	_mat.set_shader_parameter("shoe_l",Vector3.ZERO);_mat.set_shader_parameter("shoe_r",Vector3.ZERO)
@@ -176,8 +222,16 @@ func refresh_drawings()->void:
 		_mat.set_shader_parameter("torso_fill",Color("#52694f"))
 	_mat.set_shader_parameter("monochrome",1. if _crowd or _segment=="Cemetery" else 0.)
 	_mat.set_shader_parameter("mirror_painting",_key=="father_floor" or _mirrored_pose)
-	_mat.set_shader_parameter("paper_normal",load(current.composite_normal))
-	_mat.set_shader_parameter("paper_field",load(current.reference_texture.get_base_dir()+"/paper_field.png"))
+	_detail_normal_path = ""
+	if _key in FAMILY_POSES and not _crowd:
+		var enhanced := SOURCE_OWNED_RELIEF + _key + ".res"
+		if ResourceLoader.exists(enhanced):
+			_detail_normal_path = enhanced
+	_mat.set_shader_parameter("paper_normal",_read_cast_texture(_detail_normal_path if not _detail_normal_path.is_empty() else current.composite_normal))
+	_breath_window = CONTACT_BREATH.get(_key,Vector4.ZERO)
+	_mat.set_shader_parameter("family_breath_window",_breath_window)
+	_mat.set_shader_parameter("family_breath_shift",Vector2.ZERO)
+	_mat.set_shader_parameter("paper_field",_read_cast_texture(current.reference_texture.get_base_dir()+"/paper_field.png"))
 	# The two original colour illustrations already have painterly underpainting.
 	# Calibrate the remaining clean fills against those, rather than double-shading Liza.
 	_mat.set_shader_parameter("painted_volume",.12 if _author_rig or _key in ["liza_arms","liza_neutral"] else 1.)
@@ -188,6 +242,31 @@ func refresh_drawings()->void:
 	_mat.set_shader_parameter("ink_value",level)
 	set_scarf(scarf_mode)
 	_last_step=-1
+
+func _registered_material_path() -> String:
+	if _key in FAMILY_POSES:
+		return FAMILY_ART + _key + "/sliced/surface_masks.png"
+	if _key in PROFILES or _key == "young_stand":
+		return PARISH_ART + _key + "/surface_masks.png"
+	return TABLEAU_ART + _key + "/sliced/surface_masks.png"
+
+func _bind_card_materials() -> void:
+	# Same UV-normalized authoring plate as current.reference_texture;
+	# no per-instance viewport/tangent pass or new mourning crowd textures.
+	var path := _registered_material_path()
+	_front_materials = load(path) as Texture2D if not _crowd and ResourceLoader.exists(path) else null
+	_mat.set_shader_parameter("use_cast_materials",_front_materials != null)
+	_mat.set_shader_parameter("cast_materials",_front_materials)
+
+func _read_cast_texture(source: String) -> Texture2D:
+	# Leave shared near-shot textures and source drawings untouched. The six
+	# funeral plates each share one set of compressed resources across rows.
+	if _crowd:
+		var optimized := MOURNER_ART + _key + "/" + source.get_file()
+		if ResourceLoader.exists(optimized):
+			return load(optimized) as Texture2D
+	return load(source) as Texture2D
+
 
 func scarf_pin()->Vector2:
 	if _key=="liza_neutral":return Vector2(.51,.162)
@@ -231,7 +310,14 @@ func _aim_cup()->void:
 	# Two rigid bones. Reach positions are solved in registered source pixels;
 	# matching CPU and GPU pivots keep the physical lid IN the hand.
 	var c:=Vector2(current.canvas_size);var a:=SIP_SHOULDER*c;var b:=SIP_ELBOW*c;var h:=CUP_HAND*c
-	var lift:=SIP_MOUTH*c+Vector2(-4.,17.)
+	var lift:=SIP_MOUTH*c + Vector2(-4.,17.)
+	# Track the actual tilted mouth; cancel the composed torso so the target
+	# is expressed in the same authored panel as the two sleeve pivots.
+	if _hybrid_live and is_instance_valid(_family_live):
+		var face := _family_live.animated_canvas_pin(SIP_MOUTH,&"head")
+		var rows := _family_live.inverse_registered_rows(&"torso")
+		var v := Vector3(face.x,face.y,1.)
+		lift = Vector2(rows[0].dot(v),rows[1].dot(v))*c + Vector2(-4.,17.)
 	var to:Vector2=h.lerp(h+Vector2(-34.,-13.),cup_reach).lerp(lift,sip_phase)
 	# An outward arc around the chin, not a cup slid straight through the wrist.
 	to+=Vector2(-34.,-8.)*sin(sip_phase*PI)
@@ -352,7 +438,7 @@ func paper_pin_world(pin:Vector2)->Vector3:
 	var up:=_paper.global_basis.y.normalized()
 	var side:=_paper.global_basis.x.normalized()
 	if eye and inspection_facing and not stage_locked_facing:side=up.cross(eye.global_position-_paper.global_position).normalized()
-	var x:=1.-pin.x if _mirrored_pose else pin.x
+	var x:=1.-pin.x if _mirrored_pose or _key=="father_floor" else pin.x
 	return _paper.global_position+side*((x-.5)*_quad.size.x*_paper.global_basis.x.length())+up*(_card_y(pin.y)*_paper.global_basis.y.length())+_paper.global_basis.z*_paint_depth(pin)
 
 func authored_pin(key:StringName,fallback:Vector2,joint:StringName=&"torso")->Vector3:
@@ -366,7 +452,9 @@ func sample_arm_pin(key:StringName,fallback:Vector2,angle:float)->Vector3:
 	var old:=_hinges
 	_hinges=Vector3.ZERO
 	_hinges.z=angle
+	_sampling_pin=true
 	var p:=authored_pin(key,fallback,&"arm")
+	_sampling_pin=false
 	_hinges=old
 	return p
 
@@ -387,25 +475,46 @@ func _process(dt:float)->void:
 		_tick_bank+=dt
 		if _tick_bank<1./maxf(1.,motion_profile.paint_fps):return
 		dt=_tick_bank;_tick_bank=0.
-	var odd:bool=inspection_pose==1 if inspection_pose>=0 else (alternate and int(clock/cadence)%2==1)
-	# Intentional two exposures on physical gestures, including a half-held beat.
-	# Head and sleeve have independent pivots; feet remain the rest layer.
-	var q:=1. if odd else 0.
-	var head:=.019*q
-	var arm:=.034*q
-	var body:=base_lean+alternate_lean*.26*q
-	if look_beat!=0.:head+=look_beat*(.7+.3*q)
-	if _key in ["swing_boy","girl_glass","girl_glass_reach","father_carry","girl_star"]:
-		head*=.43;arm*=.18
-	if _author_rig:
-		# Preserve the drawn silhouette; a tiny shoulder shift suffices on ink.
-		arm*=.48;head*=.76
-	if _key in ["girl_star","holiday_hold"]:arm+=wrist_release
+	# The old 0/1 exposure toggle advanced only twice a cycle and froze entire
+	# production poses. Keep discrete plates in the inspection tool, but play
+	# overlap, anticipation and delayed settling on the actor in the game.
+	var lively:=inspection_motion and inspection_pose<0
+	if lively:
+		_presentation_clock += dt
+	var t:=_presentation_clock*motion_profile.tempo
+	var breath:=ACTING.breath(t,_timing.x,_phase)*_timing.y if lively else 0.
+	var lag:=ACTING.breath(t,_timing.x,_phase,.25)*_timing.y if lively else 0.
+	var pendulum:=ACTING.weight(t,_phase)*_timing.z if lively else 0.
+	var elapsed:=fposmod(t+_phase, maxf(2.85,cadence*4.9))
+	var q:=ACTING.accent(elapsed,.38,1.10,2.38) if lively and alternate else (1. if inspection_pose==1 else 0.)
+	var overshoot:=ACTING.settle(maxf(0.,elapsed-1.10),4.8)*q
+	var body:=base_lean + (alternate_lean*.26+.007)*q + pendulum*.014
+	var head:=pendulum*.038 + lag*.014 + q*.028 + overshoot*.018 + look_beat
+	var arm:=-pendulum*.035 + lag*.016 + q*.032 - overshoot*.021
+	if _key in FINISH.CHILD:
+		# Secondary movement only; no gaze, blinking or deliberate posing.
+		head*=.48;arm*=.62;body*=.65
 	if _key.begins_with("liza"):
-		arm*=.31;body*=.41
+		arm*=.72;body*=.65
+	var pinned:=_key in CONSTRAINED_POSES or _segment=="BusStop"
+	if pinned:
+		body*=.43;arm*=.38
+	if _key in ["father_push","swing_boy","holiday_hold","girl_glass_reach"] or (_key=="young_stand" and _segment=="BusStop"):
+		body=0.
+	if _key in ["father_push","swing_boy","holiday_hold","girl_glass_reach","liza_camera","liza_arms"] or (_key=="young_stand" and _segment=="BusStop"):
+		arm=0. # links, coupled family silhouette, glass palm and lens stay on their pins
+	if _key in ["girl_star","holiday_hold"]:
+		arm+=wrist_release
 	if _key=="liza_seat" and _segment=="BusStop":
-		_aim_cup();arm=0.;head+=sip_phase*.072
-	body+=gesture_body;arm+=gesture_arm
+		arm=0.;head+=sip_phase*.072
+	# Apartment path motion holds the floor and rolls weight through the
+	# upper body; its arm cradles/painted garments are not turned into steps.
+	if lively and gait_weight>.001:
+		_walking_phase+=dt*(8.4 if _key in FINISH.CHILD else 6.9)
+	_footfall=sin(_walking_phase)*gait_weight if lively else 0.
+	body+=gesture_body+.026*_footfall
+	arm+=gesture_arm-.055*_footfall
+	head-=.018*_footfall
 	if _key=="young_stand":
 		_mat.set_shader_parameter("shoe_l",shoe_left);_mat.set_shader_parameter("shoe_r",shoe_right)
 	_mat.set_shader_parameter("stand_flex",Vector2(standing_knees,standing_depth) if _key=="young_stand" else Vector2.ZERO)
@@ -419,9 +528,17 @@ func _process(dt:float)->void:
 		_motion.track(rel,_height,dt)
 		follow=_motion.delay.x*.012
 	_hinges=Vector3(body,head+follow,arm) if inspection_motion else Vector3.ZERO
-	_breathing_pixels=sin(clock*1.83*motion_profile.tempo+_phase)*motion_profile.breathing*.24*current.canvas_size.y/128. if inspection_motion and inspection_pose<0 else 0.
-	var lively:=inspection_motion and inspection_pose<0
-	var phase:=clock*motion_profile.tempo+_phase
+	var breath_gain:=.0042 if pinned else .0074
+	if _key in ["father_push","swing_boy","holiday_hold","girl_glass_reach"] or (_key=="young_stand" and _segment=="BusStop"):
+		breath_gain=0.0 # contact shells stay rigid; the head and loose details continue to move
+	if _breath_window.z>0.:
+		# The actual fitted card reads the same inhale for color and normals.
+		# Keep the authored far card and its prop pin solve unchanged.
+		var shift := Vector2((lag-breath)*.00065,breath*.0033) if lively else Vector2.ZERO
+		_mat.set_shader_parameter("family_breath_shift",shift)
+	_breathing_pixels=(breath*breath_gain+absf(_footfall)*.0072)*current.canvas_size.y
+	var phase:=t+_phase
+	_mat.set_shader_parameter("ink_clock",phase if lively else 0.)
 	# Secondary displacement only touches pigmented fabric in the shirt window.
 	# The calibrated hand/shoulder pins and lower feet are not displaced.
 	var cloth_target:=Vector2(body+arm*.14,head*.11)*.012
@@ -443,6 +560,10 @@ func _process(dt:float)->void:
 	_mat.set_shader_parameter("released_star",star_released and not _author_rig)
 	_mat.set_shader_parameter("release_turn",wrist_release)
 	_mat.set_shader_parameter("hide_held_tea",hide_held_tea)
+	if _key in FINISH.STUDIO_POSES and not _crowd:
+		_update_family_detail(eye, dt)
+	if _key=="liza_seat" and _segment=="BusStop":
+		_aim_cup()
 	if is_instance_valid(workshop_piece):
 		var knuckle:=authored_pin(&"hand",Vector2(.535,.927),&"arm")
 		var side:Vector3=_paper.global_basis.x.normalized()
@@ -459,12 +580,140 @@ func _process(dt:float)->void:
 		workshop_piece.rotation.y=-.17+sin(clock*1.6)*.038
 
 
+func _release_family_detail() -> void:
+	if not is_instance_valid(_family_live):
+		return
+	_mat.set_shader_parameter("use_live_card",false)
+	_mat.set_shader_parameter("live_has_surface",false)
+	_hybrid_live=false
+	_family_live.hide()
+	_family_live._viewport.render_target_update_mode=SubViewport.UPDATE_DISABLED
+	if _family_live._layers:
+		_family_live._layers.render_target_update_mode=SubViewport.UPDATE_DISABLED
+	_family_live.queue_free()
+	_family_live = null
+	_family_warm_frames = 0
+	_family_missed = 0.0
+	_paper.show()
+
+
+func _update_family_detail(eye: Camera3D, dt: float) -> void:
+	# Prop/optical poses with specially fitted geometry or a drawn accessory
+	# remain on their authored card. There must never be a viewport per mourner.
+	# Keep the already-calibrated theatre geometry for seated, swinging,
+	# flexing, mirrored, monochrome and optical costume cues. A near full
+	# compositor feeds that existing mesh; the old prop overlays apply last.
+	var specialized := _seat_hips.y>=0.0 or _mirrored_pose or _key=="father_floor" or scarf_mode!=0 or hide_held_tea
+	specialized = specialized or _key in ["young_stand","swing_boy"] or _segment in ["Cemetery","Tower","BusStop"]
+	specialized = specialized or _key in ["hero_lying","holiday_hold"]
+	# Legacy star-bearing layers have an authored inverse relocation that
+	# cannot be applied twice; the brief release keeps the exact old cue.
+	if not eye or _paper.layers==0 or (scene_opacity<.035 and not studio_detail) or (star_released and not _author_rig and not studio_detail):
+		_release_family_detail()
+		return
+	var distance := eye.global_position.distance_to(_paper.global_position)
+	var limit := FAMILY_EXIT if is_instance_valid(_family_live) else FAMILY_ENTER
+	var half_height := _paper.global_basis.y * _height * .40
+	var center := _paper.global_position
+	var in_frame := (eye.is_position_in_frustum(center)
+		or eye.is_position_in_frustum(center + half_height)
+		or eye.is_position_in_frustum(center - half_height))
+	if not studio_detail and (not in_frame or distance > limit):
+		_family_missed += dt
+		if _family_missed > .20:
+			_release_family_detail()
+		return
+	_family_missed = 0.0
+	var snow := _mat.get_shader_parameter("snow_air_field") as Texture2D if _mat.get_shader_parameter("passage_air") else null
+	if is_instance_valid(_family_live) and _family_live.snow_texture != snow:
+		_release_family_detail()
+		return
+	if not is_instance_valid(_family_live):
+		var path := (FAMILY_ART if _key in FAMILY_POSES else (PARISH_ART if _key in PROFILES or _key == "young_stand" else TABLEAU_ART)) + _key + "/"
+		var rig_path := path + _key + ".rig.tres"
+		if not ResourceLoader.exists(rig_path):
+			return
+		var reused := path.begins_with(PARISH_ART)
+		var details := load(rig_path) as SpriteRigDef
+		var masks := load(path + ("surface_masks.png" if reused else "sliced/surface_masks.png")) as Texture2D
+		if details == null or masks == null:
+			return
+		_family_live = FAMILY_LIVE.new()
+		_family_live.name = "RegisteredFamilyRig"
+		if not _detail_normal_path.is_empty():
+			# Local definition only; never change the shared art or its material.
+			# All proxy bones now sample the detailed map in their own registered UV.
+			details = details.duplicate(false) as SpriteRigDef
+			details.composite_normal = _detail_normal_path
+			details.set_meta(&"source_rig_path",rig_path)
+		_family_live.rig_def = details
+		_family_live.snow_texture = snow
+		_family_live.mask_texture = masks
+		_family_live.child_pose = _key in FINISH.CHILD
+		_family_live.contact_pose = _key in CONSTRAINED_POSES
+		if reused:
+			var p := FINISH.make(details,_key,false)
+			p.layer_fields = load(PARISH_ART + "parish_fields.res")
+			p.layer_depths = {"legs":.23,"torso":.32,"arm_left":.36,"arm_right":.42,"scarf":.47,"cane":.28,"head":.32,"hair_far":.72,"hair":.78,"cap":.73,"eyes":.59,"glint":.59}
+			p.gaze=0.0;p.follow=false;p.gaze_layer="";p.feet=false;p.curvature=0.0;p.approach=0.0
+			_family_live.motion_profile=p
+		elif details.motion_profile:
+			var style := details.motion_profile.duplicate(false) as LivePaintingProfile
+			FINISH.apply_pigment(style,_key,_family_live.contact_pose)
+			_family_live.motion_profile = style
+		_family_live.world_height = _height
+		_family_live.render_scale = .55
+		_family_live.billboard_mode = 0 if inspection_facing and not stage_locked_facing else 2
+		_family_live.camera_parallax = false
+		_family_live.self_illumination = float(_mat.get_shader_parameter("readable_fill"))
+		_family_live.render_priority = _mat.render_priority
+		_family_live.pose_key = _key
+		_family_live.seed = _phase
+		_family_live.stage_clock = _presentation_clock * motion_profile.tempo
+		_family_live.exact_pose = not inspection_motion
+		_family_live.story_angles = _hinges
+		add_child(_family_live)
+		_family_live._rig.set_process(false) # this actor publishes the pose ahead of both paint passes
+		# Render two transparent warmup frames without adding a second silhouette.
+		# The viewports stay eligible even though the world quad is invisible.
+		_family_live._viewport.render_target_update_mode = SubViewport.UPDATE_ALWAYS
+		if _family_live._layers:
+			_family_live._layers.request_update()
+		_family_warm_frames = 2
+	if _family_warm_frames > 0:
+		_family_warm_frames -= 1
+	_hybrid_live = specialized and not studio_detail
+	_family_live.sync_stage(0.0 if _family_warm_frames else scene_opacity, _hinges,
+		inspection_motion and inspection_pose < 0, not inspection_motion, _paper.layers, _presentation_clock*motion_profile.tempo, _footfall)
+	# Geometry, view-dependent light and authored costume/prop cues remain
+	# on the existing mesh; the near compositor supplies living colour and
+	# normals, never a parallel visible sprite. During warmup use the old card.
+	var ready := _family_warm_frames==0
+	_family_live._mesh.visible = not _hybrid_live
+	_mat.set_shader_parameter("use_live_card",ready and _hybrid_live)
+	if ready and _hybrid_live:
+		_mat.set_shader_parameter("live_sheet",_family_live._viewport.get_texture())
+		_mat.set_shader_parameter("live_has_surface",_family_live._layers!=null)
+		if _family_live._layers:
+			_mat.set_shader_parameter("live_surface",_family_live._layers.get_texture())
+		if scarf_mode!=0 or hide_held_tea or (_key=="liza_seat" and _segment=="BusStop"):
+			var trunk := _family_live.inverse_registered_rows(&"torso")
+			var cuff := _family_live.inverse_registered_rows(&"arm")
+			_mat.set_shader_parameter("live_trunk_x",trunk[0])
+			_mat.set_shader_parameter("live_trunk_y",trunk[1])
+			_mat.set_shader_parameter("live_cuff_x",cuff[0])
+			_mat.set_shader_parameter("live_cuff_y",cuff[1])
+	_paper.visible = not ready or _hybrid_live
+
+
 func set_star_released()->void:
 	star_released=true
 	if not _author_rig:_mat.set_shader_parameter("released_star",true)
 	if _key in ["girl_star","holiday_hold"]:inspection_motion=true
 	var release:=.265 if _key=="holiday_hold" else (-.13 if _author_rig else .48)
-	create_tween().tween_property(self,"wrist_release",release,.34).set_trans(Tween.TRANS_SINE)
+	var motion := create_tween().set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_OUT)
+	motion.tween_property(self,"wrist_release",release*1.07,.26)
+	motion.tween_property(self,"wrist_release",release,.18).set_trans(Tween.TRANS_SINE)
 
 func set_render_layer(layer:int)->void:
 	_paper.layers=layer
@@ -473,6 +722,8 @@ func set_render_layer(layer:int)->void:
 	for mark in _support_shades:mark.layers=layer
 
 func animated_pin_world(pin:Vector2,joint:StringName=&"torso")->Vector3:
+	if not _sampling_pin and is_instance_valid(_family_live) and _family_warm_frames==0:
+		return paper_pin_world(_family_live.animated_canvas_pin(pin, joint))
 	var canvas:=Vector2(current.canvas_size)
 	var p:=pin*canvas
 	var trunk:Vector2=_mat.get_shader_parameter("trunk_pin")

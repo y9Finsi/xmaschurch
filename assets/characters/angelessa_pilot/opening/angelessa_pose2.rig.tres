@@ -1,0 +1,137 @@
+[gd_resource type="Resource" script_class="SpriteRigDef" format=3]
+
+[ext_resource type="Script" uid="uid://ceqbwdose1fxr" path="res://addons/sprite_rig/rig/sprite_rig_def.gd" id="1"]
+
+[ext_resource type="Script" uid="uid://cpxd56barirma" path="res://addons/sprite_rig/rig/sprite_rig_layer.gd" id="2"]
+
+[sub_resource type="Resource" id="wing_l"]
+script = ExtResource("2")
+key = "wing_l"
+parent = "torso"
+pivot = Vector2(224, 212)
+texture_path = "res://assets/textures/characters/angelessa/authored_v3/opening/wing_l.png"
+packed_texture_path = "res://assets/characters/angelessa_pilot/opening/wing_l.res"
+content_offset = Vector2(79, 120)
+content_size = Vector2(210, 721)
+z_index = 0
+
+[sub_resource type="Resource" id="wing_r"]
+script = ExtResource("2")
+key = "wing_r"
+parent = "torso"
+pivot = Vector2(456, 212)
+texture_path = "res://assets/textures/characters/angelessa/authored_v3/opening/wing_r.png"
+packed_texture_path = "res://assets/characters/angelessa_pilot/opening/wing_r.res"
+content_offset = Vector2(361, 118)
+content_size = Vector2(216, 769)
+z_index = 1
+
+[sub_resource type="Resource" id="hair_far"]
+script = ExtResource("2")
+key = "hair_far"
+parent = "torso"
+pivot = Vector2(225, 224)
+texture_path = "res://assets/characters/angelessa_pilot/opening/hair_far.res"
+packed_texture_path = "res://assets/characters/angelessa_pilot/opening/hair_far.res"
+content_offset = Vector2(103, 182)
+content_size = Vector2(399, 366)
+z_index = 2
+
+[sub_resource type="Resource" id="legs"]
+script = ExtResource("2")
+key = "legs"
+parent = ""
+pivot = Vector2(380, 1016)
+texture_path = "res://assets/textures/characters/angelessa/authored_v3/opening/legs.png"
+packed_texture_path = "res://assets/characters/angelessa_pilot/opening/legs.res"
+content_offset = Vector2(241, 840)
+content_size = Vector2(143, 180)
+z_index = 3
+
+[sub_resource type="Resource" id="foot"]
+script = ExtResource("2")
+key = "foot"
+parent = "legs"
+pivot = Vector2(191, 777)
+texture_path = "res://assets/textures/characters/angelessa/authored_v3/opening/foot.png"
+packed_texture_path = "res://assets/characters/angelessa_pilot/opening/foot.res"
+content_offset = Vector2(106, 742)
+content_size = Vector2(137, 163)
+z_index = 4
+
+[sub_resource type="Resource" id="lap"]
+script = ExtResource("2")
+key = "lap"
+parent = "legs"
+pivot = Vector2(324, 491)
+texture_path = "res://assets/textures/characters/angelessa/authored_v3/opening/lap.png"
+packed_texture_path = "res://assets/characters/angelessa_pilot/opening/lap.res"
+content_offset = Vector2(96, 416)
+content_size = Vector2(350, 552)
+z_index = 5
+
+[sub_resource type="Resource" id="torso"]
+script = ExtResource("2")
+key = "torso"
+parent = "legs"
+pivot = Vector2(320, 409)
+texture_path = "res://assets/textures/characters/angelessa/authored_v3/opening/torso.png"
+packed_texture_path = "res://assets/characters/angelessa_pilot/opening/torso.res"
+content_offset = Vector2(188, 194)
+content_size = Vector2(256, 253)
+z_index = 6
+
+[sub_resource type="Resource" id="arm_right"]
+script = ExtResource("2")
+key = "arm_right"
+parent = "torso"
+pivot = Vector2(418, 256)
+texture_path = "res://assets/textures/characters/angelessa/authored_v3/opening/arm_right.png"
+packed_texture_path = "res://assets/characters/angelessa_pilot/opening/arm_right.res"
+content_offset = Vector2(316, 233)
+content_size = Vector2(141, 252)
+z_index = 7
+
+[sub_resource type="Resource" id="arm_left"]
+script = ExtResource("2")
+key = "arm_left"
+parent = "torso"
+pivot = Vector2(198, 257)
+texture_path = "res://assets/textures/characters/angelessa/authored_v3/opening/arm_left.png"
+packed_texture_path = "res://assets/characters/angelessa_pilot/opening/arm_left.res"
+content_offset = Vector2(172, 233)
+content_size = Vector2(152, 263)
+z_index = 8
+
+[sub_resource type="Resource" id="hair_back"]
+script = ExtResource("2")
+key = "hair_back"
+parent = "arm_left"
+pivot = Vector2(225, 224)
+texture_path = "res://assets/textures/characters/angelessa/authored_v3/opening/hair_back.png"
+packed_texture_path = "res://assets/characters/angelessa_pilot/opening/hair_back.res"
+content_offset = Vector2(101, 416)
+content_size = Vector2(146, 119)
+z_index = 9
+
+[sub_resource type="Resource" id="head"]
+script = ExtResource("2")
+key = "head"
+parent = "torso"
+pivot = Vector2(319, 210)
+texture_path = "res://assets/textures/characters/angelessa/authored_v3/opening/head.png"
+packed_texture_path = "res://assets/characters/angelessa_pilot/opening/head.res"
+content_offset = Vector2(167, 17)
+content_size = Vector2(301, 262)
+z_index = 10
+
+[resource]
+script = ExtResource("1")
+id = "angelessa_opening_seated"
+display_name = "Ангелесса — руки на колене"
+canvas_size = Vector2i(592, 1032)
+feet_pivot = Vector2(380, 1016)
+ground_pivot = Vector2(380, 1016)
+layers = Array[ExtResource("2")]([SubResource("wing_l"), SubResource("wing_r"), SubResource("torso"), SubResource("legs"), SubResource("foot"), SubResource("lap"), SubResource("arm_right"), SubResource("arm_left"), SubResource("hair_back"), SubResource("hair_far"), SubResource("head")])
+composite_normal = "res://assets/characters/angelessa_pilot/opening/form.res"
+reference_texture = "res://assets/characters/angelessa_pilot/opening/reference.res"

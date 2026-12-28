@@ -46,7 +46,8 @@ func get_pose_names() -> Array:
 func apply_to(sprite: CharacterSprite) -> void:
 	if sprite == null:
 		return
-	sprite.motion_profile = motion_profile
+	sprite.actor_id = id
+	sprite.motion_profile = motion_profile.duplicate(false) if motion_profile and not Engine.is_editor_hint() else motion_profile
 	sprite.base_texture = base_texture
 	sprite.expressions = expressions
 	sprite.height = height

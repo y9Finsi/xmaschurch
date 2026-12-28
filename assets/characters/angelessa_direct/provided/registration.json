@@ -1,0 +1,323 @@
+{
+  "order": [
+    "wing_l",
+    "wing_r",
+    "hair_back",
+    "legs",
+    "arm_left",
+    "head",
+    "torso",
+    "shoulder_collar",
+    "arm_right",
+    "hair",
+    "mouth",
+    "hair_side"
+  ],
+  "layers": {
+    "wing_l": {
+      "file": "Gemini_Generated_Image_3daf0dc7988c339c.png",
+      "sha256": "02370f3494f63b388517a518dedc991f6a8c691da8e71307eeeba295cb112f02",
+      "crop": [
+        142,
+        452,
+        650,
+        1934
+      ],
+      "offset": [
+        58.95027898039082,
+        200.866
+      ],
+      "size": [
+        261.6119840546952,
+        790.6470000000002
+      ],
+      "native_size": [
+        508,
+        1482
+      ],
+      "transform": [
+        1.0299684411602172,
+        1.0670000000000002,
+        -28.35496068396921,
+        -80.55200000000008
+      ],
+      "omitted_detached_dust": 38,
+      "max_dust_alpha": 2
+    },
+    "wing_r": {
+      "file": "Gemini_Generated_Image_3daf0dc7988c339c 6.png",
+      "sha256": "73559a772a76dd4ced7c77e4918ba55ab5aba3187a5d6465863b0d4c28101d7c",
+      "crop": [
+        638,
+        452,
+        1218,
+        1995
+      ],
+      "offset": [
+        321.6855854959819,
+        200.863661237785
+      ],
+      "size": [
+        308.1329368011427,
+        824.09267752443
+      ],
+      "native_size": [
+        580,
+        1543
+      ],
+      "transform": [
+        1.0625273682798024,
+        1.068169381107492,
+        -34.52128997055013,
+        -81.08523778501632
+      ],
+      "omitted_detached_dust": 98,
+      "max_dust_alpha": 2
+    },
+    "hair_back": {
+      "file": "Gemini_Generated_Image_053984e11bfaf8f3 9.png",
+      "sha256": "8dda004c9496fef461d9e1325d7a26d91c6e4aa0a15e77da8ee4827faf2a4b4e",
+      "crop": [
+        218,
+        52,
+        1143,
+        1594
+      ],
+      "offset": [
+        109.0,
+        26.0
+      ],
+      "size": [
+        462.5,
+        771.0
+      ],
+      "native_size": [
+        925,
+        1542
+      ],
+      "transform": [
+        1,
+        1,
+        0,
+        0
+      ],
+      "omitted_detached_dust": 50,
+      "max_dust_alpha": 2
+    },
+    "legs": {
+      "file": "Gemini_Generated_Image_053984e11bfaf8f3 3.png",
+      "sha256": "47699c6a948640925fe662528d41dbcbb8f968a8d41b1b2a9ca106904d1743e6",
+      "crop": [
+        120,
+        1052,
+        1102,
+        2973
+      ],
+      "offset": [
+        60.0,
+        526.0
+      ],
+      "size": [
+        491.0,
+        960.5
+      ],
+      "native_size": [
+        982,
+        1921
+      ],
+      "transform": [
+        1,
+        1,
+        0,
+        0
+      ],
+      "omitted_detached_dust": 81,
+      "max_dust_alpha": 2
+    },
+    "arm_left": {
+      "file": "Gemini_Generated_Image_053984e11bfaf8f3 5.png",
+      "sha256": "b441773363bb4f215ec41416b505984ad491760111233b5d8ae1f080faa0a5da",
+      "crop": [
+        190,
+        609,
+        601,
+        1626
+      ],
+      "offset": [
+        95.0,
+        304.5
+      ],
+      "size": [
+        205.5,
+        508.5
+      ],
+      "native_size": [
+        411,
+        1017
+      ],
+      "transform": [
+        1,
+        1,
+        0,
+        0
+      ],
+      "omitted_detached_dust": 51,
+      "max_dust_alpha": 2
+    },
+    "head": {
+      "file": "Gemini_Generated_Image_053984e11bfaf8f3 7.png",
+      "sha256": "cac1dd2ae340a3b4bb14317b2b63b2ad26a3833ba2462b3f1efadadce0755886",
+      "crop": [
+        439,
+        90,
+        841,
+        676
+      ],
+      "offset": [
+        219.5,
+        45.0
+      ],
+      "size": [
+        201.0,
+        293.0
+      ],
+      "native_size": [
+        402,
+        586
+      ],
+      "transform": [
+        1,
+        1,
+        0,
+        0
+      ],
+      "omitted_detached_dust": 72,
+      "max_dust_alpha": 2
+    },
+    "torso": {
+      "file": "Gemini_Generated_Image_053984e11bfaf8f3 4.png",
+      "sha256": "24b7792c902efe85aa9ff96e7b9f2adf0150c672bac449f9dfcbe491928d6cef",
+      "crop": [
+        421,
+        508,
+        946,
+        1187
+      ],
+      "offset": [
+        210.5,
+        254.0
+      ],
+      "size": [
+        262.5,
+        339.5
+      ],
+      "native_size": [
+        525,
+        679
+      ],
+      "transform": [
+        1,
+        1,
+        0,
+        0
+      ],
+      "omitted_detached_dust": 55,
+      "max_dust_alpha": 2
+    },
+    "arm_right": {
+      "file": "Gemini_Generated_Image_053984e11bfaf8f3 6.png",
+      "sha256": "a82318e77bb6de6bcd62f60ec5ee939e35f7b25dc46fd5196cef3ecccbc1e5a7",
+      "crop": [
+        782,
+        584,
+        982,
+        1676
+      ],
+      "offset": [
+        391.0,
+        292.0
+      ],
+      "size": [
+        100.0,
+        546.0
+      ],
+      "native_size": [
+        200,
+        1092
+      ],
+      "transform": [
+        1,
+        1,
+        0,
+        0
+      ],
+      "omitted_detached_dust": 39,
+      "max_dust_alpha": 2
+    },
+    "hair": {
+      "file": "Gemini_Generated_Image_053984e11bfaf8f3 8.png",
+      "sha256": "a105d0a66d4d52d0b94c93460dcf37853add3cb7c7f326aafaf5188bff7269f3",
+      "crop": [
+        274,
+        52,
+        931,
+        866
+      ],
+      "offset": [
+        137.0,
+        26.0
+      ],
+      "size": [
+        328.5,
+        407.0
+      ],
+      "native_size": [
+        657,
+        814
+      ],
+      "transform": [
+        1,
+        1,
+        0,
+        0
+      ],
+      "omitted_detached_dust": 92,
+      "max_dust_alpha": 2
+    },
+    "mouth": {
+      "empty": true
+    },
+    "hair_side": {
+      "empty": true
+    },
+    "shoulder_collar": {
+      "crop": [
+        384,
+        709,
+        562,
+        872
+      ],
+      "offset": [
+        192.0,
+        354.5
+      ],
+      "size": [
+        89.0,
+        81.5
+      ],
+      "native_size": [
+        178,
+        163
+      ],
+      "transform": [
+        1,
+        1,
+        0,
+        0
+      ],
+      "source": "assets/characters/angel/rig/sources/idle.png",
+      "sha256": "c0678efedcbccfc671da395d11e885ee7a2ad01693bbae38116f43b2f328018c",
+      "registration_note": "Original continuous shoulder fabric, local source-only mask over the duplicate technical cap stripe. Torso affine, under front hair; existing free sleeves and hand motion unchanged."
+    }
+  }
+}

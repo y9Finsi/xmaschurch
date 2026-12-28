@@ -1,0 +1,27 @@
+# Low texture/import audit · 23 December
+
+Follow-up to [PBR integrity](PBR_INTEGRITY_2026_12_23.md), using its nine real Low/Metal scene/camera observations. Checked the 485 specifically identified color/normal/roughness/AO/metal paths plus 25 additional bound shader-slot/support paths. Of 510 unique path/container references, 498 have a readable standalone Godot `GST2` texture import, 10 are embedded or other resource containers, and 2 bark paths do not expose a standalone `GST2` target in this check. There are 124 unique near/frustum paths (122 measurable separately). This is a material binding sample, not the complete runtime texture heap or a pixel visibility census.
+
+## Four exact imports repaired
+
+| Source, active surface | Old compiled data | New compiled data | Estimated Metal texture payload |
+| --- | --- | --- | ---: |
+| `olego_open_garage_bay_0.png` — normal | 1024² RGB8, 10 mips | 1024² BC5, 10 mips | 5.33 → 1.33 MiB |
+| `olego_open_garage_bay_1.png` — packed AO/roughness/metallic | 1024² RGB8, 10 mips | 1024² BC1, 10 mips | 5.33 → 0.67 MiB |
+| `Salmon_caviar.jpg` — festive toast | 960 × 768 RGB8, no mips | 512 × 409 RGB8, 9 mips | 2.81 → 1.06 MiB |
+| `Sturgeon_Aspic.jpg` — festive dish | 1280 × 884 RGB8, no mips | 768 × 530 RGB8, 9 mips | 4.32 → 2.07 MiB |
+| **Combined, these four unique texture payloads** | | | **17.80 → 5.13 MiB** |
+
+Mip counts exclude the base. These are texture texel/block payloads calculated from actual imported format and level sizes, assuming Metal `RGB8` is expanded to 32 bits; this is **not** a measured GPU heap, FPS or disk-free-space change. Garage pair alone saves about **8.67 MiB** per scene binding the pair; dishes alone about **3.99 MiB**. The four active import files use **1.53 MiB fewer on-disk bytes**; the old cache alternatives were not removed. The four original image SHA-256 digests, dimensions on disk and import UIDs are unchanged.
+
+- **Garage:** both old metadata sets requested VRAM compression, but the selected cache was RGB8; there were zero-byte partial S3TC imports beside it. Reimport using the existing compression intent and explicit matching data roles. The normal does not need to use itself as a roughness source; the packed texture now uses the normal-guided roughness mip limiter explicitly on green, matching glTF and the six live material slots. AO is red and metallic blue, one shared ORM texture. No model/albedo/shader/door change.
+- **Dishes:** the volume-projected albedo sampler requested anisotropic mip filtering, but both maps had zero levels. Keep their source images, source-color sampler, normalized crop and projection; set explicit import-only size limits and mip filtering data, avoiding a surprise automatic lossy/block-compression conversion. No material or scene file edit.
+- **Unchanged:** no 4K caches in the 498 readable live-bound imports. The four 2K ones are BC1 cemetery statue atlases outside the sampled near set. The 1K holiday atlas has no mips; it is shared by 19 glTF props and closely packed color/alpha regions, so preserve it until a dedicated edge-bleed comparison is possible. Separate illustrated rig maps/paper fields were not reprocessed. A conservative source-color check found no obvious live linear-data/sRGB role conflict; mixed channels, custom includes and non-shader materials do not make that check a blanket proof. Identical atlases are mostly small (e.g. 32/128 px prop textures); retain independent imported GLB dependencies. A 1K duplicate bath wood albedo has only ~0.67 MiB payload and should not be rebound in a reliable interior without evidence. Two bark imports and the embedded containers were not modified. No new download, texture/source bytes, layout, gameplay, LOD or distant work.
+
+## Acceptance and limits
+
+- Authenticated Godot editor MCP refreshed and loaded all four sources. Fresh Godot 4.8 headless process loaded the selected compiled caches, decoded all eight original/new images, verified the **six** unchanged garage surface bindings with shared ORM R/G/B, and found the new dish maps on **three** actual festive scene meshes. Headless shutdown still emitted the existing object/resource teardown warning; no parse/import failure.
+- CPU decode at base mip: BC5 bank normal angular error 0.46° mean / 1.28° p95 after reconstruction from RG. Garage ORM absolute p95 per channel (AO/roughness/metal) **4/9/10 of 255**, AO contrasts can differ at block scale; no claim of pixel equivalence. Dish RGB p95 versus Lanczos-resized old albedo **3/255** (caviar) and **14/255** (aspic) per channel. This tests file contents, not screen shimmer, shadow color or rendering timing.
+- Tried the official no-window native Metal A/B twice. Before the Godot child could launch, the macOS guard could not read user-session foreground/Quartz window-owner metadata, so it stopped both launches. This safety check was not bypassed. Native frames, actual memory/FPS, Windows/export and visual QA in motion remain unverified for this import-only pass. Previous wave's real Low/Metal scene inventory is independent evidence, not a post-change screenshot.
+
+Reference: [Godot image imports](https://docs.godotengine.org/en/stable/tutorials/assets_pipeline/importing_images.html), [Godot shader texture color space](https://docs.godotengine.org/en/stable/tutorials/shaders/shader_reference/shading_language.html#using-source-color), [Godot GST2 loader](https://github.com/godotengine/godot/blob/master/scene/resources/compressed_texture.cpp).

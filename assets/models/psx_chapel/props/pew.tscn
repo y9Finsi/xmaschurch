@@ -9,6 +9,7 @@ size = Vector3(1.5900, 1.1000, 0.7250)
 
 [node name="pew" instance=ExtResource("1")]
 script = ExtResource("finish")
+parish_pew_finish = true
 
 [node name="Collision" type="StaticBody3D" parent="pew"]
 

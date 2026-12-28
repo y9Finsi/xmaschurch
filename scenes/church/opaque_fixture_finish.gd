@@ -11,13 +11,15 @@ const BRASS := preload("res://assets/textures/psx_chapel_finish/brass.png")
 const BRASS_N := preload("res://assets/textures/psx_chapel_finish/brass_n.png")
 const OAK := preload("res://assets/textures/psx_chapel_finish/oak.png")
 const OAK_N := preload("res://assets/textures/psx_chapel_finish/oak_n.png")
+const PARISH_OAK := preload("res://assets/textures/parish_detail_2026/parish_oak_color_rough.png")
+const PARISH_OAK_N := preload("res://assets/textures/parish_detail_2026/parish_oak_normal.png")
 const LINEN := preload("res://assets/textures/psx_chapel_finish/linen.png")
 const LINEN_N := preload("res://assets/textures/psx_chapel_finish/linen_n.png")
 
 const CHANDELIER := {&"iron": &"wrought", &"gold": &"brass"}
 const LANTERN := {&"iron": &"weathered_iron", &"dark": &"weathered_iron", &"snow": &"frost"}
 const STAND := {&"iron": &"wrought", &"linen": &"wax"}
-const BENCH := {&"oak": &"carved_oak"}
+const BENCH := {&"oak": &"parish_pew"}
 const VOTIVE := {&"ashlar": &"stone", &"linen": &"flax", &"madder": &"madder"}
 const FRAME := {&"surface": &"carved_oak", &"carcass": &"frame_back", &"accent": &"brass", &"dark": &"wrought"}
 const ALTAR := {&"gold": &"altar_brass"}
@@ -76,9 +78,10 @@ static func finish(role: StringName) -> Material:
 		&"brass": opt = [BRASS,BRASS_N,Color("#bba584"),Vector2(3.4,3.4),.79,.43,.12,false]
 		&"altar_brass": opt = [BRASS,BRASS_N,Color("#bd9f69"),Vector2(2.3,2.3),.76,.42,.13,false]
 		&"stop_plate": opt = [BRASS,BRASS_N,Color("#7b7161"),Vector2(6.8,6.8),.92,.22,.06,false]
-		&"carved_oak": opt = [OAK,OAK_N,Color(1.26,1.16,1.05),Vector2(1.82,.95),.66,.0,.14,true]
-		&"frame_back": opt = [OAK,OAK_N,Color(1.10,1.06,1.0),Vector2(2.5,.69),.93,.0,.10,true]
-		&"handled_oak": opt = [OAK,OAK_N,Color(1.06,.89,.78),Vector2(5.8,3.2),.85,.0,.12,true]
+		&"parish_pew": opt = [PARISH_OAK,PARISH_OAK_N,Color(1.08,1.05,1.0),Vector2(.85,2.50),.61,.0,.22,true]
+		&"carved_oak": opt = [PARISH_OAK,PARISH_OAK_N,Color(1.06,1.02,.96),Vector2(1.12,2.28),.66,.0,.19,true]
+		&"frame_back": opt = [PARISH_OAK,PARISH_OAK_N,Color(.91,.91,.89),Vector2(.92,2.50),.93,.0,.17,true]
+		&"handled_oak": opt = [PARISH_OAK,PARISH_OAK_N,Color(1.02,.94,.88),Vector2(1.8,4.0),.75,.0,.19,true]
 		&"flax": opt = [LINEN,LINEN_N,Color(1.65,1.57,1.47),Vector2(5.0,5.0),.97,.0,.16,false]
 		&"madder": opt = [LINEN,LINEN_N,Color(1.10,.55,.47),Vector2(4.6,4.6),.95,.0,.18,false]
 		_: return CHURCH.mineral()
@@ -93,7 +96,7 @@ static func finish(role: StringName) -> Material:
 	mat.set_shader_parameter(&"finish_metallic",opt[5])
 	mat.set_shader_parameter(&"relief_strength",opt[6])
 	mat.set_shader_parameter(&"wood_grain",opt[7])
-	mat.set_shader_parameter(&"finish_specular", .38 if role == &"carved_oak" else (.33 if role == &"weathered_iron" else .20))
+	mat.set_shader_parameter(&"finish_specular", .31 if role == &"parish_pew" else (.38 if role == &"carved_oak" else (.33 if role == &"weathered_iron" else .20)))
 	# The downloaded Wood058 runs vertically; this aligns it with the body's
 	# panel axis on wooden frames, benches and small turned grips.
 	if opt[7]:

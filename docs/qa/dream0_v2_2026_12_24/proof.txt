@@ -1,0 +1,41 @@
+Xmaschurch / Dream 0, 2026-12-24
+Original project, not a copy. Real Godot 4.8 runtime, debug build on Apple M4.
+Architecture and both branch replays:
+ARCH_RESULT 73/73 failures=0 real exterior triangles 439950
+DAY1_MORNING_ROUTE_RESULT checks=89 failures=0
+DREAM1_QA PASS branch=0 question=0 edge=false goals=["Возьмите деньги со стола", "Найти магазин", "Поищите деньги в сугробе рядом", "Найти елку в лесу", "Возьмите топор у пня", "Срубите ёлку"] pauses=5 day=1 faith=0 failures=0
+DAY1_MORNING_ROUTE_RESULT checks=89 failures=0
+DREAM1_QA PASS branch=1 question=0 edge=false goals=["Возьмите деньги со стола", "Найти магазин", "Поищите деньги в сугробе рядом", "Найти елку в лесу", "Возьмите топор у пня", "Срубите ёлку"] pauses=5 day=1 faith=0 failures=0
+Final individual camera set, 26 genuine Metal screenshots:
+D0SHOT_RESULT 0
+375547440 AFTER foreground=16183 focusPolls=1162 windowPolls=568 targetFocus=0 visibleTarget=0 targetActivated=false windowListAvailable=true
+Lift ray-to-interactable checks:
+RAY_CALL LandingLift:<StaticBody3D#240853716716>
+OPEN true true
+RAY_PANEL @StaticBody3D@165:<StaticBody3D#275985208110>
+ARRIVAL (0.0, 0.150313, 2.0) true
+EXIT false
+Optional daughter dialogue, real Metal rendered story replay:
+DREAM1_QA STAGE CASH
+DREAM1_QA STAGE EXIT
+DREAM1_QA STAGE WALK
+DREAM1_QA STAGE MEET
+D0REALPERF capped30 frames=473 p50ms=33.376 p95ms=37.468 medianfps=30.0 medianDraws=658
+DREAM1_QA STAGE GARAGE
+DREAM1_QA STAGE WAKE
+DREAM1_QA STAGE DIG
+DREAM1_QA STAGE REVEAL
+DREAM1_QA STAGE TRAIL
+DREAM1_QA STAGE AXE
+DREAM1_QA STAGE CHOP
+DREAM1_QA STAGE FALL
+DREAM1_QA STAGE MEMORY
+DREAM1_QA STAGE ANGEL
+DREAM1_QA STAGE VOID_WALK
+DREAM1_QA STAGE SEATED
+DREAM1_QA STAGE FINAL_DROP
+DREAM1_QA STAGE END
+DAY1_MORNING_ROUTE_RESULT checks=89 failures=0
+DREAM1_QA PASS branch=1 question=0 edge=false goals=["Возьмите деньги со стола", "Найти магазин", "Поищите деньги в сугробе рядом", "Найти елку в лесу", "Возьмите топор у пня", "Срубите ёлку"] pauses=5 day=1 faith=0 failures=0
+375787506 AFTER foreground=29186 focusPolls=16392 windowPolls=8080 targetFocus=0 visibleTarget=0 targetActivated=false windowListAvailable=true
+{"game_exit": 0, "foreground_exit": 0, "runtime_port": 63376, "passive_debugger": {"connected": true, "bytes": 181220, "context_seen": true, "mouse_mode_seen": true, "mouse_warp_seen": false}, "launcher_failure": ""}

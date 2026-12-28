@@ -9,6 +9,14 @@ uniform vec3 light_opening = vec3(-.39, .37, -.85);
 uniform float cloud_weight : hint_range(0.0, 1.0) = .54;
 uniform float horizon_blush : hint_range(0.0, 1.0) = .0;
 
+// The screen sky remains authored. Only its prefiltered radiance cubemap can
+// receive the bounded HDR opening, aligned with the actual phase key light.
+// Zero by default, so dream or preview users of this shader stay unchanged.
+uniform float ibl_mix : hint_range(0.0, 1.0) = 0.0;
+uniform vec3 ibl_key_direction = vec3(-.39, .37, -.85);
+uniform vec4 ibl_key_color : source_color = vec4(.66, .76, .94, 1.0);
+uniform float ibl_key_radiance : hint_range(0.0, 4.0) = 0.0;
+
 float hash_2d(vec2 p) {
 	vec3 q = fract(vec3(p.xyx) * .1031);
 	q += dot(q, q.yzx + 33.33);
@@ -33,6 +41,14 @@ void sky() {
 	float band = exp(-9.0 * abs(dir.y - .055));
 	sky_color += horizon_blush * band * (.22 + reveal) * vec3(.62, .103, .023);
 	sky_color += upper * (.22 * reveal);
+	if (AT_CUBEMAP_PASS && ibl_mix > 0.0) {
+		float alignment = max(dot(dir, normalize(ibl_key_direction)), 0.0);
+		// A narrow high-energy core and a weak soft shoulder emulate an
+		// opening in the cloud deck without broadly lifting night shadows.
+		float sharpness = mix(172.0, 80.0, cloud_weight);
+		float lobe = pow(alignment, sharpness) + 0.035 * pow(alignment, 12.0);
+		sky_color += ibl_key_color.rgb * ibl_key_radiance * ibl_mix * lobe;
+	}
 	if (!AT_CUBEMAP_PASS && dir.y > .012) {
 		vec2 q = dir.xz / (up + .21);
 		q = vec2(q.x*.62 + q.y*.38, q.y*.96 - q.x*.22);

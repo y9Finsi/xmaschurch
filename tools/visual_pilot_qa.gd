@@ -1,5 +1,5 @@
 extends Node3D
-const REF_DREAM := "res://scenes/dreams/dream_1.tscn"
+const REF_DREAM := "res://scenes/dreams/dream_0.tscn"
 const REF_WORLD := "res://main.tscn"
 var out := ""
 var actor: Node3D

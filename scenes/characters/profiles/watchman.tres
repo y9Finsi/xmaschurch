@@ -4,21 +4,22 @@
 
 [resource]
 script = ExtResource("1")
+pigment_detail = 0.38
 head_pivot = Vector2(0.51, 0.25)
 center = Vector2(0.53, 0.44)
 radius = Vector2(0.24, 0.20)
-inertia = 0.56
-line = 0.68
-relief = 0.92
-volume = 0.95
-bounce = 0.72
-highlights = 0.36
-rim = 0.48
-cel = 0.42
-contact = 0.55
-breathing = 0.75
-tempo = 0.58
-parallax = 0.85
+inertia = 0.62
+line = 0.96
+relief = 1.44
+volume = 1.0
+bounce = 0.80
+highlights = 1.44
+rim = 1.44
+cel = 0.58
+contact = 0.72
+breathing = 0.78
+tempo = 0.60
+parallax = 1.05
 feet = true
 follow = true
 lod = true

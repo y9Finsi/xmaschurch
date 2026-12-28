@@ -26,7 +26,14 @@ func _ready() -> void:
 	collision_mask = 0
 	if sprite:
 		_base_scale = sprite.scale
-		preload("res://addons/sprite_rig/live/cutout.gd").attach(sprite, .85, preload("res://scenes/characters/profiles/apparition.tres"))
+		var profile := preload("res://scenes/characters/profiles/apparition.tres")
+		# CharacterSprite already owns the live material; LiveCutout deliberately
+		# refuses to attach to one. Use the shadow's profile on that actor.
+		if sprite is CharacterSprite:
+			sprite.actor_id = "night3_apparition"
+			sprite.motion_profile = profile.duplicate(false)
+		else:
+			preload("res://addons/sprite_rig/live/cutout.gd").attach(sprite, .85, profile)
 
 
 func spawn(player: Node, speed: float, bounds: Rect2) -> void:

@@ -1,20 +1,33 @@
 [gd_resource type="Resource" format=3]
 
 [ext_resource type="Script" path="res://addons/sprite_rig/live/profile.gd" id="1"]
+[ext_resource type="Resource" path="res://scenes/characters/angelessa/angelessa_direct_fields.res" id="2"]
 
 [resource]
 script = ExtResource("1")
+layer_fields = ExtResource("2")
 center = Vector2(0.57, 0.354)
 radius = Vector2(0.155, 0.087)
-inertia = 0.62
+inertia = 0.82
+line = 0.90
 hair = 0.0
+curvature = 0.0
+approach = 0.0
+gaze = 0.0
+gaze_layer = ""
+weight = 0.0
 follow = false
 moving_normals = true
-layer_depths = {"core": 0.47, "legs": 0.28, "neckline": 0.55, "torso": 0.42, "wing_l": 0.08, "wing_r": 0.13}
+continuous_relief = true
+repair_join_coverage = false
+volume = 1.0
+layer_depths = {"arm_left": 0.43, "arm_right": 0.41, "foot": 0.28, "hair_back": 0.73, "hair_far": 0.24, "head": 0.47, "lap": 0.38, "legs": 0.28, "neckline": 0.55, "torso": 0.39, "wing_l": 0.08, "wing_r": 0.13}
 head_pivot = Vector2(0.56, 0.26)
-relief = 0.93
-rim = 0.43
-bounce = 0.72
-contact = 0.55
-highlights = 0.42
-cel = 0.28
+relief = 1.44
+rim = 1.44
+bounce = 1.0
+contact = 1.44
+highlights = 1.44
+cel = 1.44
+paint_fps = 24
+lod = true

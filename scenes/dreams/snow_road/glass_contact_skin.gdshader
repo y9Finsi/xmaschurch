@@ -11,7 +11,8 @@ float value_of(vec3 rgb) {
 }
 
 void fragment() {
-	if (COLOR.a > .112) { discard; }
+	// Hide the cut just behind the folded cuff lip, not through the seam.
+	if (COLOR.a > .084) { discard; }
 	vec3 original = texture(skin_texture,UV).rgb;
 	float print_luma = pow(max(.002,value_of(original)),.87);
 	float grain = fract(sin(dot(floor(UV*512.0),vec2(12.9898,78.233))) * 43758.5453)-.5;

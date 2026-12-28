@@ -1,0 +1,167 @@
+{
+  "fields_out": "res://scenes/characters/watchman/watchman_rig_v2_fields.res",
+  "fields": {
+    "res://assets/textures/characters/watchman/sliced/rig_v2/legs.png": {
+      "field_path": "res://assets/characters/watchman_rig_v2_opt/fields/watchman_legs_f.png",
+      "bounds": [
+        690,
+        744,
+        786,
+        1258
+      ]
+    },
+    "res://assets/textures/characters/watchman/sliced/rig_v2/torso.png": {
+      "field_path": "res://assets/characters/watchman_rig_v2_opt/fields/watchman_torso_f.png",
+      "bounds": [
+        834,
+        362,
+        474,
+        660
+      ]
+    },
+    "res://assets/textures/characters/watchman/sliced/rig_v2/head.png": {
+      "field_path": "res://assets/characters/watchman_rig_v2_opt/fields/watchman_head_f.png",
+      "bounds": [
+        754,
+        144,
+        570,
+        598
+      ]
+    },
+    "res://assets/textures/characters/watchman/sliced/rig_v2/arm_left.png": {
+      "field_path": "res://assets/characters/watchman_rig_v2_opt/fields/watchman_arm_left_f.png",
+      "bounds": [
+        484,
+        518,
+        476,
+        532
+      ]
+    },
+    "res://assets/textures/characters/watchman/sliced/rig_v2/staff.png": {
+      "field_path": "res://assets/characters/watchman_rig_v2_opt/fields/watchman_staff_f.png",
+      "bounds": [
+        974,
+        444,
+        450,
+        1552
+      ]
+    }
+  },
+  "layers": {
+    "res://assets/textures/characters/watchman/sliced/rig_v2/legs.png": {
+      "source": "res://assets/textures/characters/watchman/sliced/rig_v2/legs.png",
+      "packed": "res://assets/characters/watchman_rig_v2_opt/watchman/legs.png",
+      "content_offset": [
+        690,
+        744
+      ],
+      "content_size": [
+        786,
+        1258
+      ],
+      "pixel_bbox": [
+        690,
+        744,
+        786,
+        1258
+      ],
+      "orig_size": [
+        1856,
+        2166
+      ],
+      "normal_packed": "res://assets/characters/watchman_rig_v2_opt/watchman/normals/legs_n.png"
+    },
+    "res://assets/textures/characters/watchman/sliced/rig_v2/torso.png": {
+      "source": "res://assets/textures/characters/watchman/sliced/rig_v2/torso.png",
+      "packed": "res://assets/characters/watchman_rig_v2_opt/watchman/torso.png",
+      "content_offset": [
+        834,
+        362
+      ],
+      "content_size": [
+        474,
+        660
+      ],
+      "pixel_bbox": [
+        834,
+        362,
+        474,
+        660
+      ],
+      "orig_size": [
+        1856,
+        2166
+      ],
+      "normal_packed": "res://assets/characters/watchman_rig_v2_opt/watchman/normals/torso_n.png"
+    },
+    "res://assets/textures/characters/watchman/sliced/rig_v2/head.png": {
+      "source": "res://assets/textures/characters/watchman/sliced/rig_v2/head.png",
+      "packed": "res://assets/characters/watchman_rig_v2_opt/watchman/head.png",
+      "content_offset": [
+        754,
+        144
+      ],
+      "content_size": [
+        570,
+        598
+      ],
+      "pixel_bbox": [
+        754,
+        144,
+        570,
+        598
+      ],
+      "orig_size": [
+        1856,
+        2166
+      ],
+      "normal_packed": "res://assets/characters/watchman_rig_v2_opt/watchman/normals/head_n.png"
+    },
+    "res://assets/textures/characters/watchman/sliced/rig_v2/arm_left.png": {
+      "source": "res://assets/textures/characters/watchman/sliced/rig_v2/arm_left.png",
+      "packed": "res://assets/characters/watchman_rig_v2_opt/watchman/arm_left.png",
+      "content_offset": [
+        484,
+        518
+      ],
+      "content_size": [
+        476,
+        532
+      ],
+      "pixel_bbox": [
+        484,
+        518,
+        476,
+        532
+      ],
+      "orig_size": [
+        1856,
+        2166
+      ],
+      "normal_packed": "res://assets/characters/watchman_rig_v2_opt/watchman/normals/arm_left_n.png"
+    },
+    "res://assets/textures/characters/watchman/sliced/rig_v2/staff.png": {
+      "source": "res://assets/textures/characters/watchman/sliced/rig_v2/staff.png",
+      "packed": "res://assets/characters/watchman_rig_v2_opt/watchman/staff.png",
+      "content_offset": [
+        974,
+        444
+      ],
+      "content_size": [
+        450,
+        1552
+      ],
+      "pixel_bbox": [
+        974,
+        444,
+        450,
+        1552
+      ],
+      "orig_size": [
+        1856,
+        2166
+      ],
+      "normal_packed": "res://assets/characters/watchman_rig_v2_opt/watchman/normals/staff_n.png"
+    }
+  }
+}

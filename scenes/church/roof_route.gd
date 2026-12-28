@@ -28,6 +28,8 @@ var _open := false
 var _roof_reached := false
 var _beam_was_occupied := false
 var _original_lantern_energy := 0.0
+var _lamp_target := -1.0
+var _lamp_transition: Tween
 var _start := Vector3.ZERO
 var _entry_look := Vector3.FORWARD
 var _crosshair_was_visible := false
@@ -75,7 +77,24 @@ func _sync() -> void:
 	$Gate.visible = not open
 	$Gate/Stop.set_deferred("disabled", open)
 	$WorkLights.visible = open
-	bath_lantern.light_energy = 0.0 if GameState.day == 3 and GameState.completed_repairs.has("fix_cross") else _original_lantern_energy
+	# Keep the repair blackout immediate; otherwise a warm lamp serves the
+	# porch after dusk rather than projecting a ten-metre pool through noon.
+	var blackout := GameState.day == 3 and GameState.completed_repairs.has("fix_cross")
+	var factor: float = [.10, .72, 1.0][int(GameState.phase)]
+	var requested := 0.0 if blackout else _original_lantern_energy * factor
+	if not is_equal_approx(_lamp_target, requested):
+		var snap := _lamp_target < 0.0 or blackout
+		_lamp_target = requested
+		if _lamp_transition:
+			_lamp_transition.kill()
+		bath_lantern.omni_range = 6.7
+		bath_lantern.omni_attenuation = 1.02
+		bath_lantern.light_volumetric_fog_energy = .66
+		if snap:
+			bath_lantern.light_energy = requested
+		else:
+			_lamp_transition = create_tween().set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_IN_OUT)
+			_lamp_transition.tween_property(bath_lantern, ^"light_energy", requested, 2.4)
 	if not open:
 		_roof_reached = false
 		if stage != Stage.IDLE:

@@ -139,7 +139,7 @@ func _world(value: int, story := false, focus := false) -> void:
 		await _shot("kitchen_floor")
 
 func _dream1(slot: int) -> void:
-	await _setup("res://scenes/dreams/dream_1.tscn",0,2,slot)
+	await _setup("res://scenes/dreams/dream_0.tscn",0,2,slot)
 	var d = world
 	if slot > 0:
 		d._check_start()
@@ -177,7 +177,7 @@ func _dream1(slot: int) -> void:
 			_locale(Vector3(-.45,1.62,-11.95),Vector3(0,1.7,-13.5))
 			await _shot("d1_axe")
 		4:
-			var finale := load("res://scenes/dreams/dream_1/finale_room.gd").new() as Node3D
+			var finale := load("res://scenes/dreams/dream_0/finale_room.gd").new() as Node3D
 			d._run_id += 1
 			d._switch_set(false,false,false)
 			d.add_child(finale)

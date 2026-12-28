@@ -1,0 +1,1335 @@
+{
+  "scope": "Static dependency closure of audited PCK roots, explicit bakes and the Windows preset; dynamic-only dependencies and unrelated workspace changes are not covered.",
+  "head": "58ae924d04d2c597f9b0f9440abf0331bddff693",
+  "packed_closure_resources": 738,
+  "runtime_or_preset_not_at_head": [
+    {
+      "path": "assets/characters/angelessa_direct/cheek/angelessa.rig.tres",
+      "bytes": 4989,
+      "sha256": "3e3192ad9ea32663e2a944e07ec05be43313df3a8b3fdb2bdc5758a7923b76f6",
+      "git": "untracked"
+    },
+    {
+      "path": "assets/characters/angelessa_direct/provided/angel_provided.rig.tres",
+      "bytes": 5166,
+      "sha256": "fd9895be2c7018c62afbf4eaf9966dca679dd7111fad9e55ef6121bdd469c9c1",
+      "git": "untracked"
+    },
+    {
+      "path": "assets/dream0_estate_v2/arch_edmar.glb",
+      "bytes": 686104,
+      "sha256": "88569240d3d42b6b6cd9992383edfc54ff851fc2d233059479df484e78d46be0",
+      "git": "untracked"
+    },
+    {
+      "path": "assets/dream0_estate_v2/arch_edmar.glb.import",
+      "bytes": 1221,
+      "sha256": "1f4f28253a64afcd0878162c0dbda3e8a1aa45a197953038c79c6176e4975e3b",
+      "git": "untracked"
+    },
+    {
+      "path": "assets/dream0_estate_v2/chosen_edmar.glb",
+      "bytes": 6104436,
+      "sha256": "9a7830cf04194a345e7e8a59ea7c936f20825f1e195d5f43b3cf2a24abf893c1",
+      "git": "untracked"
+    },
+    {
+      "path": "assets/dream0_estate_v2/chosen_edmar.glb.import",
+      "bytes": 1226,
+      "sha256": "7ebd8321fa820151f4eb0578e1563856b74b55899b50de546afe98a036f3f0bd",
+      "git": "untracked"
+    },
+    {
+      "path": "assets/dream0_estate_v2/chosen_edmar_Image_0.png",
+      "bytes": 752367,
+      "sha256": "79213091f5fda7dd73ddf6840d4d997b27c1a7bd106a516cebfae8e392ef9840",
+      "git": "untracked"
+    },
+    {
+      "path": "assets/dream0_estate_v2/chosen_edmar_Image_0.png.import",
+      "bytes": 1208,
+      "sha256": "a1c2b640371c3a0fb35ba1232fc4407d64c67e37467444df3a8d58b28acc5364",
+      "git": "untracked"
+    },
+    {
+      "path": "assets/dream0_estate_v2/chosen_edmar_Image_1.png",
+      "bytes": 643123,
+      "sha256": "b113837f2d4aba71828f822d964bd5435cad554d46935a10d53eeb48f32f87cf",
+      "git": "untracked"
+    },
+    {
+      "path": "assets/dream0_estate_v2/chosen_edmar_Image_1.png.import",
+      "bytes": 1207,
+      "sha256": "d823b7d05004f2a3c8940e111f122217af55c3eee4121b8394584bfcc97f615a",
+      "git": "untracked"
+    },
+    {
+      "path": "assets/dream0_estate_v2/chosen_edmar_Image_2.png",
+      "bytes": 288611,
+      "sha256": "9d301ad4a604ba99139a3987bdd80521c64059fe9fbac971c7ddffbe58b15530",
+      "git": "untracked"
+    },
+    {
+      "path": "assets/dream0_estate_v2/chosen_edmar_Image_2.png.import",
+      "bytes": 1208,
+      "sha256": "7161ee0a44e12ad991972fedee8fa863a6fbd8571fe1334533e2c27fbbcba9ae",
+      "git": "untracked"
+    },
+    {
+      "path": "assets/dream0_estate_v2/chosen_edmar_Image_3.png",
+      "bytes": 366052,
+      "sha256": "44d6442a686f773dddd50448015b475ee6144dd50b5966ed71154923de88fc8a",
+      "git": "untracked"
+    },
+    {
+      "path": "assets/dream0_estate_v2/chosen_edmar_Image_3.png.import",
+      "bytes": 1208,
+      "sha256": "236cb17d355d0aabbfc3c45f8809e8ce88e7dfc6328c31d9f54d37019f96fa44",
+      "git": "untracked"
+    },
+    {
+      "path": "assets/dream0_estate_v2/chosen_edmar_Image_4.png",
+      "bytes": 610750,
+      "sha256": "f28a20080bafe24a1c5e7d03ed62558346a9a9661aa98cb2053d638a856fa756",
+      "git": "untracked"
+    },
+    {
+      "path": "assets/dream0_estate_v2/chosen_edmar_Image_4.png.import",
+      "bytes": 1208,
+      "sha256": "0f015537a5325be6be7b7cecc94aba380fde4c711539b26c0d8dbde8cb0540c9",
+      "git": "untracked"
+    },
+    {
+      "path": "assets/dream0_estate_v2/chosen_edmar_Image_5.png",
+      "bytes": 497855,
+      "sha256": "08791d5c14504d8e486878f113f40a48eb45c8246f01252526fc58b3f11f9779",
+      "git": "untracked"
+    },
+    {
+      "path": "assets/dream0_estate_v2/chosen_edmar_Image_5.png.import",
+      "bytes": 1208,
+      "sha256": "bbb26e0d2ee46feb4ec39d0ac4508425bc1da96c86c9fd58429b558b9d8348c5",
+      "git": "untracked"
+    },
+    {
+      "path": "assets/dream0_estate_v2/chosen_edmar_Image_6.png",
+      "bytes": 673510,
+      "sha256": "41299784cf46dce7ac4a672b2c74a5e70fda764ab5c7a3fe7c797a01d5488fe0",
+      "git": "untracked"
+    },
+    {
+      "path": "assets/dream0_estate_v2/chosen_edmar_Image_6.png.import",
+      "bytes": 1208,
+      "sha256": "b49b693b0eabc18b900cb08b899e1a1cbb243bb1e4f873bee499ad8c295d228f",
+      "git": "untracked"
+    },
+    {
+      "path": "assets/dream0_estate_v2/chosen_edmar_Image_7.png",
+      "bytes": 920959,
+      "sha256": "64c66420a744873b64a13d799ae499f6a21d9c090847e0dc2acb7560d1b76a51",
+      "git": "untracked"
+    },
+    {
+      "path": "assets/dream0_estate_v2/chosen_edmar_Image_7.png.import",
+      "bytes": 1208,
+      "sha256": "ba9a711295741cc7932b654d902d0a50a0f8d14949fd3fc0c04135159f52a9df",
+      "git": "untracked"
+    },
+    {
+      "path": "assets/dream0_estate_v2/chosen_edmar_Image_8.png",
+      "bytes": 734471,
+      "sha256": "9f5b3e93c87cf3445cd4cb564e6a52c220046d4441d01132f8854a5294704740",
+      "git": "untracked"
+    },
+    {
+      "path": "assets/dream0_estate_v2/chosen_edmar_Image_8.png.import",
+      "bytes": 1208,
+      "sha256": "fcbcaabcd0dbd6080a94f939277bd56bb8ac369964b7cc90a045fdeb2de7df1c",
+      "git": "untracked"
+    },
+    {
+      "path": "assets/dream0_estate_v2/chosen_mrsanya.glb",
+      "bytes": 20062512,
+      "sha256": "c8a5450ea6a4b8b74791e4ce0ed9478d9a685ca5ee64de8ebe80a1a6542e47d2",
+      "git": "untracked"
+    },
+    {
+      "path": "assets/dream0_estate_v2/chosen_mrsanya.glb.import",
+      "bytes": 1233,
+      "sha256": "b9481e7757d5ded3b67ced9e1cea4602293af0cc869d73214794fa83499f2625",
+      "git": "untracked"
+    },
+    {
+      "path": "assets/dream0_estate_v2/chosen_mrsanya_0.jpg",
+      "bytes": 3383549,
+      "sha256": "d9bb624b3ae0f2dce160ee58336a2e3ec08988dc750c1e1ccf732a5b49d7b090",
+      "git": "untracked"
+    },
+    {
+      "path": "assets/dream0_estate_v2/chosen_mrsanya_0.jpg.import",
+      "bytes": 1196,
+      "sha256": "d6c7d6d273f96ef913e87eb4f6a24bdbfb260a4dff8e67b987034a246bdf97c6",
+      "git": "untracked"
+    },
+    {
+      "path": "assets/dream0_estate_v2/chosen_mrsanya_2.png",
+      "bytes": 2946399,
+      "sha256": "851fb93f7daf5bf14c15a2379e9d5dabb3945395de9ab9df3488b00a0b4283c9",
+      "git": "untracked"
+    },
+    {
+      "path": "assets/dream0_estate_v2/chosen_mrsanya_2.png.import",
+      "bytes": 1245,
+      "sha256": "a35511b4ce7668cdeb0af25e2c700cbbe739a1490e9519924f0354a59a7e9e27",
+      "git": "untracked"
+    },
+    {
+      "path": "assets/dream0_estate_v2/chosen_mrsanya_3.png",
+      "bytes": 1823658,
+      "sha256": "69a689565f3a505b942ebf1ea24bbae705caad0cc69d13a947674a59c7547e72",
+      "git": "untracked"
+    },
+    {
+      "path": "assets/dream0_estate_v2/chosen_mrsanya_3.png.import",
+      "bytes": 1246,
+      "sha256": "6c3d8d5188344b8843584781a2e9a83e9cf544dc9796c5700f5403617dd908d5",
+      "git": "untracked"
+    },
+    {
+      "path": "assets/dream0_estate_v2/chosen_mrsanya_4.png",
+      "bytes": 4060861,
+      "sha256": "2c7a1a2f39c001b3b6232148866706a21b9db5cba1c77eabd39bfa80b9d80a0a",
+      "git": "untracked"
+    },
+    {
+      "path": "assets/dream0_estate_v2/chosen_mrsanya_4.png.import",
+      "bytes": 1196,
+      "sha256": "2d41713880acb2ca77f32c511e9c35c16c514ff689c5de0c2c898fdff78c3849",
+      "git": "untracked"
+    },
+    {
+      "path": "assets/dream0_estate_v2/chosen_mrsanya_5.png",
+      "bytes": 3631349,
+      "sha256": "4a4ef97319bd0532185f82acf18f5185a0265c5ddb364591959bd9cc0bf7a645",
+      "git": "untracked"
+    },
+    {
+      "path": "assets/dream0_estate_v2/chosen_mrsanya_5.png.import",
+      "bytes": 1196,
+      "sha256": "b0b33c094940e4bb60a1c824a5c7b662804c99afba24ad5e84413816dfe5f153",
+      "git": "untracked"
+    },
+    {
+      "path": "assets/dream0_estate_v2/chosen_mrsanya_6.png",
+      "bytes": 3430338,
+      "sha256": "7bbd68bc6d6d0f776639cce41e96bb0854569d9662fe9ba52cf7903b18abc4b6",
+      "git": "untracked"
+    },
+    {
+      "path": "assets/dream0_estate_v2/chosen_mrsanya_6.png.import",
+      "bytes": 1246,
+      "sha256": "c252591876d144015df41fbe6c08ebb525b14c346b02db4c31be9c82cb758292",
+      "git": "untracked"
+    },
+    {
+      "path": "assets/dream0_estate_v2/chosen_mrsanya_7.png",
+      "bytes": 81967,
+      "sha256": "ce1fadf995b0cc2078d58f9bd0ef0eb78b8a289bd5f30eacc5241619fe31f635",
+      "git": "untracked"
+    },
+    {
+      "path": "assets/dream0_estate_v2/chosen_mrsanya_7.png.import",
+      "bytes": 1246,
+      "sha256": "bc02f397ac386f22f8c5d454ddabd7d9c89388d5ea35d0b88917823930a66443",
+      "git": "untracked"
+    },
+    {
+      "path": "assets/materials/close_finishes/woodshed_slate.tres",
+      "bytes": 758,
+      "sha256": "052f88f2fe1a5c9486d30d7498cc7421f74c4ee8971e70849ff963c878bea565",
+      "git": "untracked"
+    },
+    {
+      "path": "assets/materials/grounds/yard_tracked_snow.tres",
+      "bytes": 1415,
+      "sha256": "90194c8236da663f2d25bc282702c5f2282189b03c6c3fa40cc97b4e04eb55ba",
+      "git": "untracked"
+    },
+    {
+      "path": "assets/materials/temple_structure/parish_metric_stone.gdshader",
+      "bytes": 3705,
+      "sha256": "5761897432f24395d37161a1af0bbc5bf81eecf5257ae2019c76bac86f7bc1d9",
+      "git": "untracked"
+    },
+    {
+      "path": "assets/materials/temple_structure/parish_metric_stone.gdshader.uid",
+      "bytes": 20,
+      "sha256": "f47be9f67ad392a9bbb2fb58c14ee2cd4bfabb0762b6a2e24c8b4b466aacde0f",
+      "git": "untracked"
+    },
+    {
+      "path": "assets/materials/temple_structure/parish_timber.gdshader",
+      "bytes": 2181,
+      "sha256": "89cad85a9f6bd7a65e0a7317cedd0586b6cbbd7e35e531e8a4a51c97dbfec948",
+      "git": "untracked"
+    },
+    {
+      "path": "assets/materials/temple_structure/parish_timber.gdshader.uid",
+      "bytes": 20,
+      "sha256": "5a2c929f79d55642bba53817b7ce1261c970fd59c896084c76f7e5214fe78ab2",
+      "git": "untracked"
+    },
+    {
+      "path": "assets/materials/temple_structure/timber_boards.tres",
+      "bytes": 916,
+      "sha256": "a4161a7e4da7547935e1de7895c5baa905e5de449c7ee2a951e7465cd84f2c5e",
+      "git": "untracked"
+    },
+    {
+      "path": "assets/materials/temple_structure/timber_ceiling.tres",
+      "bytes": 921,
+      "sha256": "c68afd69eff6f0fa293d5d1c268fc8dbc3378a18d468d584e2095403cab46878",
+      "git": "untracked"
+    },
+    {
+      "path": "assets/materials/temple_structure/timber_jamb.tres",
+      "bytes": 915,
+      "sha256": "468d5b31c8574c158331d0d04506230c22735c7857b78a9b3481e305f070afc3",
+      "git": "untracked"
+    },
+    {
+      "path": "assets/materials/temple_structure/timber_sill.tres",
+      "bytes": 915,
+      "sha256": "07da558d1bc924be1f74f4cc42cd4543d6b99d1bdd861aadf55716a0d81b4f75",
+      "git": "untracked"
+    },
+    {
+      "path": "assets/models/hero/Superhero_Male_FirstPerson.gltf",
+      "bytes": 21169,
+      "sha256": "d8b6c81cd5f8f8605bd4be8a9fa632c20f938938eae0aec9cd0e61e6ec0ea9db",
+      "git": "untracked"
+    },
+    {
+      "path": "assets/models/hero/Superhero_Male_FirstPerson.gltf.import",
+      "bytes": 1266,
+      "sha256": "d350068b14bc2e4b57d36fd6cfc0288ec69b113d9c5f58284a4151636470d16c",
+      "git": "untracked"
+    },
+    {
+      "path": "assets/models/xmas_far_spruce_0.res",
+      "bytes": 18936,
+      "sha256": "1d140b9c4d797dc63100a91959a5636888bfdeb0bd816740a9ad1156a3a5c0b2",
+      "git": "untracked"
+    },
+    {
+      "path": "assets/models/xmas_far_spruce_1.res",
+      "bytes": 23408,
+      "sha256": "4a21a56578ac13b53f890b7440cfb1e269300deff840161f032e1829d882a569",
+      "git": "untracked"
+    },
+    {
+      "path": "assets/textures/parish_detail_2026/glass_parish_lancet_geometric.png",
+      "bytes": 351649,
+      "sha256": "6e2c9b9a02f9682e33b921dd41c66d3149274215c7f854727a1b92af1bcabcf3",
+      "git": "untracked"
+    },
+    {
+      "path": "assets/textures/parish_detail_2026/glass_parish_lancet_geometric.png.import",
+      "bytes": 1179,
+      "sha256": "993fac33e95d78728a7cbeeb1c51b3aa293e9e4f5b97ecd8e8c00e35ad920b27",
+      "git": "untracked"
+    },
+    {
+      "path": "assets/textures/parish_detail_2026/glass_parish_rose.png",
+      "bytes": 610006,
+      "sha256": "02bca063175e2d5ac521dc538086bb2d4fb9fb79c5e4f9e8e6f6949c2cd24d8b",
+      "git": "untracked"
+    },
+    {
+      "path": "assets/textures/parish_detail_2026/glass_parish_rose.png.import",
+      "bytes": 1143,
+      "sha256": "b7a580af506f48d89ba2c0ebc4209f0cc6e99107504a55cca01a00b937de7617",
+      "git": "untracked"
+    },
+    {
+      "path": "assets/textures/parish_detail_2026/monastery_flags_color.jpg",
+      "bytes": 244429,
+      "sha256": "1b245a0ab0398de66ef13dd157be36eda29ce39b3e4e525e6a36c82a1ed108e8",
+      "git": "untracked"
+    },
+    {
+      "path": "assets/textures/parish_detail_2026/monastery_flags_color.jpg.import",
+      "bytes": 1154,
+      "sha256": "188e871db593dd47df53801aae56472a1aa885b0e0bdfa4bdb0c09be8ce2cb4a",
+      "git": "untracked"
+    },
+    {
+      "path": "assets/textures/parish_detail_2026/monastery_flags_normal.png",
+      "bytes": 2037962,
+      "sha256": "4725475ec9253594930369e14838cc9aa843c861a9ba2ce006b0754f4fcc8f81",
+      "git": "untracked"
+    },
+    {
+      "path": "assets/textures/parish_detail_2026/monastery_flags_normal.png.import",
+      "bytes": 1157,
+      "sha256": "7f37afdf7e10f4faa098ea62050dfe5b561a2d24c529cc4ecb40d02a90d1f3f9",
+      "git": "untracked"
+    },
+    {
+      "path": "assets/textures/parish_detail_2026/monastery_flags_orm.png",
+      "bytes": 329575,
+      "sha256": "d14d381321845a83fd7a63a63d8b77881e2b643d06083febd5d9af7528eab8a9",
+      "git": "untracked"
+    },
+    {
+      "path": "assets/textures/parish_detail_2026/monastery_flags_orm.png.import",
+      "bytes": 1149,
+      "sha256": "f38beb9ef417fcd0412f6f73ee7838db098a58ab0139021ba3c9fad08a0ecc21",
+      "git": "untracked"
+    },
+    {
+      "path": "assets/textures/parish_detail_2026/parish_oak_color_rough.png",
+      "bytes": 2066700,
+      "sha256": "13ea989eea06b103691e07109611254691674b2e99a34186bcee1d36da5ccb1a",
+      "git": "untracked"
+    },
+    {
+      "path": "assets/textures/parish_detail_2026/parish_oak_color_rough.png.import",
+      "bytes": 1158,
+      "sha256": "e5c4421ace621cb7015c87ce802249e3afb2d0e8baeb2b12b508b72e6f217bb0",
+      "git": "untracked"
+    },
+    {
+      "path": "assets/textures/parish_detail_2026/parish_oak_normal.png",
+      "bytes": 761018,
+      "sha256": "0f87f3da84091a04504cbdaf272e48bf3249eb504aec956ecb10065d708467ae",
+      "git": "untracked"
+    },
+    {
+      "path": "assets/textures/parish_detail_2026/parish_oak_normal.png.import",
+      "bytes": 1143,
+      "sha256": "87569f5146dd035969c087a9b44ba8dc4803ce95c5d5acb5eedbf70c68ee915b",
+      "git": "untracked"
+    },
+    {
+      "path": "assets/textures/parish_detail_2026/parish_oak_orm.png",
+      "bytes": 449019,
+      "sha256": "9ec3fda0adb83b9af7b5da2b84951e26e85efff5ad45e7563ebdf0c7cd732150",
+      "git": "untracked"
+    },
+    {
+      "path": "assets/textures/parish_detail_2026/parish_oak_orm.png.import",
+      "bytes": 1134,
+      "sha256": "d926011d492e982bd083cf3e94e6431abe68632fefe7dc146baae54725a51ca1",
+      "git": "untracked"
+    },
+    {
+      "path": "assets/textures/parish_detail_2026/parish_planks_color.jpg",
+      "bytes": 255267,
+      "sha256": "6dcac9a733fac4682b2b515d96dee8b26bd44f8c72eabfcffa57fc5577eca94f",
+      "git": "untracked"
+    },
+    {
+      "path": "assets/textures/parish_detail_2026/parish_planks_color.jpg.import",
+      "bytes": 1149,
+      "sha256": "7f9ee6cb65e826ee76b4687bfcbe49b983e0efeab799ab8f34afdb741ff5dfc4",
+      "git": "untracked"
+    },
+    {
+      "path": "assets/textures/parish_detail_2026/parish_planks_normal.png",
+      "bytes": 1388588,
+      "sha256": "2b61af5267152fa8199a93381d511d30dce7239f9ec6cf1b57345a2633566418",
+      "git": "untracked"
+    },
+    {
+      "path": "assets/textures/parish_detail_2026/parish_planks_normal.png.import",
+      "bytes": 1152,
+      "sha256": "fb3976badfb7b08fbd52f1a4d565d5ca535dca79b53f8045b00ba892b24d43dd",
+      "git": "untracked"
+    },
+    {
+      "path": "assets/textures/parish_detail_2026/parish_planks_orm.png",
+      "bytes": 354576,
+      "sha256": "3a1350eef347b353ac8999ab0d8069c9b46c8cf10675c8a953f068846d0fca8f",
+      "git": "untracked"
+    },
+    {
+      "path": "assets/textures/parish_detail_2026/parish_planks_orm.png.import",
+      "bytes": 1143,
+      "sha256": "ac01277a921b1b33bbb3756392064d6776801d1c224796b97cc0973e77e25c66",
+      "git": "untracked"
+    },
+    {
+      "path": "assets/textures/winter_pbr_2026/asphalt_snow_ao.png",
+      "bytes": 139189,
+      "sha256": "dfe1ab7fb8e47ba8409ddeb2de6e18bb9ee98e7f973e4e2104600e625f8ce54f",
+      "git": "untracked"
+    },
+    {
+      "path": "assets/textures/winter_pbr_2026/asphalt_snow_ao.png.import",
+      "bytes": 1134,
+      "sha256": "17bfc3adaae2f76e07482c4f84c77a7ffb3c03a9fbd8c18a061f513b762c9cf1",
+      "git": "untracked"
+    },
+    {
+      "path": "assets/textures/winter_pbr_2026/asphalt_snow_color_roughness.png",
+      "bytes": 811903,
+      "sha256": "51b8dfbd42efdcc9ce63dbb85886bff7290511947d38aa94b191336f6060cb30",
+      "git": "untracked"
+    },
+    {
+      "path": "assets/textures/winter_pbr_2026/asphalt_snow_color_roughness.png.import",
+      "bytes": 1173,
+      "sha256": "81b7bf1a4a9bef77d61fd1e943f61d780468b29c1027395a4984c56db3ea7e1a",
+      "git": "untracked"
+    },
+    {
+      "path": "assets/textures/winter_pbr_2026/asphalt_snow_normal.png",
+      "bytes": 553076,
+      "sha256": "559682f079b6956aaea3769e5c2a68be160d4368d4732239d5d54cc1aaf7d1b5",
+      "git": "untracked"
+    },
+    {
+      "path": "assets/textures/winter_pbr_2026/asphalt_snow_normal.png.import",
+      "bytes": 1146,
+      "sha256": "f19d19041341c1d7f0da1a26b8b24c1295023fe2dccf4a3eb6e1b240fd4ecd23",
+      "git": "untracked"
+    },
+    {
+      "path": "assets/world_rework_art/dream_1/hatchet_rough_metal.png",
+      "bytes": 3362,
+      "sha256": "dc6baf0a1d756af4409f31bfdaed3c3741b0216df5318820956b7ad9c35ee523",
+      "git": "untracked"
+    },
+    {
+      "path": "assets/world_rework_art/dream_1/hatchet_rough_metal.png.import",
+      "bytes": 1096,
+      "sha256": "914a37526ba119ab21efa20ec09e489a3a5cb1d2c8c9bf098bc129ad42e8f4c2",
+      "git": "untracked"
+    },
+    {
+      "path": "assets/world_rework_art/kitchen_table/wooden_table_02.glb",
+      "bytes": 512472,
+      "sha256": "13dd67447b5263ac6d23aac529fd8b6d32a2cdf718d92ee52a706a04d2de2f81",
+      "git": "untracked"
+    },
+    {
+      "path": "assets/world_rework_art/kitchen_table/wooden_table_02.glb.import",
+      "bytes": 1249,
+      "sha256": "4e8ecce1c6b747aae069e55786fec6c85469f99d81fbed733a80160877fc12e1",
+      "git": "untracked"
+    },
+    {
+      "path": "assets/world_rework_art/kitchen_table/wooden_table_02_wooden_table_02_diff.jpg",
+      "bytes": 74387,
+      "sha256": "c9295bc31b04fa6a722a77a8c72b594f6d504ad70f1116543e01d8f4c12cb514",
+      "git": "untracked"
+    },
+    {
+      "path": "assets/world_rework_art/kitchen_table/wooden_table_02_wooden_table_02_diff.jpg.import",
+      "bytes": 1270,
+      "sha256": "88f9f6d30dc7f124e5735c4144a84e980f257f3436c23029f2efe127c8d55c39",
+      "git": "untracked"
+    },
+    {
+      "path": "assets/world_rework_art/kitchen_table/wooden_table_02_wooden_table_02_metal-wooden_table_02_rough.png",
+      "bytes": 187026,
+      "sha256": "cfee4704f79a128f04a599fa7eedd5f2871af7493c2453bdcf6bf56bf818738a",
+      "git": "untracked"
+    },
+    {
+      "path": "assets/world_rework_art/kitchen_table/wooden_table_02_wooden_table_02_metal-wooden_table_02_rough.png.import",
+      "bytes": 1425,
+      "sha256": "e2ecd704cc31e13ef91082796f7036408f118d012f53358ea4bba99fc041acb0",
+      "git": "untracked"
+    },
+    {
+      "path": "assets/world_rework_art/kitchen_table/wooden_table_02_wooden_table_02_nor_gl.png",
+      "bytes": 241596,
+      "sha256": "eaa41eeb016205f0f92ffaf04a196d9c392d39af7829f59c5094ad93e536ebf3",
+      "git": "untracked"
+    },
+    {
+      "path": "assets/world_rework_art/kitchen_table/wooden_table_02_wooden_table_02_nor_gl.png.import",
+      "bytes": 1362,
+      "sha256": "8bae67353479f095b0b87ea6f5f39ff73bb2db4f702b70b3305299e94e555012",
+      "git": "untracked"
+    },
+    {
+      "path": "export_presets.cfg",
+      "bytes": 1495,
+      "sha256": "0727c50b30841832a8674873ab8cfd3d464d42e9d1f4507fcb9ae8cc175abd67",
+      "git": "untracked"
+    },
+    {
+      "path": "scenes/characters/angel/angel_direct_fields.res",
+      "bytes": 677860,
+      "sha256": "41e0d652bcec88c29badfbdb6a9a507b9a98c46338a1ffef143fadc01c701904",
+      "git": "untracked"
+    },
+    {
+      "path": "scenes/characters/angelessa/angelessa_direct_fields.res",
+      "bytes": 304159,
+      "sha256": "fc96e37d8e4e93f19ad6c7a7d0913c963da06439b648b7c9c2efda2a40fe4bb9",
+      "git": "untracked"
+    },
+    {
+      "path": "scenes/characters/cook/cook_rear.rig.tres",
+      "bytes": 5213,
+      "sha256": "cf4f000fec0b7814835e42b669d2cba6f0001ea73c1ba8ae308d46c27ede3751",
+      "git": "untracked"
+    },
+    {
+      "path": "scenes/characters/cook/cook_rear_3d.gd",
+      "bytes": 3765,
+      "sha256": "feadd179190ab2bb065f1145142c2fdac3154c33be04ae472d68eb52e8cb2818",
+      "git": "untracked"
+    },
+    {
+      "path": "scenes/characters/cook/cook_rear_3d.gd.uid",
+      "bytes": 20,
+      "sha256": "a977b3ac762513161a63bbb583093ec6d3359f662c3cdb16f346f5cec339fef2",
+      "git": "untracked"
+    },
+    {
+      "path": "scenes/characters/cook/cook_rear_3d.tscn",
+      "bytes": 573,
+      "sha256": "fa9e7e72bfe58e53840b1fbe9eb84cf2335f52b6a34a4067e98cee439c050f8e",
+      "git": "untracked"
+    },
+    {
+      "path": "scenes/characters/cook/cook_rear_fields.res",
+      "bytes": 112877,
+      "sha256": "19dbb5e5c4586dcb403103fbbb0b506f0b5a0f741220c115f9e85ee59d31ea55",
+      "git": "untracked"
+    },
+    {
+      "path": "scenes/characters/cook/cook_rear_live.tres",
+      "bytes": 844,
+      "sha256": "ed85b48fb98321502f259b804d1710feb44decc227bdfe11385a0e8eb0d1725a",
+      "git": "untracked"
+    },
+    {
+      "path": "scenes/characters/cook/cook_rig_v2_fields.res",
+      "bytes": 126045,
+      "sha256": "9aefe3e790e7f458399d36724d01843d6b792ba84db9d3a1477202bc0a9fa148",
+      "git": "untracked"
+    },
+    {
+      "path": "scenes/church/roof_timber_baked/roof_beam_a.res",
+      "bytes": 12860,
+      "sha256": "f79325ca33d40a751c35739ee0da5588dca09f45cf4318991205538f8dc01688",
+      "git": "untracked"
+    },
+    {
+      "path": "scenes/church/roof_timber_baked/roof_beam_b.res",
+      "bytes": 13050,
+      "sha256": "4697ef4f6bf509159161dcfe1ff780bab77c2913182b0792b6a60aebbeab2673",
+      "git": "untracked"
+    },
+    {
+      "path": "scenes/church/roof_timber_baked/roof_cross_footing.res",
+      "bytes": 4174,
+      "sha256": "935714215b973074cb52a965aa6c7d16578630f19cc37fa4d8c6109103faf98e",
+      "git": "untracked"
+    },
+    {
+      "path": "scenes/church/roof_timber_baked/roof_gate_bar.res",
+      "bytes": 3073,
+      "sha256": "6104ddf19e129f033166f4c0e5d36005c86c9ac67320963c868e7dc22299c08d",
+      "git": "untracked"
+    },
+    {
+      "path": "scenes/church/roof_timber_baked/roof_ladder.res",
+      "bytes": 93282,
+      "sha256": "e154dc328b8ef010f3b1dc5841f8f9e1d20d60a0f29420d392eacf506566006b",
+      "git": "untracked"
+    },
+    {
+      "path": "scenes/church/roof_timber_baked/roof_supports.res",
+      "bytes": 14238,
+      "sha256": "1bcf3ff87b2c92316178cce5a811121ee018f51a1f03392d4140728b2e18d077",
+      "git": "untracked"
+    },
+    {
+      "path": "scenes/dreams/dream_0.tscn",
+      "bytes": 2224,
+      "sha256": "66fba0c144e0d1c44c82437b692a54ed1c7c10fca0e69704d296c311bdcaa9f1",
+      "git": "staged_addition"
+    },
+    {
+      "path": "scenes/dreams/dream_0/apartment.gd",
+      "bytes": 15537,
+      "sha256": "0bf9af03c4c4b7f0341583ff212727f86ea7cbc06b7f60f8510f12b6568b4b5e",
+      "git": "staged_addition"
+    },
+    {
+      "path": "scenes/dreams/dream_0/apartment.gd.uid",
+      "bytes": 20,
+      "sha256": "bb04e613147d3cec9f850554ea43fa7f2a0c384d090cb35ad52118f7d8ef60bc",
+      "git": "staged_addition"
+    },
+    {
+      "path": "scenes/dreams/dream_0/apartment.tscn",
+      "bytes": 37084,
+      "sha256": "d272df29a96ff9682f27d02e075600837de98ed6fd4508a3199986932dfd640b",
+      "git": "staged_addition"
+    },
+    {
+      "path": "scenes/dreams/dream_0/approach.tscn",
+      "bytes": 15554,
+      "sha256": "c420a7301554ce0288479f0fa37053daf3b238817b24c955cc7a9ddae8335e5d",
+      "git": "staged_addition"
+    },
+    {
+      "path": "scenes/dreams/dream_0/approach_structure.gd",
+      "bytes": 1180,
+      "sha256": "fe7d57f3fa599dd5ea56fe7e1234c0951186cecd68ceda742438355372c6e098",
+      "git": "staged_addition"
+    },
+    {
+      "path": "scenes/dreams/dream_0/approach_structure.gd.uid",
+      "bytes": 20,
+      "sha256": "01fd59a931c2cba69045c14368fb0b94f3d75944136e40a684e652eef8194f91",
+      "git": "staged_addition"
+    },
+    {
+      "path": "scenes/dreams/dream_0/bath_finish.gd",
+      "bytes": 4277,
+      "sha256": "b23660b016cc6d4444a416db0547d23b2e83c6883894cd4a3e1a9c549e92947c",
+      "git": "staged_addition"
+    },
+    {
+      "path": "scenes/dreams/dream_0/bath_finish.gd.uid",
+      "bytes": 20,
+      "sha256": "336b44641aa6cc4106d28909ed023d32460d74cc19bfbc65f17aeb88c95a2275",
+      "git": "staged_addition"
+    },
+    {
+      "path": "scenes/dreams/dream_0/bottle_paper.gdshader",
+      "bytes": 804,
+      "sha256": "0eabe9bcda2c4f6046e3e03425fb395f64d14d60b22c61a09ebc18823fb40130",
+      "git": "staged_addition"
+    },
+    {
+      "path": "scenes/dreams/dream_0/bottle_paper.gdshader.uid",
+      "bytes": 19,
+      "sha256": "8a25930c27d268b3bcab993c5440ba4fcfdeb16502894aff93124b579f8040f9",
+      "git": "staged_addition"
+    },
+    {
+      "path": "scenes/dreams/dream_0/clearing_dressing.gd",
+      "bytes": 5449,
+      "sha256": "40d73e9243177406fa919d1bf4fa73d5a5426507d711538161517ec53f94883f",
+      "git": "staged_addition"
+    },
+    {
+      "path": "scenes/dreams/dream_0/clearing_dressing.gd.uid",
+      "bytes": 20,
+      "sha256": "9da5763177592b7f3c4e8b1a56498ae6ea050ac9615973d5f03dc2ce0ec26ff7",
+      "git": "staged_addition"
+    },
+    {
+      "path": "scenes/dreams/dream_0/companions.gd",
+      "bytes": 828,
+      "sha256": "7c34b673c98e6a552923197336320ad63bea88982819b282f290d4a4cd81c317",
+      "git": "staged_addition"
+    },
+    {
+      "path": "scenes/dreams/dream_0/companions.gd.uid",
+      "bytes": 20,
+      "sha256": "69613ebff7dff76f671ac736d14549e502258d6797c7b093254d65bb4a92af35",
+      "git": "staged_addition"
+    },
+    {
+      "path": "scenes/dreams/dream_0/companions.tscn",
+      "bytes": 1127,
+      "sha256": "868f1b90bf8bbc853360ba4863942dae1958e192076084b34288b62f6088d81a",
+      "git": "staged_addition"
+    },
+    {
+      "path": "scenes/dreams/dream_0/courtyard.gd",
+      "bytes": 11320,
+      "sha256": "b90a07cc34d69a194e9fd92de58dae3e36aa4273d56b71a8bb630035481cb50c",
+      "git": "staged_addition"
+    },
+    {
+      "path": "scenes/dreams/dream_0/courtyard.gd.uid",
+      "bytes": 20,
+      "sha256": "422ce28a1643bfd9862c6d1979103762bc11fc8a57ca322681a586294f594034",
+      "git": "staged_addition"
+    },
+    {
+      "path": "scenes/dreams/dream_0/entrance.tscn",
+      "bytes": 200,
+      "sha256": "6d9f56b810c92175eaa6c72f6366862b669a2c254f9022892e0521590a87df6b",
+      "git": "staged_addition"
+    },
+    {
+      "path": "scenes/dreams/dream_0/estate_arch_v3.tscn",
+      "bytes": 4415,
+      "sha256": "0d19b8673cf2d3a44f15b29ea12e0dbd268bfba6c76e9d8a7f61b47ad2617364",
+      "git": "untracked"
+    },
+    {
+      "path": "scenes/dreams/dream_0/estate_court_details_v3.gd",
+      "bytes": 22177,
+      "sha256": "9e15e77f6e82c02b38b64613202e207e115fbb23c150e7dbe819ca214356fe62",
+      "git": "untracked"
+    },
+    {
+      "path": "scenes/dreams/dream_0/estate_court_details_v3.gd.uid",
+      "bytes": 20,
+      "sha256": "f2066a40567b8b06a16b5969f7dda11c457815bea0890bae6430551b65ad570a",
+      "git": "untracked"
+    },
+    {
+      "path": "scenes/dreams/dream_0/estate_court_details_v3.tscn",
+      "bytes": 206,
+      "sha256": "da29ba7f05830de80ad2403d05d26a5aa0f2e798647572123a8cb6deb31ff56b",
+      "git": "untracked"
+    },
+    {
+      "path": "scenes/dreams/dream_0/forest_clearing.tscn",
+      "bytes": 8580,
+      "sha256": "1c0b45f77599fa193aa2b9ce5c8ac946257c810f0afcb0236c74d4cb69a4ab1c",
+      "git": "untracked"
+    },
+    {
+      "path": "scenes/dreams/dream_0/forest_ground_collision.res",
+      "bytes": 81852,
+      "sha256": "ed8de67549fd4b95a5c5939f44a520424d3d5857d8f5826040a7769b3a738d50",
+      "git": "untracked"
+    },
+    {
+      "path": "scenes/dreams/dream_0/forest_ground_mesh.res",
+      "bytes": 164070,
+      "sha256": "6faefa49e08b3d58e142f8e8287589b346909757b7e96b564dc3ec679b058504",
+      "git": "untracked"
+    },
+    {
+      "path": "scenes/dreams/dream_0/forest_snow.gdshader",
+      "bytes": 3574,
+      "sha256": "77845b472bb30e3522eac9f6b584951042933d77b8d9214652635de3f9c802aa",
+      "git": "staged_addition"
+    },
+    {
+      "path": "scenes/dreams/dream_0/forest_snow.gdshader.uid",
+      "bytes": 19,
+      "sha256": "c9da57a25307bf2f65c0ab05bfa7a38d62e8d151cf4d9e0a32b00a4ca96109ac",
+      "git": "staged_addition"
+    },
+    {
+      "path": "scenes/dreams/dream_0/garage_aperture.gdshader",
+      "bytes": 1330,
+      "sha256": "5974e0676e3b00135f357dd3d31960408bc0ec540b5a26d8189d484b2fa206ed",
+      "git": "staged_addition"
+    },
+    {
+      "path": "scenes/dreams/dream_0/garage_aperture.gdshader.uid",
+      "bytes": 19,
+      "sha256": "79613704bbd3605471cf62dbecfa40fd6813ee56f84a14abcaaf3e968d1989ef",
+      "git": "staged_addition"
+    },
+    {
+      "path": "scenes/dreams/dream_0/handcrafted_finish.gdshader",
+      "bytes": 3674,
+      "sha256": "e6a32b9b56792fe0a7ceef58b67ee1c9e6195680a0ce9801e54dcf25f3f885a1",
+      "git": "staged_addition"
+    },
+    {
+      "path": "scenes/dreams/dream_0/handcrafted_finish.gdshader.uid",
+      "bytes": 19,
+      "sha256": "dbf910850cbde9cf92f5b6fa4ad8a13679ff43eda09238ad385d891173e81a17",
+      "git": "staged_addition"
+    },
+    {
+      "path": "scenes/dreams/dream_0/hero_front_contact_v10.tscn",
+      "bytes": 1637,
+      "sha256": "10a989cdaceccf84621b24cc50d3003e831b11aa395df546aeaea5433335c98d",
+      "git": "untracked"
+    },
+    {
+      "path": "scenes/dreams/dream_0/kitchen_clear_pane.gdshader",
+      "bytes": 1092,
+      "sha256": "1a721f92c75c2d21e71d40993f286ff5d2c59b1d03bea58818749b3ba6b9263e",
+      "git": "staged_addition"
+    },
+    {
+      "path": "scenes/dreams/dream_0/kitchen_clear_pane.gdshader.uid",
+      "bytes": 20,
+      "sha256": "c0173c0dafbffe2c9c19c16712ec85ef7f606841606b994be760bd642bb7c874",
+      "git": "staged_addition"
+    },
+    {
+      "path": "scenes/dreams/dream_0/outdoor_lullaby.gd",
+      "bytes": 2227,
+      "sha256": "b8d8a24d5a4031c314f8a7502dd9951285b0ba91f18e2654540a7250f749ae75",
+      "git": "staged_addition"
+    },
+    {
+      "path": "scenes/dreams/dream_0/outdoor_lullaby.gd.uid",
+      "bytes": 19,
+      "sha256": "a3d3775d6be4eeedf912df4f35862361bfc25576d72a0ae7e01efa0712646029",
+      "git": "staged_addition"
+    },
+    {
+      "path": "scenes/dreams/dream_0/panelka_surface.gdshader",
+      "bytes": 5113,
+      "sha256": "a80e89b291c7dee5ea5c8f6d52d2e25fa6d3078680d48dda7f900145071414e1",
+      "git": "staged_addition"
+    },
+    {
+      "path": "scenes/dreams/dream_0/panelka_surface.gdshader.uid",
+      "bytes": 20,
+      "sha256": "120caf27730c820521ba479ca39bf98ee73cac3b37c83f58efd292692ad653ce",
+      "git": "staged_addition"
+    },
+    {
+      "path": "scenes/dreams/dream_0/play_court.gd",
+      "bytes": 8597,
+      "sha256": "4173cabc2824164963f2f33a3f1972ca45d98584b52fe562108322d1835c02d7",
+      "git": "staged_addition"
+    },
+    {
+      "path": "scenes/dreams/dream_0/play_court.gd.uid",
+      "bytes": 20,
+      "sha256": "0f5300a790a7b3e3517f11d4f9b348481368b1d7d7e7ec8b580eb9bc298940eb",
+      "git": "staged_addition"
+    },
+    {
+      "path": "scenes/dreams/dream_0/play_court.tscn",
+      "bytes": 179,
+      "sha256": "c1f02cc2607cb1a084cd3ab97314e73a9872ea22e1a49bb5f41883bc75df51dd",
+      "git": "staged_addition"
+    },
+    {
+      "path": "scenes/dreams/dream_0/podyezd_real.gd",
+      "bytes": 35687,
+      "sha256": "97a059cc32b94673f88da1128a3a0c0640622463f13c2ff4780a136c97f23d67",
+      "git": "untracked"
+    },
+    {
+      "path": "scenes/dreams/dream_0/podyezd_real.gd.uid",
+      "bytes": 20,
+      "sha256": "2f0b7c645bbb345f29e846ec360b0b623d37c72e4e64ecce84c68c3eaaec7c34",
+      "git": "untracked"
+    },
+    {
+      "path": "scenes/dreams/dream_0/service_door_finish.gd",
+      "bytes": 610,
+      "sha256": "b21279bdfa60909eb6994ed498b2b052291b9ddccf384895c94785344e07f303",
+      "git": "staged_addition"
+    },
+    {
+      "path": "scenes/dreams/dream_0/service_door_finish.gd.uid",
+      "bytes": 20,
+      "sha256": "40b1cb1d321d63890183a4ea2f473209dcdadbff8feda8e538d70af6180da12a",
+      "git": "staged_addition"
+    },
+    {
+      "path": "scenes/dreams/dream_0/service_rooms.tscn",
+      "bytes": 62075,
+      "sha256": "e2114f011cb12ce4a0de082825b1638f22628ac225b82ee19c573b41f5605937",
+      "git": "staged_addition"
+    },
+    {
+      "path": "scenes/dreams/dream_0/stump_cut.gdshader",
+      "bytes": 848,
+      "sha256": "04ff368ede5ec8c3800e85698f04328568b1d1c22c45f16102444bbe7e6f4d78",
+      "git": "staged_addition"
+    },
+    {
+      "path": "scenes/dreams/dream_0/stump_cut.gdshader.uid",
+      "bytes": 20,
+      "sha256": "c4e21fd20da03a3ab5512b3e1a8e49121633c57e8c144515e3c6210a1e44891f",
+      "git": "staged_addition"
+    },
+    {
+      "path": "scenes/dreams/dream_0/tiles.gdshader",
+      "bytes": 2799,
+      "sha256": "c24dde167cf461c84b5b8bcf2e8e6444d24eb37c5e5171ea3bb3f38b7c05a54b",
+      "git": "staged_addition"
+    },
+    {
+      "path": "scenes/dreams/dream_0/tiles.gdshader.uid",
+      "bytes": 20,
+      "sha256": "b5995c05e46a1298ae2f1603ba8e31f968cdfa6beedd90e472d01cfb2bec9785",
+      "git": "staged_addition"
+    },
+    {
+      "path": "scenes/dreams/dream_0/tower_existing_glass_v2.tscn",
+      "bytes": 5609,
+      "sha256": "138034b2a56f42336ad03d6e657be139f1114810317133d716cac3b7bf2ecd58",
+      "git": "untracked"
+    },
+    {
+      "path": "scenes/dreams/dream_0/v10_architecture/tower_upper_backing.tscn",
+      "bytes": 602,
+      "sha256": "0ce2e0d0d3a0d871deca5a88597383aa40ae9c65b6f3ad453e654b7c89d04f5d",
+      "git": "untracked"
+    },
+    {
+      "path": "scenes/dreams/dream_0/v10_architecture/tower_v10.tscn",
+      "bytes": 408,
+      "sha256": "052d96a080653bcea1b327855e9af7eec2bac79b4eec66c68d07b22172110223",
+      "git": "untracked"
+    },
+    {
+      "path": "scenes/dreams/dream_0/v8_pilot/arch_v8_pilot.tscn",
+      "bytes": 381,
+      "sha256": "290adcf60622c47cea08fdcf08aeb6e335a2cfa1f30ac46e83fa2948348c3333",
+      "git": "untracked"
+    },
+    {
+      "path": "scenes/dreams/dream_0/v8_pilot/backdrop_materials.gd",
+      "bytes": 1640,
+      "sha256": "00c84bb8506bfa427830ce442bea553cba678583cebb5b13f7971bb79452fcf1",
+      "git": "untracked"
+    },
+    {
+      "path": "scenes/dreams/dream_0/v8_pilot/backdrop_materials.gd.uid",
+      "bytes": 20,
+      "sha256": "5f21fe09555eaf58c9d0867f2916a65cf06f8dc149dac268856e187cd91b7fd6",
+      "git": "untracked"
+    },
+    {
+      "path": "scenes/dreams/dream_0/v8_pilot/edmar_v8_pilot.tscn",
+      "bytes": 380,
+      "sha256": "72e42ec209ede3309d4afa089996b1272cd2d526c4c25718e92497758b194bc1",
+      "git": "untracked"
+    },
+    {
+      "path": "scenes/dreams/dream_0/v8_pilot/selective_backdrop.tscn",
+      "bytes": 3204,
+      "sha256": "182a3173a05aa705bff470ef8f766b92315d937a192498459778596a9dd720fa",
+      "git": "untracked"
+    },
+    {
+      "path": "scenes/dreams/dream_0/v9_yard_edge_banks.gd",
+      "bytes": 1555,
+      "sha256": "1dcd98bfbef539c644fef688204189d010f4ac03967170ac7b663029a7d310c0",
+      "git": "untracked"
+    },
+    {
+      "path": "scenes/dreams/dream_0/v9_yard_edge_banks.gd.uid",
+      "bytes": 20,
+      "sha256": "cc0f57bd3f49eb8aa080c5ab56f9e9656704e915c639e22bc899c2c78ddcc4a5",
+      "git": "untracked"
+    },
+    {
+      "path": "scenes/dreams/dream_0/window_view.gd",
+      "bytes": 814,
+      "sha256": "0d2ff23e40e88c160b46e3c09b7fea36d328e01f5a8fcc6b26ace420fec8f01c",
+      "git": "staged_addition"
+    },
+    {
+      "path": "scenes/dreams/dream_0/window_view.gd.uid",
+      "bytes": 20,
+      "sha256": "248a5428cf50a11579c444e624c76e6feafae7fd25062d3771db03b06373cb4a",
+      "git": "staged_addition"
+    },
+    {
+      "path": "scenes/dreams/dream_0/window_view.tscn",
+      "bytes": 11363,
+      "sha256": "cba6c2aca51965f2e2d7e72f8449726b5684c0d884e404b47bfb91d8049b5ffe",
+      "git": "staged_addition"
+    },
+    {
+      "path": "scenes/dreams/dream_0/winter_woodline.gd",
+      "bytes": 3572,
+      "sha256": "017c3ecef9491fd4a4a368e33b66fcb6733dff973e9371ab400e78fe600b6ae0",
+      "git": "staged_addition"
+    },
+    {
+      "path": "scenes/dreams/dream_0/winter_woodline.gd.uid",
+      "bytes": 19,
+      "sha256": "d3e3928d01bbeb02980fa77098175edf67e031037b548325b0d7a8d922543bd1",
+      "git": "staged_addition"
+    },
+    {
+      "path": "scenes/dreams/dream_0/yard.tscn",
+      "bytes": 64057,
+      "sha256": "823ef5317cbe99cc647dd97bf8f66f97f76bf15e157785d4f932311f5e0b7866",
+      "git": "staged_addition"
+    },
+    {
+      "path": "scenes/dreams/dream_0/yard_presentation.gd",
+      "bytes": 6115,
+      "sha256": "4622e3917eb7f5a75d66bf542a9403942a21441f7da5153674a66ef567483e9a",
+      "git": "staged_addition"
+    },
+    {
+      "path": "scenes/dreams/dream_0/yard_presentation.gd.uid",
+      "bytes": 19,
+      "sha256": "213da2fc216d56cce21a3f2068b7bbdbcf67343901a1954267c47db0a9e94f2c",
+      "git": "staged_addition"
+    },
+    {
+      "path": "scenes/dreams/dream_0/yard_snow.gdshader",
+      "bytes": 7880,
+      "sha256": "1e1fe30461d5d47da2c13542ae056b2778c0d59c463134aa8557d547611d7e18",
+      "git": "staged_addition"
+    },
+    {
+      "path": "scenes/dreams/dream_0/yard_snow.gdshader.uid",
+      "bytes": 20,
+      "sha256": "68e2e3f6f3eedf0bd940677a359952fe8e2e0bcf42898a2163818a95b04b400d",
+      "git": "staged_addition"
+    },
+    {
+      "path": "scenes/dreams/dream_0_flow.gd",
+      "bytes": 70487,
+      "sha256": "4f5a2830d427227099f0a4100fc524d4ef3d73e5b9929171b88d29d20cf5ab9f",
+      "git": "staged_addition"
+    },
+    {
+      "path": "scenes/dreams/dream_0_flow.gd.uid",
+      "bytes": 20,
+      "sha256": "9563472587bfe5bc76f3254dc68f501cf63203c68d49a7db0eb714a29cf492d9",
+      "git": "staged_addition"
+    },
+    {
+      "path": "scenes/dreams/dream_0_tree.gd",
+      "bytes": 32206,
+      "sha256": "e6496a1070381c276200c0df45cad11df5b60e19fdf5c35dbca253bf764d1e2e",
+      "git": "staged_addition"
+    },
+    {
+      "path": "scenes/dreams/dream_0_tree.gd.uid",
+      "bytes": 19,
+      "sha256": "9ede62bfcc9dfb2ddce2292bd24c1443e3cf1b0732755eed076493caadc843a1",
+      "git": "staged_addition"
+    },
+    {
+      "path": "scenes/dreams/dream_1_fixture.gd",
+      "bytes": 517,
+      "sha256": "695814fc1da13a4b5901bdb3347ffd62cb0a14dc45a58dd419bd51f677d75aa7",
+      "git": "staged_addition"
+    },
+    {
+      "path": "scenes/dreams/dream_1_fixture.gd.uid",
+      "bytes": 20,
+      "sha256": "7f30e2b1e6148361f8a01abbf47ee9af219c00a80a0147171f0fd254e9c0a18c",
+      "git": "staged_addition"
+    },
+    {
+      "path": "scenes/dreams/dream_1_phone.gd",
+      "bytes": 7889,
+      "sha256": "939bf05c798e30374d8934d94ce192a6d85f14fe1000f3273a8af7e372b64438",
+      "git": "staged_addition"
+    },
+    {
+      "path": "scenes/dreams/dream_1_phone.gd.uid",
+      "bytes": 20,
+      "sha256": "cf262364ae91fab43ebf80bf6e69083f5ddc77ef2f0780c35c4f74490ea5315a",
+      "git": "staged_addition"
+    },
+    {
+      "path": "scenes/dreams/dream_2_cutscene.gd",
+      "bytes": 8020,
+      "sha256": "7c0e9f95125ec4530e932bd4dbcc2a20f7316fa3b54b328d3cd3b0f2041e95ae",
+      "git": "staged_addition"
+    },
+    {
+      "path": "scenes/dreams/dream_2_cutscene.gd.uid",
+      "bytes": 20,
+      "sha256": "23aa12470093bbc143c9e5411b3eadfd3feffbbe25793eb526c2f32cfc10fc40",
+      "git": "staged_addition"
+    },
+    {
+      "path": "scenes/dreams/dream_3_story.gd",
+      "bytes": 24389,
+      "sha256": "1a6610c961b7541ee71e8f41cf6bcc314209ed6cfbae7e1becc980cd9e3af436",
+      "git": "staged_addition"
+    },
+    {
+      "path": "scenes/dreams/dream_3_story.gd.uid",
+      "bytes": 20,
+      "sha256": "714a7b50119e220a8ce8b36c9c6aec17da063ca3da402ae1dd15b41df91f43da",
+      "git": "staged_addition"
+    },
+    {
+      "path": "scenes/dreams/red_room_authored.tscn",
+      "bytes": 9755,
+      "sha256": "dbce01e70034074089b9674da27dadba69e94ff70c19660fb79dd44ad5a71bef",
+      "git": "untracked"
+    },
+    {
+      "path": "scenes/environment/local_traces/local_traces.gd",
+      "bytes": 5255,
+      "sha256": "deb30f569f015b0808386edc123a601f2da318a6e70613c814778b4515b341e3",
+      "git": "untracked"
+    },
+    {
+      "path": "scenes/environment/local_traces/local_traces.gd.uid",
+      "bytes": 20,
+      "sha256": "cf9744a78845862179ff21939c66e0726622bf4cf5b7d63dd256a78d0b5a7bd4",
+      "git": "untracked"
+    },
+    {
+      "path": "scenes/environment/main_startup_warmup.tscn",
+      "bytes": 423,
+      "sha256": "0c03071db63f4955cee0dae5d8d3f161b382a79b17a4cdded117ac99cb70c186",
+      "git": "untracked"
+    },
+    {
+      "path": "scenes/environment/static_world/chapel_dressing_baked.gd",
+      "bytes": 1961,
+      "sha256": "4e93a1f87e03c2b3dcd413c05dd29852ca21c128fff1f5b82484c3d1c113809e",
+      "git": "untracked"
+    },
+    {
+      "path": "scenes/environment/static_world/chapel_dressing_baked.gd.uid",
+      "bytes": 20,
+      "sha256": "80ff213a0372efa9ef1cfdb31e3f955fb422911511735df7c4e3955e0e5c3c84",
+      "git": "untracked"
+    },
+    {
+      "path": "scenes/environment/static_world/chapel_dressing_baked.tscn",
+      "bytes": 2253172,
+      "sha256": "aefe61a95d0110d17e90782ac11aaa95a2cdf84bff8ec37883c642e4df694dd7",
+      "git": "untracked"
+    },
+    {
+      "path": "scenes/environment/static_world/winter_yard_baked.gd",
+      "bytes": 1417,
+      "sha256": "318d5f4effc5f0c905d478b2dd522aea79adf50ece6422982a5372546887d159",
+      "git": "untracked"
+    },
+    {
+      "path": "scenes/environment/static_world/winter_yard_baked.gd.uid",
+      "bytes": 20,
+      "sha256": "cd84f2e94b55b5644a955c7105bf47275fd47a6d85c32daa65d30a6e0d0487e5",
+      "git": "untracked"
+    },
+    {
+      "path": "scenes/environment/static_world/winter_yard_baked.tscn",
+      "bytes": 1352520,
+      "sha256": "2230a32e114bbd4d302e8be0aa632f7bb7563dd952b5b13b27d1d6473e3a00a4",
+      "git": "untracked"
+    },
+    {
+      "path": "scenes/events/day_01/day1_world_chunk.tscn",
+      "bytes": 2176,
+      "sha256": "ca83479c1693709f30ad9090e10334e0fd5913a99696d857a9d61c1e2f961194",
+      "git": "untracked"
+    },
+    {
+      "path": "scenes/events/day_02/sauna_open_window.tscn",
+      "bytes": 1807,
+      "sha256": "39e2d59c369c43e6ff6eee2639107ec38eddfe5b125cb916938e529d1be10ddb",
+      "git": "untracked"
+    },
+    {
+      "path": "scenes/yard/sauna_window_baked/sauna_window_rear_collision.res",
+      "bytes": 447,
+      "sha256": "5bbd7145daa09bb22f5136aa61fb4d9216fd3085ed033ea07a301c5a19abaca1",
+      "git": "untracked"
+    },
+    {
+      "path": "scenes/yard/sauna_window_baked/sauna_window_rear_wall.res",
+      "bytes": 935,
+      "sha256": "3f129ced69c8d3a8ab15d7ca9b463222dec6e7950d2bc7ce38797637c28d4b9c",
+      "git": "untracked"
+    },
+    {
+      "path": "scenes/yard/sauna_window_baked/sauna_window_tile0.res",
+      "bytes": 1992,
+      "sha256": "7023b78608d888a2e67e84fe8de1f7e72840dfb7166fb3a93d5ba665e8ae5cff",
+      "git": "untracked"
+    },
+    {
+      "path": "scenes/yard/sauna_world_chunk.tscn",
+      "bytes": 885,
+      "sha256": "7ce4b7410595609fa025a6dda48da34163e476468f6a0315bedd2acc8f7d9ab5",
+      "git": "untracked"
+    },
+    {
+      "path": "scripts/main_world_stream.gd",
+      "bytes": 6256,
+      "sha256": "84623387482da85018e526b0210531be4ddd54746bb9be58df9deb194fd910b1",
+      "git": "untracked"
+    },
+    {
+      "path": "scripts/main_world_stream.gd.uid",
+      "bytes": 20,
+      "sha256": "58eb35ace224834678b977ba0cf086431b111dc74a3aed66bdbeaf4df888c911",
+      "git": "untracked"
+    }
+  ],
+  "authoring_or_verification_not_at_head": [
+    {
+      "path": "docs/AUDIT_BAKE_EXPORT.md",
+      "bytes": 6182,
+      "sha256": "f85e3044a29ca1151691c232393fd6a63cc330cbc1e2b606541f1d9fbfd6253d",
+      "git": "untracked"
+    },
+    {
+      "path": "tools/bake_audited_geometry.gd",
+      "bytes": 10844,
+      "sha256": "b8f7b34d9067a948ae9b74948c28fb941f1a4644ec48ec56a55a1a5a4b2da829",
+      "git": "untracked"
+    },
+    {
+      "path": "tools/bake_audited_geometry.gd.uid",
+      "bytes": 20,
+      "sha256": "a07fbcbb6c493563aba78b11e08a7015b512d727c84db3238b30d55c6bdf3d9c",
+      "git": "untracked"
+    },
+    {
+      "path": "tools/inventory_audit_build.py",
+      "bytes": 4165,
+      "sha256": "6cdf37f2056c94dcbf0696c7ca17c017bcf77e769ddeb211c7444b82b7284bbc",
+      "git": "untracked"
+    },
+    {
+      "path": "tools/sauna_aperture_bake.gd",
+      "bytes": 3470,
+      "sha256": "18d1808bfa39d8e4b3fd23cd6e7ced48539a601060756e2be43b7acac77f0d10",
+      "git": "untracked"
+    },
+    {
+      "path": "tools/sauna_aperture_bake.gd.uid",
+      "bytes": 20,
+      "sha256": "a7e3769ed0dce0814050f21cffea631142995bdf31b65410f28279c131a90f47",
+      "git": "untracked"
+    },
+    {
+      "path": "tools/verify_audit_bake_meshes.gd",
+      "bytes": 5812,
+      "sha256": "4cb9096652d71934c26ac9a65adf963e52dc1453de6eca4ca0cc4933d7b48ec2",
+      "git": "untracked"
+    },
+    {
+      "path": "tools/verify_audit_bake_meshes.gd.uid",
+      "bytes": 19,
+      "sha256": "a82ab33f56742a710d9973d9cdeee4c9a5bad00533d3d22b3702fedb362c656f",
+      "git": "untracked"
+    },
+    {
+      "path": "tools/verify_audit_bake_scenes.py",
+      "bytes": 4498,
+      "sha256": "5b70aac0b3dacb02514a366083870df4ecf6852b861be24046182287afb355d5",
+      "git": "untracked"
+    },
+    {
+      "path": "tools/verify_audit_pack_resources.gd",
+      "bytes": 3461,
+      "sha256": "39cd536a3d7b30200d79debd57d6a62d34ca4535400c8bb1d13c0bfcac0d70da",
+      "git": "untracked"
+    },
+    {
+      "path": "tools/verify_audit_pack_resources.gd.uid",
+      "bytes": 20,
+      "sha256": "65d3e4edd4560a2d752dc2267019f7002e98bdc8d01d28638f398373346dcd0c",
+      "git": "untracked"
+    },
+    {
+      "path": "tools/verify_audit_pck.py",
+      "bytes": 6324,
+      "sha256": "d3f34a6ff5ee9ac0d39a6c48b9acbb6de0b0200130405b9e0bf3bbb33d0ad731",
+      "git": "untracked"
+    }
+  ]
+}

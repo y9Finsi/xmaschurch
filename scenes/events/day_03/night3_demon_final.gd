@@ -1,6 +1,6 @@
 extends StaticBody3D
 
-const SNOW_ROAD := "res://scenes/dreams/dream_4.tscn"
+const SNOW_ROAD := "res://scenes/dreams/dream_3.tscn"
 const DemonGirl = preload("res://scenes/characters/demon_girl_3d.gd")
 const DEMON_SCENE = preload("res://scenes/characters/demon_girl_3d.tscn")
 
@@ -15,53 +15,19 @@ var _demon_light: OmniLight3D = null
 var _face_light: OmniLight3D = null
 
 var sprite: DemonGirl
-var _pose_textures: Array[Texture2D] = []
-var _pose_warming := -1
-var _pose_warmup_done := false
 
 
 func prepare_pose_textures(index := 0) -> void:
-	if _pose_warming == index:
-		return
-	_pose_warming = index
-	_pose_warmup_done = false
-	_pose_textures.clear()
-	_warm_while_alive(get_tree(), weakref(self), index)
-
-
-static func _warm_while_alive(tree: SceneTree, actor_ref: WeakRef, index: int) -> void:
-	# Drain the sole in-flight request if a retry removes the altar. Only retain
-	# the next pose; the currently displayed layers already own their textures.
-	for path in DemonGirl.pose_texture_paths(index):
-		var actor = actor_ref.get_ref()
-		if not is_instance_valid(actor) or not actor.is_inside_tree() or actor._pose_warming != index:
-			return
-		if ResourceLoader.load_threaded_request(path, "Texture2D") != OK:
-			continue
-		while ResourceLoader.load_threaded_get_status(path) == ResourceLoader.THREAD_LOAD_IN_PROGRESS:
-			await tree.process_frame
-		var tex: Texture2D
-		if ResourceLoader.load_threaded_get_status(path) == ResourceLoader.THREAD_LOAD_LOADED:
-			tex = ResourceLoader.load_threaded_get(path) as Texture2D
-		actor = actor_ref.get_ref()
-		if not is_instance_valid(actor) or not actor.is_inside_tree() or actor._pose_warming != index:
-			return
-		if tex:
-			actor._pose_textures.append(tex)
-		await tree.process_frame
-	var actor = actor_ref.get_ref()
-	if is_instance_valid(actor) and actor.is_inside_tree() and actor._pose_warming == index:
-		actor._pose_warmup_done = true
+	if is_instance_valid(sprite):
+		sprite.prepare_pose_textures(index)
 
 
 func _show_actor_pose(pose: DemonGirl.Emotion) -> void:
 	sprite.emotion = pose
 	if pose < DemonGirl.Emotion.GRIN:
-		prepare_pose_textures(int(pose) + 1)
+		sprite.prepare_pose_textures(int(pose) + 1)
 	else:
-		_pose_warming = -1
-		_pose_warmup_done = false
-		_pose_textures.clear()
+		sprite.clear_pose_warmup()
 
 func set_available(on: bool) -> void:
 	_available = on
@@ -74,7 +40,6 @@ func set_available(on: bool) -> void:
 		sprite.name = "AltarDemoness"
 		sprite.world_height = 2.1
 		add_child(sprite)
-		$Sprite3D.hide()
 		prepare_pose_textures(DemonGirl.Emotion.THINKING)
 	if on and not _demon_light:
 		# Красный остаётся акцентом у алтаря, а не заливкой всей сцены.
@@ -157,6 +122,7 @@ func _run_final_cutscene(player: Node) -> void:
 	if _demon_light:
 		var warmth := create_tween()
 		warmth.tween_property(_demon_light, "light_energy", 1.34, 0.55)
+	SceneHandoff.prepare(SNOW_ROAD)
 	await _say_and_wait(player, "«Здесь тебя никто не осуждает. Останься моим пастырем.»")
 
 	await get_tree().create_timer(.65, false).timeout

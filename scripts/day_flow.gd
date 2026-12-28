@@ -36,8 +36,8 @@ const SnowWake := preload("res://scenes/dreams/snow_road/dream3_wake_profile.gd"
 @export var night_beat_radius: float = 10.8
 
 const ChapterTitle := preload("res://scenes/ui/chapter_title.gd")
-const DREAM_1 := "res://scenes/dreams/dream_1.tscn" # displayed as Сон 0
-const DREAM_2 := "res://scenes/dreams/dream_2.tscn" # displayed as Сон 1
+const DREAM_0 := "res://scenes/dreams/dream_0.tscn"
+const DREAM_1 := "res://scenes/dreams/dream_1.tscn"
 const BREATH := preload("res://assets/audio/story_a/intro_breath.ogg")
 const TREE_MEMORY := preload("res://assets/audio/story_a/tree_falling.wav")
 const CLOCK := preload("res://assets/audio/foley_b/clock_tick.ogg")
@@ -50,7 +50,45 @@ const LIGHT_NAMES: Array[String] = [
 	"SanctuaryLight_Warm", "NaveLight_Warm", "NarthexLight_Warm",
 	"CrownFront", "CrownRear",
 	"OrganChapelLight", "WingHallLight", "KitchenLight", "CellLight",
+	"PortalW", "PortalE", "PortalSconceBounceWest", "PortalSconceBounceEast", "PortalE2", "EastPorch",
 ]
+const EXTERIOR_LIGHT_NAMES := ["PortalW", "PortalE", "PortalSconceBounceWest", "PortalSconceBounceEast", "PortalE2", "EastPorch"]
+# Actual fixtures in the residential wing; no new light nodes. The kitchen
+# pendant is owned by a Day 3 scare when it falls and must never be relit then.
+const LOCAL_PRACTICAL_LIGHTS := {
+	"KitchenStove": ^"../../Жилое крыло/Кухня/Обстановка/Canopy/StoveLight",
+	"KitchenCookingFill": ^"../../Жилое крыло/Кухня/Свет над готовкой",
+	"KitchenPendant": ^"../../Жилое крыло/Кухня/Лампа/Свет",
+	"CorridorPendant": ^"../../Жилое крыло/Коридор/Лампа/Свет",
+	"DeskLamp": ^"../../Жилое крыло/Кабинет/Отблеск лампы",
+	"WashFixture": ^"../../Жилое крыло/Умывальник/Свет у зеркала",
+}
+# Multipliers for DAY, EVENING, NIGHT. Day window keys are controlled separately
+# by DayNightLighting. Keep soft navigation fill, but let actual windows,
+# candles, wall/pendant lamps and the hood light define the local contrast.
+const PRACTICAL_PHASE_WEIGHTS := {
+	"SanctuaryLight_Warm": Vector3(.30, .52, .22),
+	"NaveLight_Warm": Vector3(.22, .38, .20),
+	"NarthexLight_Warm": Vector3(.34, .68, .32),
+	"CrownFront": Vector3(.46, .74, .22),
+	"CrownRear": Vector3(.38, .68, .22),
+	"OrganChapelLight": Vector3(.54, .62, .28),
+	"WingHallLight": Vector3(.16, .20, .14),
+	"KitchenLight": Vector3.ZERO,
+	"CellLight": Vector3.ZERO,
+	"PortalW": Vector3(0, .76, .95),
+	"PortalE": Vector3(0, .76, .95),
+	"PortalSconceBounceWest": Vector3(0, .45, .55),
+	"PortalSconceBounceEast": Vector3(0, .45, .55),
+	"PortalE2": Vector3(0, .55, .70),
+	"EastPorch": Vector3(0, .75, .92),
+	"KitchenStove": Vector3(.45, .68, .28),
+	"KitchenCookingFill": Vector3(.23, .32, .09),
+	"KitchenPendant": Vector3(.68, .95, .70),
+	"CorridorPendant": Vector3(.65, .95, .75),
+	"DeskLamp": Vector3(.68, .95, .80),
+	"WashFixture": Vector3(.46, .85, .70),
+}
 
 const PHASE_LIGHT_FACTOR: Dictionary = {
 	0: 1.0,  # DAY
@@ -109,6 +147,8 @@ func _ready() -> void:
 	var psx := get_node_or_null(psx_path) as CanvasLayer
 	if psx:
 		psx.visible = true
+	if GameState.day == 4 and GameState.snow_road_choice == GameState.SnowRoadChoice.FAMILY:
+		_start_family_finale.call_deferred()
 	if GameState.day >= 1:
 		if GameState.skip_day_spawn:
 			GameState.skip_day_spawn = false
@@ -116,6 +156,12 @@ func _ready() -> void:
 		else:
 			call_deferred("_begin_morning")
 	set_process(GameState.needs_wash() and GameState.night_beat_day != GameState.day)
+
+
+func _start_family_finale() -> void:
+	var story = load("res://scenes/events/day_04/family.gd").new()
+	get_tree().current_scene.add_child(story)
+	story.begin(self, _player)
 
 
 func _capture_lights() -> void:
@@ -126,7 +172,58 @@ func _capture_lights() -> void:
 	for n in LIGHT_NAMES:
 		var l := root.get_node_or_null(n) as Light3D
 		if l:
-			_lights.append({"node": l, "base": l.light_energy})
+			_lights.append({"node": l, "base": l.light_energy, "id": n})
+	for id in LOCAL_PRACTICAL_LIGHTS:
+		var fixture := get_node_or_null(LOCAL_PRACTICAL_LIGHTS[id]) as Light3D
+		if fixture:
+			_lights.append({"node": fixture, "base": fixture.light_energy, "id": id})
+
+
+static func practical_phase_factor(id: String, phase: int, progress: float) -> float:
+	var weights: Vector3 = PRACTICAL_PHASE_WEIGHTS.get(id, Vector3(1.0, .72, .22))
+	if phase == GameState.Phase.DAY:
+		# Facade night fixtures are physically off for the entire daylight phase.
+		# The evening/night event itself starts their smooth fade, never a chore.
+		if id in EXTERIOR_LIGHT_NAMES:
+			return 0.0
+		return lerpf(weights.x, weights.y, clampf(progress, 0.0, 1.0))
+	return weights.y if phase == GameState.Phase.EVENING else weights.z
+
+
+func _shape_practical_light(light: Light3D, id: String, phase: int, target: float) -> void:
+	# Only normal day-flow invokes this. The intro uses its separate Day 0
+	# geometry/energy choreography and keeps every authored source untouched.
+	if light is OmniLight3D:
+		var omni := light as OmniLight3D
+		match id:
+			"SanctuaryLight_Warm": omni.omni_range = 4.8
+			"NaveLight_Warm": omni.omni_range = 5.1
+			"NarthexLight_Warm": omni.omni_range = 4.65
+			"OrganChapelLight": omni.omni_range = 5.3
+			"WingHallLight": omni.omni_range = 4.4
+			"PortalSconceBounceWest", "PortalSconceBounceEast": omni.omni_range = 2.15
+			"KitchenCookingFill":
+				omni.omni_range = 1.9
+				# Window + real pendant are already the two room shadow keys.
+				omni.shadow_enabled = false
+				omni.light_volumetric_fog_energy = 0.0
+	elif light is SpotLight3D:
+		var spot := light as SpotLight3D
+		match id:
+			"PortalW", "PortalE":
+				spot.spot_angle = 51.0 if id == "PortalW" else 53.0
+				spot.spot_range = 4.35 if id == "PortalW" else 4.5
+			"CrownFront":
+				# Window apertures cast the daytime shadows. At night only the
+				# actual front chandelier takes over one local shadow key.
+				spot.shadow_enabled = phase == GameState.Phase.NIGHT and target > 0.0
+				spot.shadow_bias = 0.045
+				spot.shadow_normal_bias = 0.62
+				spot.shadow_blur = 1.15
+				spot.distance_fade_enabled = true
+				spot.distance_fade_begin = 20.0
+				spot.distance_fade_shadow = 14.0
+				spot.distance_fade_length = 4.0
 
 
 func _get_player() -> Node:
@@ -160,8 +257,8 @@ func _begin_morning() -> void:
 		return
 	# A fresh Day 1 arrival from the dream, not a load/resume or debug spawn.
 	# Source is independent of the optional wake shader.
-	var show_day1_title := GameState.day == 1 and through_cover and SceneHandoff.coming_from(DREAM_1)
-	var show_day2_title := GameState.day == 2 and through_cover and SceneHandoff.coming_from(DREAM_2)
+	var show_day1_title := GameState.day == 1 and through_cover and SceneHandoff.coming_from(DREAM_0)
+	var show_day2_title := GameState.day == 2 and through_cover and SceneHandoff.coming_from(DREAM_1)
 	var authored_arrival := show_day1_title or show_day2_title
 	if player.has_method("set_hud_suppressed"):
 		player.set_hud_suppressed(authored_arrival)
@@ -420,6 +517,8 @@ func _sync_day1_evening_goal() -> void:
 
 
 func _can_end_day() -> bool:
+	if GameState.day == 4 and GameState.snow_road_choice == GameState.SnowRoadChoice.FAMILY:
+		return false
 	if not GameState.all_tasks_done():
 		return false
 	if GameState.day == 2 and GameState.day2_story_active and GameState.day2_stage != GameState.Day2Stage.DUTIES:
@@ -537,19 +636,22 @@ func _apply_phase_visuals(phase: int, instant: bool) -> void:
 	var rim := get_node_or_null("%Общий свет и звук/DoorColdLight") as Light3D
 	if rim:
 		_fade_light(rim, [.65 * _last_progress, 0.65, 0.18][phase])
-	var factor: float = float(PHASE_LIGHT_FACTOR.get(phase, 1.0))
-	if phase == GameState.Phase.DAY:
-		factor = lerpf(factor, PHASE_LIGHT_FACTOR[GameState.Phase.EVENING], _last_progress)
 	for entry in _lights:
 		var l: Light3D = entry["node"]
-		if l == null:
+		if not is_instance_valid(l):
 			continue
-		var target: float = float(entry["base"]) * factor
-		if GameState.day == 3 and phase == GameState.Phase.NIGHT:
-			# Candlelight belongs to the real wicks. The kitchen/cell and hall lamps
-			# stay on in the invitation branch, instead of killing the whole circuit.
-			if GameState.day3_routine.get("route","old") != "gates" or l.name in [&"SanctuaryLight_Warm",&"NaveLight_Warm",&"NarthexLight_Warm",&"CrownFront",&"CrownRear"]:
+		var id: String = entry["id"]
+		# Never write or tween this lamp on Day 3. MealLampBeat owns its
+		# animated drop and extinguishing; phase fades must not resurrect it.
+		if id == "KitchenPendant" and GameState.day == 3:
+			continue
+		var target: float = float(entry["base"]) * practical_phase_factor(id, phase, _last_progress)
+		if GameState.day == 3 and phase == GameState.Phase.NIGHT and GameState.day3_routine.get("route", "") == "gates":
+			# Only the invitation uses the extinguished-church profile. The
+			# ordinary night keeps the standard hall and church lighting.
+			if id in ["SanctuaryLight_Warm", "NaveLight_Warm", "NarthexLight_Warm", "CrownFront", "CrownRear"]:
 				target = 0.0
+		_shape_practical_light(l, id, phase, target)
 		_fade_light(l, target)
 	if _lamp:
 		var lamp_on := phase == GameState.Phase.NIGHT

@@ -2,7 +2,7 @@ extends Node
 ## Commands the existing F1 menu and sound tour handlers, not executable quickstart.
 
 const MCP := preload("res://tools/tape_mcp_probe.gd")
-const DREAM := "res://scenes/dreams/dream_1.tscn"
+const DREAM := "res://scenes/dreams/dream_0.tscn"
 var _mcp := MCP.new()
 var _outputs: String
 var _dim: RID

@@ -1,0 +1,606 @@
+[
+  {
+    "pose": "guest_scarf",
+    "canvas": [
+      221,
+      1036
+    ],
+    "donor_slices": 8,
+    "raw_silhouette_iou": 0.993548,
+    "rest_visible_rgba_exact": true,
+    "layers": {
+      "legs": {
+        "visible_px": 61630,
+        "hidden_overlap_px": 3507,
+        "alpha_bbox": [
+          11,
+          530,
+          199,
+          1030
+        ]
+      },
+      "torso": {
+        "visible_px": 35375,
+        "hidden_overlap_px": 24561,
+        "alpha_bbox": [
+          6,
+          146,
+          215,
+          570
+        ]
+      },
+      "arm_left": {
+        "visible_px": 7481,
+        "hidden_overlap_px": 3148,
+        "alpha_bbox": [
+          6,
+          175,
+          126,
+          467
+        ]
+      },
+      "arm_right": {
+        "visible_px": 14579,
+        "hidden_overlap_px": 346,
+        "alpha_bbox": [
+          76,
+          172,
+          209,
+          478
+        ]
+      },
+      "scarf": {
+        "visible_px": 15941,
+        "hidden_overlap_px": 112,
+        "alpha_bbox": [
+          24,
+          127,
+          159,
+          363
+        ]
+      },
+      "head": {
+        "visible_px": 7614,
+        "hidden_overlap_px": 2809,
+        "alpha_bbox": [
+          57,
+          37,
+          168,
+          187
+        ]
+      },
+      "hair": {
+        "visible_px": 6400,
+        "hidden_overlap_px": 0,
+        "alpha_bbox": [
+          47,
+          6,
+          177,
+          119
+        ]
+      },
+      "eyes": {
+        "visible_px": 476,
+        "hidden_overlap_px": 0,
+        "alpha_bbox": [
+          78,
+          88,
+          149,
+          109
+        ]
+      }
+    }
+  },
+  {
+    "pose": "guest_woman",
+    "canvas": [
+      464,
+      1036
+    ],
+    "donor_slices": 7,
+    "raw_silhouette_iou": 0.998421,
+    "rest_visible_rgba_exact": true,
+    "layers": {
+      "legs": {
+        "visible_px": 172989,
+        "hidden_overlap_px": 21853,
+        "alpha_bbox": [
+          6,
+          436,
+          458,
+          1030
+        ]
+      },
+      "torso": {
+        "visible_px": 32514,
+        "hidden_overlap_px": 12992,
+        "alpha_bbox": [
+          156,
+          205,
+          389,
+          517
+        ]
+      },
+      "arm_left": {
+        "visible_px": 43777,
+        "hidden_overlap_px": 1302,
+        "alpha_bbox": [
+          60,
+          219,
+          292,
+          639
+        ]
+      },
+      "arm_right": {
+        "visible_px": 42213,
+        "hidden_overlap_px": 247,
+        "alpha_bbox": [
+          237,
+          238,
+          449,
+          639
+        ]
+      },
+      "head": {
+        "visible_px": 30025,
+        "hidden_overlap_px": 5639,
+        "alpha_bbox": [
+          186,
+          6,
+          380,
+          263
+        ]
+      },
+      "hair": {
+        "visible_px": 4836,
+        "hidden_overlap_px": 0,
+        "alpha_bbox": [
+          191,
+          63,
+          350,
+          229
+        ]
+      },
+      "eyes": {
+        "visible_px": 850,
+        "hidden_overlap_px": 0,
+        "alpha_bbox": [
+          220,
+          106,
+          327,
+          134
+        ]
+      }
+    }
+  },
+  {
+    "pose": "guest_cap",
+    "canvas": [
+      508,
+      1036
+    ],
+    "donor_slices": 6,
+    "raw_silhouette_iou": 0.993828,
+    "rest_visible_rgba_exact": true,
+    "layers": {
+      "legs": {
+        "visible_px": 82988,
+        "hidden_overlap_px": 9941,
+        "alpha_bbox": [
+          90,
+          468,
+          348,
+          1030
+        ]
+      },
+      "torso": {
+        "visible_px": 101803,
+        "hidden_overlap_px": 23660,
+        "alpha_bbox": [
+          52,
+          102,
+          371,
+          648
+        ]
+      },
+      "arm_left": {
+        "visible_px": 25317,
+        "hidden_overlap_px": 588,
+        "alpha_bbox": [
+          6,
+          150,
+          182,
+          528
+        ]
+      },
+      "arm_right": {
+        "visible_px": 43338,
+        "hidden_overlap_px": 0,
+        "alpha_bbox": [
+          242,
+          158,
+          502,
+          602
+        ]
+      },
+      "cane": {
+        "visible_px": 8295,
+        "hidden_overlap_px": 0,
+        "alpha_bbox": [
+          421,
+          598,
+          464,
+          1030
+        ]
+      },
+      "head": {
+        "visible_px": 12473,
+        "hidden_overlap_px": 2288,
+        "alpha_bbox": [
+          116,
+          36,
+          247,
+          228
+        ]
+      },
+      "hair": {
+        "visible_px": 10672,
+        "hidden_overlap_px": 0,
+        "alpha_bbox": [
+          96,
+          6,
+          259,
+          113
+        ]
+      },
+      "glint": {
+        "visible_px": 171,
+        "hidden_overlap_px": 0,
+        "alpha_bbox": [
+          147,
+          108,
+          219,
+          118
+        ]
+      }
+    }
+  },
+  {
+    "pose": "guest_jacket",
+    "canvas": [
+      266,
+      1036
+    ],
+    "donor_slices": 8,
+    "raw_silhouette_iou": 0.996724,
+    "rest_visible_rgba_exact": true,
+    "layers": {
+      "legs": {
+        "visible_px": 62107,
+        "hidden_overlap_px": 8718,
+        "alpha_bbox": [
+          6,
+          412,
+          222,
+          1030
+        ]
+      },
+      "torso": {
+        "visible_px": 35213,
+        "hidden_overlap_px": 5666,
+        "alpha_bbox": [
+          47,
+          146,
+          224,
+          504
+        ]
+      },
+      "arm_left": {
+        "visible_px": 9794,
+        "hidden_overlap_px": 0,
+        "alpha_bbox": [
+          16,
+          196,
+          86,
+          535
+        ]
+      },
+      "arm_right": {
+        "visible_px": 19654,
+        "hidden_overlap_px": 30,
+        "alpha_bbox": [
+          137,
+          168,
+          260,
+          521
+        ]
+      },
+      "head": {
+        "visible_px": 10739,
+        "hidden_overlap_px": 3239,
+        "alpha_bbox": [
+          58,
+          14,
+          183,
+          223
+        ]
+      },
+      "hair": {
+        "visible_px": 1011,
+        "hidden_overlap_px": 65,
+        "alpha_bbox": [
+          113,
+          27,
+          176,
+          107
+        ]
+      },
+      "cap": {
+        "visible_px": 4323,
+        "hidden_overlap_px": 0,
+        "alpha_bbox": [
+          81,
+          6,
+          201,
+          112
+        ]
+      },
+      "glint": {
+        "visible_px": 150,
+        "hidden_overlap_px": 0,
+        "alpha_bbox": [
+          84,
+          74,
+          144,
+          98
+        ]
+      }
+    }
+  },
+  {
+    "pose": "guest_braid",
+    "canvas": [
+      255,
+      1036
+    ],
+    "donor_slices": 8,
+    "raw_silhouette_iou": 0.996738,
+    "rest_visible_rgba_exact": true,
+    "layers": {
+      "legs": {
+        "visible_px": 60478,
+        "hidden_overlap_px": 8459,
+        "alpha_bbox": [
+          40,
+          376,
+          235,
+          1030
+        ]
+      },
+      "torso": {
+        "visible_px": 62122,
+        "hidden_overlap_px": 7437,
+        "alpha_bbox": [
+          28,
+          134,
+          232,
+          593
+        ]
+      },
+      "arm_left": {
+        "visible_px": 9424,
+        "hidden_overlap_px": 3,
+        "alpha_bbox": [
+          6,
+          180,
+          93,
+          388
+        ]
+      },
+      "arm_right": {
+        "visible_px": 8513,
+        "hidden_overlap_px": 127,
+        "alpha_bbox": [
+          148,
+          192,
+          249,
+          393
+        ]
+      },
+      "head": {
+        "visible_px": 12722,
+        "hidden_overlap_px": 1548,
+        "alpha_bbox": [
+          69,
+          6,
+          203,
+          209
+        ]
+      },
+      "hair_far": {
+        "visible_px": 2368,
+        "hidden_overlap_px": 0,
+        "alpha_bbox": [
+          48,
+          117,
+          121,
+          183
+        ]
+      },
+      "hair": {
+        "visible_px": 5964,
+        "hidden_overlap_px": 0,
+        "alpha_bbox": [
+          120,
+          58,
+          219,
+          208
+        ]
+      },
+      "eyes": {
+        "visible_px": 65,
+        "hidden_overlap_px": 0,
+        "alpha_bbox": [
+          93,
+          68,
+          109,
+          75
+        ]
+      }
+    }
+  },
+  {
+    "pose": "guest_man",
+    "canvas": [
+      430,
+      1036
+    ],
+    "donor_slices": 6,
+    "raw_silhouette_iou": 0.997944,
+    "rest_visible_rgba_exact": true,
+    "layers": {
+      "legs": {
+        "visible_px": 188121,
+        "hidden_overlap_px": 13361,
+        "alpha_bbox": [
+          6,
+          388,
+          424,
+          1030
+        ]
+      },
+      "torso": {
+        "visible_px": 20417,
+        "hidden_overlap_px": 14195,
+        "alpha_bbox": [
+          150,
+          178,
+          351,
+          471
+        ]
+      },
+      "arm_left": {
+        "visible_px": 23725,
+        "hidden_overlap_px": 1392,
+        "alpha_bbox": [
+          110,
+          205,
+          271,
+          529
+        ]
+      },
+      "arm_right": {
+        "visible_px": 24437,
+        "hidden_overlap_px": 736,
+        "alpha_bbox": [
+          226,
+          222,
+          388,
+          531
+        ]
+      },
+      "head": {
+        "visible_px": 32167,
+        "hidden_overlap_px": 548,
+        "alpha_bbox": [
+          179,
+          6,
+          348,
+          246
+        ]
+      },
+      "eyes": {
+        "visible_px": 549,
+        "hidden_overlap_px": 0,
+        "alpha_bbox": [
+          215,
+          95,
+          300,
+          122
+        ]
+      }
+    }
+  },
+  {
+    "pose": "young_stand",
+    "canvas": [
+      413,
+      864
+    ],
+    "donor_slices": 0,
+    "raw_silhouette_iou": 1.0,
+    "rest_visible_rgba_exact": true,
+    "layers": {
+      "legs": {
+        "visible_px": 56209,
+        "hidden_overlap_px": 0,
+        "alpha_bbox": [
+          16,
+          447,
+          257,
+          859
+        ]
+      },
+      "torso": {
+        "visible_px": 37087,
+        "hidden_overlap_px": 7,
+        "alpha_bbox": [
+          5,
+          124,
+          239,
+          451
+        ]
+      },
+      "arm_left": {
+        "visible_px": 11209,
+        "hidden_overlap_px": 0,
+        "alpha_bbox": [
+          13,
+          212,
+          106,
+          462
+        ]
+      },
+      "arm_right": {
+        "visible_px": 19723,
+        "hidden_overlap_px": 0,
+        "alpha_bbox": [
+          159,
+          154,
+          408,
+          370
+        ]
+      },
+      "head": {
+        "visible_px": 9249,
+        "hidden_overlap_px": 1,
+        "alpha_bbox": [
+          105,
+          5,
+          242,
+          156
+        ]
+      },
+      "hair": {
+        "visible_px": 4850,
+        "hidden_overlap_px": 0,
+        "alpha_bbox": [
+          112,
+          5,
+          241,
+          99
+        ]
+      },
+      "glint": {
+        "visible_px": 160,
+        "hidden_overlap_px": 0,
+        "alpha_bbox": [
+          187,
+          71,
+          220,
+          90
+        ]
+      }
+    }
+  }
+]

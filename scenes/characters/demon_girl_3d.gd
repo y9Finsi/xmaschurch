@@ -1,6 +1,8 @@
 @tool
 extends SpriteRig3D
 
+const Identity := preload("res://scenes/characters/demon_identity.gd")
+
 enum Emotion { SURPRISED, THINKING, ANGRY, GRIN }
 const POSES := [
 	preload("res://assets/characters/demon_girl/demon_girl.rig.tres"),
@@ -17,14 +19,25 @@ const FINALE_INK_LAYER := 1 << 19
 const FINALE_EYES := preload("res://scenes/characters/demon_finale_eyes.gdshader")
 const FINALE_CONTACT := preload("res://scenes/characters/demon_finale_contact.gdshader")
 const BOOT_PINS := [Vector2(505.,2941.),Vector2(773.,2935.)]
+const SURFACE_MASKS := [
+	"res://assets/characters/demon_girl_opt/masks/surprised_surface_masks.png",
+	"res://assets/characters/demon_girl_opt/masks/thinking_surface_masks.png",
+	"res://assets/characters/demon_girl_opt/masks/angry_surface_masks.png",
+	"res://assets/characters/demon_girl_opt/masks/grin_surface_masks.png",
+]
 const INK_EYES := [
 	[Vector2(.427,.115),Vector2(.550,.108)], # surprised
 	[Vector2(.427,.115),Vector2(.550,.108)], # thinking, same painted eye atlas
 	[Vector2(.424,.114),Vector2(.553,.108)], # angry
 	[Vector2(.426,.114),Vector2(.550,.107)], # grin
 ]
+const STAGED_EYE_RADIUS := Vector2(.046,.013)
+# This actor's per-piece maps and SDF were authored together for this response.
+const AUTHORED_CUT_RELIEF := 1
+var _window_scare_primed := false
 
 var _staged_finale := false
+var _window_stage_layer := 0
 var _target_body_point := Vector3.ZERO
 var _follow_camera_position := false
 var _eye_look := Vector2.ZERO
@@ -66,8 +79,62 @@ func prepare_finale_staging() -> void:
 		motion_profile = own
 
 
+## Set the distant stance and preserve the canonical rig and its normals.
+## This sequence fixes the card to world geometry and disables echoes.
+func prepare_window_staging(actor_layer: int) -> void:
+	_window_stage_layer = actor_layer
+	emotion = Emotion.ANGRY
+	billboard_mode = 2
+	camera_parallax = false
+	render_scale = .36
+	parallax_depth = .22
+	sway_amount = .24
+	breath_depth = .63
+	self_illumination = .055
+	if motion_profile:
+		var local := motion_profile.duplicate(false) as LiveProfile
+		local.echo = 0.
+		local.moving_normals = true
+		local.glow = 0.
+		local.heat = 0.
+		local.curvature *= .36
+		local.approach = 0.
+		local.rim *= .52
+		motion_profile = local
+
+
+func prepare_window_scare_pose() -> void:
+	if _window_stage_layer == 0:
+		return
+	if emotion != Emotion.GRIN:
+		emotion = Emotion.GRIN
+	if _viewport and not is_visible_in_tree():
+		# Warm the existing viewport while the pane is empty: no frame from
+		# the previous expression should appear with the sound cue.
+		_window_scare_primed = true
+		_viewport.render_target_update_mode = SubViewport.UPDATE_ONCE
+
+
+func set_window_ink(close: bool) -> void:
+	if _window_stage_layer == 0 or not _material:
+		return
+	self_illumination = .16 if close else .040
+	_material.albedo_color = Color(.78,.83,.94) if close else Color(.36,.38,.45)
+	if _live_material:
+		_live_material.set_shader_parameter("tint",_material.albedo_color)
+
+
+func window_feature_world(feature: StringName) -> Vector3:
+	if not _mesh or not _viewport or not _rig or not _rig._bones.has(feature):
+		return to_global(Vector3(0.,world_height*(.86 if feature == &"eyes" else .83),0.))
+	var joint := _rig._bones[feature] as Node2D
+	var uv := joint.global_position / Vector2(_viewport.size)
+	var size := (_mesh.mesh as QuadMesh).size
+	return _mesh.to_global(Vector3((uv.x-.5)*size.x,(.5-uv.y)*size.y,0.))
+
+
 func _authored_live_orientation() -> bool:
-	return _staged_finale
+	return _staged_finale or _window_stage_layer != 0
 
 
 func _live_gaze_vector() -> Vector2:
@@ -76,10 +143,36 @@ func _live_gaze_vector() -> Vector2:
 
 func _configure_finish() -> void:
 	super._configure_finish()
+	if _live_material and _mesh.material_override == _live_material:
+		var relief := normal_strength * motion_profile.relief if _material.normal_enabled or _layers else 0.0
+		_live_material.set_shader_parameter("relief_depth", relief)
+		_live_material.set_shader_parameter("live_style", _authored_light_style())
 	if _staged_finale and _mesh:
 		_mesh.layers = FINALE_INK_LAYER
 		# Keep one shader and the same original card, not duplicate draws.
 		_update_staged_boot_shader()
+	elif _window_stage_layer != 0 and _mesh:
+		_mesh.layers = _window_stage_layer
+
+
+func _authored_light_style() -> Vector4:
+	var profile := motion_profile
+	return Vector4(profile.rim, profile.contact, profile.highlights, profile.cel)
+
+
+func _update_live(delta: float) -> void:
+	super._update_live(delta)
+	if not _live_material or not motion_profile or _mesh.material_override != _live_material:
+		return
+	var camera := get_viewport().get_camera_3d()
+	if camera == null:
+		return
+	var distance := (global_transform.affine_inverse() * camera.global_position).length()
+	var detail := 1.0 - smoothstep(4.0, 12.0, distance) if motion_profile.lod else 1.0
+	_live_material.set_shader_parameter("live_style", _authored_light_style() * detail)
+	var paper_motion: Vector4 = _live_material.get_shader_parameter("live_motion")
+	paper_motion.w = (motion_profile.line + motion_profile.mood * _accent * 0.45) * detail
+	_live_material.set_shader_parameter("live_motion", paper_motion)
 
 
 func _process(delta: float) -> void:
@@ -129,8 +222,21 @@ func _live_eye_shader() -> Shader:
 	return FINALE_EYES if _staged_finale else super._live_eye_shader()
 
 
+func _surface_masks_texture() -> Texture2D:
+	var path: String = SURFACE_MASKS[clampi(int(emotion), 0, SURFACE_MASKS.size() - 1)]
+	return load(path) as Texture2D if ResourceLoader.exists(path) else null
+
+
 func bind_live_layers() -> void:
 	super.bind_live_layers()
+	if _layers:
+		for proxy in _layers.proxies:
+			(proxy.material as ShaderMaterial).set_shader_parameter("legacy_cut_relief", AUTHORED_CUT_RELIEF)
+	if _live_material:
+		var masks_tex := _surface_masks_texture()
+		_live_material.set_shader_parameter("use_surface_masks", masks_tex != null)
+		if masks_tex:
+			_live_material.set_shader_parameter("surface_masks", masks_tex)
 	if not _staged_finale or not _eyes or not (_rig is DemonPuppet):
 		return
 	_bind_staged_eyes(_eyes)
@@ -147,9 +253,12 @@ func bind_live_layers() -> void:
 
 func _bind_staged_eyes(material: ShaderMaterial) -> void:
 	var marks: Array = INK_EYES[emotion]
+	var seam: float = (marks[0].x + marks[1].x) * 0.5
 	material.set_shader_parameter("eye_left", marks[0])
 	material.set_shader_parameter("eye_right", marks[1])
-	material.set_shader_parameter("eye_radius", Vector2(.046,.013))
+	material.set_shader_parameter("eye_radius", STAGED_EYE_RADIUS)
+	material.set_shader_parameter("eye_seam", seam)
+	material.set_shader_parameter("uv_rect", _eye_uv_rect())
 	material.set_shader_parameter("glance", _eye_look)
 	material.set_shader_parameter("lid_open", _rig.lid_open)
 
@@ -273,6 +382,7 @@ func finale_world_eyes() -> Vector3:
 
 
 func _ready() -> void:
+	set_meta(&"character_id", Identity.ID)
 	rig_def = POSES[emotion]
 	super._ready()
 	motion_cue(0.0, [1.0, 0.73, 0.18, 0.95][emotion])
@@ -312,29 +422,51 @@ func rebuild() -> void:
 	# Сохраняем живую ViewportTexture, а не меняем квад на неподготовленный viewport.
 	if _rig is DemonPuppet and rig_def != null and _rig.rig_def != rig_def:
 		var canvas := rig_def.canvas_size
-		var wanted_size := Vector2i(maxi(2, roundi(canvas.x * render_scale)),
-			maxi(2, roundi(canvas.y * render_scale)))
-		if _viewport.size == wanted_size and _rig.rig_def.canvas_size == canvas \
+		# The adaptive buffer size does not define whether two authored
+		# cels can share bones and viewports; their source canvas does.
+		if _rig.rig_def.canvas_size == canvas \
 				and _rig.rig_def.feet_pivot == rig_def.feet_pivot:
+			_eyes = null
+			_eye_slope = null
 			_rig.swap_pose(rig_def, emotion)
 			bind_live_layers()
 			_apply_world_size()
 			_apply_material()
+			if not _window_scare_primed:
+				_sync_activity()
+			_window_scare_primed = false
 			return
 	super.rebuild()
 	if _viewport and not Engine.is_editor_hint():
-		_viewport.render_target_update_mode = SubViewport.UPDATE_WHEN_VISIBLE
+		_sync_activity()
 
 
 static func pose_texture_paths(index: int) -> PackedStringArray:
 	var unique := {}
 	var pose = POSES[index]
 	for layer in pose.layers:
-		if not layer.texture_path.is_empty():
-			unique[layer.texture_path] = true
+		var diff_path: String = layer.effective_texture_path()
+		if not diff_path.is_empty():
+			unique[diff_path] = true
+		var norm_path: String = layer.effective_normal_path()
+		if not norm_path.is_empty():
+			unique[norm_path] = true
 	if not pose.composite_normal.is_empty():
 		unique[pose.composite_normal] = true
+	var mask_path: String = SURFACE_MASKS[clampi(index, 0, SURFACE_MASKS.size() - 1)]
+	if ResourceLoader.exists(mask_path):
+		unique[mask_path] = true
 	return PackedStringArray(unique.keys())
+
+
+func prepare_pose_textures(index := 0) -> void:
+	if index < 0 or index >= POSES.size():
+		return
+	var extras := PackedStringArray()
+	var mask_path: String = SURFACE_MASKS[clampi(index, 0, SURFACE_MASKS.size() - 1)]
+	if ResourceLoader.exists(mask_path):
+		extras.append(mask_path)
+	warm_rig_def(POSES[index], extras)
 
 ## Повторить жест текущей эмоции без смены позы.
 func play_action() -> void:
@@ -387,18 +519,13 @@ class DemonPuppet extends SpriteRig:
 		return lerpf(.66,1.,amount) if use_short_lids else amount
 
 	func swap_pose(pose: SpriteRigDef, face: Emotion) -> void:
-		# Убрать предыдущие части до сборки новых, сохранив фазу движения и взгляд.
-		for node in get_children():
-			remove_child(node)
-			node.queue_free()
-		rig_def = pose
 		expression = face
 		settle_age = 0.0
 		if use_short_lids and not use_staged_lids:
 			_blink_phase=0.
 			_blink_timer=.50
 		action_time = 0.0
-		rebuild()
+		reuse_pose(pose)
 
 
 	func _apply_pose(delta: float) -> void:
@@ -421,8 +548,9 @@ class DemonPuppet extends SpriteRig:
 			head.rotation += deg_to_rad(4.2)*neck_cue.x
 			head.position += Vector2(neck_cue.x*7.5,neck_cue.y*8.)
 			torso.rotation += deg_to_rad(.48)*neck_cue.x
-		# У рогов почти нет запаса сверху. Компенсируем подъём на вдохе.
-		torso.scale.y -= 0.046 * breath_depth
+		# У рогов почти нет запаса сверху (5 px). Компенсируем подъём на вдохе.
+		torso.scale.y -= minf(0.068, 0.046 * breath_depth)
+		head.position.y += maxf(0.0, breath_depth - 1.0) * 6.0
 		match expression:
 			Emotion.SURPRISED:
 				head.rotation += deg_to_rad(3.0 * beat)

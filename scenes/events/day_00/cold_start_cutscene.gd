@@ -88,6 +88,15 @@ func _begin() -> void:
 		_finish_instant()
 		return
 	_start_cold_start()
+	# Place the intro camera behind the cover now, but don't play the scene
+	# while the renderer is still constructing the first picture.
+	var scene := get_tree().current_scene
+	if not await SceneHandoff.wait_until_revealed(scene):
+		# A still-live destination may need to recover from an aborted swap.
+		if is_instance_valid(scene) and get_tree().current_scene == scene:
+			_finish_instant()
+		return
+	_start_intro_audio()
 	await _play_timeline()
 	await _play_title()
 
@@ -121,6 +130,9 @@ func _start_cold_start() -> void:
 		_glow.light_energy = 2.2
 	if _door and _door.has_method("set_ajar"):
 		_door.set_ajar(SLIT_AJAR_DEG, 0.0, true)
+
+
+func _start_intro_audio() -> void:
 	if _wind3d:
 		_wind3d.set("volume_db", _wind3d_base_db + 3.0)
 	_wind_low.volume_db = -40.0

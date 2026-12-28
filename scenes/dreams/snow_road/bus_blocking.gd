@@ -113,21 +113,25 @@ func _prepare_reach()->void:
 
 func _step(t:float)->void:
 	phase="step"
-	# Quantized 2 FPS stop-motion slide toward the bench (no smooth IK or detailed limb animation).
-	var q:float=floorf(t*2.+.001)/2.
+	# Approach on alternating shoe lifts, settle both feet before the offer.
+	# The authored leg geometry only bends forward; world position carries the step.
+	var q:=smoothstep(0.,1.,t)
 	past=q
 	boy.position=origin.lerp(stance,q)
-	boy.shoe_left=Vector3.ZERO
-	boy.shoe_right=Vector3.ZERO
-	boy.bus_stance(0.,0.,0.,0.)
+	var gait:=sin(t*TAU)*(1.-smoothstep(.85,1.,t))
+	var lift:=.031*absf(gait)
+	boy.shoe_left=Vector3(0.,lift if gait>0. else 0.,.041*gait)
+	boy.shoe_right=Vector3(0.,lift if gait<0. else 0.,-.041*gait)
+	boy.bus_stance(.014*absf(gait),.018*gait,-.087*gait,0.)
 	_sync_scarf()
 
 func _offer(t:float)->void:
 	phase="reach"
-	var q:float=floorf(t*2.+.001)/2.
+	var q:=smoothstep(.03,.93,t)
+	var anticipation:=sin(t*PI)*.012
 	cloth_open=q*.85
-	liza.scarf_receive=0.
-	boy.bus_stance(0.,0.,0.,0.)
+	liza.scarf_receive=.49*q
+	boy.bus_stance(crouch*q+anticipation,STANDING_LEAN*q,STANDING_ARM*q,LEAN_DEPTH*q)
 	_sync_scarf()
 
 func _handover()->void:
@@ -141,16 +145,17 @@ func _handover()->void:
 
 func _let_wool_fall(t:float)->void:
 	phase="settle"
-	cloth_open=1.0
+	cloth_open=lerpf(.85,1.0,smoothstep(0.,1.,t))
 	_sync_scarf()
 
-func _back(_t:float)->void:
+func _back(t:float)->void:
 	phase="release"
-	liza.scarf_receive=0.
+	var remain:=1.-smoothstep(0.,1.,t)
+	liza.scarf_receive=.49*remain
 	if transit.visible:
 		transit.hide();liza.scarf_external=false;liza.set_scarf(2)
-	boy.bus_stance(0.,0.,0.,0.)
-	boy.position=stance+Vector3(-.057,0.,.062)
+	boy.bus_stance(crouch*remain,STANDING_LEAN*remain,STANDING_ARM*remain,LEAN_DEPTH*remain)
+	boy.position=stance+Vector3(-.057,0.,.062)*(1.-remain)
 
 func _sit_plan()->void:
 	sit_from=boy.position
@@ -164,10 +169,12 @@ func _sit_plan()->void:
 
 func _lower_to_board(t:float)->void:
 	phase="sitting"
-	var q:float=floorf(t*2.+.001)/2.
+	var q:=smoothstep(0.,1.,t)
 	var feet_at:=Vector3(SEAT_YOUNG.x,DECK_TOP,SEAT_YOUNG.z+.37)
 	boy.position=sit_from.lerp(feet_at,q)
-	boy.bus_stance(0.,0.,0.,0.)
+	# Match eye height on the two authored cels at the handoff; let the
+	# final seated cel supply the differently painted pelvis and shoe angle.
+	boy.bus_stance(target_sit_drop*.94*q,.052*q,-.098*q,-.095*q)
 
 func _take_seat()->void:
 	var end_stand:Vector3=boy.paper_pin_world(Vector2(.516,.103))
@@ -179,18 +186,23 @@ func _take_seat()->void:
 	stage.thermal_cap.show();taking_thermos=0.;sync_drinks()
 
 func _lift_flask(t:float)->void:
-	phase="flask";taking_thermos=t;sync_drinks()
+	phase="flask"
+	taking_thermos=smoothstep(0.,1.,t)
+	boy.gesture_arm=-.064*taking_thermos
+	boy.gesture_body=.019*taking_thermos
+	sync_drinks()
 
 func _tilt(t:float)->void:
 	phase="pour"
-	var q:float=floorf(t*2.+.001)/2.
+	var q:=smoothstep(0.,1.,t)
 	pour=q;stage.tea_pour_weight=q
-	boy.gesture_body=0.;boy.gesture_arm=0.
-	liza.cup_reach=0.;sync_drinks()
+	boy.gesture_body=.019+.016*q;boy.gesture_arm=-.064-.080*q
+	liza.cup_reach=q*.75;liza._aim_cup();sync_drinks()
 
 func _sip(t:float)->void:
 	phase="sip"
-	liza.sip_phase=0.;sync_drinks()
+	liza.sip_phase=smoothstep(0.,1.,t)
+	liza._aim_cup();sync_drinks()
 
 func tick()->void:
 	if not stop.is_visible_in_tree():return

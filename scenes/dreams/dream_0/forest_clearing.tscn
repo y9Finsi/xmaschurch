@@ -1,0 +1,172 @@
+[gd_scene format=4]
+
+[ext_resource type="PackedScene" path="res://scenes/props/spruce_a.tscn" id="2_spruce_a"]
+[ext_resource type="Script" uid="uid://xiiy2kx76rus" path="res://scenes/dreams/dream_0_tree.gd" id="2_tree"]
+[ext_resource type="PackedScene" path="res://scenes/props/spruce_b.tscn" id="3_spruce_b"]
+[ext_resource type="PackedScene" path="res://scenes/environment/snow_particles.tscn" id="6_snowfx"]
+[ext_resource type="PackedScene" path="res://scenes/dreams/dream_0/approach.tscn" id="trail_scene"]
+[ext_resource type="Shader" uid="uid://cbme5w0risb62" path="res://assets/shaders/winter_night_sky.gdshader" id="winter_sky"]
+[ext_resource type="Script" uid="uid://ha3dlppjh6gs" path="res://scenes/dreams/dream_0/winter_woodline.gd" id="woodline_bands"]
+[ext_resource type="ArrayMesh" path="res://scenes/dreams/dream_0/forest_ground_mesh.res" id="baked_forest_mesh"]
+[ext_resource type="ConcavePolygonShape3D" path="res://scenes/dreams/dream_0/forest_ground_collision.res" id="baked_forest_collision"]
+
+[sub_resource type="ShaderMaterial" id="Material_dream_sky"]
+resource_local_to_scene = true
+shader = ExtResource("winter_sky")
+shader_parameter/zenith = Color(0.03, 0.048, 0.085, 1)
+shader_parameter/horizon = Color(0.164, 0.243, 0.336, 1)
+shader_parameter/nadir = Color(0.034, 0.052, 0.07, 1)
+shader_parameter/light_opening = Vector3(-0.14, 0.231, -0.962)
+shader_parameter/cloud_weight = 0.46
+shader_parameter/horizon_blush = 0.0
+
+[sub_resource type="Sky" id="Sky_dream"]
+resource_local_to_scene = true
+sky_material = SubResource("Material_dream_sky")
+radiance_size = 2
+
+[sub_resource type="Environment" id="Env_dream1"]
+resource_local_to_scene = true
+background_mode = 2
+sky = SubResource("Sky_dream")
+ambient_light_source = 2
+ambient_light_color = Color(0.44, 0.52, 0.65, 1)
+ambient_light_energy = 0.125
+reflected_light_source = 1
+tonemap_mode = 2
+tonemap_white = 2.7
+ssao_enabled = true
+ssao_radius = 0.69
+ssao_intensity = 2.35
+glow_enabled = true
+glow_intensity = 0.65
+glow_strength = 0.78
+glow_hdr_threshold = 1.23
+glow_hdr_luminance_cap = 6.0
+fog_enabled = true
+fog_light_color = Color(0.118, 0.165, 0.219, 1)
+fog_density = 0.049
+fog_sky_affect = 0.05
+volumetric_fog_enabled = true
+volumetric_fog_density = 0.005
+volumetric_fog_anisotropy = 0.48
+volumetric_fog_length = 38.0
+volumetric_fog_ambient_inject = 0.22
+volumetric_fog_sky_affect = 0.08
+
+[sub_resource type="BoxShape3D" id="Shape_tree"]
+size = Vector3(1.6, 3.2, 1.6)
+
+[node name="ForestClearing" type="Node3D"]
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="." unique_id=862091208]
+environment = SubResource("Env_dream1")
+
+[node name="MoonLight" type="DirectionalLight3D" parent="." unique_id=168079090]
+transform = Transform3D(0.7179107, 0.33983737, -0.6075482, 0, 0.8727445, 0.48817724, 0.6961352, -0.35046768, 0.62655264, 0, 0, 0)
+light_color = Color(0.8, 0.84, 0.93, 1)
+light_energy = 0.33
+light_angular_distance = 1.0
+shadow_enabled = true
+shadow_blur = 0.95
+directional_shadow_max_distance = 75.0
+
+[node name="Floor" type="StaticBody3D" parent="." unique_id=1536310433]
+
+[node name="Snow" type="MeshInstance3D" parent="Floor" unique_id=1585452024]
+mesh = ExtResource("baked_forest_mesh")
+
+[node name="Collision" type="CollisionShape3D" parent="Floor" unique_id=1700024184]
+shape = ExtResource("baked_forest_collision")
+
+[node name="Forest" type="Node3D" parent="." unique_id=750326626]
+script = ExtResource("woodline_bands")
+
+[node name="WestStandTrunk" parent="Forest" unique_id=707263305 instance=ExtResource("2_spruce_a")]
+transform = Transform3D(0.3824211, 0, -0.32210883, 0, 0.62, 0, 0.32210883, 0, 0.3824211, -7.4, 0.7999, -8.55)
+
+[node name="WestStandYoung" parent="Forest" unique_id=1885251563 instance=ExtResource("3_spruce_b")]
+transform = Transform3D(0.30131936, 0, 0.13456096, 0, 0.41, 0, -0.13456096, 0, 0.30131936, -8.3, 0.1584, -12.1)
+
+[node name="WestStandBack" parent="Forest" unique_id=681150044 instance=ExtResource("2_spruce_a")]
+transform = Transform3D(-0.24552663, 0, 0.53648543, 0, 0.64, 0, -0.53648543, 0, -0.24552663, -10.45, 0.2569, -15.2)
+
+[node name="EastStandTrunk" parent="Forest" unique_id=399992972 instance=ExtResource("3_spruce_b")]
+transform = Transform3D(0.395112, 0, 0.36808497, 0, 0.62, 0, -0.36808497, 0, 0.395112, 8.7, 0.7605, -7.25)
+
+[node name="EastStandYoung" parent="Forest" unique_id=1401087560 instance=ExtResource("2_spruce_a")]
+transform = Transform3D(-0.06588859, 0, 0.2824158, 0, 0.33, 0, -0.2824158, 0, -0.06588859, 6.68, 0.3517, -10.15)
+
+[node name="EastStandBack" parent="Forest" unique_id=1291940542 instance=ExtResource("2_spruce_a")]
+transform = Transform3D(-0.25242302, 0, -0.4316047, 0, 0.65, 0, 0.4316047, 0, -0.25242302, 10.75, 0.2675, -14.5)
+
+[node name="FarEastYoung" parent="Forest" unique_id=1551256542 instance=ExtResource("3_spruce_b")]
+transform = Transform3D(-0.009635851, 0, 0.3298593, 0, 0.45, 0, -0.3298593, 0, -0.009635851, 7.1, 0.105, -18.85)
+
+[node name="FarEastTall" parent="Forest" unique_id=1075224712 instance=ExtResource("2_spruce_a")]
+transform = Transform3D(0.2921567, 0, 0.36816365, 0, 0.68, 0, -0.36816365, 0, 0.2921567, 9, 0.7329, -23.3)
+
+[node name="FarWestMid" parent="Forest" unique_id=1643373400 instance=ExtResource("3_spruce_b")]
+transform = Transform3D(-0.22811992, 0, 0.36450145, 0, 0.48, 0, -0.36450145, 0, -0.22811992, -6.9, 0.1057, -18.75)
+
+[node name="FarWestTall" parent="Forest" unique_id=1266547540 instance=ExtResource("2_spruce_a")]
+transform = Transform3D(0.18381935, 0, -0.41074377, 0, 0.7, 0, 0.41074377, 0, 0.18381935, -8.65, 1.1401, -24.4)
+
+[node name="FarRidgeLeft" parent="Forest" unique_id=124366258 instance=ExtResource("2_spruce_a")]
+transform = Transform3D(0.20077935, 0, 0.3343466, 0, 0.51, 0, -0.3343466, 0, 0.20077935, -5.3, 0.9681, -26)
+
+[node name="FarRidgeRight" parent="Forest" unique_id=1093543727 instance=ExtResource("3_spruce_b")]
+transform = Transform3D(-0.23654434, 0, 0.2301017, 0, 0.46, 0, -0.2301017, 0, -0.23654434, 5.4, 1.3373, -27.2)
+
+[node name="FarRidgeGhost" parent="Forest" unique_id=1075441626 instance=ExtResource("3_spruce_b")]
+transform = Transform3D(0.025156425, 0, -0.24873109, 0, 0.32, 0, 0.24873109, 0, 0.025156425, 1.8, 1.075, -28.5)
+
+[node name="FarRidgeEdge" parent="Forest" unique_id=1249847761 instance=ExtResource("3_spruce_b")]
+transform = Transform3D(0.45654446, 0, 0.20388022, 0, 0.65, 0, -0.20388022, 0, 0.45654446, -12.5, 1.2306, -23.45)
+
+[node name="ClearingLeftRegrowth" parent="Forest" unique_id=2146989901 instance=ExtResource("3_spruce_b")]
+transform = Transform3D(-0.18787959, 0, 0.14933604, 0, 0.35, 0, -0.14933604, 0, -0.18787959, -5.07, 0.068, -20.35)
+cast_shadow = 0
+
+[node name="ClearingRightStand" parent="Forest" unique_id=290837265 instance=ExtResource("2_spruce_a")]
+transform = Transform3D(0.2985837, 0, 0.2953773, 0, 0.62, 0, -0.2953773, 0, 0.2985837, 5.85, 0.37, -21.35)
+cast_shadow = 0
+
+[node name="ClearingRearBreak" parent="Forest" unique_id=883688938 instance=ExtResource("2_spruce_a")]
+transform = Transform3D(-0.10980296, 0, 0.3111966, 0, 0.49, 0, -0.3111966, 0, -0.10980296, -4.9, 1.0253, -26.8)
+cast_shadow = 0
+
+[node name="CutsceneCam" type="Camera3D" parent="." unique_id=2069404417]
+transform = Transform3D(0.92031395, 0.005611645, 0.3911405, 0.30466893, 0.6168701, -0.7257055, -0.2453554, 0.78704494, 0.5660047, 0, 0.3, -10.4)
+fov = 64.0
+
+[node name="TreeInteract" type="StaticBody3D" parent="." unique_id=945727369]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -13.5)
+script = ExtResource("2_tree")
+
+[node name="Col" type="CollisionShape3D" parent="TreeInteract" unique_id=689160427]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.6, 0)
+shape = SubResource("Shape_tree")
+
+[node name="TreeVisual" type="Node3D" parent="TreeInteract" unique_id=233973554]
+
+[node name="Spruce" parent="TreeInteract/TreeVisual" unique_id=153741298 instance=ExtResource("2_spruce_a")]
+transform = Transform3D(0.304519, 0, -0.141998, 0, 0.515, 0, 0.141998, 0, 0.304519, 0, 0, 0)
+layers = 33
+
+[node name="SnowParticles" parent="." unique_id=2114910860 instance=ExtResource("6_snowfx")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 9, 0)
+shell_mask = 2
+use_campaign_weather = false
+
+[node name="TreeGlow" type="OmniLight3D" parent="." unique_id=145798823]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.89, 1.72, -12.42)
+light_color = Color(0.75, 0.79, 0.88, 1)
+light_energy = 0.38
+light_indirect_energy = 0.0
+light_specular = 0.13
+light_cull_mask = 32
+omni_range = 3.55
+omni_attenuation = 1.88
+
+[node name="Approach" parent="." unique_id=602913618 instance=ExtResource("trail_scene")]

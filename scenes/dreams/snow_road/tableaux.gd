@@ -139,7 +139,6 @@ func warm_memories()->void:
 	var pushes:=shadow_actor(swing_people,"Father",3,Vector3(.13,0,-.66),1.02,.046,3)
 	pushes.stage_locked_facing=true
 	pushes.rotation.y=-.38
-	pushes.inspection_pose=0
 	pushes.alternate=false
 	var boy:=shadow_actor(rig.pivots[1],"Boy",1,Vector3(0,-1.834,.133),.90,-.010,2)
 	boy.stage_locked_facing=true
@@ -179,8 +178,6 @@ func _build_christmas(holiday:Node3D,old_room:Node3D)->void:
 	holiday_family.rotation.y=-1.24
 	holiday_family.stage_locked_facing=true
 	holiday_family.alternate=false # hard pins for the planted reach, not billboards
-	holiday_family.inspection_pose=0
-	holiday_family.inspection_motion=false
 	# Keep the room, spin and crown exactly where they were. The new coupled
 	# pose has a load-bearing lower forearm under both thighs, and a second
 	# hand visibly on her hip. These joints don't slide relative to each other

@@ -1,5 +1,7 @@
 extends "res://scenes/dreams/snow_road/tableaux.gd"
 ## Player stays in one space from the first snowflake to the glass.
+const WIND_SNOW_AMOUNT := 950
+const WIND_SNOW_WARMUP := 4.0
 var snow:GPUParticles3D
 var fog:Environment
 var walk:Node3D
@@ -12,7 +14,6 @@ var end_floor:Node3D
 var deck:Node3D
 var sent:Dictionary={}
 var stop_coast:=0.
-var _phase:=0.
 var glass_glint:OmniLight3D
 var childhood_light:OmniLight3D
 var pickup_hand:Node3D
@@ -21,6 +22,8 @@ var passage:Node3D
 signal father_path_ready
 signal garage_final_contact
 signal garage_final_approached
+signal phone_motion_finished
+var _phone_in_motion := false
 signal memory_dissolving(marker:StringName)
 signal memory_dissolved(marker:StringName)
 var garage_final_has_met:=false
@@ -44,12 +47,14 @@ var _first_spirit:MeshInstance3D
 var _first_bottle:Node3D
 var _first_pour_weight:=0.
 var _first_pour_motion:Tween
+var _grief_nod: Tween
 var _first_bottle_rest:Transform3D
 var _tea_pour_motion:Tween
 var _tea_sip_motion:Tween
 var _garage_stations:Array[Dictionary]=[]
 var _garage_contact_log:Array=[]
 const Dream3Score := preload("res://scenes/dreams/snow_road/dream3_score.gd")
+const KITCHEN_TABLE := "res://assets/world_rework_art/kitchen_table/wooden_table_02.glb"
 var song:Dream3Score
 var _family_wind_tail:Tween
 var _family_exit_state:Dictionary = {}
@@ -57,7 +62,7 @@ var _family_exit_state:Dictionary = {}
 func _ready()->void:
 	fog=get_parent().get_node("WorldEnvironment").environment
 	walk=get_parent().get_node("Player")
-	build_road()
+	_mount_road_weather()
 	warm_memories()
 	last_call()
 	dark_memories()
@@ -95,7 +100,7 @@ func _ready()->void:
 	wind.volume_db=-26.
 	add_child(wind)
 	wind.finished.connect(wind.play)
-	wind.play()
+	_start_arrival_wind.call_deferred()
 	song=Dream3Score.new()
 	song.name="Dream3Score"
 	add_child(song)
@@ -108,29 +113,20 @@ func _ready()->void:
 	_bind_memory_cast()
 	set_process(true)
 
-func build_road()->void:
-	deck=group(self,"SnowRoad")
-	var snowmat=preload("res://assets/materials/grounds/snow.tres")
-	var track:=ShaderMaterial.new()
-	track.shader=preload("res://scenes/dreams/snow_road/snow_surface.gdshader")
-	track.set_shader_parameter("powder",preload("res://assets/textures/pbr_refboard/snow_powder_color_roughness.png"))
-	track.set_shader_parameter("ridges",preload("res://assets/textures/normal_pilot/snow_powder_n.png"))
-	_track_material=track
-	box(deck,"UndividedTrack",Vector3(0,-.231,-181),Vector3(810,.45,900),track)
-	solid(self,"GroundCollision",Vector3(0,-.16,-181),Vector3(112,.32,410))
-	for x in [-4.15,4.15]:
-		var verge:=solid(self,"WalkableVerge",Vector3(x,1.5,-181),Vector3(.35,3.,410))
-		verge.set_meta("snow_road_verge",true)
-	for z in [-382.,13.]:solid(self,"Limit",Vector3(0,2.,z),Vector3(16.,4.,.4))
-	scenic=group(deck,"FloatingMemories")
-	# One authored score; no overlapping random scatter/illumination passes.
+func _start_arrival_wind() -> void:
+	if await SceneHandoff.wait_until_revealed(get_parent()) and is_instance_valid(wind):
+		wind.play()
+
+
+func _mount_road_weather()->void:
+	deck=$SnowRoad
+	scenic=$SnowRoad/FloatingMemories
+	_track_material=($SnowRoad/UndividedTrack as MeshInstance3D).material_override as ShaderMaterial
+	# Static snow and lane collision are authored in road_static.tscn. Only
+	# the weather and suspended, animated memories are mounted at runtime.
 	var art:=preload("res://scenes/dreams/snow_road/road_art_direction.gd").new()
 	deck.add_child(art)
 	art.flotsam(scenic)
-	for i in 78:
-		var x:float=(-1. if i%2 else 1.)*(4.3+fmod(i*3.39,3.2))
-		var d:=orb(deck,"Berm",Vector3(x,-.23,-i*4.85),1.,track)
-		d.scale=Vector3(1.5+fmod(i*.76,1.1),.3+fmod(i*.034,.38),3.5)
 	var pm:=ParticleProcessMaterial.new()
 	pm.emission_shape=ParticleProcessMaterial.EMISSION_SHAPE_BOX
 	pm.emission_box_extents=Vector3(14.,5.5,15.)
@@ -143,9 +139,9 @@ func build_road()->void:
 	pm.scale_max=1.05
 	snow=GPUParticles3D.new()
 	snow.name="WindSnow"
-	snow.amount=950
+	snow.amount=WIND_SNOW_AMOUNT
 	snow.lifetime=5.
-	snow.preprocess=4.
+	snow.preprocess=WIND_SNOW_WARMUP
 	snow.visibility_aabb=AABB(Vector3(-20,-20,-20),Vector3(40,40,40))
 	snow.process_material=pm
 	snow.local_coords=false
@@ -157,18 +153,42 @@ func build_road()->void:
 	flake.material=surface("c2cbd1",0,.18)
 	snow.draw_pass_1=flake
 	snow.cast_shadow=GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+	TapePreferences.changed.connect(_sync_wind_snow_budget)
+	_sync_wind_snow_budget()
 	add_child(snow)
+
+func _sync_wind_snow_budget() -> void:
+	if not is_instance_valid(snow):
+		return
+	var low := TapePreferences.uses_low_render_budget()
+	var wanted_amount := 380 if low else WIND_SNOW_AMOUNT
+	var wanted_warmup := 1.1 if low else WIND_SNOW_WARMUP
+	if snow.preprocess != wanted_warmup:
+		snow.preprocess = wanted_warmup
+	if snow.amount != wanted_amount:
+		snow.amount = wanted_amount
+
+
+func _worn_garage_enamel(tint:Color, stamped:bool) -> ShaderMaterial:
+	var material := ShaderMaterial.new()
+	material.shader = preload("res://scenes/dreams/snow_road/garage_iron.gdshader")
+	material.set_shader_parameter("coat",Vector3(tint.r,tint.g,tint.b))
+	material.set_shader_parameter("corrosion",preload("res://assets/textures/finish_library/iron.png"))
+	material.set_shader_parameter("corrosion_normal",preload("res://assets/textures/final_world/rusty_iron_n.png"))
+	material.set_shader_parameter("stamped_leaf",stamped)
+	return material
+
 
 func dark_memories()->void:
 	var shot:=stage("TheFirstDrink",Vector3(1.09,0,-207),-.24)
 	garage(shot,true,false)
-	box(shot,"WeatheredHingePost",Vector3(-1.97,1.12,1.32),Vector3(.10,2.24,.10),surface("625e56",.36))
-	var wing:=box(shot,"OpenGateOnTheSnow",Vector3(-1.99,1.07,.71),Vector3(.09,2.14,1.36),surface("534743",.49))
+	box(shot,"WeatheredHingePost",Vector3(-1.97,1.12,1.32),Vector3(.10,2.24,.10),_worn_garage_enamel(Color("625e56"),false))
+	var wing:=box(shot,"OpenGateOnTheSnow",Vector3(-1.99,1.07,.71),Vector3(.09,2.14,1.36),_worn_garage_enamel(Color("534743"),true))
 	wing.rotation.y=.14
 	var dinner:=stage("Dinner",Vector3(1.05,0,-232),PI/2)
 	var dinner_room:=room(dinner)
 	_tone_kitchen(dinner_room,.33)
-	var table:=model(dinner,"SupperTable",DRESS+"dining_table.glb",Vector3(-.15,0,-.18),.75)
+	var table:=_kitchen_table(dinner,"SupperTable",Vector3(-.15,0,-.18),.75)
 	for mesh in table.find_children("*","GeometryInstance3D",true,false):
 		mesh.cast_shadow=GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
 	model(dinner,"ChairAtFarCorner",DRESS+"kitchen_chair.glb",Vector3(.76,0,.26),.81,.31)
@@ -207,14 +227,10 @@ func dark_memories()->void:
 	lamp(empty,"MutedCRT",Vector3(-.63,.61,-1.23),"a5bdf3",1.22,5.2)
 	lamp(empty,"CRTOnHisSleeve",Vector3(-.37,.28,.71),"88a5cc",.59,1.50)
 	_soften_room_edge(empty,vacant_room)
-	for i in 7:
+	for i in [0,5]:
 		var litter:=Vector3(-1.62+.32*i,.022,-204.2+fmod(i*.723,1.3))
-		if i in [0,5]:
-			var discarded:=model(deck,"DiscardedBottleAtFirstShot",PROP+"beer_bottle.glb",litter,.26,1.42)
-			discarded.rotation.z=PI*.48
-		else:
-			var cigarette:=box(deck,"ButtAtFirstThreshold",litter,Vector3(.027,.023,.099),surface("8c7e69"))
-			cigarette.rotation.y=i*.62
+		var discarded:=model(deck,"DiscardedBottleAtFirstShot",PROP+"beer_bottle.glb",litter,.26,1.42)
+		discarded.rotation.z=PI*.48
 	var rows:=stage("RepeatedGarages",Vector3(0,0,-275))
 	for i in 7:
 		var dz:float=-2.-8.*i
@@ -229,11 +245,6 @@ func dark_memories()->void:
 			for j in range(first_hinge,garage_doors.size()):hinges.append(garage_doors[j])
 		_garage_stations.append({"number":i+1,"z":rows.global_position.z+dz,"bays":bays,"hinges":hinges,"closed":false})
 	gates_sound=sound(rows,"SteelDoorEcho",FOLEY+"door_temple_close.ogg",Vector3(0.,1.14,-50.),-7.,40.)
-	# Black rubber marks break the pristine opening's snow.
-	for i in 70:
-		var z:float=-181.-i*2.
-		if i%4==0:
-			box(deck,"Stub",Vector3(1.32+fmod(i*.424,1.3),.013,z),Vector3(.025,.023,.095),surface("908576")).rotation.y=i*.41
 
 
 func glass_eye_line()->Vector3:
@@ -273,16 +284,26 @@ func _soften_room_edge(set_piece:Node3D,room_instance:Node3D)->void:
 	var sill:=mesh_node(set_piece,"PowderAtExposedSill",st.commit(),Vector3.ZERO,powder)
 	sill.cast_shadow=GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
 
+func _kitchen_table(p: Node3D, title: String, at: Vector3, height: float) -> Node3D:
+	var fitted := model(p, title, KITCHEN_TABLE, at, height)
+	# Keep the tabletop footprint at the recipe's scale, including the first glass near its rim.
+	fitted.scale = Vector3(1.315654, 1.0, 1.274159)
+	return fitted
+
+
 func garage(p:Node3D,first:bool,make_doors:bool)->void:
 	# Garage GLB already authored to metres with the mouth at local +Z.
 	var bay:=model(p,"OlegosGarage",BLOCK+"olego_open_garage_bay.glb",Vector3.ZERO,2.7)
-	model(p,"Table",DRESS+"dining_table.glb",Vector3(-.09,0,.47),.70)
+	_kitchen_table(p,"Table",Vector3(-.09,0,.47),.70)
 	var bottle_here:=model(p,"Bottle",PROP+"beer_bottle.glb",Vector3(.19,.70,.52),.29)
 	var shot_here:=model(p,"ShotGlass",PROP+"empty_glass.glb",Vector3(.54 if first else -.08,.70,.68),.118 if first else .10)
 	model(p,"LowChair",DRESS+"kitchen_chair.glb",Vector3(-.42,.01,-.21),.74,-.18)
 	var hero:=shadow_actor(p,"HimAgain",3,Vector3(-.41,.119,-.21),.96,.031,1)
 	hero.scale=Vector3.ONE*.96
 	if first:
+		if RenderingServer.get_current_rendering_method() != "gl_compatibility":
+			var traces := preload("res://scenes/environment/local_traces/local_traces.gd")
+			traces.mark(p,"GlassRingOnGarageTable",traces.RING,Vector3(.32,.70,.65),Vector2(.095,.095),-.53,Color("#624838bd"),true)
 		_first_friend=shadow_actor(p,"Friend",2,Vector3(.27,0,.29),1.,.055,3)
 		_first_bottle=bottle_here
 		_first_bottle_rest=bottle_here.transform
@@ -362,18 +383,14 @@ func _install_imported_hinges(bay:Node3D,host:Node3D)->void:
 		host.position.x+=aabb_side*lateral_offset
 		host.set_meta(&"garage_sweep_clearance",safe_clearance+lateral_offset)
 
-func _process(delta:float)->void:
+func _process(_delta:float)->void:
 	if not is_instance_valid(walk) or not is_instance_valid(snow):return
 	snow.global_position=walk.global_position+Vector3.UP*4.3
 	if is_instance_valid(demon) and demon.visible:
 		_position_demon_light()
 	if family_photo_camera and points.NewYear.visible:_align_photo_lens()
-	_phase+=delta
 	if points.BusStop.visible:stop_block.tick()
 	if _first_pour_weight>0. and _first_friend and points.TheFirstDrink.visible:_align_first_pour()
-	if points.has("EmptyHall"):
-		points.EmptyHall.get_node("MutedCRT").light_energy=1.09+.12*sin(_phase*4.1)
-		points.EmptyHall.get_node("CRTOnHisSleeve").light_energy=.57+.065*sin(_phase*4.1-.23)
 	# Appearance on the road belongs exclusively to MemoryPassage.
 
 func finish_memory(marker:StringName)->void:
@@ -388,6 +405,7 @@ func memory_action_pending(marker:StringName)->bool:
 			if has_method(&"_tea_action_pending"):return bool(call(&"_tea_action_pending"))
 			for motion:Tween in [gift,_tea_pour_motion,_tea_sip_motion]:
 				if is_instance_valid(motion) and motion.is_running():return true
+		&"Cemetery": return is_instance_valid(_grief_nod) and _grief_nod.is_running()
 		&"FirstDrink":return is_instance_valid(_first_pour_motion) and _first_pour_motion.is_running()
 	return marker==_garage_memory_key(_garage_stations.size()-1) and not _garage_final_armed
 
@@ -460,14 +478,24 @@ func arm_final_garage()->void:
 	_garage_final_armed=true
 
 
-func garage_departure_gate_z()->float:
-	var station:=_garage_stations.back() as Dictionary
-	var far_edge:=INF
-	for at:Vector2 in station.threshold:
-		far_edge=minf(far_edge,at.y)
-	# The lock for the final metal impact lies PAST the interaction contour,
-	# so it can't prevent approach, even when the player hugs a road edge.
-	return far_edge-.72 if is_finite(far_edge) else float(station.z)
+func garage_exit_trigger_z() -> float:
+	var station := _garage_stations.back() as Dictionary
+	var far_edge := INF
+	for at: Vector2 in station.threshold:
+		far_edge = minf(far_edge, at.y)
+	# A player hugging the walkable verge may miss the approach contour.
+	# Crossing this plane still plays the last door; it has no collision.
+	return far_edge - .72 if is_finite(far_edge) else float(station.z)
+
+
+func wait_for_phone_motion() -> void:
+	if _phone_in_motion:
+		await phone_motion_finished
+
+
+func _finish_phone_motion() -> void:
+	_phone_in_motion = false
+	phone_motion_finished.emit()
 
 
 func apply_story_cue(cue:StringName)->void:
@@ -534,22 +562,28 @@ func apply_story_cue(cue:StringName)->void:
 			rim.shadow_enabled=false
 			var edge:=box(phone.receiver,"ReceiverEdge",Vector3(.087,.043,.027),Vector3(.106,.007,.004),surface("414957",.32,.10))
 			edge.rotation.z=.07
-			var eye:=get_viewport().get_camera_3d()
-			if eye: phone.lift_to(eye,Transform3D(Basis.from_euler(Vector3(.45,-.7,-.85)),Vector3(.20,-.22,-.30)))
+			var eye := get_viewport().get_camera_3d()
+			if eye:
+				_phone_in_motion = true
+				await phone.lift_to(eye, Transform3D(Basis.from_euler(Vector3(.45, -.7, -.85)), Vector3(.20, -.22, -.30)))
+				_finish_phone_motion()
 		&"phone_hangup":
+			_phone_in_motion = true
 			if not phone.rested:
-				phone.receiver.reparent(phone,true)
-				phone.put_down()
-			var busy:=sound(phone,"DeadLine","res://assets/audio/dream_2/rotary_busy.wav",Vector3.ZERO,-12.,8.)
+				phone.receiver.reparent(phone, true)
+				await phone.put_down()
+			var busy := sound(phone, "DeadLine", "res://assets/audio/dream_2/rotary_busy.wav", Vector3.ZERO, -12., 8.)
+			busy.finished.connect(busy.queue_free, CONNECT_ONE_SHOT)
 			busy.play()
+			_finish_phone_motion()
 		&"cemetery_reveal": funeral_seen=true
 		&"cemetery_start":
 			voice_at(funeral,"GrievingWoman","mourner",Vector3(-1.53,1.42,-1.6),-7.)
 		&"grief_question":
 			var grieving:Node=funeral.get_node("SonAtTheGrave")
 			grieving.still_pose=grieving.next_pose
-			var nod:=create_tween().set_trans(Tween.TRANS_SINE)
-			nod.tween_property(grieving,"base_lean",-.035,.76)
+			_grief_nod = create_tween().set_trans(Tween.TRANS_SINE)
+			_grief_nod.tween_property(grieving, "base_lean", -.035, .76)
 		&"first_pour":
 			_first_pour_motion=create_tween().set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_IN_OUT)
 			_first_pour_motion.tween_property(self,"_first_pour_weight",1.,.58)
@@ -562,7 +596,7 @@ func apply_story_cue(cue:StringName)->void:
 		&"garages_slam":
 			_close_garage_station(_garage_stations.size()-1,true)
 		&"garages_contact":
-			# Final contact (and not first motion) marks the 4.1 s of quiet.
+			# Final contact owns the steel impact and the wind bed only.
 			gates_sound.play()
 			wind.volume_db=-60.
 		&"bottle_reveal":
@@ -573,7 +607,6 @@ func apply_story_cue(cue:StringName)->void:
 			wind.volume_db=-63.
 		&"glass_fingers": bottle.reach_after_aim()
 		&"glass_release": bottle.lower_contact()
-		&"bottle_guilt": song.end_score()
 		&"demon_start_angel",&"demon_start_demon":
 			_enter_demon(cue==&"demon_start_demon")
 		&"demon_turn":
@@ -785,7 +818,9 @@ func _swap_behind_fog()->void:
 	# is retired under cover, never the weather, terrain, sky or camera.
 	end_seen=true
 	_clear_father_hint()
-	for verge in get_children():
+	# The authored corridor now owns the barriers. Retire only the tagged
+	# verge bodies; terrain and end stops stay solid through both endings.
+	for verge in deck.find_children("*", "StaticBody3D", true, false):
 		if verge is StaticBody3D and verge.has_meta("snow_road_verge"):
 			verge.collision_layer=0
 	bottle.glass_block.collision_layer=0

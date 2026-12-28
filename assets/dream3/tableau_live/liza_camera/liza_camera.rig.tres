@@ -1,0 +1,123 @@
+[gd_resource type="Resource" script_class="SpriteRigDef" load_steps=11 format=3]
+
+[ext_resource type="Script" path="res://addons/sprite_rig/rig/sprite_rig_def.gd" id="Def"]
+[ext_resource type="Script" path="res://addons/sprite_rig/rig/sprite_rig_layer.gd" id="Layer"]
+[ext_resource type="Resource" path="res://assets/dream3/tableau_live/liza_camera/live.tres" id="Profile"]
+
+[sub_resource type="Resource" id="legs"]
+script = ExtResource("Layer")
+key = "legs"
+parent = ""
+pivot = Vector2(120.00000, 845.00000)
+z_index = 0
+parallax = Vector2(0.00000, 0.00000)
+depth = 0.320
+texture_path = "res://assets/dream3/tableau_live/liza_camera/sliced/legs.png"
+packed_texture_path = "res://assets/dream3/tableau_live/packed/liza_camera/legs.png"
+packed_normal_path = "res://assets/dream3/tableau_live/packed/liza_camera/normals/legs_n.png"
+content_offset = Vector2(2, 422)
+content_size = Vector2(220, 424)
+normal_path = "res://assets/dream3/tableau_live/liza_camera/sliced/legs_n.png"
+
+[sub_resource type="Resource" id="torso"]
+script = ExtResource("Layer")
+key = "torso"
+parent = "legs"
+pivot = Vector2(120.00000, 453.93500)
+z_index = 1
+parallax = Vector2(0.60000, 0.26400)
+depth = 0.380
+texture_path = "res://assets/dream3/tableau_live/liza_camera/sliced/torso.png"
+packed_texture_path = "res://assets/dream3/tableau_live/packed/liza_camera/torso.png"
+packed_normal_path = "res://assets/dream3/tableau_live/packed/liza_camera/normals/torso_n.png"
+content_offset = Vector2(2, 72)
+content_size = Vector2(236, 360)
+normal_path = "res://assets/dream3/tableau_live/liza_camera/sliced/torso_n.png"
+
+[sub_resource type="Resource" id="arm_right"]
+script = ExtResource("Layer")
+key = "arm_right"
+parent = "torso"
+pivot = Vector2(168.72000, 197.43000)
+z_index = 2
+parallax = Vector2(1.20000, 0.52800)
+depth = 0.550
+texture_path = "res://assets/dream3/tableau_live/liza_camera/sliced/arm_right.png"
+packed_texture_path = "res://assets/dream3/tableau_live/packed/liza_camera/arm_right.png"
+packed_normal_path = "res://assets/dream3/tableau_live/packed/liza_camera/normals/arm_right_n.png"
+content_offset = Vector2(60, 124)
+content_size = Vector2(160, 172)
+normal_path = "res://assets/dream3/tableau_live/liza_camera/sliced/arm_right_n.png"
+
+[sub_resource type="Resource" id="arm_left"]
+script = ExtResource("Layer")
+key = "arm_left"
+parent = "torso"
+pivot = Vector2(74.40000, 195.27000)
+z_index = 3
+parallax = Vector2(1.80000, 0.79200)
+depth = 0.590
+texture_path = "res://assets/dream3/tableau_live/liza_camera/sliced/arm_left.png"
+packed_texture_path = "res://assets/dream3/tableau_live/packed/liza_camera/arm_left.png"
+packed_normal_path = "res://assets/dream3/tableau_live/packed/liza_camera/normals/arm_left_n.png"
+content_offset = Vector2(28, 80)
+content_size = Vector2(58, 194)
+normal_path = "res://assets/dream3/tableau_live/liza_camera/sliced/arm_left_n.png"
+
+[sub_resource type="Resource" id="head"]
+script = ExtResource("Layer")
+key = "head"
+parent = "torso"
+pivot = Vector2(140.88000, 138.56000)
+z_index = 4
+parallax = Vector2(2.40000, 1.05600)
+depth = 0.650
+texture_path = "res://assets/dream3/tableau_live/liza_camera/sliced/head.png"
+packed_texture_path = "res://assets/dream3/tableau_live/packed/liza_camera/head.png"
+packed_normal_path = "res://assets/dream3/tableau_live/packed/liza_camera/normals/head_n.png"
+content_offset = Vector2(66, 4)
+content_size = Vector2(124, 156)
+normal_path = "res://assets/dream3/tableau_live/liza_camera/sliced/head_n.png"
+
+[sub_resource type="Resource" id="eyes"]
+script = ExtResource("Layer")
+key = "eyes"
+parent = "head"
+pivot = Vector2(141.78722, 91.83209)
+z_index = 5
+parallax = Vector2(0.00000, 0.00000)
+depth = 0.700
+texture_path = "res://assets/dream3/tableau_live/liza_camera/sliced/eyes.png"
+packed_texture_path = "res://assets/dream3/tableau_live/packed/liza_camera/eyes.png"
+packed_normal_path = "res://assets/dream3/tableau_live/packed/liza_camera/normals/eyes_n.png"
+content_offset = Vector2(128, 82)
+content_size = Vector2(28, 20)
+normal_path = "res://assets/dream3/tableau_live/liza_camera/sliced/eyes_n.png"
+
+[sub_resource type="Resource" id="hair"]
+script = ExtResource("Layer")
+key = "hair"
+parent = "head"
+pivot = Vector2(140.88000, 138.56000)
+z_index = 6
+parallax = Vector2(3.60000, 1.58400)
+depth = 0.780
+texture_path = "res://assets/dream3/tableau_live/liza_camera/sliced/hair.png"
+packed_texture_path = "res://assets/dream3/tableau_live/packed/liza_camera/hair.png"
+packed_normal_path = "res://assets/dream3/tableau_live/packed/liza_camera/normals/hair_n.png"
+content_offset = Vector2(66, 4)
+content_size = Vector2(150, 154)
+normal_path = "res://assets/dream3/tableau_live/liza_camera/sliced/hair_n.png"
+
+[resource]
+script = ExtResource("Def")
+id = "liza_camera"
+display_name = "liza_camera — registered family plate"
+motion_profile = ExtResource("Profile")
+canvas_size = Vector2i(240, 849)
+feet_pivot = Vector2(120.00000, 845.00000)
+ground_pivot = Vector2(120.00000, 845.00000)
+composite_normal = "res://assets/dream3/shadow_cast/liza_camera/normal.png"
+reference_texture = "res://assets/dream3/shadow_cast/liza_camera/drawing.png"
+layers = Array[ExtResource("Layer")]([SubResource("legs"), SubResource("torso"), SubResource("arm_right"), SubResource("arm_left"), SubResource("head"), SubResource("eyes"), SubResource("hair")])
+metadata/texels_per_m = 506.62651

@@ -1,18 +1,23 @@
-[gd_resource type="ShaderMaterial" format=3]
+[gd_resource type="ShaderMaterial" format=3 uid="uid://bmp6n3v6rstfd"]
 
-[ext_resource type="Shader" path="res://scenes/dreams/dream_1/panelka_surface.gdshader" id="surface"]
-[ext_resource type="Texture2D" path="res://assets/textures/panelka_pack/brick_color.png" id="color"]
-[ext_resource type="Texture2D" path="res://assets/textures/panelka_pack/brick_n.png" id="normal"]
-[ext_resource type="Texture2D" path="res://assets/textures/panelka_pack/brick_rough.png" id="rough"]
+[ext_resource type="Texture2D" uid="uid://cut11ybkxiqct" path="res://assets/textures/panelka_pack/brick_color.png" id="color"]
+[ext_resource type="Texture2D" uid="uid://bqrtsdva2et80" path="res://assets/textures/panelka_pack/brick_n.png" id="normal"]
+[ext_resource type="Texture2D" uid="uid://jve312dchjic" path="res://assets/textures/panelka_pack/brick_rough.png" id="rough"]
+[ext_resource type="Shader" uid="uid://b0glot7ibkmgd" path="res://scenes/dreams/dream_0/panelka_surface.gdshader" id="surface"]
 
 [resource]
+render_priority = 0
 shader = ExtResource("surface")
 shader_parameter/photo = ExtResource("color")
 shader_parameter/photo_normal = ExtResource("normal")
 shader_parameter/photo_rough = ExtResource("rough")
 shader_parameter/repeat_per_metre = Vector2(1.316, 1.316)
+shader_parameter/leaf_size = Vector2(0, 0)
 shader_parameter/color_multiplier = Vector3(0.65, 0.68, 0.64)
-shader_parameter/mirror_wall = false
 shader_parameter/roughness_base = 0.77
 shader_parameter/roughness_span = 0.21
 shader_parameter/normal_depth = 0.41
+shader_parameter/source_saturation = 0.76
+shader_parameter/use_photo_roughness = true
+shader_parameter/tint_instance = true
+shader_parameter/mirror_wall = false

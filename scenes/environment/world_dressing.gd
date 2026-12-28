@@ -4,6 +4,7 @@ extends Node3D
 ## only for solid landmarks; small props never catch the player or interaction ray.
 
 const STONE := preload("res://assets/materials/chapel_stone.tres")
+const PARISH_MASONRY := preload("res://assets/materials/temple_structure/masonry.tres")
 const WOOD := preload("res://assets/materials/gls_wood_planks_tri.tres")
 const SLATE := preload("res://assets/materials/chapel_slate.tres")
 const OUTDOOR := preload("res://scenes/environment/outdoor_environment.gd")
@@ -19,7 +20,7 @@ const WELL_STONE := preload("res://assets/materials/grounds/well_limestone.tres"
 const YARD_SNOW := preload("res://assets/materials/grounds/snow.tres")
 const OLD_BRASS := preload("res://assets/materials/finish_library/patinated_bronze.tres")
 const YARD_TIMBER := preload("res://assets/materials/grounds/yard_wood.tres")
-const SMALL_FINISH := preload("res://scenes/dreams/dream_1/handcrafted_finish.gdshader")
+const SMALL_FINISH := preload("res://scenes/dreams/dream_0/handcrafted_finish.gdshader")
 const SMALL_MINERAL := preload("res://assets/textures/finish_library/paper.png")
 const SMALL_WAX := preload("res://assets/textures/refboard_world/shower_glaze_color_roughness.png")
 const WAX_RELIEF := preload("res://assets/textures/refboard_world/shower_glaze_n.png")
@@ -27,6 +28,8 @@ const MINERAL_NORMAL := preload("res://assets/textures/final_world/rectory_plast
 const SMALL_IRON := preload("res://assets/materials/finish_library/forged_iron.tres")
 const YARD_SOIL := preload("res://assets/materials/grounds/yard_soil.tres")
 
+## Only the offline bake reads transform metadata (the Dummy renderer has no buffer).
+var capture_bake_transforms := false
 var _batches: Dictionary
 var _zone: Node3D
 var _palette := {}
@@ -125,6 +128,8 @@ func _flush() -> void:
 		multimesh.instance_count = _batches[key].size()
 		for i in multimesh.instance_count:
 			multimesh.set_instance_transform(i, _batches[key][i])
+		if capture_bake_transforms:
+			multimesh.set_meta(&"bake_transforms", _batches[key])
 		var model := MultiMeshInstance3D.new()
 		model.multimesh = multimesh
 		# Lighting reads the shapes, but no extra shadow maps for fine dressing.
@@ -187,6 +192,9 @@ func _glazing() -> void:
 
 
 func _walls() -> void:
+	# Broad structural stone belongs to the same church masonry family, not
+	# small-scale ashlar, roof slate or unregistered coloured patch cards.
+	# One metric world chart follows the parent walls across buttress joints.
 	for z: float in [-9.0, -6.0, -3.0, 3.0, 6.0]:
 		for s: float in [-1.0, 1.0]:
 			# The arms of the building hide alternating bays. The east return
@@ -194,19 +202,19 @@ func _walls() -> void:
 			if (s == -1.0 and absf(z) <= 3.0) or (s == 1.0 and z in [-9.0, -6.0, -3.0, 3.0]):
 				continue
 			var p := Vector3(s * 6.46, 1.9, z)
-			_box(p, Vector3(0.84, 4.2, 0.72), STONE)
-			_box(Vector3(s * 6.65, 0.55, z), Vector3(1.32, 1.43, 0.88), SLATE)
+			_box(p, Vector3(0.84, 4.2, 0.72), PARISH_MASONRY)
+			_box(Vector3(s * 6.65, 0.55, z), Vector3(1.32, 1.43, 0.88), PARISH_MASONRY)
 			_box(Vector3(s * 6.55, 1.29, z), Vector3(1.15, 0.12, 0.94), YARD_SNOW)
 			_box(Vector3(s * 6.47, 4.02, z), Vector3(0.89, 0.11, 0.81), YARD_SNOW)
 			_solid("Buttress", p, Vector3(0.84, 4.2, 0.72))
 			_solid("Buttress base", Vector3(s * 6.65, 0.55, z), Vector3(1.32, 1.43, 0.88))
 			_part(Vector3(s * 6.72, -0.25, z + 0.35), Vector3(1.37, 0.36, 2.28), YARD_SNOW, "snowdrift")
 	for s: float in [-1.0, 1.0]:
-		_box(Vector3(s * 6.2, 0.19, -7.9 if s < 0 else 7.4), Vector3(0.22, 0.65, 7.3 if s < 0 else 8.2), SLATE)
+		_box(Vector3(s * 6.2, 0.19, -7.9 if s < 0 else 7.4), Vector3(0.22, 0.65, 7.3 if s < 0 else 8.2), PARISH_MASONRY)
 		var x := s * 4.48
 		for i in 4:
-			_box(Vector3(x + s * i * 0.075, 1.21 + 0.04 * i, -12.145), Vector3(0.055, 0.65 - 0.13 * i, 0.023), "damp")
-			_box(Vector3(x + s * (0.38 + i * 0.22), 0.52 + 0.13 * (i % 2), -12.156), Vector3(0.21, 0.105, 0.026), "stone_patch", s * 0.012)
+			_box(Vector3(x + s * i * 0.075, 1.21 + 0.04 * i, -12.145), Vector3(0.055, 0.65 - 0.13 * i, 0.023), PARISH_MASONRY)
+			_box(Vector3(x + s * (0.38 + i * 0.22), 0.52 + 0.13 * (i % 2), -12.156), Vector3(0.21, 0.105, 0.026), PARISH_MASONRY, s * 0.012)
 	_beam(Vector3(-6.6, 5.77, 11.36), Vector3(-6.6, 0.26, 11.36), 0.108, "iron")
 	_beam(Vector3(-6.6, 0.26, 11.36), Vector3(-7.02, -0.02, 11.36), 0.108, "iron")
 	for i in 4:
@@ -351,11 +359,8 @@ func _well() -> void:
 	timber.albedo_color = Color("#bab4ab")
 	timber.normal_scale = .31
 	timber.roughness = .95
-	timber.emission_enabled = true
-	timber.emission_texture = timber.albedo_texture
-	timber.emission_operator = BaseMaterial3D.EMISSION_OP_MULTIPLY
-	timber.emission = Color("#aebcd0")
-	timber.emission_energy_multiplier = .16
+	# Shingles and timber are illuminated by the existing environment.
+	timber.emission_enabled = false
 	# A recessed continuous core catches light between the wedge units
 	# as dark mortar, never as a hole through the ring. It is visual only.
 	var mortar := SurfaceTool.new()
@@ -390,7 +395,7 @@ func _well() -> void:
 	_zone = masonry_zone
 	if not Engine.is_editor_hint():
 		_legacy_well_visual = day_other
-		GameState.state_changed.connect(_sync_well_visual)
+		add_to_group(&"shared_well_dressing")
 		_sync_well_visual()
 	for s: float in [-1.0, 1.0]:
 		_box(WELL + Vector3(s * 0.82, 1.55, 0), Vector3(0.12, 2.25, 0.14), timber)
@@ -404,8 +409,16 @@ func _well() -> void:
 
 
 func _sync_well_visual() -> void:
-	if is_instance_valid(_legacy_well_visual):
-		_legacy_well_visual.visible = GameState.day != 1
+	if not is_instance_valid(_legacy_well_visual) or not is_inside_tree():
+		return
+	# The family scene brings the interactive well in after breakfast, not
+	# at the day boundary. Never show dummy gear together with a real shaft.
+	var world := get_parent()
+	for well in get_tree().get_nodes_in_group(&"interactive_well_art"):
+		if well is Node3D and world.is_ancestor_of(well) and well.is_visible_in_tree():
+			_legacy_well_visual.hide()
+			return
+	_legacy_well_visual.show()
 
 
 func _stone_face(st: SurfaceTool, a: Vector3, b: Vector3, c: Vector3, d: Vector3, outside: Vector3) -> void:

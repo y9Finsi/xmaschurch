@@ -1,0 +1,133 @@
+[
+  {
+    "pose": "guest_scarf_rear",
+    "source": "res://assets/characters/parishioners/day0_silhouette/back.png",
+    "layers": [
+      "legs",
+      "torso",
+      "arm_left",
+      "arm_right",
+      "head",
+      "hair"
+    ],
+    "visible_rgba_exact": true
+  },
+  {
+    "pose": "guest_woman_rear",
+    "source": "res://assets/characters/parishioners/day1_01_oldwoman/back.png",
+    "layers": [
+      "legs",
+      "torso",
+      "arm_left",
+      "arm_right",
+      "head",
+      "hair"
+    ],
+    "visible_rgba_exact": true
+  },
+  {
+    "pose": "guest_cap_rear",
+    "source": "res://assets/characters/parishioners/day1_02_man/back.png",
+    "layers": [
+      "legs",
+      "torso",
+      "arm_left",
+      "arm_right",
+      "cane",
+      "head",
+      "hair"
+    ],
+    "visible_rgba_exact": true
+  },
+  {
+    "pose": "guest_jacket_rear",
+    "source": "res://assets/characters/parishioners/day1_03_boy/back.png",
+    "layers": [
+      "legs",
+      "torso",
+      "arm_left",
+      "arm_right",
+      "head",
+      "hair"
+    ],
+    "visible_rgba_exact": true
+  },
+  {
+    "pose": "guest_braid_rear",
+    "source": "res://assets/characters/parishioners/day1_04_woman/back.png",
+    "layers": [
+      "legs",
+      "torso",
+      "arm_left",
+      "arm_right",
+      "head",
+      "hair"
+    ],
+    "visible_rgba_exact": true
+  },
+  {
+    "pose": "young_stand_rear",
+    "source": "res://assets/characters/parishioners/day1_05_knows/back.png",
+    "layers": [
+      "legs",
+      "torso",
+      "arm_left",
+      "arm_right",
+      "head",
+      "hair"
+    ],
+    "visible_rgba_exact": true
+  },
+  {
+    "pose": "guest_man_rear",
+    "source": "res://assets/characters/parishioners/day1_06_silent/back.png",
+    "layers": [
+      "legs",
+      "torso",
+      "arm_left",
+      "arm_right",
+      "head",
+      "hair"
+    ],
+    "visible_rgba_exact": true
+  },
+  {
+    "pose": "guest_man_distorted",
+    "source": "res://assets/characters/parishioners/day1_06_silent/expressions/distorted_close.png",
+    "layers": [
+      "legs",
+      "torso",
+      "arm_left",
+      "arm_right",
+      "head",
+      "hair"
+    ],
+    "visible_rgba_exact": true
+  },
+  {
+    "pose": "guest_spirit",
+    "source": "res://assets/characters/parishioners/day0_silhouette/base.png",
+    "layers": [
+      "legs",
+      "torso",
+      "arm_left",
+      "arm_right",
+      "head",
+      "hair"
+    ],
+    "visible_rgba_exact": true
+  },
+  {
+    "pose": "guest_spirit_flip",
+    "source": "res://assets/characters/parishioners/day0_silhouette/base.png",
+    "layers": [
+      "legs",
+      "torso",
+      "arm_left",
+      "arm_right",
+      "head",
+      "hair"
+    ],
+    "visible_rgba_exact": true
+  }
+]

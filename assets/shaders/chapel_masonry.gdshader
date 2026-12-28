@@ -4,6 +4,8 @@ uniform sampler2D diffuse_map : source_color, filter_linear_mipmap_anisotropic, 
 uniform sampler2D relief : hint_normal, filter_linear_mipmap_anisotropic, repeat_enable;
 uniform sampler2D orm : filter_linear_mipmap_anisotropic, repeat_enable;
 uniform bool slate = false;
+// The close woodshed eaves are a different surface from the chapel foundations.
+uniform bool woodshed_slates = false;
 varying vec3 point;
 varying vec3 face;
 
@@ -39,4 +41,15 @@ void fragment() {
 	AO = packed.r;
 	AO_LIGHT_AFFECT = 0.5;
 	ROUGHNESS = clamp(packed.g+0.12-damp*.09,0.54,0.96);
+	if (woodshed_slates) {
+		float near_slate = 1.0 - smoothstep(13.0, 23.0, length(VERTEX));
+		float joints = 1.0 - smoothstep(.49, .85, packed.r);
+		vec3 natural = mix(tex, vec3(luma), .50) * (.66 - .065*joints);
+		vec3 cold_dust = vec3(.64,.67,.69);
+		ALBEDO = mix(ALBEDO, mix(natural, cold_dust, .61*snow), near_slate);
+		NORMAL_MAP_DEPTH = mix(NORMAL_MAP_DEPTH, mix(.36,.15,snow), near_slate);
+		ROUGHNESS = mix(ROUGHNESS, mix(clamp(packed.g+.18,.79,.96),.98,snow), near_slate);
+		AO_LIGHT_AFFECT = mix(AO_LIGHT_AFFECT,.08,near_slate);
+		SPECULAR = mix(.5,.27,near_slate);
+	}
 }

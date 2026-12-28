@@ -10,7 +10,7 @@ const SOURCES := [
 const REGION_SIZE := 27.0
 
 ## Each entry is [root, height in metres, width ratio, yaw, species index].
-static func plant(host: Node3D, label: String, specimens: Array) -> void:
+static func plant(host: Node3D, label: String, specimens: Array, forest_contact := false, capture_bake_transforms := false) -> void:
 	if specimens.is_empty():
 		return
 	var root := Node3D.new()
@@ -45,9 +45,13 @@ static func plant(host: Node3D, label: String, specimens: Array) -> void:
 		batch.instance_count = transform_group.size()
 		for i in transform_group.size():
 			batch.set_instance_transform(i, transform_group[i])
+		if capture_bake_transforms:
+			batch.set_meta(&"bake_transforms", transform_group)
 		var view := MultiMeshInstance3D.new()
 		view.name = "Trees_%d_%d_%d" % [cell.x, cell.y, cell.z]
 		view.multimesh = batch
 		view.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
 		view.lod_bias = .31
+		if forest_contact and cell.z < 3:
+			view.set_instance_shader_parameter(&"forest_contact_strength", 0.88)
 		root.add_child(view)

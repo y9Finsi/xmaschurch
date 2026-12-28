@@ -4,7 +4,7 @@ extends Node
 ## Список локаций берётся из data/debug_locations.json (без хардкода координат в коде).
 ## Позволяет: прыгать в любую точку/сцену (с выставлением дня/фазы GameState),
 ## мгновенно перезапускать игру в любой точке (▶ — quickstart через user://debug_quickstart.json),
-## переключать день/фазу, флаги (Ночь 3, Выбор в бане), спавнить Demon Girl (3D) перед игроком,
+## переключать день/фазу, выбор в бане, спавнить Demon Girl (3D) перед игроком,
 ## сохранять текущую позицию как точку (user://debug_bookmarks.json) и показывать координаты.
 
 const LOCATIONS_PATH := "res://data/debug_locations.json"
@@ -16,6 +16,8 @@ var _tour_world: WeakRef
 var _tour: Array[Dictionary] = []
 const STARTUP := "res://scenes/ui/startup.tscn"
 const TITLE_SCREEN := "res://scenes/ui/main_menu/main_menu.tscn"
+const PAUSE_MENU := "res://scenes/ui/pause_menu.tscn"
+var _pause_after_transition := false
 var _last_destination: PackedScene
 var _loading := Label.new()
 var _loading_cover := ColorRect.new()
@@ -37,7 +39,6 @@ var _coords_label: Label = null
 var _coords_layer: CanvasLayer = null
 var _day_buttons: Dictionary = {}
 var _phase_buttons: Dictionary = {}
-var _night3_check: CheckBox = null
 var _coords_check: CheckBox = null
 var _demon_girl_check: CheckBox = null
 var _demon_girl: Node3D = null
@@ -45,19 +46,19 @@ var _menu_open: bool = false
 var _prev_can_move: bool = true
 var _coords_visible: bool = false
 var _jump_in_progress: bool = false
+var _sauna_pending := false
 var _jump_applies_debug_state := false
 var _filter_text: String = ""
 var _dialogue_preview: Node
+var _camera_lab: Node
 
 
 func _ready() -> void:
 	process_mode = Node.PROCESS_MODE_ALWAYS
-	_load_locations()
-	_tour = _locations.filter(func(e: Dictionary): return e.get("cemetery_tour",false))
-	_load_bookmarks()
-	_build_ui()
-	_build_coords_hud()
-	_refresh_day_phase_buttons()
+	set_process(false) # Coordinate HUD is the only per-frame debug task.
+	# Do not build the full location catalogue on ordinary startup.
+	# Release debug-only resource retention when a story handoff takes over.
+	SceneHandoff.destination_drawn.connect(_release_debug_scene_cache)
 	var layer := CanvasLayer.new()
 	layer.layer = 110
 	add_child(layer)
@@ -74,6 +75,21 @@ func _ready() -> void:
 	call_deferred("_start_project")
 
 
+func _ensure_debug_ui() -> void:
+	if _ui != null:
+		return
+	_load_locations()
+	_tour = _locations.filter(func(e: Dictionary): return e.get("cemetery_tour", false))
+	_load_bookmarks()
+	_build_ui()
+	_build_coords_hud()
+	_refresh_day_phase_buttons()
+
+
+func _release_debug_scene_cache(_destination: String) -> void:
+	_last_destination = null
+
+
 func _start_enabled() -> bool:
 	var config := ConfigFile.new()
 	return config.load(START_MENU) == OK and config.get_value("debug", "open", false)
@@ -88,23 +104,33 @@ func _start_project() -> void:
 	# Explicit scene launches and test runners own their start state.
 	if not _at_start():
 		return
-	if (OS.get_cmdline_args() + OS.get_cmdline_user_args()).has(QUICKSTART_ARG) and FileAccess.file_exists(QUICKSTART_PATH):
+	if OS.is_debug_build() and (OS.get_cmdline_args() + OS.get_cmdline_user_args()).has(QUICKSTART_ARG) and FileAccess.file_exists(QUICKSTART_PATH):
 		var data: Variant = _read_json(QUICKSTART_PATH)
 		DirAccess.remove_absolute(ProjectSettings.globalize_path(QUICKSTART_PATH))
 		if data is Dictionary and data.get("entry") is Dictionary:
 			_go_to(data.entry)
 			return
-	if _start_enabled():
+	if OS.is_debug_build() and _start_enabled():
 		toggle_menu(true)
 	else:
 		_go_to({"scene": TITLE_SCREEN, "title": "Главное меню"}, false)
 
 
 func _input(event: InputEvent) -> void:
+	if is_instance_valid(_camera_lab) and _camera_lab.active:
+		_camera_lab.route_input(event)
+		return
+	if is_pause_press(event):
+		if _jump_in_progress or SceneHandoff.busy:
+			defer_pause_after_transition()
+			get_viewport().set_input_as_handled()
+		elif _route_pause_press():
+			get_viewport().set_input_as_handled()
+		return
 	if _jump_in_progress:
 		get_viewport().set_input_as_handled()
 		return
-	if SceneHandoff.busy:
+	if SceneHandoff.busy or not OS.is_debug_build():
 		return
 	if event is InputEventKey and event.pressed and not event.echo and event.keycode == KEY_F1:
 		toggle_menu()
@@ -119,7 +145,66 @@ func _input(event: InputEvent) -> void:
 		get_viewport().set_input_as_handled()
 
 
+func is_pause_press(event: InputEvent) -> bool:
+	return not event.is_echo() and (event.is_action_pressed(&"pause") or (
+		event is InputEventKey and event.pressed and (
+			event.keycode == KEY_ESCAPE or event.physical_keycode == KEY_ESCAPE)))
+
+
+func defer_pause_after_transition() -> void:
+	# Do not freeze a half-entered scene. Honour the key once the technical
+	# loading cover relinquishes input, including a recoverable load failure.
+	if _pause_after_transition:
+		return
+	_pause_after_transition = true
+	while _jump_in_progress or SceneHandoff.busy:
+		await get_tree().process_frame
+	_pause_after_transition = false
+	_route_pause_press()
+
+
+func _route_pause_press() -> bool:
+	if _menu_open:
+		toggle_menu(false)
+		return true
+	if is_instance_valid(_dialogue_preview):
+		_toggle_dialogue_ui_preview()
+		return true
+	var menu := get_tree().get_first_node_in_group(&"gameplay_pause_menu")
+	if is_instance_valid(menu) and menu.is_pause_open():
+		menu.escape_menu()
+		return true
+	var current := get_tree().current_scene
+	if get_tree().paused or _at_start() or (current != null and current.scene_file_path == TITLE_SCREEN):
+		return false
+	# These reversible controls own Escape as Back, not as an in-world pause.
+	for reader in get_tree().get_nodes_in_group(&"reading_modal"):
+		if reader.is_open:
+			return false
+	for overlay in get_tree().get_nodes_in_group(&"local_escape_overlay"):
+		if (overlay is CanvasItem and overlay.is_visible_in_tree()) or (overlay is CanvasLayer and overlay.visible):
+			return false
+	var diary := _find_in_scene("Дневник")
+	if is_instance_valid(diary) and diary.is_open:
+		diary.close()
+		return true
+	if not is_instance_valid(menu):
+		var scene := get_tree().current_scene
+		if not is_instance_valid(scene):
+			return false
+		# Dreams and endings without a local pause layer use the same menu.
+		var packed := load(PAUSE_MENU) as PackedScene
+		if not packed:
+			return false
+		menu = packed.instantiate()
+		scene.add_child(menu)
+	menu.open_menu()
+	return menu.is_pause_open()
+
+
 func _toggle_dialogue_ui_preview() -> void:
+	if not OS.is_debug_build():
+		return
 	if is_instance_valid(_dialogue_preview):
 		_dialogue_preview.queue_free()
 		_dialogue_preview = null
@@ -230,6 +315,14 @@ func _build_ui() -> void:
 			_set_status("Не удалось сохранить настройку запуска")
 	)
 	root.add_child(startup)
+
+	if OS.is_debug_build():
+		var photo_btn := Button.new()
+		photo_btn.name = "CameraLabButton"
+		photo_btn.text = "Фоторежим / Noclip камеры"
+		photo_btn.tooltip_text = "Свободный полёт и настройки объектива, без смещения игрока"
+		photo_btn.pressed.connect(_open_camera_lab)
+		root.add_child(photo_btn)
 
 	# Поиск
 	_search = LineEdit.new()
@@ -343,11 +436,6 @@ func _build_ui() -> void:
 	_coords_check.text = "Координаты"
 	_coords_check.toggled.connect(_on_coords_toggled)
 	action_flow.add_child(_coords_check)
-
-	_night3_check = CheckBox.new()
-	_night3_check.text = "Ночь 3 (debug)"
-	_night3_check.toggled.connect(_on_night3_toggled)
-	action_flow.add_child(_night3_check)
 
 	var sauna_button := Button.new()
 	sauna_button.text = "Выбор в бане (debug)"
@@ -510,13 +598,38 @@ func _apply_filter() -> void:
 
 # ---------------------------------------------------------------- меню
 
+func _open_camera_lab() -> void:
+	if not OS.is_debug_build() or not _menu_open or _jump_in_progress or SceneHandoff.busy:
+		return
+	if _at_start() or get_viewport().get_camera_3d() == null or get_tree().current_scene.scene_file_path.begins_with("res://scenes/ui/"):
+		_set_status("Сначала выберите игровую локацию")
+		return
+	if not is_instance_valid(_camera_lab):
+		var lab_script := load("res://scripts/debug_camera_lab.gd") as GDScript
+		_camera_lab = lab_script.new()
+		_camera_lab.name = "CameraLab"
+		add_child(_camera_lab)
+		_camera_lab.return_to_locations.connect(func(): toggle_menu(true))
+	# Restore the normal input and pause ownership first. No frame or story
+	# update occurs between closing F1 and freezing the free camera.
+	toggle_menu(false)
+	if not _camera_lab.start(_get_player()):
+		toggle_menu(true)
+		_set_status("Свободная камера пока недоступна")
+
+
+
 func toggle_menu(force: Variant = null) -> void:
+	if not OS.is_debug_build():
+		return
 	var want_open: bool = (not _menu_open) if force == null else bool(force)
 	if want_open == _menu_open:
 		return
 	if not want_open and _at_start() and not _jump_in_progress:
 		_go_to({"scene": CHURCH_SCENE, "pos": [0.,.1,10.7], "title": "Храм"})
 		return
+	if want_open:
+		_ensure_debug_ui()
 	_menu_open = want_open
 	_ui.visible = _menu_open
 	if _menu_open:
@@ -567,22 +680,30 @@ func _load_destination(path: String) -> PackedScene:
 		return _last_destination
 	if not ResourceLoader.exists(path,"PackedScene"):
 		return null
-	# This scene's authored stage has deeply nested script preloads (art,
-	# audio, and rig materials). On a cold F1/quickstart Godot 4.8 can fail
-	# to resolve them from the threaded loader even though they exist.
-	# Gameplay already loads it synchronously behind the persistent cover.
-	if path in [CHURCH_SCENE, "res://scenes/dreams/dream_4.tscn"]:
-		return load(path) as PackedScene
-	if ResourceLoader.load_threaded_request(path,"PackedScene") != OK:
-		return null
-	while ResourceLoader.load_threaded_get_status(path) == ResourceLoader.THREAD_LOAD_IN_PROGRESS:
+	# Keep the cover responsive at cold project startup and F1 jumps.
+	# A story lead-in may already own a request for this destination.
+	var status := ResourceLoader.load_threaded_get_status(path)
+	if status == ResourceLoader.THREAD_LOAD_INVALID_RESOURCE:
+		if ResourceLoader.load_threaded_request(path, "PackedScene", false) != OK:
+			return load(path) as PackedScene
+		status = ResourceLoader.load_threaded_get_status(path)
+	while status == ResourceLoader.THREAD_LOAD_IN_PROGRESS:
 		await get_tree().process_frame
-	if ResourceLoader.load_threaded_get_status(path) != ResourceLoader.THREAD_LOAD_LOADED:
-		return null
-	return ResourceLoader.load_threaded_get(path) as PackedScene
+		status = ResourceLoader.load_threaded_get_status(path)
+	if status != ResourceLoader.THREAD_LOAD_INVALID_RESOURCE:
+		var result := ResourceLoader.load_threaded_get(path) as PackedScene
+		if result != null:
+			return result
+	# Keep the known-safe synchronous route for machines/import edge cases
+	# where nested preloads occasionally fail in the background loader.
+	return load(path) as PackedScene
 
 
 func _go_to(entry: Dictionary, apply_debug_state := true) -> void:
+	if apply_debug_state and not OS.is_debug_build():
+		return
+	if is_instance_valid(_camera_lab) and _camera_lab.active:
+		_camera_lab.stop()
 	if _jump_in_progress:
 		return
 	_jump_in_progress = true
@@ -925,46 +1046,46 @@ func _refresh_day_phase_buttons() -> void:
 func _refresh_flag_checks() -> void:
 	if _demon_girl_check:
 		_demon_girl_check.set_pressed_no_signal(is_instance_valid(_demon_girl))
-	var n3 := _find_in_scene("Финал")
-	if _night3_check and n3:
-		_night3_check.set_pressed_no_signal(bool(n3.get("debug_start_night3")) if "debug_start_night3" in n3 else false)
-
-
-func _on_night3_toggled(on: bool) -> void:
-	var n3 := _find_in_scene("Финал")
-	if n3 == null:
-		_set_status("Финал не найден в текущей сцене")
-		return
-	if "debug_start_night3" in n3:
-		n3.set("debug_start_night3", on)
-	if on:
-		GameState.day = 3
-		GameState.phase = GameState.Phase.NIGHT
-		GameState._load_tasks_for_day(3)
-		GameState.state_changed.emit()
-		if n3.has_method("_check_start"):
-			n3.call("_check_start")
-		_set_status("Ночь 3 запущена (debug_start_night3 = true)")
-	else:
-		_set_status("debug_start_night3 = false (перезайди в сцену для сброса)")
 
 
 func _on_sauna_pressed() -> void:
-	var wash := _find_in_scene("WashInteract")
-	if not wash:
-		_set_status("Баня недоступна в этой сцене")
+	if not OS.is_debug_build() or _sauna_pending or SceneHandoff.busy:
 		return
 	if GameState.washed_night_two:
 		_set_status("Выбор уже сделан. Для нового прохождения сбросьте прогресс.")
 		return
-	toggle_menu(false)
-	wash.debug_start()
+	var world := get_tree().current_scene
+	if not is_instance_valid(world) or not world.has_method("ensure_sauna_ready"):
+		_set_status("Баня недоступна в этой сцене")
+		return
+	if get_tree().paused and not _owns_pause:
+		_set_status("Сначала снимите игровую паузу")
+		return
+	_sauna_pending = true
+	# The F1 menu owns a pause. Release it before the streamed room waits
+	# for physics registration, and never close another scene's menu.
+	var was_open := _menu_open
+	if was_open:
+		toggle_menu(false)
+	var wash := await DebugTour.prepare_sauna_target(world)
+	_sauna_pending = false
+	if not is_instance_valid(world) or world != get_tree().current_scene or SceneHandoff.busy:
+		return
+	if is_instance_valid(wash):
+		if _menu_open:
+			toggle_menu(false)
+		wash.debug_start()
+	else:
+		if was_open and not _menu_open and not get_tree().paused:
+			toggle_menu(true)
+		_set_status("Баню не удалось подготовить. Попробуйте ещё раз.")
 
 
 # ---------------------------------------------------------------- координаты и закладки
 
 func _on_coords_toggled(on: bool) -> void:
 	_coords_visible = on
+	set_process(on)
 	if _coords_label:
 		_coords_label.visible = on
 

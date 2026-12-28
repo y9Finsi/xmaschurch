@@ -25,6 +25,8 @@ var haze_mesh:MeshInstance3D
 var mood:=0. # Camera-independent maximum of the current local light envelopes, for the QA trace.
 var grave_grade:=0.
 var reveal_weight:=0.
+var _hall_crt: OmniLight3D
+var _hall_sleeve: OmniLight3D
 var father_active:=false
 var father_cover:=0.
 var father_open:=0.
@@ -39,6 +41,7 @@ var reverie:Node3D
 var bottle: Node3D
 var _glass_paper_face:Node3D
 var _glaze_weather:ShaderMaterial
+var _weather_materials: Array[ShaderMaterial] = []
 var drift_nodes:Array[RoadDrifter]=[]
 var time:=0.
 
@@ -269,9 +272,13 @@ func initialize(stage:Node, locations:Dictionary, actor:Node3D,env:Environment)-
 		var room:Node3D=locations[raw_key]
 		room_nodes[key]=room
 		center[key]=room.global_position.z
+		if key==&"EmptyHall":
+			_hall_crt=room.get_node_or_null("MutedCRT") as OmniLight3D
+			_hall_sleeve=room.get_node_or_null("CRTOnHisSleeve") as OmniLight3D
 		var list:Array=[]
 		for l in room.find_children("*","Light3D",true,false):
-			if l.name not in [&"CamcorderFlash",&"GarlandRoomBounce",&"MutedCRT"]:list.append([l,l.light_energy])
+			if l not in [_hall_crt,_hall_sleeve] and l.name not in [&"CamcorderFlash",&"GarlandRoomBounce"]:
+				list.append([l,l.light_energy])
 		lamps[key]=list
 		blend[key]=0.
 		allowed[key]=false
@@ -304,18 +311,28 @@ func initialize(stage:Node, locations:Dictionary, actor:Node3D,env:Environment)-
 	while pocket_places.size()<12:
 		pocket_places.append(Vector4(0.,0.,10000.,.01))
 		pocket_brushes.append(Vector4(0.,1.,1.,0.))
-	depth_mist.set_shader_parameter("memory_places",pocket_places)
-	depth_mist.set_shader_parameter("memory_brushes",pocket_brushes)
+	_weather_materials.append(depth_mist)
+	if bottle and bottle.has_method(&"world_weather_materials"):
+		_weather_materials.append_array(bottle.world_weather_materials())
+	# Locations never change; bind once for opaque depth, glass and paper.
+	for material in _weather_materials:
+		material.set_shader_parameter(&"memory_places",pocket_places)
+		material.set_shader_parameter(&"father_goal",father_goal+Vector3(0,1.12,0))
+	if _glaze_weather and is_instance_valid(_glass_paper_face) and _glass_paper_face.has_method(&"animated_pin_world"):
+		_glaze_weather.set_shader_parameter(&"protected_face_valid",true)
 	_bind_cast_weather(stage)
 	reverie=stage.get_node_or_null("SnowRoad/FloatingMemories")
 	if reverie:
 		var shell:=bottle.get_node_or_null("TiltedBottle/BlownGlass") as MeshInstance3D if bottle else null
 		for obj in reverie.get_children():
 			if obj is Node3D: drift_nodes.append(RoadDrifter.new(obj,shell))
-	_sync_glass_weather()
+	_sync_world_weather()
 
 func _bind_cast_weather(stage:Node)->void:
 	_cast_air_pixels=Image.create_empty(14,2,false,Image.FORMAT_RGBAF)
+	for i in range(12):
+		var at:=pocket_places[i]
+		_cast_air_pixels.set_pixel(i,0,Color(at.x,at.y,at.z,at.w))
 	_write_cast_weather()
 	_cast_air_texture=ImageTexture.create_from_image(_cast_air_pixels)
 	for node:Node in stage.find_children("*","MeshInstance3D",true,false):
@@ -329,23 +346,27 @@ func _bind_cast_weather(stage:Node)->void:
 
 func _write_cast_weather()->void:
 	for i in range(12):
-		var at:=pocket_places[i]
 		var brush:=pocket_brushes[i]
-		_cast_air_pixels.set_pixel(i,0,Color(at.x,at.y,at.z,at.w))
 		_cast_air_pixels.set_pixel(i,1,Color(brush.x,brush.y,brush.z,brush.w))
 	var goal:=father_goal+Vector3(0,1.12,0)
 	_cast_air_pixels.set_pixel(12,0,Color(grave_grade,reveal_weight,father_cover,father_open))
 	_cast_air_pixels.set_pixel(13,0,Color(goal.x,goal.y,goal.z,1.0))
 
-func _sync_glass_weather()->void:
-	if bottle and bottle.has_method(&"set_world_weather"):
-		bottle.set_world_weather(pocket_places,pocket_brushes,grave_grade,reveal_weight,father_cover,father_open,father_goal+Vector3(0,1.12,0))
+func _sync_world_weather()->void:
+	var goal:=father_goal+Vector3(0,1.12,0)
+	for material in _weather_materials:
+		material.set_shader_parameter(&"memory_brushes",pocket_brushes)
+		material.set_shader_parameter(&"grave_grade",grave_grade)
+		material.set_shader_parameter(&"finale",reveal_weight)
+		if father_active:
+			material.set_shader_parameter(&"father_swell",father_cover)
+			material.set_shader_parameter(&"father_clear",father_open)
+			material.set_shader_parameter(&"father_goal",goal)
 	if _glaze_weather and is_instance_valid(_glass_paper_face) and _glass_paper_face.has_method(&"animated_pin_world"):
 		# A world point follows the painted face even in a frozen bottle
 		# fixture. The shader builds the corresponding ray in each camera.
 		var eyes:Vector3=_glass_paper_face.call(&"animated_pin_world",Vector2(.51,.124),&"head")
 		_glaze_weather.set_shader_parameter(&"protected_face_world",eyes)
-		_glaze_weather.set_shader_parameter(&"protected_face_valid",true)
 
 func cue(c:StringName)->void:
 	if BY_CUE.has(c):
@@ -453,6 +474,21 @@ func _finish_cast_fade(marker:StringName, cast:MemoryCast)->void:
 	cast_fade_finished.emit(marker)
 
 
+static func _write_energy(light: Light3D, energy: float) -> void:
+	if not is_equal_approx(light.light_energy, energy):
+		light.light_energy=energy
+
+
+func _update_crt(envelope: float) -> void:
+	# The CRT stays a distant visual anchor. The sleeve bounce belongs to
+	# the memory's proximity envelope, with the original flicker multiplied in.
+	var phase := time*4.1
+	if is_instance_valid(_hall_crt):
+		_write_energy(_hall_crt, 1.09+.12*sin(phase))
+	if is_instance_valid(_hall_sleeve):
+		_write_energy(_hall_sleeve, (.57+.065*sin(phase-.23))*envelope)
+
+
 func _process(dt:float)->void:
 	if not walker or not air: return
 	time+=dt
@@ -468,6 +504,7 @@ func _process(dt:float)->void:
 	# direction the player is facing. States can cue a lamp/family, but
 	# they do not move a pocket or swap its shape under the camera.
 	var nearest_light:=0.
+	var light_response:=1.-exp(-dt*1.5)
 	for idx in pocket_keys.size():
 		var key:=pocket_keys[idx]
 		var place:=pocket_places[idx]
@@ -476,27 +513,21 @@ func _process(dt:float)->void:
 		var metres:=Vector2(delta.x,delta.z*z_scale).length()
 		var target:=.065+.935*(1.-smoothstep(6.0,40.0,metres))
 		if key==&"Cemetery":target*=.74+.26*(1.-smoothstep(9.,24.,metres))
-		var value:=lerpf(float(blend[key]),target,1.-exp(-dt*1.5))
+		var value:=lerpf(float(blend[key]),target,light_response)
 		blend[key]=value
 		var brush:=pocket_brushes[idx]
 		brush.x=value
 		pocket_brushes[idx]=brush
 		nearest_light=maxf(nearest_light,value)
+		var envelope:=smoothstep(.035,.91,value)
+		if key==&"EmptyHall":_update_crt(envelope)
 		for pair in lamps[key]:
-			var light:Light3D=pair[0]
-			light.light_energy=float(pair[1])*smoothstep(.035,.91,value)
+			_write_energy(pair[0], float(pair[1])*envelope)
 	mood=nearest_light
 	reveal_weight=lerpf(reveal_weight,1.-smoothstep(11.,76.,Vector2(p.x,p.z).distance_to(Vector2(0.,-350.))),1.-exp(-dt*1.09))
 	grave_grade=lerpf(grave_grade,(1.-smoothstep(13.,27.,absf(p.z+178.))) if absf(p.z+178.)<31. else 0.,1.-exp(-dt*1.6))
-	depth_mist.set_shader_parameter("memory_brushes",pocket_brushes)
-	depth_mist.set_shader_parameter("grave_grade",grave_grade)
-	depth_mist.set_shader_parameter("finale",reveal_weight)
-	if father_active:
-		depth_mist.set_shader_parameter("father_swell",father_cover)
-		depth_mist.set_shader_parameter("father_clear",father_open)
-		depth_mist.set_shader_parameter("father_goal",father_goal+Vector3(0,1.12,0))
 	if time>=_next_cast_air_sample:
 		_next_cast_air_sample=time+1.0/120.0
 		_write_cast_weather()
 		_cast_air_texture.update(_cast_air_pixels)
-	_sync_glass_weather()
+	_sync_world_weather()

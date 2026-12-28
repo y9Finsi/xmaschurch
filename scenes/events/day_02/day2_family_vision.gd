@@ -1,10 +1,10 @@
 extends CanvasLayer
 ## A room, not a campaign scene. The original sofa, television, family markers,
 ## light and entrance path are staged again in an independently owned world.
-signal son_presents_gift
+signal daughter_arrived
 
-const ROOM := preload("res://scenes/dreams/dream_1/apartment.tscn")
-const TREE := preload("res://scenes/events/day_03/day3_tree.gd")
+const ROOM := preload("res://scenes/dreams/dream_0/apartment.tscn")
+const DAUGHTER := preload("res://scenes/events/day_02/day2_daughter.gd")
 const TV := preload("res://assets/audio/story_a/old_tv.wav")
 var room: Node3D
 var view: SubViewport
@@ -12,7 +12,7 @@ var eye: Camera3D
 var screen: SubViewportContainer
 var tv: AudioStreamPlayer
 var child: Node3D
-var son:Node3D
+var daughter:Node3D
 var eye_home := Transform3D.IDENTITY
 var ready_frame := false
 
@@ -28,6 +28,8 @@ func _ready() -> void:
 	view.audio_listener_enable_3d=true
 	view.render_target_update_mode = SubViewport.UPDATE_DISABLED
 	screen.add_child(view)
+	_sync_spatial_quality()
+	TapePreferences.changed.connect(_sync_spatial_quality)
 	room = ROOM.instantiate()
 	view.add_child(room)
 	var env := WorldEnvironment.new()
@@ -50,14 +52,8 @@ func _ready() -> void:
 	child = room.get_node("Family/Child")
 	var old:=child.get_node("Actor") as Node3D
 	old.hide();old.set_process(false)
-	son=preload("res://scenes/events/day_02/day2_son_gift.gd").new()
-	son.name="Сын с подарком";child.add_child(son)
-	room._child_cutout=son.get_node("Silhouette")
-	var toy := TREE.ornament(0)
-	toy.name = "Подарок сына"
-	child.add_child(toy)
-	son.eye=eye;son.gift=toy
-	toy.scale=Vector3.ONE*.87
+	daughter=DAUGHTER.new()
+	daughter.name="Дочь";child.add_child(daughter)
 	child.position = Vector3(1.73,.016,-1.26)
 	var wife:Node3D = room.get_node("Family/Wife")
 	wife.hide()
@@ -69,6 +65,23 @@ func _ready() -> void:
 	tv.volume_db = -18.5
 	add_child(tv)
 	hide()
+
+func _sync_spatial_quality() -> void:
+	# This full-screen room has its own render target. Match the user's spatial
+	# profile without copying root temporal history or camera post-processing.
+	var source: Viewport = null
+	if TapePreferences.supports_render_profiles() and TapePreferences.render_profile != TapePreferences.RENDER_PROFILE_ORIGINAL:
+		source = get_tree().root
+	_set_spatial_quality_from(source)
+
+
+func _set_spatial_quality_from(source: Viewport) -> void:
+	# Original and unsupported renderers retain the authored, native frame.
+	view.scaling_3d_mode = source.scaling_3d_mode if source else Viewport.SCALING_3D_MODE_BILINEAR
+	view.scaling_3d_scale = source.scaling_3d_scale if source else 1.0
+	view.msaa_3d = source.msaa_3d if source else Viewport.MSAA_DISABLED
+	view.screen_space_aa = source.screen_space_aa if source else Viewport.SCREEN_SPACE_AA_DISABLED
+
 
 func show_room() -> void:
 	# Start CRT audio under closed eyes, not at the visual cut.
@@ -87,7 +100,7 @@ func _presence(at:Node3D,sample:AudioStream,db:float,pitch:float)->void:
 
 func home(player:Node) -> void:
 	await get_tree().create_timer(.64,false).timeout
-	var actor:=son
+	var actor:=daughter
 	actor.set_walking(true)
 	var run := create_tween().set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_IN_OUT)
 	run.tween_property(child,"position",Vector3(.33,.016,-.27),1.08)
@@ -97,14 +110,14 @@ func home(player:Node) -> void:
 	feet.tween_interval(.37)
 	feet.tween_callback(_presence.bind(child,preload("res://assets/audio/foley_b/step_wood_03.ogg"),-29.8,1.13))
 	var aim := create_tween().set_trans(Tween.TRANS_SINE)
-	var looking := eye.transform.looking_at(Vector3(.42,.71,-.36),Vector3.UP)
+	var looking := eye.transform.looking_at(Vector3(.42,1.03,-.36),Vector3.UP)
 	aim.tween_property(eye,"transform",looking,.88)
 	await run.finished
 	actor.set_walking(false)
-	actor.gesture()
+	actor.greet()
 	await get_tree().create_timer(.36,false).timeout
-	son_presents_gift.emit()
-	await player.say_manual_line("Папа! Ты наконец-то вернулся! Смотри, какую игрушку мне подарил Дед Мороз!","Сын")
+	daughter_arrived.emit()
+	await player.say_manual_line("Папа! Ты наконец-то вернулся!","Дочь")
 	room.play_wife_entrance()
 	await get_tree().create_timer(.86,false).timeout
 	room.wife_gesture()

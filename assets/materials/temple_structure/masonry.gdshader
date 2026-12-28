@@ -54,23 +54,27 @@ void fragment() {
 		float pores = spread(surface_position * vec2(1.97, 2.71));
 		damp = (1.0 - smoothstep(0.03, tide, point.y)) * (1.0 - abs(world_normal.y))
 			* mix(0.26, 0.95, smoothstep(0.18, 0.80, pores));
-		surface_color = mix(tex, vec3(luma), 0.27);
-		surface_color *= (0.92 + weather * 0.10) * (1.0 - damp * 0.23);
+		// The exposed joints/pores are less reflective than rounded stone.
+		// No constant fill/emission baked into the facade.
+		float joints = 1.0 - smoothstep(.46, .84, packed.r);
+		surface_color = mix(tex, vec3(luma), 0.34);
+		surface_color *= (0.88 + weather * 0.105) * (1.0 - damp * 0.24) * (1.0 - joints * .08);
 	}
 	ALBEDO = mix(surface_color, vec3(0.56, 0.57, 0.578), snow);
 	NORMAL_MAP = texture(relief, UV).rgb;
 	NORMAL_MAP_DEPTH = mix(relief_strength, 0.13, snow);
-	AO = mix(1.0, packed.r, 0.60);
-	AO_LIGHT_AFFECT = 0.35;
+	AO = mix(1.0, packed.r, 0.72);
+	// Occlude the ambient fill, not a local lantern directly illuminating the stone.
+	AO_LIGHT_AFFECT = 0.10;
 	// Direct and probe highlights remain dielectric. Use scanned G channel,
 	// not a global high gloss, so the damp stone still reads as porous.
 	float dry_roughness = clamp(0.19 + packed.g * 0.79, 0.73, 0.97);
 	if (slate) {
 		ROUGHNESS = mix(clamp(0.19 + packed.g * 0.78, 0.68, 0.96), 0.96, snow);
-		SPECULAR = mix(0.39, 0.28, snow);
+		SPECULAR = mix(0.32, 0.24, snow);
 	} else {
-		ROUGHNESS = mix(dry_roughness, 0.48, damp * 0.67 * smoothstep(.65,.95,packed.r));
-		SPECULAR = mix(0.32, 0.49, damp);
+		ROUGHNESS = mix(dry_roughness, 0.59, damp * 0.64 * smoothstep(.65,.95,packed.r));
+		SPECULAR = mix(0.27, 0.37, damp);
 	}
 	METALLIC = 0.0;
 }

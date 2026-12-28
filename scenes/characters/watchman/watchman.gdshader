@@ -10,6 +10,7 @@ uniform float nod = 0.0;
 uniform float lantern_pulse = 1.0;
 
 #include "res://addons/sprite_rig/live/paint.gdshaderinc"
+global uniform bool xmas_character_lite;
 #include "res://addons/sprite_rig/live/light.gdshaderinc"
 
 void vertex() {
@@ -33,7 +34,10 @@ void vertex() {
 
 void fragment() {
 	vec2 painted_coord = live_uv(UV);
-	vec4 c = texture(painting, painted_coord);
+	vec4 authored = texture(painting,painted_coord);
+	vec4 c = paper_cut_sample(painting,painted_coord,authored,live_motion.z,live_motion.w);
+	float body = paper_body_fraction(authored.a,c.a);
+	paper_light_coverage = body;
 	vec4 surface = texture(surface_masks, painted_coord);
 	float cloth = surface.r;
 	float lantern = surface.g;
@@ -45,21 +49,29 @@ void fragment() {
 	float glow = exp(-92.0 * dot(ldiff, ldiff));
 	float flicker = (1.0 + 0.07 * sin(TIME * 8.3) + 0.03 * sin(TIME * 19.1)) * lantern_pulse;
 
-	vec3 n_map = texture(relief_map, painted_coord).rgb;
-	NORMAL_MAP = n_map;
-	NORMAL_MAP_DEPTH = relief_depth * (1.0 - 0.38 * skin);
+	if (xmas_character_lite) {
+		vec3 lantern_emit = vec3(2.8, 1.85, 0.72) * glow * flicker * (0.45 + 0.85 * lantern);
+		ALBEDO = c.rgb;
+		EMISSION = c.rgb * (readable_fill + lantern_emit * body);
+		ROUGHNESS = .95;
+		ALPHA = c.a;
+	} else {
+		vec3 n_map = texture(relief_map, painted_coord).rgb;
+		NORMAL_MAP = n_map;
+		NORMAL_MAP_DEPTH = relief_depth * (1.0 - 0.38 * skin) * body;
 
-	ALBEDO = c.rgb * mix(vec3(1.0), vec3(1.02, 1.005, 0.985), skin);
-	ROUGHNESS = clamp(0.92 + 0.05 * cloth - 0.24 * staff - 0.42 * lantern, 0.42, 0.98);
-	SPECULAR = 0.14 - 0.04 * skin + 0.10 * staff + 0.28 * lantern;
-	METALLIC = 0.18 * lantern;
+		ALBEDO = c.rgb * mix(vec3(1.0), vec3(1.02, 1.005, 0.985), skin);
+		ROUGHNESS = clamp(0.92 + 0.05 * cloth - 0.24 * staff - 0.42 * lantern, 0.42, 0.98);
+		SPECULAR = (0.14 - 0.04 * skin + 0.10 * staff + 0.28 * lantern) * body;
+		METALLIC = 0.18 * lantern * body;
 
-	float contour = 1.0 - texture(painting, painted_coord + vec2(0.003, 0.002)).a;
-	light_coord = painted_coord;
-	surface_response = vec3(0.14 + 0.45 * lantern + 0.18 * staff + 0.12 * skin, contour, 0.0);
+		float contour = 1.0 - texture(painting, painted_coord + vec2(0.003, 0.002)).a;
+		light_coord = painted_coord;
+		surface_response = vec3(0.14 + 0.45 * lantern + 0.18 * staff + 0.12 * skin, contour, 0.0);
 
-	// Preserve hand-painted dark hood/cloak while lighting the lantern glass brightly.
-	vec3 warm_emit = vec3(2.8, 1.85, 0.72) * glow * flicker * (0.45 + 0.85 * lantern);
-	EMISSION = ALBEDO * (readable_fill + warm_emit);
-	ALPHA = c.a;
+		// Preserve hand-painted dark hood/cloak while lighting the lantern glass brightly.
+		vec3 warm_emit = vec3(2.8, 1.85, 0.72) * glow * flicker * (0.45 + 0.85 * lantern);
+		EMISSION = ALBEDO * (readable_fill + warm_emit * body);
+		ALPHA = c.a;
+	}
 }

@@ -1,0 +1,21 @@
+[gd_resource type="NoiseTexture3D" format=3]
+
+[sub_resource type="FastNoiseLite" id="WeatherNoise"]
+seed = 73
+noise_type = 0
+frequency = 0.095
+fractal_octaves = 2
+fractal_gain = 0.36
+
+[sub_resource type="Gradient" id="LayerContrast"]
+offsets = PackedFloat32Array(0, 0.42, 0.77, 1)
+colors = PackedColorArray(0.28, 0.28, 0.28, 1, 0.49, 0.49, 0.49, 1, 0.88, 0.88, 0.88, 1, 1, 1, 1, 1)
+
+[resource]
+resource_name = "Parish ground air | shared low-frequency density"
+width = 32
+height = 32
+depth = 32
+seamless = true
+color_ramp = SubResource("LayerContrast")
+noise = SubResource("WeatherNoise")

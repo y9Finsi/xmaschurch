@@ -1,0 +1,363 @@
+{
+  "order": [
+    "wing_l",
+    "wing_r",
+    "hair_back",
+    "legs",
+    "head",
+    "torso",
+    "arm_right",
+    "hair",
+    "arm_left",
+    "shoulder_collar",
+    "mouth"
+  ],
+  "layers": {
+    "wing_l": {
+      "file": "Gemini_Generated_Image_3daf0dc7988c339c.png",
+      "sha256": "02370f3494f63b388517a518dedc991f6a8c691da8e71307eeeba295cb112f02",
+      "crop": [
+        142,
+        452,
+        650,
+        1934
+      ],
+      "offset": [
+        71.89897595002387,
+        232.438
+      ],
+      "size": [
+        265.2291105381809,
+        763.9710000000001
+      ],
+      "native_size": [
+        508,
+        1482
+      ],
+      "transform": [
+        1.0442090966070114,
+        1.0310000000000001,
+        -4.479739818147885,
+        -1.136000000000081
+      ],
+      "omitted_detached_dust": 38,
+      "max_dust_alpha": 2
+    },
+    "wing_r": {
+      "file": "Gemini_Generated_Image_3daf0dc7988c339c 6.png",
+      "sha256": "73559a772a76dd4ced7c77e4918ba55ab5aba3187a5d6465863b0d4c28101d7c",
+      "crop": [
+        638,
+        452,
+        1218,
+        1995
+      ],
+      "offset": [
+        326.57759213600735,
+        232.94037785016286
+      ],
+      "size": [
+        296.8458348419471,
+        794.4992442996744
+      ],
+      "native_size": [
+        580,
+        1543
+      ],
+      "transform": [
+        1.023606327041197,
+        1.029811074918567,
+        0.09434761973104422,
+        0.4061498371334551
+      ],
+      "omitted_detached_dust": 98,
+      "max_dust_alpha": 2
+    },
+    "hair_back": {
+      "file": "Gemini_Generated_Image_053984e11bfaf8f3 9.png",
+      "sha256": "8dda004c9496fef461d9e1325d7a26d91c6e4aa0a15e77da8ee4827faf2a4b4e",
+      "crop": [
+        218,
+        52,
+        1143,
+        1594
+      ],
+      "offset": [
+        126.64,
+        65.77799999999999
+      ],
+      "size": [
+        444.0,
+        734.7629999999999
+      ],
+      "native_size": [
+        925,
+        1542
+      ],
+      "transform": [
+        0.96,
+        0.953,
+        44,
+        82
+      ],
+      "omitted_detached_dust": 50,
+      "max_dust_alpha": 2
+    },
+    "legs": {
+      "file": "Gemini_Generated_Image_053984e11bfaf8f3 3.png",
+      "sha256": "47699c6a948640925fe662528d41dbcbb8f968a8d41b1b2a9ca106904d1743e6",
+      "crop": [
+        120,
+        1052,
+        1102,
+        2973
+      ],
+      "offset": [
+        79.33105870280949,
+        544.1648144796382
+      ],
+      "size": [
+        473.1307002084278,
+        931.2590769230769
+      ],
+      "native_size": [
+        982,
+        1921
+      ],
+      "transform": [
+        0.9636063140701178,
+        0.9695565610859729,
+        43.02935971720485,
+        68.35612669683269
+      ],
+      "omitted_detached_dust": 81,
+      "max_dust_alpha": 2
+    },
+    "head": {
+      "file": "Gemini_Generated_Image_1e606d409ea2bfb9 2.png",
+      "sha256": "4daabf01ea4616bac9409777384564613b5801a2518ccdce3641dd92e390e3ff",
+      "crop": [
+        465,
+        193,
+        852,
+        730
+      ],
+      "offset": [
+        232.5,
+        96.5
+      ],
+      "size": [
+        193.5,
+        268.5
+      ],
+      "native_size": [
+        387,
+        537
+      ],
+      "transform": [
+        1,
+        1,
+        0,
+        0
+      ],
+      "omitted_detached_dust": 53,
+      "max_dust_alpha": 2
+    },
+    "torso": {
+      "file": "Gemini_Generated_Image_053984e11bfaf8f3 4.png",
+      "sha256": "24b7792c902efe85aa9ff96e7b9f2adf0150c672bac449f9dfcbe491928d6cef",
+      "crop": [
+        421,
+        508,
+        946,
+        1187
+      ],
+      "offset": [
+        224.35380897036222,
+        280.44542986425347
+      ],
+      "size": [
+        252.9466574434059,
+        329.1644524886878
+      ],
+      "native_size": [
+        525,
+        679
+      ],
+      "transform": [
+        0.9636063140701178,
+        0.9695565610859729,
+        43.02935971720485,
+        68.35612669683269
+      ],
+      "omitted_detached_dust": 55,
+      "max_dust_alpha": 2
+    },
+    "arm_right": {
+      "file": "Gemini_Generated_Image_053984e11bfaf8f3 6.png",
+      "sha256": "a82318e77bb6de6bcd62f60ec5ee939e35f7b25dc46fd5196cef3ecccbc1e5a7",
+      "crop": [
+        782,
+        584,
+        982,
+        1676
+      ],
+      "offset": [
+        398.578,
+        320.38331999999997
+      ],
+      "size": [
+        95.8,
+        524.1381600000001
+      ],
+      "native_size": [
+        200,
+        1092
+      ],
+      "transform": [
+        0.958,
+        0.95996,
+        48,
+        80.14999999999986
+      ],
+      "omitted_detached_dust": 39,
+      "max_dust_alpha": 2,
+      "registration_note": "Original whole lowered arm, +3% Y registration about logical hand y810; RGB/A unchanged."
+    },
+    "hair": {
+      "file": "Gemini_Generated_Image_053984e11bfaf8f3 8.png",
+      "sha256": "a105d0a66d4d52d0b94c93460dcf37853add3cb7c7f326aafaf5188bff7269f3",
+      "crop": [
+        274,
+        52,
+        931,
+        866
+      ],
+      "offset": [
+        153.51999999999998,
+        65.77799999999999
+      ],
+      "size": [
+        315.36,
+        387.871
+      ],
+      "native_size": [
+        657,
+        814
+      ],
+      "transform": [
+        0.96,
+        0.953,
+        44,
+        82
+      ],
+      "omitted_detached_dust": 92,
+      "max_dust_alpha": 2
+    },
+    "arm_left": {
+      "file": "Gemini_Generated_Image_1e606d409ea2bfb9.png",
+      "sha256": "88d6a6adac3f7f5354f8d0b112dab8095adea0c65b98d986cf1d11420dafc411",
+      "crop": [
+        277,
+        545,
+        725,
+        1165
+      ],
+      "offset": [
+        138.5,
+        272.5
+      ],
+      "size": [
+        224.0,
+        310.0
+      ],
+      "native_size": [
+        448,
+        620
+      ],
+      "transform": [
+        1,
+        1,
+        0,
+        0
+      ],
+      "omitted_detached_dust": 97,
+      "max_dust_alpha": 2,
+      "original_crop": [
+        309,
+        577,
+        693,
+        1133
+      ],
+      "registration_note": "Same author sleeve; 32 native transparent guard, source-painted proximal region at exact original full-pose coordinates, 30-native-pixel interior underlap alpha transition. Original distal samples identical; no generated or extrapolated RGB.",
+      "proximal_source": {
+        "path": "assets/characters/angel/rig/sources/thinking.png",
+        "sha256": "aab50bca626fa1c08c056ac30e028de3abd5bc80b77c73071401d7dcea5484e2",
+        "registration": "author canvas identity"
+      },
+      "motion_band_logical": [
+        395,
+        445
+      ]
+    },
+    "mouth": {
+      "file": "Gemini_Generated_Image_1e606d409ea2bfb9 3.png",
+      "sha256": "30edb140199bcb6bc5b73db6179ba0bc13c4b914437063f67a1d4b5889c26d56",
+      "crop": [
+        589,
+        528,
+        635,
+        571
+      ],
+      "offset": [
+        294.5,
+        264.0
+      ],
+      "size": [
+        23.0,
+        21.5
+      ],
+      "native_size": [
+        46,
+        43
+      ],
+      "transform": [
+        1,
+        1,
+        0,
+        0
+      ],
+      "omitted_detached_dust": 71,
+      "max_dust_alpha": 3
+    },
+    "shoulder_collar": {
+      "crop": [
+        419,
+        751,
+        603,
+        1004
+      ],
+      "offset": [
+        209.5,
+        375.5
+      ],
+      "size": [
+        92.0,
+        126.5
+      ],
+      "native_size": [
+        184,
+        253
+      ],
+      "transform": [
+        1,
+        1,
+        0,
+        0
+      ],
+      "source": "assets/characters/angel/rig/sources/thinking.png",
+      "sha256": "aab50bca626fa1c08c056ac30e028de3abd5bc80b77c73071401d7dcea5484e2",
+      "registration_note": "Original whole pose owns continuous inner shoulder fold; original visible garment pigment extracted as a torso-affine front layer, masked to exclude swept hand/cuff. No generated paint."
+    }
+  }
+}

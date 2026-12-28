@@ -1,0 +1,18 @@
+[gd_resource type="ShaderMaterial" format=3]
+
+[ext_resource type="Shader" path="res://assets/materials/temple_structure/parish_timber.gdshader" id="1"]
+[ext_resource type="Texture2D" path="res://assets/textures/parish_detail_2026/parish_planks_color.jpg" id="2"]
+[ext_resource type="Texture2D" path="res://assets/textures/parish_detail_2026/parish_planks_normal.png" id="3"]
+[ext_resource type="Texture2D" path="res://assets/textures/parish_detail_2026/parish_planks_orm.png" id="4"]
+
+[resource]
+resource_name = "Parish timber ceiling / photographic PBR"
+shader = ExtResource("1")
+shader_parameter/pigment = ExtResource("2")
+shader_parameter/relief = ExtResource("3")
+shader_parameter/orm = ExtResource("4")
+shader_parameter/span_metres = Vector2(2.25, 1.65)
+shader_parameter/grain_mode = 0
+shader_parameter/relief_strength = 0.26
+shader_parameter/roughness_floor = 0.81
+shader_parameter/tone = Vector3(0.83, 0.87, 0.94)

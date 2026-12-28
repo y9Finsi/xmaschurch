@@ -4,6 +4,7 @@ uniform sampler2D depth_map : hint_depth_texture, repeat_disable, filter_nearest
 uniform sampler2D airflow : repeat_enable, filter_linear;
 uniform vec4 bank_light : source_color = vec4(.53, .61, .65, 1.);
 uniform vec4 high_light : source_color = vec4(.69, .66, .64, 1.);
+global uniform float xmas_fog_multiplier;
 uniform float unveiled : hint_range(0., 1.) = 0.;
 
 // Snow Road's cubic lattice interpolation, with the values cached in 4 KiB
@@ -20,6 +21,8 @@ vec2 bank_sample(vec3 w, float d) {
 	float deck=1.-smoothstep(5.,23.,h);
 	float shoulder=1.-smoothstep(20.,45.,h);
 	float extinction=.0032*(1.-smoothstep(60.,102.,h))+.012*shoulder+.115*deck;
+	// Thicken the low, distant fir basin, not the elevated jump route.
+	extinction+=.013*smoothstep(22.,70.,d)*(1.-smoothstep(2.,16.,h));
 	vec2 q=(w.xz-vec2(0.,-63.))/vec2(18.,18.5);
 	float ceiling=mix(30.,10.2,unveiled)+4.*drift;
 	extinction+=(1.-smoothstep(.19,1.18,dot(q,q)))*(1.-smoothstep(ceiling-3.,ceiling+4.,w.y))*mix(.31,.12,unveiled);
@@ -54,5 +57,5 @@ void fragment() {
 	float light=pow(max(dot(ray,normalize(vec3(-.44,.29,-.79))),0.),6.);
 	float light_scale=optical>.0001 ? gain*(1.+optical)/optical : 1.;
 	ALBEDO=mix(bank_light.rgb,high_light.rgb,.26*sky+.17*light)*light_scale;
-	ALPHA=1.-exp(-optical);
+	ALPHA=1.-exp(-optical*xmas_fog_multiplier);
 }

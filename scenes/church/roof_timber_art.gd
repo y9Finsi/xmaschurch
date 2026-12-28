@@ -47,6 +47,14 @@ func _wood_finish(end_cut: bool) -> StandardMaterial3D:
 	m.normal_texture = load(path + "normal_gl.png")
 	m.metallic_specular = 0.31
 	m.texture_repeat = not end_cut
+	if not end_cut:
+		m.resource_name = "Parish roof timber / oak longitudinal"
+		m.albedo_texture = preload("res://assets/textures/parish_detail_2026/parish_oak_color_rough.png")
+		m.albedo_color = Color("#d2c3b4")
+		m.roughness_texture = m.albedo_texture
+		m.roughness_texture_channel = BaseMaterial3D.TEXTURE_CHANNEL_ALPHA
+		m.normal_texture = preload("res://assets/textures/parish_detail_2026/parish_oak_normal.png")
+		m.normal_scale = .36
 	return m
 
 

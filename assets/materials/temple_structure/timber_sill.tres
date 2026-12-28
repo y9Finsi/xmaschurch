@@ -1,0 +1,18 @@
+[gd_resource type="ShaderMaterial" format=3]
+
+[ext_resource type="Shader" path="res://assets/materials/temple_structure/parish_timber.gdshader" id="1"]
+[ext_resource type="Texture2D" path="res://assets/textures/parish_detail_2026/parish_oak_color_rough.png" id="2"]
+[ext_resource type="Texture2D" path="res://assets/textures/parish_detail_2026/parish_oak_normal.png" id="3"]
+[ext_resource type="Texture2D" path="res://assets/textures/parish_detail_2026/parish_oak_orm.png" id="4"]
+
+[resource]
+resource_name = "Parish timber sill / photographic PBR"
+shader = ExtResource("1")
+shader_parameter/pigment = ExtResource("2")
+shader_parameter/relief = ExtResource("3")
+shader_parameter/orm = ExtResource("4")
+shader_parameter/span_metres = Vector2(1.55, 0.45)
+shader_parameter/grain_mode = 3
+shader_parameter/relief_strength = 0.25
+shader_parameter/roughness_floor = 0.64
+shader_parameter/tone = Vector3(0.83, 0.86, 0.93)

@@ -112,6 +112,7 @@ func _ready() -> void:
 	_build_fx_overlay()
 	_build_modals()
 	_build_audio()
+	SceneHandoff.prepare_title_start(self)
 
 
 func _process(delta: float) -> void:
@@ -635,22 +636,76 @@ func _build_graphics_modal(tp: Node) -> void:
 	var column := modal["col"] as VBoxContainer
 
 	var caption := Label.new()
-	caption.text = "Настройки экрана и кадров. Свет, текстуры и эффекты остаются прежними."
+	caption.text = "Исходная графика не меняется без вашего выбора."
 	caption.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	caption.add_theme_font_override("font", _font_medium)
 	caption.add_theme_font_size_override("font_size", 16)
 	caption.add_theme_color_override("font_color", COLOR_SOFT)
 	column.add_child(caption)
 
-	_graphics_option(column, tp, &"screen_mode", "Режим окна",
+	# Keep the Back/Reset actions outside the scrolling options on 720p too.
+	var scroll := ScrollContainer.new()
+	scroll.name = "GraphicsOptionsScroll"
+	scroll.horizontal_scroll_mode = ScrollContainer.SCROLL_MODE_DISABLED
+	scroll.follow_focus = true
+	scroll.custom_minimum_size.y = clampf(get_viewport_rect().size.y * .52, 220.0, 400.0)
+	scroll.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	column.add_child(scroll)
+	var options := VBoxContainer.new()
+	options.add_theme_constant_override("separation", 14)
+	options.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	scroll.add_child(options)
+
+	if tp.has_method("set_render_profile"):
+		var prefs_constants: Dictionary = tp.get_script().get_script_constant_map()
+		var profiles_ok := bool(tp.call("supports_render_profiles"))
+		_graphics_option(options, tp, &"render_profile", "Качество 3D",
+			tp.call("render_profile_labels") if profiles_ok else [prefs_constants["RENDER_PROFILE_UNAVAILABLE"]],
+			tp.call("render_profile_choices") if profiles_ok else [0])
+		var profile := _graphics_options[&"render_profile"] as OptionButton
+		profile.disabled = not profiles_ok
+		profile.tooltip_text = prefs_constants["RENDER_PROFILE_HINT"] if profiles_ok else prefs_constants["RENDER_PROFILE_UNAVAILABLE_HINT"]
+		var experiments_ok := bool(tp.call("supports_temporal_experiments"))
+		var unavailable_hint := str(tp.call("temporal_experiment_unavailable_hint"))
+		if tp.has_method("set_temporal_aa"):
+			_graphics_option(options, tp, &"temporal_aa", "Временное сглаживание",
+				prefs_constants["TEMPORAL_AA_LABELS"] if experiments_ok else ["Недоступно"],
+				[0, 1] if experiments_ok else [0])
+			var temporal := _graphics_options[&"temporal_aa"] as OptionButton
+			temporal.disabled = not experiments_ok
+			temporal.tooltip_text = prefs_constants["TEMPORAL_AA_HINT"] if experiments_ok else unavailable_hint
+		if tp.has_method("set_motion_blur_3d"):
+			_graphics_option(options, tp, &"motion_blur_3d", "Размытие в движении",
+				prefs_constants["MOTION_BLUR_LABELS"] if experiments_ok else ["Недоступно"],
+				[0, 1] if experiments_ok else [0])
+			var blur := _graphics_options[&"motion_blur_3d"] as OptionButton
+			blur.disabled = not experiments_ok
+			blur.tooltip_text = prefs_constants["MOTION_BLUR_HINT"] if experiments_ok else unavailable_hint
+	_graphics_option(options, tp, &"screen_mode", "Режим окна",
 		["Как в игре", "Оконный", "Полноэкранный"], [0, 1, 2])
-	_graphics_option(column, tp, &"vsync_mode", "Вертикальная синхронизация",
+	_graphics_option(options, tp, &"vsync_mode", "Вертикальная синхронизация",
 		["Как в игре", "Включена", "Выключена"], [0, 1, 2])
 	var frame_caps: Array = tp.get_script().get_script_constant_map().get("FRAME_CAPS", [0])
 	var cap_labels: Array[String] = []
 	for cap: int in frame_caps:
 		cap_labels.append("Как в игре" if cap == 0 else "%d FPS" % cap)
-	_graphics_option(column, tp, &"frame_cap", "Ограничение частоты кадров", cap_labels, frame_caps)
+	_graphics_option(options, tp, &"frame_cap", "Ограничение частоты кадров", cap_labels, frame_caps)
+	_graphics_option(options, tp, &"shadow_mode", "Тени от источников света",
+		["Как в сцене", "Выключены"], [0, 1])
+	_graphics_option(options, tp, &"fog_percent", "Плотность тумана",
+		["Как в сцене", "125%", "150%", "175%", "200%"], [100, 125, 150, 175, 200])
+	_graphics_option(options, tp, &"character_material_mode", "Эффекты шейдеров персонажей",
+		["Как в игре", "Выключены"], [0, 1])
+	if tp.has_method("set_scene_loading_mode"):
+		var prefs_constants: Dictionary = tp.get_script().get_script_constant_map()
+		_graphics_option(options, tp, &"scene_loading_mode", "Загрузка уровней",
+			prefs_constants["LOAD_MODE_LABELS"], [0, 1])
+		(_graphics_options[&"scene_loading_mode"] as OptionButton).tooltip_text = prefs_constants["LOAD_MODE_HINT"]
+	if tp.has_method("set_tree_texture_streaming"):
+		var prefs_constants: Dictionary = tp.get_script().get_script_constant_map()
+		_graphics_option(options, tp, &"tree_texture_streaming", "Потоковые текстуры деревьев",
+			prefs_constants["TREE_STREAMING_LABELS"], [0, 1])
+		(_graphics_options[&"tree_texture_streaming"] as OptionButton).tooltip_text = prefs_constants["TREE_STREAMING_HINT"]
 
 	var actions := HBoxContainer.new()
 	actions.alignment = BoxContainer.ALIGNMENT_END
@@ -696,6 +751,15 @@ func _graphics_option(parent: VBoxContainer, tp: Node, key: StringName, title: S
 			&"screen_mode": mode = value
 			&"vsync_mode": sync_mode = value
 			&"frame_cap": frame_cap = value
+			&"scene_loading_mode":
+				tp.call("set_scene_loading_mode", value)
+				return
+			&"tree_texture_streaming":
+				tp.call("set_tree_texture_streaming", value == 1)
+				return
+			_:
+				tp.call("set_graphics_quality", key, value)
+				return
 		tp.call("set_graphics", mode, sync_mode, frame_cap)
 	)
 	row.add_child(option)
@@ -713,7 +777,9 @@ func _show_graphics() -> void:
 	if not is_instance_valid(tp) or not is_instance_valid(_graphics_modal):
 		return
 	_sync_graphics(tp)
-	_show_modal(_graphics_modal, _graphics_options.get(&"screen_mode") as Control)
+	var profile := _graphics_options.get(&"render_profile") as OptionButton
+	var focus := profile if is_instance_valid(profile) and not profile.disabled else _graphics_options.get(&"screen_mode") as OptionButton
+	_show_modal(_graphics_modal, focus)
 
 
 func _format_setting_value(v: float, unit: String) -> String:
@@ -918,4 +984,16 @@ func _on_reset_settings_pressed() -> void:
 
 
 func _on_quit_pressed() -> void:
-	get_tree().quit()
+	if _starting:
+		return
+	_starting = true
+	var tree := get_tree()
+	# Drop active playback while the mixer and the menu still exist. Back-to-back
+	# stop and tree.quit leave even the menu's wind stream retained on shutdown.
+	for sound: AudioStreamPlayer in [_wind_player, _wolf_player, _crow_player]:
+		if is_instance_valid(sound):
+			sound.stop()
+			sound.stream = null
+	await SceneHandoff.finish_title_prefetch_for_quit(self)
+	await tree.create_timer(.12, true, false, true).timeout
+	tree.quit()

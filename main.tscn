@@ -1,5 +1,7 @@
 [gd_scene format=3 uid="uid://d3ky41l0co7db"]
 
+[ext_resource type="Script" path="res://scenes/environment/local_traces/local_traces.gd" id="atmos_local_traces"]
+
 [ext_resource type="PackedScene" uid="uid://s11bgofq382e" path="res://scenes/characters/player.tscn" id="1_player"]
 [ext_resource type="Script" uid="uid://db20vr2vissu" path="res://scenes/living_wing/bed.gd" id="3_bed"]
 [ext_resource type="Script" uid="uid://crdi18dh6ej1m" path="res://scripts/day_night_lighting.gd" id="4_lighting"]
@@ -8,7 +10,7 @@
 [ext_resource type="PackedScene" path="res://scenes/environment/snow_particles.tscn" id="7_jsh0v"]
 [ext_resource type="Shader" uid="uid://q4bira7uhywp" path="res://assets/shaders/yard_surface_finish.gdshader" id="7_off2o"]
 [ext_resource type="Texture2D" uid="uid://c8isvcenmbvvk" path="res://assets/textures/pbr_refboard/snow_powder_color_roughness.png" id="8_tttfs"]
-[ext_resource type="Material" path="res://assets/materials/grounds/snow.tres" id="8_yard_snow"]
+[ext_resource type="Material" path="res://assets/materials/grounds/yard_tracked_snow.tres" id="8_yard_snow"]
 [ext_resource type="Texture2D" uid="uid://coopf70kyg7w2" path="res://assets/textures/normal_pilot/snow_powder_n.png" id="9_1iygd"]
 [ext_resource type="Script" uid="uid://b40d5oife6x0v" path="res://scripts/confession_data.gd" id="9_8in38"]
 [ext_resource type="PackedScene" uid="uid://c8sv341ab1h0a" path="res://scenes/living_wing/closet.tscn" id="9_closet"]
@@ -23,7 +25,6 @@
 [ext_resource type="PackedScene" uid="uid://c1k6g7xyc6352" path="res://assets/retroworld/3D_Retro_World 0.01/GLTF/Roads/Tower_01.glb" id="22_q26dd"]
 [ext_resource type="Script" uid="uid://b3dvnvqy2e2mm" path="res://scenes/events/confession/confessional.gd" id="29_confessional"]
 [ext_resource type="PackedScene" uid="uid://dpsqn2bdvjx2j" path="res://scenes/yard/yard_fence.tscn" id="29_yard_fence"]
-[ext_resource type="Resource" uid="uid://o2g04od4cs10" path="res://data/confessions/night0_test.tres" id="30_night0"]
 [ext_resource type="Shader" uid="uid://1f0a2e7ixics" path="res://assets/shaders/vhs.gdshader" id="31_world_finish"]
 [ext_resource type="Script" uid="uid://nfxkx6fkjomd" path="res://scenes/environment/summit_parallax_3d.gd" id="33_n7jjn"]
 [ext_resource type="Script" path="res://scenes/environment/mountain_ridges.gd" id="34_ridges"]
@@ -32,18 +33,14 @@
 [ext_resource type="PackedScene" path="res://assets/models/psx_chapel/props/candelabra.tscn" id="36_candelabra"]
 [ext_resource type="PackedScene" path="res://scenes/living_wing/kitchen_routine.tscn" id="36_kitchen_routine"]
 [ext_resource type="PackedScene" path="res://scenes/church/organ_station.tscn" id="37_organ_station"]
-[ext_resource type="PackedScene" path="res://scenes/events/day_03/night3_finale.tscn" id="39_night3"]
 [ext_resource type="PackedScene" uid="uid://buhjhi1ml7feh" path="res://assets/models/psx_props/grandfather_clock.glb" id="40_clock"]
 [ext_resource type="PackedScene" uid="uid://4k2i125ii8bt" path="res://assets/models/psx_props/coat_stand.glb" id="41_coat"]
-[ext_resource type="PackedScene" path="res://scenes/yard/sauna.tscn" id="46_sauna"]
 [ext_resource type="PackedScene" uid="uid://drvkf2w27dj4t" path="res://assets/models/three_cabins/Three Cabins/Three Izba Cabins.fbx" id="47_izba"]
 [ext_resource type="Script" uid="uid://dqnm7vavri8hk" path="res://scenes/yard/hide_other_cabins.gd" id="48_hide_cabins"]
 [ext_resource type="Script" uid="uid://bfbq057b74cyv" path="res://scenes/events/day_00/day0_sequence.gd" id="49_6mwpr"]
 [ext_resource type="Script" uid="uid://djm4gqqybnbmy" path="res://scenes/interactions/scene_portal.gd" id="49_portal"]
 [ext_resource type="PackedScene" uid="uid://bvvs4oxdrlfew" path="res://assets/models/psx_props/axe_and_stump.glb" id="50_axe_stump"]
-[ext_resource type="Script" uid="uid://c2d051qwyothp" path="res://scenes/events/day_00/note_interact.gd" id="50_c7h5v"]
 [ext_resource type="Script" uid="uid://bfw1gxuask038" path="res://scenes/events/day_00/cold_start_cutscene.gd" id="50_f4sur"]
-[ext_resource type="Script" uid="uid://dx8e3cmukdji8" path="res://scenes/events/day_00/light_step.gd" id="51_j6vmx"]
 [ext_resource type="Script" uid="uid://cl4pw8wc8ggbg" path="res://scenes/church/candle_flicker.gd" id="52_twhrw"]
 [ext_resource type="Script" uid="uid://culrgc0kvtdly" path="res://scenes/ui/note_ui.gd" id="53_1mjrx"]
 [ext_resource type="Script" uid="uid://di2qxyn5wqckd" path="res://scenes/ui/diary_ui.gd" id="54_6hgxc"]
@@ -59,13 +56,10 @@
 [ext_resource type="Resource" path="res://data/confessions/day1_01_oldwoman.tres" id="70_d1_01"]
 [ext_resource type="Resource" path="res://data/confessions/day1_02_man.tres" id="71_d1_02"]
 [ext_resource type="Resource" path="res://data/confessions/day1_03_boy.tres" id="72_d1_03"]
-[ext_resource type="Resource" path="res://data/confessions/day1_04_woman.tres" id="73_d1_04"]
-[ext_resource type="Resource" path="res://data/confessions/day1_05_knows.tres" id="74_d1_05"]
 [ext_resource type="Resource" path="res://data/confessions/day1_06_silent.tres" id="75_d1_06"]
 [ext_resource type="Script" uid="uid://cpxqfdf81kudk" path="res://scenes/church/nave_details.gd" id="77_nave"]
 [ext_resource type="Script" uid="uid://whg26nfyioua" path="res://scenes/living_wing/meal_lamp_beat.gd" id="a27_meal_lamp"]
 [ext_resource type="Script" uid="uid://brbnq3abftyft" path="res://addons/sprite_rig/rig/character_sprite.gd" id="chsp_script"]
-[ext_resource type="Material" path="res://assets/materials/finish_library/aged_paper.tres" id="church_aged_note"]
 [ext_resource type="PackedScene" uid="uid://g4w5p00qmoq8" path="res://assets/final_church_assets/monastery_candle_stand.glb" id="church_candle_stand"]
 [ext_resource type="Script" uid="uid://ber2ehc0wbo2p" path="res://scenes/church/opaque_fixture_finish.gd" id="church_local_fill"]
 [ext_resource type="Texture2D" uid="uid://pmdyb8q2mqdp" path="res://assets/textures/final_world/rectory_linen_n.png" id="church_pile"]
@@ -73,12 +67,7 @@
 [ext_resource type="PackedScene" uid="uid://co30tjnt1bc0p" path="res://assets/final_church_assets/monastery_votive_table.glb" id="church_votive_table"]
 [ext_resource type="Script" uid="uid://dvjduxug41qgo" path="res://addons/sprite_rig/rig/confession_seat.gd" id="confession_seat_script"]
 [ext_resource type="PackedScene" path="res://scenes/events/day_01/art/day1_evening_art.tscn" id="day1_evening_art"]
-[ext_resource type="Script" uid="uid://c7wrp1dnbyf5h" path="res://scenes/events/day_01/day1_morning.gd" id="day1_morning"]
-[ext_resource type="PackedScene" path="res://scenes/events/day_01/art/day1_morning_art.tscn" id="day1_morning_art"]
-[ext_resource type="PackedScene" path="res://scenes/events/day_01/art/day1_water_art.tscn" id="day1_water_art"]
 [ext_resource type="Script" uid="uid://baxo88pab2jmo" path="res://scenes/events/day_01/day1_well_aperture.gd" id="day1_well_aperture"]
-[ext_resource type="Script" uid="uid://bar31gp4nyfj0" path="res://scenes/events/day_01/day1_yard.gd" id="day1_yard"]
-[ext_resource type="PackedScene" path="res://scenes/events/day_01/yard_art/day1_yard_art.tscn" id="day1_yard_art"]
 [ext_resource type="Script" uid="uid://bqp7xrksncpam" path="res://scenes/events/day_03/day3_story.gd" id="day3_story_flow"]
 [ext_resource type="PackedScene" path="res://scenes/props/altar/lectern.tscn" id="desk"]
 [ext_resource type="Script" uid="uid://bvbwk6xjq2qaf" path="res://addons/sprite_rig/rig/character_stage.gd" id="event_stage"]
@@ -87,7 +76,7 @@
 [ext_resource type="PackedScene" uid="uid://cmwdu0efstkdg" path="res://assets/world_rework_art/house_rooms/rectory_bedroom.glb" id="house_bedroom"]
 [ext_resource type="PackedScene" uid="uid://c128mxvb7to6h" path="res://assets/world_rework_art/house_rooms/kitchen_workwall.glb" id="house_workwall"]
 [ext_resource type="PackedScene" path="res://scenes/living_wing/day1_kitchen_v2/day1_kitchen.tscn" id="kitchen_fittings"]
-[ext_resource type="Script" uid="uid://chrwxf7td7o07" path="res://addons/sprite_rig/rig/scene_isolation.gd" id="loc_iso_script"]
+[ext_resource type="Script" path="res://scripts/main_world_stream.gd" id="loc_iso_script"]
 [ext_resource type="PackedScene" path="res://scenes/cemetery/cemetery.tscn" id="north"]
 [ext_resource type="Script" uid="uid://dgflhfov0pqgj" path="res://scenes/yard/parish_details.gd" id="parish_details"]
 [ext_resource type="PackedScene" uid="uid://djaffx1cw2h6u" path="res://scenes/yard/porch.tscn" id="porch"]
@@ -113,7 +102,7 @@
 [ext_resource type="Shader" uid="uid://cbddyff5b4yy7" path="res://assets/shaders/chapel_runner.gdshader" id="runner"]
 [ext_resource type="PackedScene" path="res://scenes/ui/pause_menu.tscn" id="runtime_pause"]
 [ext_resource type="Material" path="res://assets/materials/finish_library/forged_iron.tres" id="shed_eaves"]
-[ext_resource type="Script" uid="uid://mp4o4xouc0pd" path="res://scenes/environment/world_dressing.gd" id="stage6_art"]
+[ext_resource type="PackedScene" path="res://scenes/environment/static_world/chapel_dressing_baked.tscn" id="stage6_art"]
 [ext_resource type="Script" uid="uid://bc3d6rp3fj1qm" path="res://addons/sprite_rig/rig/stage_director.gd" id="stage_director_script"]
 [ext_resource type="Script" uid="uid://076ttwr7vbuu" path="res://scenes/living_wing/living_wing.gd" id="wing_1"]
 [ext_resource type="PackedScene" uid="uid://b4fqarqnjxv1h" path="res://assets/LoafbrrAssets/GothicLikeStructures/Scenes/ModularParts/Doors/door_a_frame.scn" id="wing_2"]
@@ -124,6 +113,7 @@
 [ext_resource type="Script" uid="uid://bqmp88m7mgbl7" path="res://scenes/environment/atmosphere_reset/world_practical_air.gd" id="world_practical_air"]
 [ext_resource type="Script" uid="uid://bnjuqdidct8oi" path="res://scenes/yard/yard_night_beats.gd" id="yard_beats"]
 [ext_resource type="Script" uid="uid://ctd1uujoj14g5" path="res://scenes/environment/atmosphere_pilot/church_wind.gd" id="yard_wind_mix"]
+[ext_resource type="PackedScene" path="res://scenes/environment/main_startup_warmup.tscn" id="125_tttfs"]
 
 [sub_resource type="ShaderMaterial" id="Material_winter_sky_church"]
 resource_local_to_scene = true
@@ -197,15 +187,13 @@ shader_parameter/roughness_minimum = 0.86
 shader_parameter/finish_specular = 0.33
 shader_parameter/sky_bounce = 0.0
 shader_parameter/inherit_vertex_color = true
+shader_parameter/near_yard_powder = true
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_8in38"]
 resource_local_to_scene = true
 cull_mode = 2
 shading_mode = 0
 vertex_color_use_as_albedo = true
-
-[sub_resource type="BoxShape3D" id="BoxShape3D_76u8r"]
-size = Vector3(0.55, 0.5, 0.7)
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_altar"]
 size = Vector3(1.376, 1.14, 0.736)
@@ -270,9 +258,6 @@ size = Vector3(0.18, 0.25, 0.44)
 [sub_resource type="BoxShape3D" id="RoomsWorkCol"]
 size = Vector3(1.46, 0.88, 0.64)
 
-[sub_resource type="BoxShape3D" id="Shape_sauna_exit"]
-size = Vector3(1.52, 2.12, 0.12)
-
 [sub_resource type="BoxShape3D" id="Shape_cabin"]
 size = Vector3(12.7, 4, 6.65)
 
@@ -292,24 +277,6 @@ albedo_color = Color(0.034, 0.028, 0.044, 1)
 [sub_resource type="QuadMesh" id="DoorDark"]
 material = SubResource("DoorVoid")
 size = Vector2(0.93, 1.93)
-
-[sub_resource type="BoxShape3D" id="BoxShape3D_muis2"]
-size = Vector3(2, 2.3, 1.4)
-
-[sub_resource type="BoxShape3D" id="BoxShape3D_41h8u"]
-size = Vector3(2, 2.3, 1.4)
-
-[sub_resource type="BoxShape3D" id="BoxShape3D_5fp25"]
-size = Vector3(1.1, 2, 1.1)
-
-[sub_resource type="BoxShape3D" id="BoxShape3D_8y8qp"]
-size = Vector3(1.1, 2, 1.1)
-
-[sub_resource type="BoxShape3D" id="BoxShape3D_5sx8k"]
-size = Vector3(3, 2, 3)
-
-[sub_resource type="BoxShape3D" id="BoxShape3D_fewab"]
-size = Vector3(3, 2, 3)
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_world_finish"]
 resource_local_to_scene = true
@@ -368,7 +335,6 @@ unique_name_in_owner = true
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2, 2, 5)
 stream = ExtResource("11_wind")
 volume_db = -23.0
-autoplay = true
 max_distance = 49.0
 script = ExtResource("yard_wind_mix")
 
@@ -458,7 +424,7 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.45, 0.22, -8.1)
 collision_layer = 2
 collision_mask = 0
 script = ExtResource("29_confessional")
-confessions = Array[ExtResource("9_8in38")]([ExtResource("30_night0"), ExtResource("70_d1_01"), ExtResource("71_d1_02"), ExtResource("72_d1_03"), ExtResource("73_d1_04"), ExtResource("74_d1_05"), ExtResource("75_d1_06")])
+confessions = Array[ExtResource("9_8in38")]([ExtResource("70_d1_01"), ExtResource("71_d1_02"), ExtResource("72_d1_03"), ExtResource("75_d1_06")])
 task_id = "confess"
 metadata/_edit_group_ = true
 
@@ -477,24 +443,6 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.1, 1.62, -0.1)
 
 [node name="Стол с книгой" parent="Храм/Мебель/Аналой" unique_id=1461106265 instance=ExtResource("desk")]
 transform = Transform3D(1.6, 0, 0, 0, 1.15, 0, 0, 0, 1.6, 0, 0, 0)
-
-[node name="Записка вступления" type="Node3D" parent="Храм/Мебель/Аналой" unique_id=1523282200]
-script = ExtResource("event_stage")
-day = 0
-
-[node name="Записка" type="StaticBody3D" parent="Храм/Мебель/Аналой/Записка вступления" unique_id=1696075854]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.145, 0.02)
-collision_layer = 2
-collision_mask = 0
-script = ExtResource("50_c7h5v")
-
-[node name="Col" type="CollisionShape3D" parent="Храм/Мебель/Аналой/Записка вступления/Записка" unique_id=1474991411]
-shape = SubResource("BoxShape3D_76u8r")
-
-[node name="Paper" type="CSGBox3D" parent="Храм/Мебель/Аналой/Записка вступления/Записка" unique_id=1763285319]
-transform = Transform3D(0.97589743, 0, 0.21822962, 0, 1, 0, -0.21822962, 0, 0.97589743, 0, 0, 0)
-size = Vector3(0.22, 0.006, 0.3)
-material = ExtResource("church_aged_note")
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="Храм/Мебель/Аналой" unique_id=1002326075]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.57, 0)
@@ -811,18 +759,19 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 9.68, 0.25, -7.91)
 shape = SubResource("HouseChestCol")
 
 [node name="Рассеяние от окна" type="SpotLight3D" parent="Жилое крыло/Спальня" unique_id=1677041687]
-transform = Transform3D(-0.94317883, 0.1040536, -0.31557328, 0, 0.94970524, 0.3131452, 0.3322855, 0.29535192, -0.8957419, 12, 1.89, -8.45)
+transform = Transform3D(-0.9866375, 0.05849976, -0.1520667, 0, 0.9333197, 0.3590463, 0.162931, 0.3542486, -0.9208482, 12, 1.89, -8.68)
 light_color = Color(0.69, 0.79, 0.92, 1)
-light_energy = 2.65
-light_volumetric_fog_energy = 1.4
-light_size = 0.22
-light_specular = 0.4
+light_energy = 1.02
+light_volumetric_fog_energy = 0.0
+light_size = 0.43
+light_specular = 0.16
 shadow_enabled = true
 shadow_bias = 0.05
-shadow_blur = 1.21
-spot_range = 6.4
-spot_attenuation = 1.29
-spot_angle = 38.0
+shadow_blur = 1.95
+spot_range = 3.35
+spot_attenuation = 1.85
+spot_angle = 47.0
+spot_angle_attenuation = 1.52
 
 [node name="Скамеечка" type="StaticBody3D" parent="Жилое крыло/Спальня" unique_id=1774086401]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 14.67, 0.143, -4.52)
@@ -1096,8 +1045,7 @@ metadata/_edit_group_ = true
 [node name="Модель светильника" parent="Жилое крыло/Коридор/Лампа" unique_id=431871988 instance=ExtResource("room_pendant")]
 transform = Transform3D(0.83, 0, 0, 0, 1, 0, 0, 0, 0.83, 0, -0.665, 0)
 
-[node name="Художественный проход" type="Node3D" parent="." unique_id=569465849]
-script = ExtResource("stage6_art")
+[node name="Художественный проход" parent="." unique_id=569465849 instance=ExtResource("stage6_art")]
 
 [node name="Старое кладбище" parent="." unique_id=1356208168 instance=ExtResource("north")]
 
@@ -1169,19 +1117,7 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.2, 0.438, -0.184)
 [node name="Col" type="CollisionShape3D" parent="Двор/Ремонтный навес/WorkbenchBody" unique_id=1262357643]
 shape = SubResource("RoomsWorkCol")
 
-[node name="Баня" parent="Двор" unique_id=193749655 instance=ExtResource("46_sauna")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -60, -50)
-
-[node name="SaunaExitPortal" type="StaticBody3D" parent="Двор/Баня" unique_id=1801714081]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.15, 2.2)
-collision_layer = 2
-collision_mask = 0
-script = ExtResource("49_portal")
-prompt_text = "Выйти во двор"
-destination = NodePath("../../Сруб/Выход из бани")
-
-[node name="Col" type="CollisionShape3D" parent="Двор/Баня/SaunaExitPortal" unique_id=1997736673]
-shape = SubResource("Shape_sauna_exit")
+[node name="Баня" parent="Двор" unique_id=193749655 instance_placeholder="res://scenes/yard/sauna_world_chunk.tscn"]
 
 [node name="Сруб" type="Node3D" parent="Двор" unique_id=1050764659]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 11.78, -0.2, -20)
@@ -1230,6 +1166,7 @@ collision_layer = 2
 collision_mask = 0
 script = ExtResource("49_portal")
 destination = NodePath("../../../Баня/Предбанник")
+stream_sauna_before_entry = true
 
 [node name="Col" type="CollisionShape3D" parent="Двор/Сруб/Крыльцо/Вход в баню" unique_id=272254744]
 transform = Transform3D(0.99999344, 0, 2.682209e-07, 0, 1, 0, -2.682209e-07, 0, 0.99999344, 0.226, 0.31, -0.031)
@@ -1341,52 +1278,6 @@ omni_range = 9.0
 
 [node name="Вступление" type="Node3D" parent="Дни/День 0" unique_id=472644174]
 script = ExtResource("49_6mwpr")
-
-[node name="LightSteps" type="Node3D" parent="Дни/День 0/Вступление" unique_id=2082624125]
-
-[node name="Side" type="StaticBody3D" parent="Дни/День 0/Вступление/LightSteps" unique_id=53395552]
-collision_layer = 0
-collision_mask = 0
-script = ExtResource("51_j6vmx")
-prompt = "[E] Зажечь свечи на подсвечниках"
-
-[node name="Col_L" type="CollisionShape3D" parent="Дни/День 0/Вступление/LightSteps/Side" unique_id=782141029]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.6714346, 1.35, -8.592515)
-shape = SubResource("BoxShape3D_muis2")
-
-[node name="Col_R" type="CollisionShape3D" parent="Дни/День 0/Вступление/LightSteps/Side" unique_id=598906113]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.2, 1.35, -8.35)
-shape = SubResource("BoxShape3D_41h8u")
-
-[node name="Columns" type="StaticBody3D" parent="Дни/День 0/Вступление/LightSteps" unique_id=352200809]
-collision_layer = 0
-collision_mask = 0
-script = ExtResource("51_j6vmx")
-step_key = "columns"
-prompt = "[E] Зажечь свечи у входа"
-
-[node name="Col_L" type="CollisionShape3D" parent="Дни/День 0/Вступление/LightSteps/Columns" unique_id=1401713493]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.6, 1, 10.8)
-shape = SubResource("BoxShape3D_5fp25")
-
-[node name="Col_R" type="CollisionShape3D" parent="Дни/День 0/Вступление/LightSteps/Columns" unique_id=136862354]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.6, 1, 10.8)
-shape = SubResource("BoxShape3D_8y8qp")
-
-[node name="Lamp" type="StaticBody3D" parent="Дни/День 0/Вступление/LightSteps" unique_id=250134942]
-collision_layer = 0
-collision_mask = 0
-script = ExtResource("51_j6vmx")
-step_key = "lamp"
-prompt = "[E] Зажечь паникадило"
-
-[node name="Col_Front" type="CollisionShape3D" parent="Дни/День 0/Вступление/LightSteps/Lamp" unique_id=83403960]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 3.6, 2)
-shape = SubResource("BoxShape3D_5sx8k")
-
-[node name="Col_Rear" type="CollisionShape3D" parent="Дни/День 0/Вступление/LightSteps/Lamp" unique_id=1305944002]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 3.6, -5)
-shape = SubResource("BoxShape3D_fewab")
 
 [node name="SideCandles" type="Node3D" parent="Дни/День 0/Вступление" unique_id=895985378]
 
@@ -1520,15 +1411,6 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.02, 11.7)
 [node name="AltarPoint" type="Node3D" parent="Дни/День 0/Вступление/Parishioner" unique_id=2143567137]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.02, -7.6)
 
-[node name="WetTrail" type="Node3D" parent="Дни/День 0/Вступление" unique_id=1975919361]
-script = ExtResource("65_wet")
-
-[node name="Start" type="Node3D" parent="Дни/День 0/Вступление/WetTrail" unique_id=418723041]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.02, -7.6)
-
-[node name="End" type="Node3D" parent="Дни/День 0/Вступление/WetTrail" unique_id=374361179]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.02, 11.4)
-
 [node name="День" type="Node3D" parent="Дни/День 0" unique_id=1251594996]
 script = ExtResource("event_stage")
 phase = 0
@@ -1541,34 +1423,7 @@ phase = 1
 script = ExtResource("event_stage")
 phase = 2
 
-[node name="День 1" type="Node3D" parent="Дни" unique_id=924605453]
-script = ExtResource("event_stage")
-day = 1
-
-[node name="День" type="Node3D" parent="Дни/День 1" unique_id=511685795]
-script = ExtResource("event_stage")
-phase = 0
-
-[node name="MorningRoutine" type="Node3D" parent="Дни/День 1/День" unique_id=424644858]
-script = ExtResource("day1_morning")
-
-[node name="YardRoutine" type="Node3D" parent="Дни/День 1/День" unique_id=333528332]
-script = ExtResource("day1_yard")
-
-[node name="YardArt" parent="Дни/День 1" unique_id=980676125 instance=ExtResource("day1_yard_art")]
-
-[node name="WaterArt" parent="Дни/День 1" unique_id=1417124480 instance=ExtResource("day1_water_art")]
-
-[node name="MorningArt" parent="Дни/День 1" unique_id=997432722 node_paths=PackedStringArray("decorative_mug") instance=ExtResource("day1_morning_art")]
-decorative_mug = NodePath("../../../Жилое крыло/Кухня/Обеденный стол/Одна кружка")
-
-[node name="Вечер" type="Node3D" parent="Дни/День 1" unique_id=1583116885]
-script = ExtResource("event_stage")
-phase = 1
-
-[node name="Ночь" type="Node3D" parent="Дни/День 1" unique_id=162323127]
-script = ExtResource("event_stage")
-phase = 2
+[node name="День 1" parent="Дни" unique_id=924605453 instance_placeholder="res://scenes/events/day_01/day1_world_chunk.tscn"]
 
 [node name="День 2" type="Node3D" parent="Дни" unique_id=1870320756]
 script = ExtResource("event_stage")
@@ -1601,8 +1456,6 @@ phase = 1
 [node name="Ночь" type="Node3D" parent="Дни/День 3" unique_id=177007217]
 script = ExtResource("event_stage")
 phase = 2
-
-[node name="Финал" parent="Дни/День 3/Ночь" unique_id=1640834758 instance=ExtResource("39_night3")]
 
 [node name="Третьи сутки" type="Node3D" parent="." unique_id=644610305]
 script = ExtResource("day3_story_flow")
@@ -1668,3 +1521,9 @@ night_beat_point = NodePath("../../Точки/Ночной стук")
 
 [node name="WorldPracticalAir" type="Node3D" parent="." unique_id=643715090]
 script = ExtResource("world_practical_air")
+
+[node name="StartupResourceWarmup" parent="." unique_id=2048721468 instance=ExtResource("125_tttfs")]
+
+[node name="LocalSurfaceAndAir" type="Node3D" parent="."]
+script = ExtResource("atmos_local_traces")
+setting = 0

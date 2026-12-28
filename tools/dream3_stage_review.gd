@@ -23,7 +23,7 @@ func run()->void:
 	RenderingServer.viewport_set_measure_render_time(v.get_viewport_rid(),true)
 	v.render_target_update_mode=SubViewport.UPDATE_ALWAYS
 	add_child(v)
-	var world:=preload("res://scenes/dreams/dream_4.tscn").instantiate()
+	var world:=preload("res://scenes/dreams/dream_3.tscn").instantiate()
 	world.set_script(null)
 	var player:=world.get_node("Player")
 	player.free()
@@ -83,14 +83,14 @@ func run()->void:
 	s.apply_story_cue(&"father_ending")
 	await shot("father_swing",Vector3(3.1,1.57,-346.9),Vector3(7.20,1.15,-349.8))
 	# Actual Sleep 0 apartment, its original frame and its wall position.
-	var original:PackedScene=load("res://scenes/dreams/dream_1.tscn")
+	var original:PackedScene=load("res://scenes/dreams/dream_0.tscn")
 	var scene_data:=original.get_state()
 	for index in scene_data.get_node_count():
 		if scene_data.get_node_type(index)!=&"WorldEnvironment":continue
 		for k in scene_data.get_node_property_count(index):
 			if scene_data.get_node_property_name(index,k)==&"environment":
 				world.get_node("WorldEnvironment").environment=scene_data.get_node_property_value(index,k)
-	var old:Node3D=preload("res://scenes/dreams/dream_1/apartment.tscn").instantiate()
+	var old:Node3D=preload("res://scenes/dreams/dream_0/apartment.tscn").instantiate()
 	old.position.x=150.
 	v.add_child(old)
 	var front:=old.get_node("FadedPhoto") as MeshInstance3D

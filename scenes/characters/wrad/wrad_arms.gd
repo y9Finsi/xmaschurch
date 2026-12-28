@@ -133,21 +133,20 @@ func palm_world(side: StringName) -> Vector3:
 	return wrist * _pad_offset(side)
 
 
-func minimum_pad_clearance(side: StringName, surface: Vector3, normal: Vector3, palm_only := false) -> float:
+func minimum_pad_clearance(side: StringName, surface: Vector3, normal: Vector3, palm_only := false, whole_contact := false) -> float:
 	var index := SIDES.find(side)
 	if not is_bound() or index < 0 or _pad_vertices.size() <= index:
 		return INF
-	# Evaluate the actual weighted vertices on this side near the palm and
-	# fingertips. The same imported inverse binds also move the render mesh.
-	# Project their positions onto a local glass plane to clear the fingertips,
-	# rather than treating a bone centre or its palm offset as the surface.
+	# Use the actual skinned surface, not the joint centres. Glass contact
+	# includes the side of each finger and the visible wrist under the cuff.
+	# Other callers can still ask for the original palm/fingertip sample.
 	var skin := _parts[index].skin
 	var deformations: Dictionary = {}
 	var rows: Array = _pad_vertices[index]
 	var space := skeleton.global_transform
 	var least := INF
 	for row in rows:
-		if palm_only and not row[3]:
+		if (palm_only and not row[3]) or (not whole_contact and not row[4]):
 			continue
 		var vertex: Vector3 = row[0]
 		var binds: PackedInt32Array = row[1]
@@ -426,7 +425,10 @@ func _separate(original: MeshInstance3D) -> Array[ArrayMesh]:
 		# Extra longitudinal coordinate for a real cuff edge in opt-in finishes.
 		# The ordinary material does not sample vertex alpha.
 		color[i] = Color(cloth, lerpf(stripe, cuff, cloth), lerpf(nails, seam, cloth), clampf((a + .10) / 2.45, 0., 1.))
-		if relative.y > .08 and (palmar > .075 or relative.y > 1.10):
+		var legacy_pad := relative.y > .08 and (palmar > .075 or relative.y > 1.10)
+		# Sample a little past the glass skin shader's cuff cut, so vertices
+		# on either side of a triangle crossing the cuff can constrain IK.
+		if relative.y > -.16:
 			var binds := PackedInt32Array()
 			var weights := PackedFloat32Array()
 			for j in influences:
@@ -434,7 +436,7 @@ func _separate(original: MeshInstance3D) -> Array[ArrayMesh]:
 				if skin_weights[slot] > .0001:
 					binds.append(skin_bindings[slot])
 					weights.append(skin_weights[slot])
-			probes[side].append([verts[i], binds, weights, relative.y < .57])
+			probes[side].append([verts[i], binds, weights, legacy_pad and relative.y < .57, legacy_pad])
 	# Authored mesh has two non-intersecting components with opposite x signs.
 	# Keep original vertex order, indices, UVs, normals, and skin weights.
 	for i in range(0, original_indices.size(), 3):

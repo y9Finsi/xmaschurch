@@ -1,0 +1,125 @@
+[gd_resource type="Resource" script_class="SpriteRigDef" load_steps=11 format=3]
+
+[ext_resource type="Script" path="res://addons/sprite_rig/rig/sprite_rig_def.gd" id="Def"]
+[ext_resource type="Script" path="res://addons/sprite_rig/rig/sprite_rig_layer.gd" id="Layer"]
+[ext_resource type="Resource" path="res://assets/dream3/tableau_live/father_carry/live.tres" id="Profile"]
+
+[sub_resource type="Resource" id="legs"]
+script = ExtResource("Layer")
+key = "legs"
+parent = ""
+pivot = Vector2(161.00000, 1030.00000)
+z_index = 0
+parallax = Vector2(0.00000, 0.00000)
+depth = 0.320
+texture_path = "res://assets/dream3/tableau_live/father_carry/sliced/legs.png"
+packed_texture_path = "res://assets/dream3/tableau_live/packed/father_carry/legs.png"
+packed_normal_path = "res://assets/dream3/tableau_live/packed/father_carry/normals/legs_n.png"
+content_offset = Vector2(24, 506)
+content_size = Vector2(276, 528)
+normal_path = "res://assets/dream3/tableau_live/father_carry/sliced/legs_n.png"
+
+[sub_resource type="Resource" id="torso"]
+script = ExtResource("Layer")
+key = "torso"
+parent = "legs"
+pivot = Vector2(167.20000, 536.43200)
+z_index = 1
+parallax = Vector2(0.60000, 0.26400)
+depth = 0.380
+texture_path = "res://assets/dream3/tableau_live/father_carry/sliced/torso.png"
+packed_texture_path = "res://assets/dream3/tableau_live/packed/father_carry/torso.png"
+packed_normal_path = "res://assets/dream3/tableau_live/packed/father_carry/normals/torso_n.png"
+content_offset = Vector2(2, 172)
+content_size = Vector2(280, 344)
+normal_path = "res://assets/dream3/tableau_live/father_carry/sliced/torso_n.png"
+
+[sub_resource type="Resource" id="arm_right"]
+script = ExtResource("Layer")
+key = "arm_right"
+parent = "torso"
+pivot = Vector2(207.50000, 249.71200)
+z_index = 2
+parallax = Vector2(1.20000, 0.52800)
+depth = 0.550
+texture_path = "res://assets/dream3/tableau_live/father_carry/sliced/arm_right.png"
+packed_texture_path = "res://assets/dream3/tableau_live/packed/father_carry/arm_right.png"
+packed_normal_path = "res://assets/dream3/tableau_live/packed/father_carry/normals/arm_right_n.png"
+content_offset = Vector2(144, 180)
+content_size = Vector2(176, 300)
+normal_path = "res://assets/dream3/tableau_live/father_carry/sliced/arm_right_n.png"
+
+[sub_resource type="Resource" id="arm_left"]
+script = ExtResource("Layer")
+key = "arm_left"
+parent = "torso"
+pivot = Vector2(249.55000, 243.46000)
+z_index = 3
+parallax = Vector2(1.80000, 0.79200)
+depth = 0.590
+texture_path = "res://assets/dream3/tableau_live/father_carry/sliced/arm_left.png"
+packed_texture_path = "res://assets/dream3/tableau_live/packed/father_carry/arm_left.png"
+packed_normal_path = "res://assets/dream3/tableau_live/packed/father_carry/normals/arm_left_n.png"
+content_offset = Vector2(162, 352)
+content_size = Vector2(58, 86)
+normal_path = "res://assets/dream3/tableau_live/father_carry/sliced/arm_left_n.png"
+
+[sub_resource type="Resource" id="head"]
+script = ExtResource("Layer")
+key = "head"
+parent = "torso"
+pivot = Vector2(153.25000, 173.93600)
+z_index = 4
+parallax = Vector2(2.40000, 1.05600)
+depth = 0.650
+texture_path = "res://assets/dream3/tableau_live/father_carry/sliced/head.png"
+packed_texture_path = "res://assets/dream3/tableau_live/packed/father_carry/head.png"
+packed_normal_path = "res://assets/dream3/tableau_live/packed/father_carry/normals/head_n.png"
+content_offset = Vector2(68, 2)
+content_size = Vector2(158, 220)
+normal_path = "res://assets/dream3/tableau_live/father_carry/sliced/head_n.png"
+
+[sub_resource type="Resource" id="eyes"]
+script = ExtResource("Layer")
+key = "eyes"
+parent = "head"
+pivot = Vector2(173.35262, 93.09008)
+z_index = 5
+parallax = Vector2(0.00000, 0.00000)
+depth = 0.700
+texture_path = "res://assets/dream3/tableau_live/father_carry/sliced/eyes.png"
+packed_texture_path = "res://assets/dream3/tableau_live/packed/father_carry/eyes.png"
+packed_normal_path = "res://assets/dream3/tableau_live/packed/father_carry/normals/eyes_n.png"
+content_offset = Vector2(138, 82)
+content_size = Vector2(66, 22)
+normal_path = "res://assets/dream3/tableau_live/father_carry/sliced/eyes_n.png"
+
+[sub_resource type="Resource" id="hair"]
+script = ExtResource("Layer")
+key = "hair"
+parent = "head"
+pivot = Vector2(153.25000, 173.93600)
+z_index = 6
+parallax = Vector2(3.60000, 1.58400)
+depth = 0.780
+texture_path = "res://assets/dream3/tableau_live/father_carry/sliced/hair.png"
+packed_texture_path = "res://assets/dream3/tableau_live/packed/father_carry/hair.png"
+packed_normal_path = "res://assets/dream3/tableau_live/packed/father_carry/normals/hair_n.png"
+content_offset = Vector2(68, 2)
+content_size = Vector2(158, 170)
+normal_path = "res://assets/dream3/tableau_live/father_carry/sliced/hair_n.png"
+
+[resource]
+script = ExtResource("Def")
+id = "father_carry"
+display_name = "father_carry — registered family plate"
+motion_profile = ExtResource("Profile")
+canvas_size = Vector2i(322, 1036)
+feet_pivot = Vector2(161.00000, 1030.00000)
+ground_pivot = Vector2(161.00000, 1030.00000)
+composite_normal = "res://assets/dream3/characters/father_carry/normal.png"
+reference_texture = "res://assets/dream3/characters/father_carry/drawing.png"
+layers = Array[ExtResource("Layer")]([SubResource("legs"), SubResource("torso"), SubResource("arm_right"), SubResource("arm_left"), SubResource("head"), SubResource("eyes"), SubResource("hair")])
+metadata/texels_per_m = 559.56284
+metadata/support_uv = Vector2(0.73298, 0.42093)
+metadata/frame_uv = Vector2(0.69255, 0.32604)

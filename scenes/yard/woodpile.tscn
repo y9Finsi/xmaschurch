@@ -2,7 +2,7 @@
 
 [ext_resource type="PackedScene" path="res://assets/models/nickben12_firewood/Firewood_Pile_01.glb" id="firewood"]
 [ext_resource type="Material" path="res://assets/materials/finish_library/porch_timber.tres" id="timber"]
-[ext_resource type="Material" path="res://assets/materials/chapel_slate.tres" id="slate"]
+[ext_resource type="Material" path="res://assets/materials/close_finishes/woodshed_slate.tres" id="slate"]
 [ext_resource type="Material" path="res://assets/materials/grounds/snow.tres" id="snow"]
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_mxb4y"]

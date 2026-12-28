@@ -1,0 +1,298 @@
+[gd_scene format=3 uid="uid://ckv0njx2spn8b"]
+
+[ext_resource type="PackedScene" path="res://scenes/dreams/dream_0/estate_court_details_v3.tscn" id="estate_details"]
+[ext_resource type="PackedScene" path="res://scenes/dreams/dream_0/v8_pilot/edmar_v8_pilot.tscn" id="estate_edmar"]
+[ext_resource type="PackedScene" path="res://scenes/dreams/dream_0/v10_architecture/tower_v10.tscn" id="estate_mrsanya"]
+[ext_resource type="PackedScene" path="res://scenes/dreams/dream_0/tower_existing_glass_v2.tscn" id="window_overlay"]
+[ext_resource type="PackedScene" path="res://scenes/dreams/dream_0/v8_pilot/arch_v8_pilot.tscn" id="arch"]
+[ext_resource type="PackedScene" path="res://scenes/dreams/dream_0/play_court.tscn" id="play_court"]
+[ext_resource type="Script" path="res://scenes/dreams/dream_0/courtyard.gd" id="court"]
+[ext_resource type="Material" path="res://assets/materials/grounds/snow.tres" id="snow"]
+[ext_resource type="Script" uid="uid://dpxec50fykbp3" path="res://scenes/dreams/dream_0/window_view.gd" id="view"]
+
+[sub_resource type="BoxMesh" id="Ground"]
+material = ExtResource("snow")
+size = Vector3(125, 0.22, 205)
+
+[sub_resource type="StandardMaterial3D" id="Night"]
+shading_mode = 0
+albedo_color = Color(0.19, 0.24, 0.35, 1)
+
+[sub_resource type="QuadMesh" id="Haze"]
+material = SubResource("Night")
+size = Vector2(220, 100)
+
+[node name="WindowView" type="Node3D" unique_id=1217696711]
+script = ExtResource("view")
+
+[node name="SnowCourt" type="MeshInstance3D" parent="."]
+position = Vector3(-65, -11.598000, 0)
+mesh = SubResource("Ground")
+
+[node name="NightHorizon" type="MeshInstance3D" parent="."]
+position = Vector3(-124, 14.822000, 0)
+rotation = Vector3(0, 1.5707963, 0)
+mesh = SubResource("Haze")
+
+[node name="CourtyardMoon" type="OmniLight3D" parent="."]
+position = Vector3(-21, 11.822000, 0)
+light_color = Color(0.58, 0.69, 0.89, 1)
+light_energy = 1.6
+omni_range = 68.0
+
+[node name="Estate" type="Node3D" parent="."]
+
+[node name="V10EastHorizonInfill" parent="Estate" instance=ExtResource("estate_mrsanya")]
+position = Vector3(-12.542, -11.484, -87.533)
+rotation = Vector3(0, 6.283185, 0)
+scale = Vector3(1, 1.25, 1)
+
+[node name="V10ShopRightHorizonInfill" parent="Estate" instance=ExtResource("estate_edmar")]
+position = Vector3(-86.542, -11.484, -53.833)
+rotation = Vector3(0, 6.283185, 0)
+
+[node name="HomeWestWing" parent="Estate" instance=ExtResource("estate_edmar")]
+position = Vector3(3.7280, -11.484, 20.9620)
+rotation = Vector3(0, 4.712389, 0)
+
+[node name="V8CourtWestReturn" parent="Estate" instance=ExtResource("estate_edmar")]
+position = Vector3(-9.9020, -11.484, 27.1170)
+rotation = Vector3(0, 6.283185, 0)
+scale = Vector3(1.043, 1, 1)
+
+[node name="V8CourtEastEntry" parent="Estate" instance=ExtResource("estate_edmar")]
+position = Vector3(-10.2620, -11.484, -19.5330)
+rotation = Vector3(0, 6.283185, 0)
+scale = Vector3(1.007, 1, 1)
+
+[node name="V8SecondWestReturn" parent="Estate" instance=ExtResource("estate_edmar")]
+position = Vector3(-33.992, -11.484, 35.917)
+rotation = Vector3(0, 4.712389, 0)
+
+[node name="V9ArchEastWing" parent="Estate" instance=ExtResource("estate_edmar")]
+position = Vector3(-23.542, -11.484, -4.683)
+rotation = Vector3(0, 1.570796, 0)
+scale = Vector3(0.60769, 1, 1)
+
+[node name="V9ShopEastBend" parent="Estate" instance=ExtResource("estate_edmar")]
+position = Vector3(-64.742, -11.484, -16.633)
+rotation = Vector3(0, 4.712389, 0)
+
+[node name="GatewayWest" parent="Estate" instance=ExtResource("estate_edmar")]
+position = Vector3(-23.5420, -11.484, 30.8570)
+rotation = Vector3(0, 4.712389, 0)
+
+[node name="GatewayEast" parent="Estate" instance=ExtResource("estate_edmar")]
+position = Vector3(-23.5420, -11.484, -20.5130)
+rotation = Vector3(0, 4.712389, 0)
+
+[node name="EastCourtBars" parent="Estate" instance=ExtResource("estate_edmar")]
+position = Vector3(-47.542, -11.484000, -16.333)
+rotation = Vector3(0, 6.283185, 0)
+
+[node name="WestCourtTower" parent="Estate" instance=ExtResource("estate_mrsanya")]
+position = Vector3(-47.542, -11.484000, 33.167)
+rotation = Vector3(0, 3.141593, 0)
+scale = Vector3(1, 1.25, 1)
+
+[node name="InhabitedWindows" parent="Estate/WestCourtTower" instance=ExtResource("window_overlay")]
+
+[node name="Room0Pane0" parent="Estate/WestCourtTower/InhabitedWindows" index="0"]
+visible = false
+
+[node name="Room0Pane1" parent="Estate/WestCourtTower/InhabitedWindows" index="1"]
+visible = false
+
+[node name="Room2Pane0" parent="Estate/WestCourtTower/InhabitedWindows" index="4"]
+visible = false
+
+[node name="Room2Pane1" parent="Estate/WestCourtTower/InhabitedWindows" index="5"]
+visible = false
+
+[node name="Room4Pane0" parent="Estate/WestCourtTower/InhabitedWindows" index="8"]
+visible = false
+
+[node name="Room4Pane1" parent="Estate/WestCourtTower/InhabitedWindows" index="9"]
+visible = false
+
+[node name="Room7Pane0" parent="Estate/WestCourtTower/InhabitedWindows" index="14"]
+visible = false
+
+[node name="Room7Pane1" parent="Estate/WestCourtTower/InhabitedWindows" index="15"]
+visible = false
+
+
+[node name="WestScreen" parent="Estate" instance=ExtResource("estate_edmar")]
+position = Vector3(-41.542, -11.484000, 53.167)
+rotation = Vector3(0, 3.141593, 0)
+
+[node name="WestCrossCourt" parent="Estate" instance=ExtResource("estate_edmar")]
+position = Vector3(-72.542, -11.484000, 56.167)
+rotation = Vector3(0, 1.570796, 0)
+
+[node name="EastReturnTower" parent="Estate" instance=ExtResource("estate_mrsanya")]
+position = Vector3(-69.542, -11.484000, -31.833)
+rotation = Vector3(0, 6.283185, 0)
+scale = Vector3(1, 1.25, 1)
+
+[node name="InhabitedWindows" parent="Estate/EastReturnTower" instance=ExtResource("window_overlay")]
+
+[node name="Room2Pane0" parent="Estate/EastReturnTower/InhabitedWindows" index="4"]
+visible = false
+
+[node name="Room2Pane1" parent="Estate/EastReturnTower/InhabitedWindows" index="5"]
+visible = false
+
+[node name="Room4Pane0" parent="Estate/EastReturnTower/InhabitedWindows" index="8"]
+visible = false
+
+[node name="Room4Pane1" parent="Estate/EastReturnTower/InhabitedWindows" index="9"]
+visible = false
+
+[node name="Room6Pane0" parent="Estate/EastReturnTower/InhabitedWindows" index="12"]
+visible = false
+
+[node name="Room6Pane1" parent="Estate/EastReturnTower/InhabitedWindows" index="13"]
+visible = false
+
+
+[node name="EastBackRow" parent="Estate" instance=ExtResource("estate_edmar")]
+position = Vector3(-45.542, -11.484000, -46.833)
+rotation = Vector3(0, 6.283185, 0)
+
+[node name="ShopCrossStreet" parent="Estate" instance=ExtResource("estate_edmar")]
+position = Vector3(-97.542, -11.484000, -16.833)
+rotation = Vector3(0, 1.570796, 0)
+
+[node name="DepotEndTower" parent="Estate" instance=ExtResource("estate_mrsanya")]
+position = Vector3(-91.542, -11.484000, 35.167)
+rotation = Vector3(0, 3.141593, 0)
+scale = Vector3(1, 1.25, 1)
+
+[node name="InhabitedWindows" parent="Estate/DepotEndTower" instance=ExtResource("window_overlay")]
+
+[node name="Room1Pane0" parent="Estate/DepotEndTower/InhabitedWindows" index="2"]
+visible = false
+
+[node name="Room1Pane1" parent="Estate/DepotEndTower/InhabitedWindows" index="3"]
+visible = false
+
+[node name="Room3Pane0" parent="Estate/DepotEndTower/InhabitedWindows" index="6"]
+visible = false
+
+[node name="Room3Pane1" parent="Estate/DepotEndTower/InhabitedWindows" index="7"]
+visible = false
+
+[node name="Room5Pane0" parent="Estate/DepotEndTower/InhabitedWindows" index="10"]
+visible = false
+
+[node name="Room5Pane1" parent="Estate/DepotEndTower/InhabitedWindows" index="11"]
+visible = false
+
+
+[node name="FarCrossStreet" parent="Estate" instance=ExtResource("estate_edmar")]
+position = Vector3(-18.542, -11.484000, 71.167)
+rotation = Vector3(0, 4.712389, 0)
+
+[node name="FarShopEdge" parent="Estate" instance=ExtResource("estate_edmar")]
+position = Vector3(-95.542, -11.484000, -38.833)
+rotation = Vector3(0, 1.570796, 0)
+
+[node name="WestGateBackground" parent="Estate" instance=ExtResource("estate_edmar")]
+position = Vector3(-20.542000, -11.484000, 51.167000)
+rotation = Vector3(0, 3.141593, 0)
+
+
+[node name="EastNeighbourSlab" parent="Estate" instance=ExtResource("estate_edmar")]
+position = Vector3(-11.542000, -11.484000, -48.833000)
+rotation = Vector3(0, 3.141593, 0)
+
+
+[node name="EastGateDepth" parent="Estate" instance=ExtResource("estate_edmar")]
+position = Vector3(-32.542000, -11.484000, -62.833000)
+rotation = Vector3(0, 3.141593, 0)
+
+
+[node name="WestWalkBlock" parent="Estate" instance=ExtResource("estate_edmar")]
+position = Vector3(-58.542000, -11.484000, 64.167000)
+rotation = Vector3(0, 3.141593, 0)
+
+
+[node name="WestServiceDepth" parent="Estate" instance=ExtResource("estate_edmar")]
+position = Vector3(-92.542000, -11.484000, 55.167000)
+rotation = Vector3(0, 1.570796, 0)
+
+
+[node name="WestServiceTower" parent="Estate" instance=ExtResource("estate_mrsanya")]
+position = Vector3(-83.542000, -11.484000, 76.167000)
+rotation = Vector3(0, 4.712389, 0)
+scale = Vector3(1, 1.25, 1)
+
+[node name="InhabitedWindows" parent="Estate/WestServiceTower" instance=ExtResource("window_overlay")]
+
+[node name="Room2Pane0" parent="Estate/WestServiceTower/InhabitedWindows" index="4"]
+visible = false
+
+[node name="Room2Pane1" parent="Estate/WestServiceTower/InhabitedWindows" index="5"]
+visible = false
+
+[node name="Room4Pane0" parent="Estate/WestServiceTower/InhabitedWindows" index="8"]
+visible = false
+
+[node name="Room4Pane1" parent="Estate/WestServiceTower/InhabitedWindows" index="9"]
+visible = false
+
+[node name="Room6Pane0" parent="Estate/WestServiceTower/InhabitedWindows" index="12"]
+visible = false
+
+[node name="Room6Pane1" parent="Estate/WestServiceTower/InhabitedWindows" index="13"]
+visible = false
+
+
+[node name="ServiceBackSkyline" parent="Estate" instance=ExtResource("estate_mrsanya")]
+position = Vector3(-100.542000, -11.484000, 75.167000)
+rotation = Vector3(0, 3.141593, 0)
+scale = Vector3(1, 1.25, 1)
+
+[node name="InhabitedWindows" parent="Estate/ServiceBackSkyline" instance=ExtResource("window_overlay")]
+
+[node name="Room2Pane0" parent="Estate/ServiceBackSkyline/InhabitedWindows" index="4"]
+visible = false
+
+[node name="Room2Pane1" parent="Estate/ServiceBackSkyline/InhabitedWindows" index="5"]
+visible = false
+
+[node name="Room4Pane0" parent="Estate/ServiceBackSkyline/InhabitedWindows" index="8"]
+visible = false
+
+[node name="Room4Pane1" parent="Estate/ServiceBackSkyline/InhabitedWindows" index="9"]
+visible = false
+
+[node name="Room6Pane0" parent="Estate/ServiceBackSkyline/InhabitedWindows" index="12"]
+visible = false
+
+[node name="Room6Pane1" parent="Estate/ServiceBackSkyline/InhabitedWindows" index="13"]
+visible = false
+
+
+[node name="ArchBlock" parent="Estate" instance=ExtResource("arch")]
+position = Vector3(-23.542, -11.484000, 11.167)
+rotation = Vector3(0, 1.5707963, 0)
+
+[node name="StreetProxy" type="Node3D" parent="."]
+position = Vector3(-101.542, -11.484000, 16.167)
+rotation = Vector3(0, 1.5707963, 0)
+
+[node name="Courtyard" type="Node3D" parent="StreetProxy"]
+script = ExtResource("court")
+
+[node name="PlayCourt" parent="StreetProxy" instance=ExtResource("play_court")]
+
+
+[node name="NeighborhoodDetails" parent="StreetProxy" instance=ExtResource("estate_details")]
+
+[editable path="Estate/WestCourtTower/InhabitedWindows"]
+[editable path="Estate/EastReturnTower/InhabitedWindows"]
+[editable path="Estate/DepotEndTower/InhabitedWindows"]
+[editable path="Estate/WestServiceTower/InhabitedWindows"]
+[editable path="Estate/ServiceBackSkyline/InhabitedWindows"]

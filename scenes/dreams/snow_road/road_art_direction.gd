@@ -65,7 +65,29 @@ func panel(p:Node3D)->void:
 	var lower:=model(p,"FiveStoreyWing",BLOCK+"cortino_panelak_1.glb",Vector3(-25.8,.0,-9.6),13.2,.33)
 	lower.scale.x=.85
 	model(p,"StreetLampAtFoot",CEM+"Lamp_Post_01.glb",Vector3(-9.3,0,2.7),3.24,.18)
-	lamp(p,"StreetWindowBounce",Vector3(12.,17.5,9.3),"9ab2c8",4.6,25.0)
+	# The old 25m omni floated outside the building and lit the entire
+	# bottle like a floodlight. A single actually lit flat (floor 4, bay 2)
+	# spills a small warm pool just outside its window, facing the street.
+	var spill := SpotLight3D.new()
+	spill.name = "StreetWindowBounce"
+	# Pick the actual emitted amber instance from the geometry list, never a
+	# hardcoded point disconnected from the current pane layout.
+	var pane: Transform3D = amber[0]
+	for candidate: Transform3D in amber:
+		if candidate.origin.distance_squared_to(Vector3(0.,13.635,4.29)) < pane.origin.distance_squared_to(Vector3(0.,13.635,4.29)):
+			pane = candidate
+	spill.position = pane.origin+Vector3(0.,0.,pane.basis.z.length()*.5+.035)
+	spill.set_meta(&"source_amber_pane",pane.origin)
+	spill.rotation = Vector3(-.40,PI,0.)
+	spill.light_color = Color("d5b68f")
+	spill.light_energy = .42
+	spill.light_specular = .10
+	spill.light_volumetric_fog_energy = 0.
+	spill.spot_range = 4.
+	spill.spot_angle = 52.
+	spill.spot_angle_attenuation = 1.55
+	spill.spot_attenuation = 1.88
+	site.add_child(spill)
 
 func burial(p:Node3D)->void:
 	var soil:ShaderMaterial=preload("res://assets/materials/grounds/yard_soil.tres").duplicate()
@@ -118,11 +140,17 @@ func burial(p:Node3D)->void:
 	# A newly set timber cross is the foreground silhouette: behind it the
 	# older stone crosses recede. A thin steel plate catches a little sky.
 	var cross:=group(p,"FathersTimberCross",Vector3(-.13,0,-.24),-.09)
-	var timber:=surface("594b43")
+	# Use actual age-darkened timber grain for each stock direction; the
+	# decorative handled plate and authored shapes keep their own surface.
+	var timber := (preload("res://assets/materials/finish_library/porch_timber.tres").duplicate() as ShaderMaterial)
+	timber.set_shader_parameter("tint",Color("9b846c"))
+	timber.set_shader_parameter("roughness_floor",.83)
+	var crossbeam := timber.duplicate() as ShaderMaterial
+	crossbeam.set_shader_parameter("grain_axis",1)
 	box(cross,"Upright",Vector3(0,.98,0),Vector3(.108,1.96,.12),timber)
-	box(cross,"Crossbeam",Vector3(0,1.36,.0),Vector3(.84,.115,.135),timber)
-	box(cross,"UpperBeam",Vector3(0,1.72,.00),Vector3(.39,.076,.13),timber)
-	var foot:=box(cross,"Footrest",Vector3(0,.70,0),Vector3(.48,.077,.13),timber);foot.rotation.z=-.19
+	box(cross,"Crossbeam",Vector3(0,1.36,.0),Vector3(.84,.115,.135),crossbeam)
+	box(cross,"UpperBeam",Vector3(0,1.72,.00),Vector3(.39,.076,.13),crossbeam)
+	var foot:=box(cross,"Footrest",Vector3(0,.70,0),Vector3(.48,.077,.13),crossbeam);foot.rotation.z=-.19
 	box(cross,"Plate",Vector3(0,.99,.076),Vector3(.25,.145,.025),surface("82796c",.43))
 	for y in [.98,1.012]:box(cross,"IncisedMark",Vector3(0,y,.092),Vector3(.14,.008,.009),surface("51483d"))
 	for j in 2:
@@ -415,8 +443,14 @@ func _floating_cut(host:Node3D,size:float)->Node3D:
 		bite.rotation=Vector3(.14*sin(i),.18*i,.12*sin(i*3.1))
 	return fragment
 
-static var ink_materials:Dictionary={}
+## The keys are live base material instance IDs, not stable asset IDs.
+## Keep reuse within this builder's scene; a static cache kept batches of
+## generated materials alive across every re-entry into Snow Road.
+var _air_ink: Dictionary[int, ShaderMaterial] = {}
+var _submerged_ink: Dictionary[int, ShaderMaterial] = {}
+
 func horizon_coat(object:Node3D,submerged:=false)->void:
+	var ink_materials := _submerged_ink if submerged else _air_ink
 	# Dream 0's swing is a batch, not a MeshInstance3D: otherwise its seat and
 	# green poles would retain their original metallic/spotlit shader in the water.
 	for batches in object.find_children("*","MultiMeshInstance3D",true,false):
@@ -439,7 +473,7 @@ func horizon_coat(object:Node3D,submerged:=false)->void:
 		mi.gi_mode=GeometryInstance3D.GI_MODE_DISABLED
 		for si in mi.mesh.get_surface_count():
 			var base:Material=mi.get_active_material(si)
-			var key:=str(base.get_instance_id() if base else 0)+":"+str(submerged)
+			var key:=base.get_instance_id() if base else 0
 			if not ink_materials.has(key):
 				var mat:=ShaderMaterial.new()
 				mat.shader=preload("res://scenes/dreams/snow_road/drift_ink.gdshader")

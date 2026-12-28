@@ -1,0 +1,215 @@
+Xmaschurch / Dream 0 V3 final, runtime proof (original project, not a copy).
+ARCH_RESULT 415/415 failures=0 real common estate triangles 243993 unique material resources 29
+DREAM1_QA STAGE CASH
+DREAM1_QA STAGE EXIT
+DREAM1_QA STAGE WALK
+DREAM1_QA STAGE MEET
+DREAM1_QA STAGE GARAGE
+DREAM1_QA STAGE WAKE
+DREAM1_QA STAGE DIG
+DREAM1_QA STAGE REVEAL
+DREAM1_QA STAGE TRAIL
+DREAM1_QA STAGE AXE
+DREAM1_QA STAGE CHOP
+DREAM1_QA STAGE FALL
+DREAM1_QA STAGE MEMORY
+DREAM1_QA STAGE ANGEL
+DREAM1_QA STAGE VOID_WALK
+DREAM1_QA STAGE SEATED
+DREAM1_QA STAGE FINAL_DROP
+DREAM1_QA STAGE END
+DAY1_MORNING_ROUTE_RESULT checks=89 failures=0
+DREAM1_QA PASS branch=0 question=0 edge=false goals=["Возьмите деньги со стола", "Найти магазин", "Поищите деньги в сугробе рядом", "Найти елку в лесу", "Возьмите топор у пня", "Срубите ёлку"] pauses=5 day=1 faith=0 failures=0
+DREAM1_QA STAGE CASH
+DREAM1_QA STAGE EXIT
+DREAM1_QA STAGE WALK
+D0QA LIFT fifth-to-first ok
+DREAM1_QA STAGE MEET
+DREAM1_QA STAGE GARAGE
+DREAM1_QA STAGE WAKE
+DREAM1_QA STAGE DIG
+DREAM1_QA STAGE REVEAL
+DREAM1_QA STAGE TRAIL
+DREAM1_QA STAGE AXE
+DREAM1_QA STAGE CHOP
+DREAM1_QA STAGE FALL
+DREAM1_QA STAGE MEMORY
+DREAM1_QA STAGE ANGEL
+DREAM1_QA STAGE VOID_WALK
+DREAM1_QA STAGE SEATED
+DREAM1_QA STAGE FINAL_DROP
+DREAM1_QA STAGE END
+DAY1_MORNING_ROUTE_RESULT checks=89 failures=0
+DREAM1_QA PASS branch=1 question=0 edge=false goals=["Возьмите деньги со стола", "Найти магазин", "Поищите деньги в сугробе рядом", "Найти елку в лесу", "Возьмите топор у пня", "Срубите ёлку"] pauses=5 day=1 faith=0 failures=0
+xc_d0v3-skyline-fade-final
+{
+  "game_exit": 0,
+  "foreground_exit": 0,
+  "runtime_port": 49377,
+  "passive_debugger": {
+    "connected": true,
+    "bytes": 21496,
+    "context_seen": true,
+    "mouse_mode_seen": true,
+    "mouse_warp_seen": false
+  },
+  "launcher_failure": ""
+}
+
+379556887 AFTER foreground=23842 focusPolls=1065 windowPolls=545 targetFocus=0 visibleTarget=0 targetActivated=false windowListAvailable=true
+FADE_CAMERA_SETUP 62.0 margin=13.0 mode=1
+FADE toward step 0 camera (2.0, 1.66, 44.0) tower center (-8.5, 0.0, -42.0)
+FADE toward step 20 camera (1.6, 1.66, 35.8) tower center (-8.5, 0.0, -42.0)
+FADE toward step 40 camera (1.2, 1.66, 27.6) tower center (-8.5, 0.0, -42.0)
+FADE toward step 60 camera (0.8, 1.66, 19.4) tower center (-8.5, 0.0, -42.0)
+FADE toward step 80 camera (0.4, 1.66, 11.2) tower center (-8.5, 0.0, -42.0)
+FADE toward step 100 camera (0.0, 1.66, 3.0) tower center (-8.5, 0.0, -42.0)
+FADE_CAMERA_SETUP 62.0 margin=13.0 mode=1
+FADE back step 0 camera (0.0, 1.66, 3.0) tower center (-8.5, 0.0, -42.0)
+FADE back step 20 camera (0.4, 1.66, 11.2) tower center (-8.5, 0.0, -42.0)
+FADE back step 40 camera (0.8, 1.66, 19.4) tower center (-8.5, 0.0, -42.0)
+FADE back step 60 camera (1.2, 1.66, 27.6) tower center (-8.5, 0.0, -42.0)
+FADE back step 80 camera (1.6, 1.66, 35.8) tower center (-8.5, 0.0, -42.0)
+FADE back step 100 camera (2.0, 1.66, 44.0) tower center (-8.5, 0.0, -42.0)
+D0SHOT_RESULT 0
+xc_d0v6-markup
+{
+  "game_exit": 0,
+  "foreground_exit": 0,
+  "runtime_port": 49355,
+  "passive_debugger": {
+    "connected": true,
+    "bytes": 12600,
+    "context_seen": true,
+    "mouse_mode_seen": true,
+    "mouse_warp_seen": false
+  },
+  "launcher_failure": ""
+}
+
+379481153 AFTER foreground=23842 focusPolls=393 windowPolls=197 targetFocus=0 visibleTarget=0 targetActivated=false windowListAvailable=true
+POD_FINAL 01-markup-fixed-same-camera
+POD_FINAL 02-upper-stair-fixed
+POD_FINAL 03-third-check
+xc_d0v5-tallinn
+{
+  "game_exit": 0,
+  "foreground_exit": 0,
+  "runtime_port": 49226,
+  "passive_debugger": {
+    "connected": true,
+    "bytes": 15148,
+    "context_seen": true,
+    "mouse_mode_seen": true,
+    "mouse_warp_seen": false
+  },
+  "launcher_failure": ""
+}
+
+379198187 AFTER foreground=16183 focusPolls=692 windowPolls=346 targetFocus=0 visibleTarget=0 targetActivated=false windowListAvailable=true
+POD_FINAL 01-tallinn-eye
+POD_FINAL 02-tallinn-eye-wide
+POD_FINAL 03-old-02
+POD_FINAL 04-shared-landing-right
+POD_FINAL 05-lift-front
+POD_FINAL 06-open-lift
+xc_d0v5-third
+{
+  "game_exit": 0,
+  "foreground_exit": 0,
+  "runtime_port": 49254,
+  "passive_debugger": {
+    "connected": true,
+    "bytes": 12712,
+    "context_seen": true,
+    "mouse_mode_seen": true,
+    "mouse_warp_seen": false
+  },
+  "launcher_failure": ""
+}
+
+379258191 AFTER foreground=23842 focusPolls=444 windowPolls=222 targetFocus=0 visibleTarget=0 targetActivated=false windowListAvailable=true
+POD_FINAL 01-third-tallinn-eye
+POD_FINAL 02-third-tallinn-wide
+POD_FINAL 03-third-window-at-stair-turn
+POD_FINAL 04-third-real-window
+xc_d0v4-upper-lit
+{
+  "game_exit": 0,
+  "foreground_exit": 0,
+  "runtime_port": 65504,
+  "passive_debugger": {
+    "connected": true,
+    "bytes": 12688,
+    "context_seen": true,
+    "mouse_mode_seen": true,
+    "mouse_warp_seen": false
+  },
+  "launcher_failure": ""
+}
+
+379005542 AFTER foreground=16183 focusPolls=369 windowPolls=185 targetFocus=0 visibleTarget=0 targetActivated=false windowListAvailable=true
+POD_FINAL 01-fifth-spawn
+POD_FINAL 09-upper-step
+POD_FINAL 10-upper-landing-gate
+POD_FINAL 11-capped-ceiling
+POD_UPPER_RESULT 0
+
+FINAL COMPLETE METAL STORY (pre-optimization):
+DREAM1_QA STAGE CASH
+DREAM1_QA STAGE EXIT
+DREAM1_QA STAGE WALK
+D0REALSHOT entry-05 3 0.759
+D0REALSHOT entry-04 3 10.012
+D0REALSHOT entry-03 3 10.581
+D0REALSHOT entry-02 3 11.139
+D0REALSHOT entry-01 3 11.868
+D0QA LIFT fifth-to-first ok
+D0REALSHOT hero-outside 3 16.302
+D0REALSHOT approach-arch 3 21.687
+D0REALSHOT through-arch 3 23.476
+D0REALSHOT after-arch 3 26.149
+D0REALSHOT court-walk 3 32.727
+DREAM1_QA STAGE MEET
+D0REALPERF capped30 frames=479 p50ms=33.341 p95ms=37.447 medianfps=30.0 medianDraws=4060
+DREAM1_QA STAGE GARAGE
+D0REALSHOT garage-insert 5 2.967
+D0REALSHOT garage-dark 5 4.506
+DREAM1_QA STAGE WAKE
+D0REALSHOT wake-pole 6 1.323
+DREAM1_QA STAGE DIG
+D0REALSHOT wake-standing 7 0.163
+DREAM1_QA STAGE REVEAL
+D0REALSHOT money-reveal 8 0.628
+DREAM1_QA STAGE TRAIL
+D0REALSHOT forest-road 9 0.265
+DREAM1_QA STAGE AXE
+DREAM1_QA STAGE CHOP
+D0REALSHOT tree-close 11 0.126
+DREAM1_QA STAGE FALL
+D0REALSHOT tree-lean 12 0.69
+D0REALSHOT tree-sweep 12 1.47
+D0REALSHOT tree-impact 12 2.082
+DREAM1_QA STAGE MEMORY
+DREAM1_QA STAGE ANGEL
+DREAM1_QA STAGE VOID_WALK
+DREAM1_QA STAGE SEATED
+DREAM1_QA STAGE FINAL_DROP
+DREAM1_QA STAGE END
+DAY1_MORNING_ROUTE_RESULT checks=89 failures=0
+DREAM1_QA PASS branch=1 question=0 edge=false goals=["Возьмите деньги со стола", "Найти магазин", "Поищите деньги в сугробе рядом", "Найти елку в лесу", "Возьмите топор у пня", "Срубите ёлку"] pauses=5 day=1 faith=0 failures=0
+{
+  "game_exit": 0,
+  "foreground_exit": 0,
+  "runtime_port": 49445,
+  "passive_debugger": {
+    "connected": true,
+    "bytes": 187912,
+    "context_seen": true,
+    "mouse_mode_seen": true,
+    "mouse_warp_seen": false
+  },
+  "launcher_failure": ""
+}
+
+379933201 AFTER foreground=16183 focusPolls=15821 windowPolls=7908 targetFocus=0 visibleTarget=0 targetActivated=false windowListAvailable=true

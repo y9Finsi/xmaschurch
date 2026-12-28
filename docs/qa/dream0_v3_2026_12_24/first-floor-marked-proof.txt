@@ -1,0 +1,55 @@
+MARKED (476.0, 434.0) [[3.3154456615448, "/root/Dream1/Yard/Residential/Entrance/@Node3D@1184/@MeshInstance3D@1185", "(0.066908, 1.29, 1.270149)", "", 8], [3.34775280952454, "/root/Dream1/Yard/Residential/Entrance/@Node3D@1184/@MeshInstance3D@1185", "(0.09387, 1.274, 1.277946)", "", 10], [3.35179162025452, "/root/Dream1/Yard/Residential/Entrance/@Node3D@317/POD_Landing", "(0.09724, 1.272, 1.278923)", "POD photo mosaic", 15], [3.75562143325806, "/root/Dream1/Yard/Residential/Entrance/@Node3D@317/POD_Landing", "(0.434258, 1.072, 1.376381)", "POD photo plaster", 27]]
+MARKED_DOOR leaf AABB=[P: (-0.719564, 1.148977, 0.000423), S: (1.438744, 2.1, 0.000017)] bottom=1.14897680282593 height=2.10000038146973 top=3.24897718429565
+DOOR SHAPE /root/Dream1/Yard/Residential/Entrance/Hinge/@StaticBody3D@1164/@CollisionShape3D@1165 disabled false shape (1.439, 2.1, 0.045) world [X: (1.0, 0.0, 0.0), Y: (0.0, 1.0, 0.0), Z: (0.0, 0.0, 1.0), O: (16.0, 2.199, 98.87)] local (0.0, 2.199, 0.0) layer 1
+MARKED_DOOR closed y3.2 /root/Dream1/Yard/Residential/Entrance/Hinge/@StaticBody3D@1164 y1.8 /root/Dream1/Yard/Residential/Entrance/Hinge/@StaticBody3D@1164 y2.4 /root/Dream1/Yard/Residential/Entrance/Hinge/@StaticBody3D@1164
+MARKED_DOOR opened y1.8 clear y3.2 clear lintel y3.3 /root/Dream1/Yard/Residential/Entrance/@StaticBody3D@1170
+MARKED_DOOR_RESULT PASS
+GROUND 01-final-stair
+GROUND 02-hall-entrance
+GROUND 05-door-inside
+GROUND 06-door-open
+GROUND 08-street
+POD_GROUND_RESULT 0
+{
+  "game_exit": 0,
+  "foreground_exit": 0,
+  "runtime_port": 50460,
+  "passive_debugger": {
+    "connected": true,
+    "bytes": 13648,
+    "context_seen": true,
+    "mouse_mode_seen": true,
+    "mouse_warp_seen": false
+  },
+  "launcher_failure": ""
+}
+381550244 CURSOR positionPolls=479 movedSamples=64 deliberateInputSamples=0 deliberateInputMoved=0
+381550244 AFTER foreground=16183 focusPolls=479 windowPolls=238 targetFocus=0 visibleTarget=0 targetActivated=false windowListAvailable=true
+GROUND 07-porch
+GROUND 08-street
+POD_GROUND_RESULT 0
+{
+  "game_exit": 0,
+  "foreground_exit": 0,
+  "runtime_port": 50496,
+  "passive_debugger": {
+    "connected": true,
+    "bytes": 12808,
+    "context_seen": true,
+    "mouse_mode_seen": true,
+    "mouse_warp_seen": false
+  },
+  "launcher_failure": ""
+}
+381617873 CURSOR positionPolls=406 movedSamples=89 deliberateInputSamples=0 deliberateInputMoved=0
+381617873 AFTER foreground=16183 focusPolls=406 windowPolls=203 targetFocus=0 visibleTarget=0 targetActivated=false windowListAvailable=true
+ARCH_RESULT 415/415 failures=0 real common estate triangles 243993 unique material resources 29
+DREAM1_QA TITLE: after visible wake; no thought overlap; released movement
+DAY1_MORNING_ROUTE_RESULT checks=89 failures=0
+DREAM1_QA TITLE: does not replay on Day 1 reload
+DREAM1_QA PASS branch=0 question=0 edge=false goals=["Возьмите деньги со стола", "Найти магазин", "Поищите деньги в сугробе рядом", "Найти елку в лесу", "Возьмите топор у пня", "Срубите ёлку"] pauses=5 day=1 faith=0 failures=0
+D0QA LIFT fifth-to-first ok
+DREAM1_QA TITLE: after visible wake; no thought overlap; released movement
+DAY1_MORNING_ROUTE_RESULT checks=89 failures=0
+DREAM1_QA TITLE: does not replay on Day 1 reload
+DREAM1_QA PASS branch=1 question=0 edge=false goals=["Возьмите деньги со стола", "Найти магазин", "Поищите деньги в сугробе рядом", "Найти елку в лесу", "Возьмите топор у пня", "Срубите ёлку"] pauses=5 day=1 faith=0 failures=0

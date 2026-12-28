@@ -1,0 +1,6 @@
+[gd_resource type="Resource" format=3 uid="uid://bo0alk07jt7g4"]
+
+[ext_resource type="Script" uid="uid://dg2rhxgwmwqv4" path="res://scenes/characters/first_person_motion_profile.gd" id="1_7w8ly"]
+
+[resource]
+script = ExtResource("1_7w8ly")

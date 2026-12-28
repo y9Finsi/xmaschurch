@@ -6,9 +6,15 @@ extends GPUParticles3D
 @export_enum("None", "Church", "Dream stair and tunnel") var shell_mask := 1
 @export var use_campaign_weather := true
 var _flake_material: ShaderMaterial
+var _authored_amount: int
+var _authored_preprocess: float
 
 
 func _ready() -> void:
+	_authored_amount = amount
+	_authored_preprocess = preprocess
+	TapePreferences.changed.connect(_apply_render_budget)
+	_apply_render_budget()
 	var flake := draw_pass_1 as QuadMesh
 	if flake and flake.material is ShaderMaterial:
 		# Phase updates in one room never recolor another scene's flakes.
@@ -43,3 +49,14 @@ func _apply_phase() -> void:
 			amount_ratio = 1.0
 			speed_scale = 1.25
 
+
+
+
+func _apply_render_budget() -> void:
+	var low := TapePreferences.uses_low_render_budget()
+	var wanted_amount := maxi(1, roundi(float(_authored_amount) * .40)) if low else _authored_amount
+	var wanted_warmup := minf(_authored_preprocess, 1.1) if low else _authored_preprocess
+	if preprocess != wanted_warmup:
+		preprocess = wanted_warmup
+	if amount != wanted_amount:
+		amount = wanted_amount

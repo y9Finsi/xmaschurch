@@ -1,0 +1,106 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scenes/dreams/dream_0/v8_pilot/backdrop_materials.gd" id="local_materials"]
+
+[sub_resource type="StandardMaterial3D" id="room_fallback"]
+resource_name = "V8 local room stand-in (source linear .040 .051 .056)"
+cull_mode = 2
+albedo_color = Color(0.22091636, 0.2503093, 0.26244182, 1)
+metallic = 0.0
+roughness = 0.85
+emission_enabled = false
+
+[sub_resource type="StandardMaterial3D" id="seam_fallback"]
+resource_name = "V8 local seam stand-in (source linear .055 .058 .054)"
+cull_mode = 2
+albedo_color = Color(0.26006748, 0.26711735, 0.25766783, 1)
+metallic = 0.0
+roughness = 0.88
+emission_enabled = false
+
+[sub_resource type="QuadMesh" id="Mesh_1"]
+material = SubResource("room_fallback")
+size = Vector2(3.75, 2.615)
+
+[sub_resource type="BoxMesh" id="Mesh_2"]
+material = SubResource("seam_fallback")
+size = Vector3(0.24, 0.026, 6.73)
+
+[sub_resource type="BoxMesh" id="Mesh_3"]
+material = SubResource("seam_fallback")
+size = Vector3(19.48, 0.042, 6.73)
+
+[sub_resource type="BoxMesh" id="Mesh_4"]
+material = SubResource("seam_fallback")
+size = Vector3(0.24, 0.034, 6.73)
+
+[sub_resource type="BoxMesh" id="Mesh_5"]
+material = SubResource("seam_fallback")
+size = Vector3(19.48, 0.062, 6.73)
+
+[sub_resource type="BoxMesh" id="Mesh_6"]
+material = SubResource("seam_fallback")
+size = Vector3(19.48, 0.04, 6.73)
+
+[node name="V8SelectiveBackdrop" type="Node3D"]
+script = ExtResource("local_materials")
+
+[node name="LoggiaNiche_0_neg1" type="MeshInstance3D" parent="."]
+position = Vector3(-5.555, 2.8075, -2.44)
+cast_shadow = 1
+mesh = SubResource("Mesh_1")
+
+[node name="LoggiaNiche_0_pos1" type="MeshInstance3D" parent="."]
+position = Vector3(-5.555, 2.8075, 2.44)
+cast_shadow = 1
+mesh = SubResource("Mesh_1")
+
+[node name="LoggiaNiche_1_neg1" type="MeshInstance3D" parent="."]
+position = Vector3(5.555, 2.8075, -2.44)
+cast_shadow = 1
+mesh = SubResource("Mesh_1")
+
+[node name="LoggiaNiche_1_pos1" type="MeshInstance3D" parent="."]
+position = Vector3(5.555, 2.8075, 2.44)
+cast_shadow = 1
+mesh = SubResource("Mesh_1")
+
+[node name="RecessBand_0_west" type="MeshInstance3D" parent="."]
+position = Vector3(-9.62, 4.186, 0)
+cast_shadow = 1
+mesh = SubResource("Mesh_2")
+
+[node name="RecessBand_0_east" type="MeshInstance3D" parent="."]
+position = Vector3(9.62, 4.186, 0)
+cast_shadow = 1
+mesh = SubResource("Mesh_2")
+
+[node name="RecessBand_1" type="MeshInstance3D" parent="."]
+position = Vector3(0, 6.603, 0)
+cast_shadow = 1
+mesh = SubResource("Mesh_3")
+
+[node name="RecessBand_2_west" type="MeshInstance3D" parent="."]
+position = Vector3(-9.62, 6.731, 0)
+cast_shadow = 1
+mesh = SubResource("Mesh_4")
+
+[node name="RecessBand_2_east" type="MeshInstance3D" parent="."]
+position = Vector3(9.62, 6.731, 0)
+cast_shadow = 1
+mesh = SubResource("Mesh_4")
+
+[node name="RecessBand_3" type="MeshInstance3D" parent="."]
+position = Vector3(0, 9.183, 0)
+cast_shadow = 1
+mesh = SubResource("Mesh_5")
+
+[node name="RecessBand_4" type="MeshInstance3D" parent="."]
+position = Vector3(0, 11.765, 0)
+cast_shadow = 1
+mesh = SubResource("Mesh_6")
+
+[node name="RecessBand_5" type="MeshInstance3D" parent="."]
+position = Vector3(0, 14.334, 0)
+cast_shadow = 1
+mesh = SubResource("Mesh_6")

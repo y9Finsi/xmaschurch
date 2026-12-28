@@ -2,9 +2,9 @@
 extends Node3D
 
 const FORM := preload("res://scenes/props/crafted_fixture_mesh.gd")
-const BOARD := preload("res://assets/materials/finish_library/lectern_board.tres")
-const POST := preload("res://assets/materials/finish_library/lectern_post.tres")
-const OAK := preload("res://assets/materials/finish_library/organ_oak.tres")
+const BOARD := preload("res://assets/materials/temple_structure/parish_lectern_board.tres")
+const POST := preload("res://assets/materials/temple_structure/parish_lectern_post.tres")
+const OAK := preload("res://assets/materials/temple_structure/parish_organ_oak.tres")
 const BRONZE := preload("res://assets/materials/finish_library/patinated_bronze.tres")
 const LEATHER := preload("res://assets/materials/finish_library/binding_leather.tres")
 const PAPER := preload("res://assets/materials/finish_library/aged_paper.tres")

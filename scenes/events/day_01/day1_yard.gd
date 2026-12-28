@@ -54,7 +54,7 @@ const DRIFT_GEOMETRY := {
 }
 const WELL_RAISE_TIME := 3.35
 
-@export var art_path: NodePath = ^"../../YardArt"
+@export var art_path: NodePath = ^"../../../../Двор/SharedStoryYard"
 @export var water_art_path: NodePath = ^"../../WaterArt"
 @export var outer_door_path: NodePath = ^"%Здание/Structure/Doors/EastExitDoor"
 @export var kitchen_door_path: NodePath = ^"%Здание/Structure/Doors/KitchenDoor"
@@ -108,6 +108,9 @@ var _thought_queue: Array[Dictionary] = []
 var _active_yard_thought := ""
 var _wood_reply_due := false
 var _cook_view := 0.0
+const SNOW_FIXTURES := [&"Snow1", &"Snow2", &"Snow3", &"DriftOuter", &"DriftInner"]
+const BRANCH_FIXTURES := [&"Branch1", &"Branch2", &"Branch3", &"Branch4"]
+var _next_proximity_thought := 0.0
 var _yard_story_time := 0.0
 var _forest_quiet_at := 0.0
 
@@ -285,7 +288,7 @@ func show_bucket_drop_prompt() -> bool:
 
 
 func _has_hands() -> bool:
-	return is_instance_valid(_player) and not is_instance_valid(_player.held_item)
+	return is_instance_valid(_player) and _player.hands_available(self)
 
 
 func _task_done(task: String) -> bool:
@@ -521,13 +524,13 @@ func _split_log() -> void:
 	var token := _token
 	if is_instance_valid(_tool):
 		var swing := create_tween().set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_IN)
-		swing.tween_property(_tool, "rotation:x", .67, .14)
+		swing.tween_method(Callable(_art,"axe_swing_step").bind(_tool,_tool.transform),0.0,1.0,.14)
 		await swing.finished
 	if not _valid_token(token):
 		return
 	if is_instance_valid(_tool):
 		var reset := create_tween().set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_OUT)
-		reset.tween_property(_tool, "rotation:x", 0.0, .22)
+		reset.tween_property(_tool, "transform", Transform3D.IDENTITY, .22)
 	_mark_unique("split", landed)
 	_state["block_log"] = &""
 	match _count("split"):
@@ -556,7 +559,9 @@ func _take_cargo(source: StringName) -> void:
 	carrier.source = source
 	carrier.item_id = "day1_bucket" if source == &"Bucket" else ("day1_branch" if String(source).begins_with("Branch") else "day1_log")
 	_equip_tool(&"")
-	_player.hold_item(carrier)
+	if not _player.hold_item(carrier):
+		carrier.free()
+		return
 	_cargo = carrier
 	var art_item := _yard_call(&"make_held_item", [source]) as Node3D
 	if art_item:
@@ -586,14 +591,23 @@ func _equip_tool(id: StringName) -> void:
 	if id == _tool_id and (id.is_empty() or is_instance_valid(_tool)):
 		return
 	if is_instance_valid(_tool):
+		_tool.hide()
 		_tool.queue_free()
 	_tool = null
 	_tool_id = id
-	if id.is_empty() or not _has_hands():
+	if is_instance_valid(_player):
+		_player.release_scripted_hands(self)
+	if id.is_empty() or not _has_hands() or not _player.claim_scripted_hands(self):
 		return
 	_tool = _yard_call(&"make_held_item", [id]) as Node3D
 	if _tool:
 		_player.hand_slot.add_child(_tool)
+	else:
+		_player.release_scripted_hands(self)
+
+
+func _exit_tree() -> void:
+	_equip_tool(&"")
 
 
 func journal_progress(task_id: String) -> Array[String]:
@@ -621,7 +635,10 @@ func _physics_process(delta: float) -> void:
 	if not _locked:
 		_update_objective_and_tools()
 		_update_story_thoughts()
-		if _thought_queue.is_empty() and not _wood_reply_due and _cook_state != CookBeat.POISED:
+		# Only incidental proximity narration can wait 100 ms. Camera, tools,
+		# objective, actor motion and completion-critical hint timing do not.
+		if _yard_story_time >= _next_proximity_thought and _thought_queue.is_empty() and not _wood_reply_due and _cook_state != CookBeat.POISED:
+			_next_proximity_thought = _yard_story_time + .10
 			_do_proximity_thoughts()
 
 
@@ -640,26 +657,28 @@ func _update_objective_and_tools() -> void:
 		_equip_tool(&"")
 		return
 	var pos: Vector3 = _player.global_position
-	var snow_near := _nearest(pos, [&"Snow1", &"Snow2", &"Snow3", &"DriftOuter", &"DriftInner"], true)
-	var branch_near := _nearest(pos, [&"Branch1", &"Branch2", &"Branch3", &"Branch4"], true)
-	var wood_near := _distance(pos, &"ChopBlock")
-	var well_near := _distance(pos, &"Well")
+	var clean_done := _task_done("clean_yard")
+	var snow_near := INF
 	var next := "[TAB] Открыть журнал"
 	var auto_tool: StringName = &""
-	if not _task_done("clean_yard"):
+	if not clean_done:
+		snow_near = _nearest(pos, SNOW_FIXTURES, true)
+		var branch_near := _nearest(pos, BRANCH_FIXTURES, true)
 		if snow_near < 5.5 and (snow_near < branch_near or _count("small") + _count("large") == 4):
 			next = "Убрать территорию храма" if flag("shovel") else "Найти лопату"
 			if snow_near < 2.85 and flag("shovel"):
 				auto_tool = &"Shovel"
 		elif branch_near < 5.5:
 			next = "Собрать ветки в одну кучу" if _count("large") < 2 else "Убрать оставшиеся ветки"
-		if _distance(pos, &"Shovel") < 4.1 and not flag("shovel"):
+		if not flag("shovel") and _distance(pos, &"Shovel") < 4.1:
 			next = "Найти лопату"
-	if not _task_done("chop_wood") and wood_near < 4.8 and (wood_near < snow_near or _task_done("clean_yard")):
-		next = "Нарубить дрова для бани"
-		if wood_near < 2.9 and flag("axe"):
-			auto_tool = &"Axe"
-	if not _task_done("deliver_water") and well_near < 4.5:
+	if not _task_done("chop_wood"):
+		var wood_near := _distance(pos, &"ChopBlock")
+		if wood_near < 4.8 and (clean_done or wood_near < snow_near):
+			next = "Нарубить дрова для бани"
+			if wood_near < 2.9 and flag("axe"):
+				auto_tool = &"Axe"
+	if not _task_done("deliver_water") and _distance(pos, &"Well") < 4.5:
 		next = "Набрать воды из колодца"
 	_goal(next)
 	if _present_tool <= 0.0 and not _split_pending():
@@ -670,10 +689,10 @@ func _do_proximity_thoughts() -> void:
 	if not is_instance_valid(_player) or _player.has_active_hint() or _player.is_world_hud_masked() or GameState.day1_routine.get("reading_feedback", false):
 		return
 	var pos: Vector3 = _player.global_position
-	if not flag("shovel") and not _task_done("clean_yard") and _nearest(pos, [&"Snow1",&"Snow2",&"Snow3",&"DriftOuter",&"DriftInner"], true) < 3.15:
+	if not flag("shovel") and not _task_done("clean_yard") and _nearest(pos, SNOW_FIXTURES, true) < 3.15:
 		if _thought_once("snow_thought", "Вот это намело, стоит поискать лопату", 2.3):
 			return
-	if _count("large") < 2 and not _task_done("clean_yard") and _nearest(pos, [&"Branch1",&"Branch2",&"Branch3",&"Branch4"], true) < 3.0:
+	if _count("large") < 2 and not _task_done("clean_yard") and _nearest(pos, BRANCH_FIXTURES, true) < 3.0:
 		if _thought_once("branch_thought", "Большие ветки стоит собрать в одну кучу рядом с инвентарём", 2.65):
 			return
 	if not flag("bucket_full") and not _task_done("deliver_water") and _distance(pos, &"Well") < 3.25:
@@ -731,11 +750,15 @@ func _distance(point: Vector3, id: StringName) -> float:
 
 func _nearest(point: Vector3, ids: Array, only_present: bool) -> float:
 	var best := INF
+	var snow := _list("snow") if only_present else []
+	var small := _list("small") if only_present else []
+	var large := _list("large") if only_present else []
+	var drift := _drift() if only_present else 0
 	for id: StringName in ids:
 		if only_present:
-			if id in _list("snow") or id in _list("small") or id in _list("large"):
+			if id in snow or id in small or id in large:
 				continue
-			if (id == &"DriftOuter" and _drift() > 0) or (id == &"DriftInner" and _drift() > 1):
+			if (id == &"DriftOuter" and drift > 0) or (id == &"DriftInner" and drift > 1):
 				continue
 		best = minf(best, _distance(point, id))
 	return best

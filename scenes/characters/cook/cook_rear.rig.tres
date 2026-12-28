@@ -1,0 +1,129 @@
+[gd_resource type="Resource" script_class="SpriteRigDef" format=3]
+
+[ext_resource type="Script" path="res://addons/sprite_rig/rig/sprite_rig_def.gd" id="1"]
+[ext_resource type="Script" path="res://addons/sprite_rig/rig/sprite_rig_layer.gd" id="2"]
+
+[sub_resource type="Resource" id="planted"]
+script = ExtResource("2")
+key = "planted"
+node_name = "planted"
+parent = ""
+pivot = Vector2(346, 1840)
+z_index = 0
+depth = 0.0
+
+[sub_resource type="Resource" id="leg_left"]
+script = ExtResource("2")
+key = "leg_left"
+node_name = "leg_left"
+parent = "planted"
+pivot = Vector2(264, 1554)
+z_index = 1
+depth = 0.1
+texture_path = "res://assets/textures/characters/cook/sliced/rear_v2/leg_left.png"
+packed_texture_path = "res://assets/characters/cook_rear_v2_opt/cook_rear/leg_left.png"
+packed_normal_path = "res://assets/characters/cook_rear_v2_opt/cook_rear/normals/leg_left_n.png"
+content_offset = Vector2(52, 1486)
+content_size = Vector2(328, 350)
+normal_path = "res://assets/textures/characters/cook/sliced/rear_v2/normals/leg_left_n.png"
+
+[sub_resource type="Resource" id="leg_right"]
+script = ExtResource("2")
+key = "leg_right"
+node_name = "leg_right"
+parent = "planted"
+pivot = Vector2(406, 1554)
+z_index = 2
+depth = 0.11
+texture_path = "res://assets/textures/characters/cook/sliced/rear_v2/leg_right.png"
+packed_texture_path = "res://assets/characters/cook_rear_v2_opt/cook_rear/leg_right.png"
+packed_normal_path = "res://assets/characters/cook_rear_v2_opt/cook_rear/normals/leg_right_n.png"
+content_offset = Vector2(344, 1498)
+content_size = Vector2(252, 342)
+normal_path = "res://assets/textures/characters/cook/sliced/rear_v2/normals/leg_right_n.png"
+
+[sub_resource type="Resource" id="hem"]
+script = ExtResource("2")
+key = "hem"
+node_name = "hem"
+parent = "planted"
+pivot = Vector2(334, 980)
+z_index = 3
+depth = 0.25
+texture_path = "res://assets/textures/characters/cook/sliced/rear_v2/hem.png"
+packed_texture_path = "res://assets/characters/cook_rear_v2_opt/cook_rear/hem.png"
+packed_normal_path = "res://assets/characters/cook_rear_v2_opt/cook_rear/normals/hem_n.png"
+content_offset = Vector2(24, 928)
+content_size = Vector2(618, 630)
+normal_path = "res://assets/textures/characters/cook/sliced/rear_v2/normals/hem_n.png"
+
+[sub_resource type="Resource" id="torso"]
+script = ExtResource("2")
+key = "torso"
+node_name = "torso"
+parent = "planted"
+pivot = Vector2(334, 974)
+z_index = 4
+depth = 0.34
+texture_path = "res://assets/textures/characters/cook/sliced/rear_v2/torso.png"
+packed_texture_path = "res://assets/characters/cook_rear_v2_opt/cook_rear/torso.png"
+packed_normal_path = "res://assets/characters/cook_rear_v2_opt/cook_rear/normals/torso_n.png"
+content_offset = Vector2(36, 294)
+content_size = Vector2(568, 730)
+normal_path = "res://assets/textures/characters/cook/sliced/rear_v2/normals/torso_n.png"
+
+[sub_resource type="Resource" id="head"]
+script = ExtResource("2")
+key = "head"
+node_name = "head"
+parent = "torso"
+pivot = Vector2(344, 346)
+z_index = 5
+depth = 0.41
+texture_path = "res://assets/textures/characters/cook/sliced/rear_v2/head.png"
+packed_texture_path = "res://assets/characters/cook_rear_v2_opt/cook_rear/head.png"
+packed_normal_path = "res://assets/characters/cook_rear_v2_opt/cook_rear/normals/head_n.png"
+content_offset = Vector2(114, 2)
+content_size = Vector2(436, 354)
+normal_path = "res://assets/textures/characters/cook/sliced/rear_v2/normals/head_n.png"
+
+[sub_resource type="Resource" id="arm_left"]
+script = ExtResource("2")
+key = "arm_left"
+node_name = "arm_left"
+parent = "torso"
+pivot = Vector2(132, 424)
+z_index = 6
+depth = 0.46
+texture_path = "res://assets/textures/characters/cook/sliced/rear_v2/arm_left.png"
+packed_texture_path = "res://assets/characters/cook_rear_v2_opt/cook_rear/arm_left.png"
+packed_normal_path = "res://assets/characters/cook_rear_v2_opt/cook_rear/normals/arm_left_n.png"
+content_offset = Vector2(0, 386)
+content_size = Vector2(176, 382)
+normal_path = "res://assets/textures/characters/cook/sliced/rear_v2/normals/arm_left_n.png"
+
+[sub_resource type="Resource" id="arm_right"]
+script = ExtResource("2")
+key = "arm_right"
+node_name = "arm_right"
+parent = "torso"
+pivot = Vector2(518, 430)
+z_index = 7
+depth = 0.46
+texture_path = "res://assets/textures/characters/cook/sliced/rear_v2/arm_right.png"
+packed_texture_path = "res://assets/characters/cook_rear_v2_opt/cook_rear/arm_right.png"
+packed_normal_path = "res://assets/characters/cook_rear_v2_opt/cook_rear/normals/arm_right_n.png"
+content_offset = Vector2(482, 406)
+content_size = Vector2(210, 314)
+normal_path = "res://assets/textures/characters/cook/sliced/rear_v2/normals/arm_right_n.png"
+
+[resource]
+script = ExtResource("1")
+id = "cook_rear"
+display_name = "Кухарка (спина)"
+canvas_size = Vector2i(692, 1840)
+feet_pivot = Vector2(346, 1840)
+ground_pivot = Vector2(346, 1840)
+layers = Array[ExtResource("2")]([SubResource("planted"), SubResource("leg_left"), SubResource("leg_right"), SubResource("hem"), SubResource("torso"), SubResource("head"), SubResource("arm_left"), SubResource("arm_right")])
+reference_texture = "res://assets/textures/characters/cook/cook_rear_albedo.png"
+composite_normal = "res://assets/textures/characters/cook/sliced/rear_v2/normals/composite_n.png"

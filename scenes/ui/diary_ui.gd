@@ -4,19 +4,23 @@ extends CanvasLayer
 ## На Дне 0 заменяет постоянный HUD-чеклист (StatusLabel скрыт).
 
 const UI := preload("res://scenes/ui/tape_ui.gd")
-const SHEET_SIZE := Vector2(680.0, 526.0)
-const PAPER := Color("#ede1c4")
-const TEXT_INK := Color("#272017")
-const MUTED_INK := Color("#584b38")
+const Paper := preload("res://scenes/ui/note_paper.gd")
 
 var is_open: bool = false
 
 var _root: Control
 var _dim: ColorRect
 var _sheet: Panel
+var _margin: MarginContainer
+var _content: VBoxContainer
 var _title: Label
 var _body: VBoxContainer
 var _scroll: ScrollContainer
+var _footer: BoxContainer
+var _close_button: Button
+var _hint: Label
+var _density := 1.0
+var _prior_focus_id := 0
 var _old_mouse := Input.MOUSE_MODE_CAPTURED
 var _was_looking := true
 var _interaction_was_hidden := false
@@ -34,8 +38,8 @@ func _ready() -> void:
 func _build_ui() -> void:
 	_root = Control.new()
 	_root.name = "DiaryRoot"
-	_root.set_anchors_preset(Control.PRESET_FULL_RECT)
-	_root.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	_root.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+	_root.mouse_filter = Control.MOUSE_FILTER_STOP
 	_root.visible = false
 	add_child(_root)
 
@@ -48,72 +52,108 @@ func _build_ui() -> void:
 
 	_sheet = Panel.new()
 	_sheet.name = "Sheet"
-	_sheet.anchor_left = 0.5
-	_sheet.anchor_right = 0.5
-	_sheet.anchor_top = 0.5
-	_sheet.anchor_bottom = 0.5
-	_sheet.offset_left = -SHEET_SIZE.x * 0.5
-	_sheet.offset_right = SHEET_SIZE.x * 0.5
-	_sheet.offset_top = -SHEET_SIZE.y * 0.5
-	_sheet.offset_bottom = SHEET_SIZE.y * 0.5
-	_sheet.pivot_offset = SHEET_SIZE * 0.5
+	_sheet.set_anchors_preset(Control.PRESET_CENTER)
 	_sheet.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	_sheet.add_theme_stylebox_override("panel", UI.panel(PAPER, Color("#8b795b")))
+	_sheet.add_theme_stylebox_override("panel", Paper.sheet(Paper.Kind.JOURNAL))
 	_root.add_child(_sheet)
 
-	var margin := MarginContainer.new()
-	margin.name = "Margin"
-	margin.set_anchors_preset(Control.PRESET_FULL_RECT)
-	margin.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	margin.add_theme_constant_override("margin_left", 52)
-	margin.add_theme_constant_override("margin_right", 52)
-	margin.add_theme_constant_override("margin_top", 44)
-	margin.add_theme_constant_override("margin_bottom", 40)
-	_sheet.add_child(margin)
+	_margin = MarginContainer.new()
+	_margin.name = "Margin"
+	_margin.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+	_margin.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	_sheet.add_child(_margin)
 
-	var vbox := VBoxContainer.new()
-	vbox.name = "Content"
-	vbox.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	vbox.add_theme_constant_override("separation", 18)
-	margin.add_child(vbox)
+	_content = VBoxContainer.new()
+	_content.name = "Content"
+	_content.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	_margin.add_child(_content)
 
 	_title = Label.new()
 	_title.name = "Title"
 	_title.text = "Дневник"
-	UI.type(_title, 42, TEXT_INK, true, false)
-	vbox.add_child(_title)
+	_title.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	_content.add_child(_title)
+	_content.add_child(Paper.rule())
 
 	_scroll = ScrollContainer.new()
 	_scroll.name = "DiaryScroll"
 	_scroll.horizontal_scroll_mode = ScrollContainer.SCROLL_MODE_DISABLED
 	_scroll.size_flags_vertical = Control.SIZE_EXPAND_FILL
-	vbox.add_child(_scroll)
+	_scroll.mouse_force_pass_scroll_events = false
+	Paper.style_scroll(_scroll)
+	_content.add_child(_scroll)
 	_body = VBoxContainer.new()
 	_body.name = "Body"
 	_body.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	_body.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-	_body.add_theme_constant_override("separation", 10)
 	_scroll.add_child(_body)
+	_content.add_child(Paper.rule())
 
-	var hint := Label.new()
-	hint.name = "CloseHint"
-	hint.anchor_left = 0.0
-	hint.anchor_right = 1.0
-	hint.anchor_top = 1.0
-	hint.anchor_bottom = 1.0
-	hint.offset_top = -50.0
-	hint.offset_bottom = -24.0
-	hint.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
-	hint.text = "[TAB / Esc] Закрыть"
-	UI.type(hint, 17, UI.DIM)
-	hint.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	_root.add_child(hint)
+	_footer = BoxContainer.new()
+	_footer.name = "Controls"
+	_footer.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	_content.add_child(_footer)
+
+	_close_button = Button.new()
+	_close_button.name = "CloseButton"
+	_close_button.text = "Закрыть"
+	_close_button.tooltip_text = "Tab / Esc · геймпад B"
+	_close_button.size_flags_horizontal = Control.SIZE_SHRINK_BEGIN
+	_close_button.mouse_default_cursor_shape = Control.CURSOR_POINTING_HAND
+	_close_button.pressed.connect(close)
+	_footer.add_child(_close_button)
+
+	_hint = UI.label("Tab / Esc", 16)
+	_hint.name = "CloseHint"
+	_hint.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	_hint.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
+	_footer.add_child(_hint)
+	_root.resized.connect(_fit)
+	get_viewport().size_changed.connect(_fit)
+	_fit()
 
 	_sfx = AudioStreamPlayer.new()
 	_sfx.name = "SfxPaper"
 	if ResourceLoader.exists(Day0Data.SFX_PAPER_OPEN):
 		_sfx.stream = load(Day0Data.SFX_PAPER_OPEN) as AudioStream
 	add_child(_sfx)
+
+
+func _fit() -> void:
+	var viewport_size := _root.size
+	if viewport_size.x < 1.0 or viewport_size.y < 1.0:
+		return
+	_density = UI.reading_density(_root)
+	var frame := Paper.size_sheet(_sheet, viewport_size, Paper.JOURNAL_SIZE, _density)
+	Paper.fit_margins(_margin, frame, Paper.Kind.JOURNAL)
+	_content.add_theme_constant_override("separation", roundi(10.0 * _density))
+	_body.add_theme_constant_override("separation", roundi(10.0 * _density))
+	_footer.vertical = frame.x < 520.0 * _density
+	_footer.add_theme_constant_override("separation", roundi(12.0 * _density) if not _footer.vertical else 4)
+	_hint.horizontal_alignment = HORIZONTAL_ALIGNMENT_LEFT if _footer.vertical else HORIZONTAL_ALIGNMENT_RIGHT
+	Paper.type(_title, roundi(42.0 * _density), Paper.INK, true)
+	Paper.type(_hint, roundi(16.0 * _density), Paper.MUTED)
+	Paper.button(_close_button, _density, TapePreferences.text_scale)
+	for child in _body.get_children():
+		var lbl := child as Label
+		lbl.add_theme_font_size_override("font_size", roundi(float(lbl.get_meta("paper_pt")) * _density * TapePreferences.text_scale))
+		lbl.add_theme_constant_override("line_spacing", roundi(5.0 * _density))
+
+
+func _input(event: InputEvent) -> void:
+	if not is_open:
+		return
+	# The existing global Escape handler still routes Escape here, not to pause.
+	# Tab must close before a focused control consumes it for GUI focus navigation.
+	if _is_toggle_event(event) or Paper.is_pad_back(event) or (event is InputEventKey and event.is_action_pressed(&"ui_cancel")):
+		get_viewport().set_input_as_handled()
+		close()
+	elif Paper.is_pad_accept(event):
+		get_viewport().set_input_as_handled()
+		close()
+	elif Paper.scroll_with(event, _scroll.get_v_scroll_bar(), _density):
+		get_viewport().set_input_as_handled()
+		_hint.text = "A / B" if event is InputEventJoypadButton or event is InputEventJoypadMotion else "Tab / Esc"
 
 
 func _is_toggle_event(event: InputEvent) -> bool:
@@ -123,11 +163,7 @@ func _is_toggle_event(event: InputEvent) -> bool:
 
 
 func _unhandled_input(event: InputEvent) -> void:
-	if not _is_toggle_event(event):
-		return
-	if is_open:
-		get_viewport().set_input_as_handled()
-		close()
+	if is_open or not _is_toggle_event(event):
 		return
 	var player := _get_player()
 	if player and (not player.can_process() or ("can_move" in player and not player.can_move)):
@@ -151,11 +187,17 @@ func open() -> void:
 		player.set_look_enabled(false)
 		player.mask_world_hud(true, get_instance_id())
 	_old_mouse = Input.mouse_mode
+	var previous_focus := get_viewport().gui_get_focus_owner()
+	_prior_focus_id = previous_focus.get_instance_id() if previous_focus else 0
 	Input.mouse_mode = Input.MOUSE_MODE_VISIBLE
 	is_open = true
 	_fill()
+	_fit()
 	_scroll.scroll_vertical = 0
+	_hint.text = "Tab / Esc" if Input.get_connected_joypads().is_empty() else "A / B"
 	_root.visible = true
+	_close_button.disabled = false
+	UI.focus_if_live.call_deferred(_close_button.get_instance_id())
 	_dim.modulate.a = 0.0
 	_sheet.modulate.a = 0.0
 	if _tween and _tween.is_valid():
@@ -170,6 +212,7 @@ func close() -> void:
 	if not is_open:
 		return
 	is_open = false
+	_close_button.disabled = true
 	var player := _get_player()
 	if player:
 		if "can_move" in player:
@@ -186,6 +229,9 @@ func close() -> void:
 	_tween.tween_property(_sheet, "modulate:a", 0.0, 0.18).set_trans(Tween.TRANS_SINE)
 	_tween.chain().tween_callback(func():
 		_root.visible = false
+		if _prior_focus_id != 0:
+			UI.focus_if_live(_prior_focus_id)
+			_prior_focus_id = 0
 		var current := _get_player()
 		if current and current.has_method("mask_world_hud"):
 			current.mask_world_hud(false, get_instance_id())
@@ -273,7 +319,9 @@ func _add_section(text: String) -> void:
 	var lbl := Label.new()
 	lbl.text = text
 	lbl.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	UI.type(lbl, 20, MUTED_INK, true, false)
+	lbl.set_meta("paper_pt", 20)
+	lbl.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	Paper.type(lbl, 20, Paper.MUTED, true)
 	_body.add_child(lbl)
 
 
@@ -281,7 +329,9 @@ func _add_line(text: String, size: int) -> void:
 	var lbl := Label.new()
 	lbl.text = text
 	lbl.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	UI.type(lbl, mini(size, 23), MUTED_INK if text.begins_with("▪") else TEXT_INK, false, false)
+	var pt := mini(size, 24)
+	lbl.set_meta("paper_pt", pt)
+	Paper.type(lbl, pt, Paper.MUTED if text.begins_with("▪") else Paper.INK)
 	lbl.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	_body.add_child(lbl)
 

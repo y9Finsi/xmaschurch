@@ -1,27 +1,38 @@
 extends "res://tools/smoke_sleep.gd"
 
-# All phase changes and dreams run through the game. Positioning is scripted
-# except on the roof route, where the real movement input is used.
+# Fixtures may position the actor near a real interaction. Progression and
+# story flags remain in one GameState; no F1 jumps or forced dream completion
+# are used in the full route. `day1-only` is a separate seeded wake fixture.
 const QueueDriver = preload("res://tools/smoke_day1.gd")
 const RoofDriver = preload("res://tools/smoke_roof.gd")
 const MorningDriver = preload("res://tools/day1_morning_route.gd")
 const ChoreDriver = preload("res://tools/day1_routine_probe.gd")
+const FirstDreamDriver = preload("res://tools/dream1_rework_probe.gd")
+const SnowRoadDriver = preload("res://tools/smoke_dream3.gd")
+const FamilyDriver = preload("res://tools/campaign_family_driver.gd")
+const ENDING := "res://scenes/ui/ending_screen.tscn"
+
+const EXPECTED_NIGHT_DESTINATIONS := [
+	"res://scenes/dreams/dream_0.tscn",
+	"res://scenes/dreams/dream_1.tscn",
+	FestiveCampaign.FESTIVE,
+]
 
 var qa_stage := "boot"
 var qa_summary: Dictionary = {}
 var _qa_acknowledged := false
-var _day1_only := OS.get_cmdline_user_args().has("day1-only")
+var _morning_only := OS.get_cmdline_user_args().has("day1-morning-only")
+var _day1_only := OS.get_cmdline_user_args().has("day1-only") or _morning_only
 var _red_branch := "ignore"
 var world: Node
 var player: CharacterBody3D
 var _skip_optional := OS.get_cmdline_user_args().has("demon")
-var _final_only_accept := OS.get_cmdline_user_args().has("accept-final")
 var _threshold_accept := OS.get_cmdline_user_args().has("accept-threshold")
 
 
 func _ready() -> void:
-	get_tree().create_timer(1120.0).timeout.connect(func():
-		push_error("Таймаут прохождения, день %d, фаза %s" % [GameState.day, GameState.get_phase_name()])
+	get_tree().create_timer(1900.0).timeout.connect(func():
+		push_error("Таймаут прохождения, этап %s, день %d, фаза %s" % [qa_stage, GameState.day, GameState.get_phase_name()])
 		get_tree().quit(1)
 	)
 	call_deferred("_campaign")
@@ -34,29 +45,39 @@ func _campaign() -> void:
 			_red_branch = protocol
 	tree.current_scene = null
 	GameState.reset_game()
+	if OS.get_cmdline_user_args().has("family-only"):
+		await _family_fixture()
+		return
 	if _day1_only:
 		# This suite begins at the actual end-of-dream → wake handoff. Do
 		# not replay the unrelated Day 0 intro in each choice combination.
 		GameState.has_entered_church = true
 		GameState.day0_stage = GameState.Day0Stage.BEDROOM
 		GameState.set_phase(GameState.Phase.NIGHT)
-		tree.change_scene_to_file("res://scenes/dreams/dream_1.tscn")
+		tree.change_scene_to_file("res://scenes/dreams/dream_0.tscn")
 		await tree.scene_changed
 		tree.current_scene.finish_dream()
 		await tree.scene_changed
-		await _bind_arrived_world(0)
+		if not await _bind_arrived_world(0):
+			tree.quit(1)
+			return
 	else:
 		tree.change_scene_to_file("res://main.tscn")
 		await tree.scene_changed
-		await _intro(tree.current_scene)
-		await _sleep_and_play_dream(0)
+		if not await _intro(tree.current_scene) or not await _sleep_and_play_dream(0):
+			tree.quit(1)
+			return
 
 	qa_stage = "day1-morning"
-	var wash = world.get_node("Двор/Баня/WashInteract")
-	wash.hold_interact()
-	assert(not wash._at_glass and not GameState.washed_night_two)
+	assert(await _check_day1_sauna_gate(), "Day 1 sauna readiness or wash gate failed")
 	var morning := MorningDriver.new()
 	assert(await morning.run(self, world), "Day 1 morning route failed")
+	if _morning_only:
+		print("DAY1_SAUNA_MORNING_ROUTE PASS")
+		tree.unload_current_scene()
+		await QALifecycle.settle(tree, true)
+		tree.quit(0)
+		return
 	qa_stage = "day1-yard"
 	var chores := ChoreDriver.new()
 	chores.standalone = false
@@ -80,7 +101,9 @@ func _campaign() -> void:
 	qa_stage = "red-room"
 	var faith_before := GameState.faith
 	var temptation_before := GameState.temptation
-	await _sleep_and_play_dream(1)
+	if not await _sleep_and_play_dream(1):
+		tree.quit(1)
+		return
 	assert(GameState.faith == faith_before + int(_red_branch == "ignore"))
 	assert(GameState.temptation == temptation_before + int(_red_branch != "ignore"))
 	assert(bool(GameState.day1_routine.get("dream1_phone_answered", false)) == (_red_branch != "ignore"))
@@ -126,7 +149,9 @@ func _campaign() -> void:
 	qa_stage = "day2-pilgrimage-bath"
 	assert(await night_two.run_from_pilgrimage(world, player, verdict or _threshold_accept))
 	night_two.queue_free()
-	await _sleep_and_play_dream(2)
+	if not await _sleep_and_play_dream(2):
+		tree.quit(1)
+		return
 
 	beats = world.get_node("События двора")
 	var day3=preload("res://tools/day3_jobs_probe.gd").new()
@@ -162,11 +187,27 @@ func _campaign() -> void:
 		await day3.night_setup(true);await day3.clock_out()
 		player.global_position=Vector3(.2,-.1,19.)
 		await day3.open_gates(false);await day3.arrival_alt()
-		assert(not day3.bad and tree.current_scene.scene_file_path=="res://scenes/dreams/dream_4.tscn")
-		print("CAMPAIGN COMPLETE · alternate bed -> snow road");tree.quit(0)
-		return
+		assert(not day3.bad and tree.current_scene.scene_file_path=="res://scenes/dreams/dream_3.tscn")
+		print("CAMPAIGN NIGHT3 alternate gates -> actual bed -> Snow Road")
+	else:
+		await _ordinary_day3_bed()
 	day3.queue_free()
-	await _finale(verdict or _final_only_accept or _threshold_accept)
+	await _snow_to_credits(cross_accept)
+
+
+func _check_day1_sauna_gate() -> bool:
+	# The bath is no longer mounted during Day 1's wake. The fixture looks
+	# inside it without changing the player's position or resuming game flow;
+	# use the same readiness contract as the exterior portal.
+	var lifetime := get_tree().current_scene
+	if not await world.ensure_sauna_ready() or get_tree().current_scene != lifetime:
+		return false
+	var wash := world.get_node_or_null("Двор/Баня/WashInteract")
+	if not is_instance_valid(wash) or not world.sauna_is_ready():
+		return false
+	wash.hold_interact()
+	print("CAMPAIGN DAY1 SAUNA loaded through readiness gate")
+	return not wash._at_glass and not GameState.washed_night_two
 
 
 func qa_runtime_ack() -> bool:
@@ -263,8 +304,12 @@ func _day2_caption_until(stage: int, mission: Node) -> void:
 
 
 func _wait_phase(phase: GameState.Phase) -> void:
-	while GameState.phase != phase:
+	var deadline := get_tree().create_timer(28.0, false)
+	while GameState.phase != phase and deadline.time_left > 0.0:
 		await get_tree().process_frame
+	assert(GameState.phase == phase, "Campaign phase stalled: day=%d current=%s wanted=%s tasks=%s" % [
+		GameState.day, GameState.get_phase_name(), GameState.Phase.keys()[phase], GameState.current_tasks])
+	print("CAMPAIGN PHASE day=", GameState.day, " phase=", GameState.get_phase_name())
 
 
 func _clean() -> void:
@@ -287,33 +332,41 @@ func _cook() -> void:
 	assert(GameState.current_tasks.cook)
 
 
-func _sleep_and_play_dream(night: int) -> void:
+func _sleep_and_play_dream(night: int) -> bool:
 	var tree := get_tree()
 	var bed = tree.current_scene.get_node("Жилое крыло/Спальня/Кровать")
 	assert(bed.can_sleep(), bed.get_prompt())
+	var expected_path: String = EXPECTED_NIGHT_DESTINATIONS[night]
+	var dawn: Node
+	if night == 0:
+		qa_stage = "dream0-apartment-to-dawn"
+		dawn = FirstDreamDriver.new()
+		dawn.standalone = false
+		add_child(dawn)
+		dawn.arm_campaign(int(_skip_optional), int(_skip_optional))
 	bed.interact()
 	await tree.scene_changed
 	var dream := tree.current_scene
-	assert(dream.scene_file_path == FestiveCampaign.FESTIVE if night == 2 else
-		dream.scene_file_path.ends_with("dream_%d.tscn" % (night + 1)))
+	assert(dream.scene_file_path == expected_path, "Night %d opened %s, expected %s" % [night, dream.scene_file_path, expected_path])
 	match night:
 		0:
-			# Dream 1 has a separate actual first-person run from the bed over all
-			# five memory pages and chair dialogue. This campaign harness uses the
-			# public dream finish instead of the old automatic tree/dialogue path.
-			if SceneHandoff.busy:
-				await SceneHandoff.destination_revealed
-			dream.finish_dream()
-			await tree.scene_changed
+			var played: bool = await dawn.play_campaign()
+			dawn.queue_free()
+			if not played:
+				push_error("Dream 0 apartment-to-dawn route failed")
+				return false
 		1:
-			assert(await _drive_red_room(dream, _red_branch, OS.get_cmdline_user_args().has("all-topics")),
-				"New red room path did not reach Day 2")
+			if not await _drive_red_room(dream, _red_branch, OS.get_cmdline_user_args().has("all-topics")):
+				push_error("Red Room phone path did not reach Day 2")
+				return false
 		2:
-			assert(await FestiveCampaign.finish(tree), "Festive audience did not lead to Day 3")
-	await _bind_arrived_world(night)
+			if not await FestiveCampaign.finish(tree, true):
+				push_error("Festive platform/crossing/audience route did not lead to Day 3")
+				return false
+	return await _bind_arrived_world(night)
 
 
-func _bind_arrived_world(night: int) -> void:
+func _bind_arrived_world(night: int) -> bool:
 	var tree := get_tree()
 	world = tree.current_scene
 	player = world.get_node("Игрок")
@@ -329,8 +382,9 @@ func _bind_arrived_world(night: int) -> void:
 		var restored := tree.create_timer(24.0, false)
 		while (not player.can_move or player.is_fading or not player.is_on_floor()) and restored.time_left > 0.0:
 			await tree.physics_frame
-	assert(GameState.day == night + 1 and GameState.phase == GameState.Phase.DAY and player.can_move)
+	assert(GameState.day == night + 1 and GameState.phase == GameState.Phase.DAY and player.can_move and player.is_on_floor() and not player.is_fading)
 	print("CAMPAIGN MORNING ", GameState.day)
+	return true
 
 
 func _clear_view(from: Vector3, to: Vector3, ignore_safety: bool = false) -> bool:
@@ -347,106 +401,95 @@ func _clear_view(from: Vector3, to: Vector3, ignore_safety: bool = false) -> boo
 	return hit.is_empty()
 
 
-func _finale(_legacy_verdict: bool) -> void:
+func _ordinary_day3_bed() -> void:
 	var tree := get_tree()
 	player.global_position = Vector3(7.5, 0.05, 1.7)
-	await tree.create_timer(0.6).timeout
-	print("CAMPAIGN RETURN ", player.global_position, " inside=", world.get_node("Точки/Возвращение в храм").overlaps_body(player), " tasks=", GameState.current_tasks)
 	await _wait_phase(GameState.Phase.EVENING)
-	var pastor=world.get_node("Третьи сутки")
+	var pastor := world.get_node("Третьи сутки")
 	pastor._end_target.interact(player)
 	await _wait_phase(GameState.Phase.NIGHT)
-	var finale = world.get_node("Дни/День 3/Ночь/Финал")
-	assert(finale._stage == finale.Stage.LIGHT_CANDLES)
-	print("CAMPAIGN FINALE START")
-	for candle in finale.get_node("Candles").get_children():
-		candle.hold_interact()
-	finale.cross_pickup.interact(player)
-	assert(finale._hand_cross.visible and finale._hand_cross.get_parent().name == "HandSlot")
-	for point in [Vector3(16.5, -0.14, 5.5), Vector3(15.8, -0.14, 16), Vector3(11.6, -0.14, -17), Vector3(-12.0, -0.14, 17)]:
-		player.global_position = point
-		await tree.create_timer(0.2).timeout
-		assert(finale._stage == finale.Stage.WAIT_YARD)
-	player.global_position = Vector3(8, -0.12, 15.4)
-	await tree.create_timer(0.3).timeout
-	assert(finale._in_arena and finale._stage == finale.Stage.EXORCISM)
-	player.global_position = Vector3(14.6, -0.12, -14.4)
-	await tree.create_timer(0.35).timeout
-	var hp: int = finale._hp
-	var shadow_pos: Vector3 = finale._shadows[0].global_position
-	await tree.create_timer(1.8).timeout
-	assert(not finale._in_arena and finale._hp == hp and finale._shadows[0].global_position == shadow_pos)
-	player.global_position = Vector3(-8, -0.12, 15.4)
-	await tree.create_timer(0.2).timeout
-	assert(finale._in_arena and finale._wave_index == 0)
-
-	for shadow in finale._shadows:
-		while not shadow.active:
-			await tree.process_frame
-		assert(await _pray_at_shadow(shadow, finale), "Could not banish %s with real E hold" % shadow.name)
-	while finale._stage != finale.Stage.FINAL_CONFESSION:
-		await tree.process_frame
-	assert(finale._hp > 0 and not world.get_node("%Ветер").playing)
-	var lifecycle:=QALifecycle.new()
+	assert(pastor.data.route == "sleep" and not world.has_node("Дни/День 3/Ночь/Финал"))
+	var lifecycle := QALifecycle.new()
 	lifecycle.watch(world)
-	var score_before:=Vector2i(GameState.temptation,GameState.faith)
-	var answers_before:=Vector2i(GameState.bath_answer,GameState.red_room_answer)
-	finale.demon_final.interact(player)
-	assert(await _read_manual_caption(player, "Ты правда думаешь", 4.5))
-	assert(await _read_manual_caption(player, "Она ждала"))
-	assert(await _read_manual_caption(player, "Здесь тебя"))
-	# Since the Snow Road was authored, the altar is an entry, not the ending
-	# selector or restart menu. Both final decisions remain playable in its own
-	# existing QA matrix (smoke_dream3), never inferred from Day 3's scores.
-	for i in 1000:
-		if tree.current_scene and tree.current_scene.scene_file_path=="res://scenes/dreams/dream_4.tscn":break
-		await tree.physics_frame
-	assert(tree.current_scene and tree.current_scene.scene_file_path=="res://scenes/dreams/dream_4.tscn")
-	assert(GameState.day==3 and GameState.phase==GameState.Phase.NIGHT)
-	assert(GameState.last_ending.is_empty() and GameState.snow_road_choice==GameState.SnowRoadChoice.UNSET)
-	assert(Vector2i(GameState.temptation,GameState.faith)==score_before and Vector2i(GameState.bath_answer,GameState.red_room_answer)==answers_before)
-	var walk:=preload("res://tools/day3_walk.gd").new()
-	walk.standalone=false;add_child(walk);await walk.first_snow_step();assert(walk.bad==0);walk.queue_free()
-	assert(lifecycle.expect_freed("legacy Night 3 world released"))
-	print("CAMPAIGN_RESULT fails=0 route=legacy altar -> first step on Snow Road")
-	tree.quit()
+	var score_before := Vector2i(GameState.temptation, GameState.faith)
+	var answers_before := Vector2i(GameState.bath_answer, GameState.red_room_answer)
+	var walk := preload("res://tools/day3_walk.gd").new()
+	walk.standalone = false
+	add_child(walk)
+	walk.grab_world(world, player)
+	player.global_position = world.get_node("Точки/Пробуждение").global_position
+	player.velocity = Vector3.ZERO
+	await walk.bed_to_snow()
+	assert(walk.bad == 0)
+	walk.queue_free()
+	assert(GameState.day == 3 and GameState.phase == GameState.Phase.NIGHT)
+	assert(GameState.last_ending.is_empty() and GameState.snow_road_choice == GameState.SnowRoadChoice.UNSET)
+	assert(Vector2i(GameState.temptation, GameState.faith) == score_before and Vector2i(GameState.bath_answer, GameState.red_room_answer) == answers_before)
+	assert(lifecycle.expect_freed("ordinary Night 3 world released"))
+	print("CAMPAIGN NIGHT3 ordinary bed -> first input step on Snow Road")
 
 
-
-## Keep the player's actual collider and E ray enabled. Dressing can occlude
-## the old fixed southern pose, so find a legal stance around each shadow.
-func _pray_at_shadow(shadow: Node3D, finale: Node) -> bool:
+func _snow_to_credits(alt_night: bool) -> void:
+	qa_stage = "dream3-snow-road"
 	var tree := get_tree()
-	var head := player.get_node("Head") as Node3D
-	var ray := head.get_node("RayCast3D") as RayCast3D
-	var has_target := false
-	for degrees in [0.0, 45.0, -45.0, 90.0, -90.0, 135.0, -135.0, 180.0]:
-		var feet := shadow.global_position + Vector3(0, 0.035, -2.88).rotated(Vector3.UP, deg_to_rad(degrees))
-		if not finale._arena_bounds.has_point(Vector2(feet.x, feet.z)):
-			continue
-		if not _clear_view(feet + Vector3.UP * 1.7, shadow.global_position + Vector3.UP * 1.35):
-			continue
-		player.velocity = Vector3.ZERO
-		player.global_position = feet
-		await tree.physics_frame
-		await tree.physics_frame
-		head.look_at(shadow.global_position + Vector3.UP * 1.35, Vector3.UP)
-		ray.force_raycast_update()
-		if finale._in_arena and ray.get_collider() == shadow:
-			has_target = true
-			break
-	if not has_target:
-		push_error("No in-arena stance can target " + str(shadow.name))
-		return false
-	var hold_ticks := ceili((shadow.get_hold_duration() + 0.32) * Engine.physics_ticks_per_second)
-	Input.action_press("interact")
-	for _frame in hold_ticks:
-		head.look_at(shadow.global_position + Vector3.UP * 1.35, Vector3.UP)
-		await tree.physics_frame
-		if not shadow.active:
-			break
-	Input.action_release("interact")
-	await tree.physics_frame
-	if not shadow.active:
-		print("CAMPAIGN PRAYER real hold banished ", shadow.name)
-	return not shadow.active
+	var ledger := Vector4i(GameState.faith, GameState.temptation, GameState.bath_answer, GameState.red_room_answer)
+	var want_father := OS.get_cmdline_user_args().has("father-ending")
+	var road := SnowRoadDriver.new()
+	road.standalone = false
+	add_child(road)
+	var reached: bool = await road.play_campaign(want_father, alt_night, not alt_night)
+	road.queue_free()
+	if not reached:
+		push_error("Snow Road did not reach the selected actual outcome")
+		tree.quit(1)
+		return
+	assert(Vector4i(GameState.faith, GameState.temptation, GameState.bath_answer, GameState.red_room_answer) == ledger)
+	if not want_father and not await _play_family(alt_night):
+		push_error("Family day did not reach actual gift and credits")
+		tree.quit(1)
+		return
+	await _finish_credits("father" if want_father else "family", "alt-gates" if alt_night else "ordinary", ledger)
+
+
+# Focused Night/Morning 4 fixture for localizing failures. It does not claim
+# the Snow Road choice or any preceding day. The full route does not use it.
+func _family_fixture() -> void:
+	var tree := get_tree()
+	GameState.wake_after_snow_road()
+	if _threshold_accept:
+		GameState.day3_routine["route"] = "gates"
+		GameState.day3_routine["praised"] = true
+	assert(tree.change_scene_to_file("res://main.tscn") == OK)
+	await tree.scene_changed
+	var ledger := Vector4i(GameState.faith, GameState.temptation, GameState.bath_answer, GameState.red_room_answer)
+	assert(await _play_family(_threshold_accept), "Family fixture failed")
+	await _finish_credits("family", "family-only-spirits" if _threshold_accept else "family-only", ledger)
+
+
+func _play_family(alt_night: bool) -> bool:
+	qa_stage = "day4-family"
+	var family := FamilyDriver.new()
+	add_child(family)
+	var ok: bool = await family.play(get_tree().current_scene, alt_night)
+	family.queue_free()
+	return ok
+
+
+func _finish_credits(expected: String, route: String, ledger: Vector4i) -> void:
+	var tree := get_tree()
+	qa_stage = "credits"
+	assert(await FestiveCampaign.wait_scene(tree, ENDING, 40.0))
+	var credits := tree.current_scene
+	assert(GameState.last_ending == expected and credits.title_label.text == credits.OUTCOMES[expected]["title"])
+	var original_rate := Engine.time_scale
+	Engine.time_scale = 3.0
+	var rolling := tree.create_timer(125.0, false)
+	while not credits.retry_btn.visible and rolling.time_left > 0.0:
+		await tree.process_frame
+	Engine.time_scale = original_rate
+	assert(credits._credits_done and credits.retry_btn.visible, "The actual credits did not finish")
+	assert(Vector4i(GameState.faith, GameState.temptation, GameState.bath_answer, GameState.red_room_answer) == ledger)
+	print("CAMPAIGN_RESULT fails=0 route=", route, " ending=", expected, " credits_complete=true")
+	tree.unload_current_scene()
+	await QALifecycle.settle(tree, true)
+	tree.quit(0)
