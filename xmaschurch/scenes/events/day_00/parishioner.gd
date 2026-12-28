@@ -4,6 +4,8 @@ extends Node3D
 ## Прихожанин идёт по центральному проходу, затем к игроку.
 signal arrived_at_door
 
+const PARISH_CAST := preload("res://scenes/characters/parish_cast.gd")
+
 @export var sprite_path: NodePath = ^"Silhouette"
 @export var door_point_path: NodePath = ^"DoorPoint"
 @export var altar_point_path: NodePath = ^"AltarPoint"
@@ -31,7 +33,8 @@ func _ready() -> void:
 		return
 	visible = false
 	if _sprite is CharacterSprite:
-		_sprite.motion_profile = preload("res://scenes/characters/profiles/day1_02_man.tres")
+		_sprite.actor_id = "day0_silhouette"
+		_sprite.motion_profile = preload("res://scenes/characters/profiles/day0_silhouette.tres").duplicate(false)
 	_step = AudioStreamPlayer3D.new()
 	_step.stream = preload("res://assets/audio/foley_b/step_stone_02.ogg")
 	_step.volume_db = -17
@@ -77,6 +80,7 @@ func place_at_door() -> void:
 	if _door_point:
 		global_position = _door_pos
 	if _sprite:
+		PARISH_CAST.face_travel(_sprite, Vector3.ZERO)
 		_sprite.modulate.a = 0.0
 	visible = true
 
@@ -105,6 +109,8 @@ func approach(player: Node3D) -> void:
 
 func stop_approach() -> void:
 	_target = null
+	if _sprite:
+		PARISH_CAST.face_travel(_sprite, Vector3.ZERO)
 	global_position.y = _door_pos.y
 
 
@@ -114,7 +120,10 @@ func walk_to_door() -> void:
 
 func leave() -> void:
 	var exit_walk := create_tween()
-	exit_walk.tween_property(self, "global_position", _door_pos + Vector3.BACK * 1.7, .8)
+	var destination := _door_pos + Vector3.BACK * 1.7
+	if _sprite:
+		PARISH_CAST.face_travel(_sprite, destination - global_position)
+	exit_walk.tween_property(self, "global_position", destination, .8)
 	await fade_out(.85)
 
 
@@ -139,6 +148,8 @@ func _process(delta: float) -> void:
 	if absf(goal.z - feet.z) > 3.5:
 		goal.x = _door_pos.x
 	var next := feet.move_toward(goal, walk_speed * delta)
+	if _sprite:
+		PARISH_CAST.face_travel(_sprite, goal - feet)
 	_stride += delta * 6.2
 	if _stride >= PI:
 		_stride -= PI

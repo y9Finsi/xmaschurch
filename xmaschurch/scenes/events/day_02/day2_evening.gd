@@ -117,11 +117,17 @@ func _sync() -> void:
 	if is_instance_valid(tap): tap.set_deferred("collision_layer",2 if active() and GameState.day2_bath==B.DIRTY_HANDS else 0)
 	if is_instance_valid(garment): garment.visible = active() and GameState.day2_bath >= B.UNDRESSED and GameState.day2_bath < B.DRESSED
 	if active() and is_instance_valid(_pane) and not is_instance_valid(_opening):
-		_opening=preload("res://scenes/events/day_02/day2_real_window.gd").new()
-		_opening.name="Настоящий проём душевой";add_child(_opening)
-		_opening.install(sauna,_pane)
+		var window := preload("res://scenes/events/day_02/sauna_open_window.tscn").instantiate()
+		add_child(window)
+		if window.install(sauna, _pane):
+			_opening = window
+		else:
+			window.queue_free()
 	if not active():
-		if is_instance_valid(_opening):_opening.queue_free();_opening=null
+		if is_instance_valid(_opening):
+			_opening.uninstall()
+			_opening.queue_free()
+			_opening = null
 		_release_seat()
 		_clean_apparition()
 
@@ -502,7 +508,7 @@ func _shower() -> void:
 	sauna.get_node("WashInteract")._set_stove_quiet(true)
 	room = VISION.new()
 	room.name = "Короткое возвращение домой"
-	room.son_presents_gift.connect(func(): _mark("сын_игрушка"))
+	room.daughter_arrived.connect(func(): _mark("дочь_встреча"))
 	add_child(room)
 	await story._say(["Какая приятная вода… Как хорошо смыть с себя всю грязь за этот день"])
 	await _set_shower_camera(-.90,p.rotation.y,.42)
@@ -639,8 +645,8 @@ func _show_choice() -> void:
 	_mark("сделка")
 
 func _input(event:InputEvent) -> void:
-	if is_instance_valid(choice) and event.is_action_pressed("ui_cancel"):
-		# Keep the mandatory pact choice open so Esc never leaves the apparition/audio dangling.
+	if is_instance_valid(choice) and event.is_action_pressed("ui_cancel") and not DebugMenu.is_pause_press(event):
+		# Escape belongs to pause; no cancel Back can bypass the pact.
 		get_viewport().set_input_as_handled()
 
 func _close_choice() -> void:

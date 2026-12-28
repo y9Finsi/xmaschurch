@@ -4,14 +4,9 @@
 [ext_resource type="PackedScene" path="res://scenes/characters/cook/cook_3d.tscn" id="2"]
 [ext_resource type="PackedScene" path="res://assets/world_rework_art/final_rooms/pot.glb" id="4"]
 [ext_resource type="AudioStream" path="res://assets/audio/foley_b/stove_bed.ogg" id="5"]
-[ext_resource type="Texture2D" path="res://assets/textures/characters/cook/cook_rear_albedo.png" id="6"]
-[ext_resource type="Shader" path="res://scenes/events/day_01/art/cook_rear.gdshader" id="7"]
+[ext_resource type="PackedScene" path="res://scenes/characters/cook/cook_rear_3d.tscn" id="6"]
 
 [ext_resource type="PackedScene" path="res://scenes/props/wooden_chair.tscn" id="8"]
-
-[sub_resource type="ShaderMaterial" id="rear_material"]
-shader = ExtResource("7")
-shader_parameter/art = ExtResource("6")
 
 [node name="MorningArt" type="Node3D"]
 script = ExtResource("1")
@@ -89,13 +84,9 @@ rotation = Vector3(0, 2.49, 0)
 
 [node name="Rear" type="Node3D" parent="Cook"]
 
-[node name="Sprite" type="Sprite3D" parent="Cook/Rear"]
-position = Vector3(0, 0.804, 0)
+[node name="Sprite" parent="Cook/Rear" instance=ExtResource("6")]
+position = Vector3(0, -0.003, 0)
 rotation = Vector3(0, 3.14159265, 0)
-material_override = SubResource("rear_material")
-cast_shadow = 0
-texture = ExtResource("6")
-pixel_size = 0.001754
 
 [node name="Portrait" parent="Cook" instance=ExtResource("2")]
 visible = false

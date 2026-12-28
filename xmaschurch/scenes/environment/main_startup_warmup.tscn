@@ -1,0 +1,7 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" path="res://assets/models/ual/ual_anims.glb" id="3_oa07g"]
+[ext_resource type="PackedScene" path="res://assets/models/hero/Superhero_Male_FirstPerson.gltf" id="4_dho7a"]
+
+[node name="StartupResourceWarmup" type="ResourcePreloader" unique_id=2048721468]
+resources = [PackedStringArray("hero_animations", "hero_visual"), [ExtResource("3_oa07g"), ExtResource("4_dho7a")]]

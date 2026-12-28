@@ -1,0 +1,42 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" uid="uid://bvbwk6xjq2qaf" path="res://addons/sprite_rig/rig/character_stage.gd" id="event_stage"]
+[ext_resource type="Script" uid="uid://c7wrp1dnbyf5h" path="res://scenes/events/day_01/day1_morning.gd" id="day1_morning"]
+[ext_resource type="Script" uid="uid://bar31gp4nyfj0" path="res://scenes/events/day_01/day1_yard.gd" id="day1_yard"]
+[ext_resource type="PackedScene" path="res://scenes/events/day_01/art/day1_water_art.tscn" id="day1_water_art"]
+[ext_resource type="PackedScene" path="res://scenes/events/day_01/art/day1_morning_art.tscn" id="day1_morning_art"]
+
+[ext_resource type="Texture2D" path="res://assets/textures/characters/cook/cook_albedo.png" id="cook_albedo"]
+[ext_resource type="Texture2D" path="res://assets/textures/characters/cook/cook_normal.png" id="cook_normal"]
+
+[node name="День 1" type="Node3D" unique_id=924605453]
+script = ExtResource("event_stage")
+day = 1
+
+[node name="День" type="Node3D" parent="." unique_id=511685795]
+script = ExtResource("event_stage")
+phase = 0
+
+[node name="MorningRoutine" type="Node3D" parent="День" unique_id=424644858]
+script = ExtResource("day1_morning")
+door_path = NodePath("../../../../Храм/Здание/Structure/Doors/KitchenDoor")
+
+[node name="YardRoutine" type="Node3D" parent="День" unique_id=333528332]
+script = ExtResource("day1_yard")
+outer_door_path = NodePath("../../../../Храм/Здание/Structure/Doors/EastExitDoor")
+kitchen_door_path = NodePath("../../../../Храм/Здание/Structure/Doors/KitchenDoor")
+
+[node name="WaterArt" parent="." unique_id=1417124480 instance=ExtResource("day1_water_art")]
+
+[node name="MorningArt" parent="." unique_id=997432722 instance=ExtResource("day1_morning_art")]
+
+[node name="Вечер" type="Node3D" parent="." unique_id=1583116885]
+script = ExtResource("event_stage")
+phase = 1
+
+[node name="Ночь" type="Node3D" parent="." unique_id=162323127]
+script = ExtResource("event_stage")
+phase = 2
+
+[node name="CookResourceWarmup" type="ResourcePreloader" parent="."]
+resources = [PackedStringArray("cook_albedo", "cook_normal"), [ExtResource("cook_albedo"), ExtResource("cook_normal")]]

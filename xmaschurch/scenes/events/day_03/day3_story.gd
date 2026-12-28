@@ -1,5 +1,6 @@
 extends Node3D
 ## Owns only a Day 3 world. All decisions live on GameState, not the imported props.
+const WorldStream:=preload("res://scripts/world_scene_stream.gd")
 const P:=preload("res://scenes/events/day_03/day3_props.gd")
 const TreeJob:=preload("res://scenes/events/day_03/day3_tree.gd")
 const WoodJob:=preload("res://scenes/events/day_03/day3_chores.gd")
@@ -7,7 +8,7 @@ const Lights:=preload("res://scenes/events/day_03/day3_candles.gd")
 const Visit:=preload("res://scenes/events/day_03/day3_encounter.gd")
 const Target:=preload("res://scenes/events/day_03/day3_target.gd")
 const Note:=preload("res://scenes/ui/note_ui.gd")
-const COOK:=preload("res://scenes/characters/cook/cook_3d.tscn")
+const COOK := "res://scenes/characters/cook/cook_3d.tscn"
 const MAN:=preload("res://assets/characters/parishioners/day1_02_man/day1_02_man.character.tres")
 const PAPER:=preload("res://assets/audio/foley_b/cloth_layers.ogg")
 ## Three-quarter silhouette from the main door: beside the fir rather than behind its foliage.
@@ -24,7 +25,7 @@ const REQUESTS: Array[String]=[
 	"Дорогой,",
 	"— Оставь входные двери храма открытыми.",
 	"— Погаси все свечи.",
-	"— Ночью открой главные ворота и калитку на кладбище.",
+	"— К ночи оставь главные ворота и калитку на кладбище открытыми.",
 	"Я вернусь, как и обещала.",
 ]
 var world:Node3D
@@ -67,18 +68,23 @@ func _ready()->void:
 func _boot_when_ready()->void:
 	if not is_inside_tree():return
 	player=get_tree().get_first_node_in_group("player")
+	if world.has_signal("shared_yard_mounted"):
+		world.connect("shared_yard_mounted",_sync)
 	GameState.state_changed.connect(_sync);_sync()
 func _sync()->void:
 	if GameState.day!=3:
 		if _boot:_unmount()
 		return
 	if not _boot:
-		if not is_instance_valid(player):return
+		if not is_instance_valid(player) or not world.has_node(WorldStream.SHARED_YARD_NODE):return
 		_mount()
 	if not _boot:return
 	# Never expose the script to an end-of-frame target synchronisation recursion.
 	if _direct:return
 	_direct=true
+	if GameState.phase!=GameState.Phase.NIGHT and data.get("cross_straight",false) and not data.get("gates_initialized",false):
+		data.gates_initialized=true
+		if not data.get("gate_back_used",false):GameState.set_churchyard_latched(true)
 	if door:
 		if _last_door==-1 and data.get("door_saved",false) and door.is_open!=data.get("door_open",false):
 			door.set_open_immediate(bool(data.get("door_open",false)))
@@ -114,7 +120,7 @@ func _mount()->void:
 		if fallback:notes.global_transform=fallback.global_transform
 	_build_notes()
 	tree_job=TreeJob.new();tree_job.name="NaveChristmasTree";setroot.add_child(tree_job);tree_job.global_position=Vector3(-3.42,.014,8.49);tree_job.setup(self,data)
-	_yard_art=world.get_node_or_null("Дни/День 1/YardArt") as Node3D
+	_yard_art=world.get_node_or_null(WorldStream.SHARED_YARD_NODE) as Node3D
 	if _yard_art:
 		_yard_home=_yard_art.get_parent()
 		_yard_art.reparent(setroot,true)
@@ -122,6 +128,7 @@ func _mount()->void:
 			if child is Node3D:
 				_yard_vis[child.name]=child.visible
 				if child.name not in [&"Axe",&"ChopBlock",&"Stack",&"Logs"]:child.hide()
+		_yard_art.show()
 		wood_job=WoodJob.new();wood_job.name="YardWork";setroot.add_child(wood_job);wood_job.setup(self,data,_yard_art)
 	candles=Lights.new();candles.name="ChurchFlames";setroot.add_child(candles);candles.setup(self,data)
 	visit=Visit.new();visit.name="DemonessVisits";setroot.add_child(visit);visit.setup(self,data)
@@ -144,6 +151,7 @@ func _unmount()->void:
 	if is_instance_valid(door) and door.open_changed.is_connected(_door_changed):door.open_changed.disconnect(_door_changed)
 	if is_instance_valid(rail) and rail.gate_settled.is_connected(_on_gate_settled):rail.gate_settled.disconnect(_on_gate_settled)
 	if is_instance_valid(_yard_art) and is_instance_valid(_yard_home) and is_instance_valid(setroot) and _yard_art.get_parent()==setroot:
+		_yard_art.visible=GameState.day==1
 		_yard_art.reparent(_yard_home,true)
 		for n in _yard_art.get_children():
 			if n is Node3D and _yard_vis.has(n.name):n.visible=_yard_vis[n.name]
@@ -164,7 +172,7 @@ func _build_notes()->void:
 			_paper_edge=P.box(base,"CurledCorner",Vector3(.001,.008,.122),Vector3(.202,.003,.033),paper);_paper_edge.rotation.x=-.28
 		var stand:=Vector3(.205,.067,.242)
 		_targets.append(Target.attach(notes,"ReadRed" if red else "ReadWhite",center+Vector3.UP*.027,stand,_note_prompt.bind(red),_read.bind(red)))
-	_end_target=Target.attach(notes,"EndDay",Vector3(-.108,.097,-.305),Vector3(.29,.135,.22),_end_prompt,_end_day)
+	_end_target=Target.attach(notes,"EndDay",Vector3(-.108,.20,-.31),Vector3(.40,.34,.25),_end_prompt,_end_day)
 	_targets.append(_end_target)
 	var lamp:=OmniLight3D.new();lamp.name="DeskBounce";lamp.light_color=Color("ffdfb8");lamp.light_energy=.31;lamp.omni_range=1.0;lamp.light_specular=.18
 	notes.add_child(lamp);lamp.position=Vector3(-.41,.43,-.22)
@@ -173,9 +181,13 @@ func _build_notes()->void:
 	_cold=OmniLight3D.new();_cold.name="DoorDraft";_cold.light_color=Color("a4bfd1");_cold.light_energy=.18;_cold.omni_range=3.0;setroot.add_child(_cold);_cold.global_position=Vector3(.42,1.,10.94)
 func _note_prompt(red:bool)->String:
 	if _reading or not _boot:return ""
+	if not red and not _end_prompt().is_empty():return _end_prompt()
 	return "[E] Прочитать красную записку" if red else "[E] Прочитать записку кухарки"
 func _read(red:bool)->void:
 	if _reading:return
+	if not red and not _end_prompt().is_empty():
+		_end_day()
+		return
 	_reading=true;_red=red;_note_ctrl={"move":player.can_move,"look":player._look_enabled,"hidden":player._interaction_hidden}
 	player.can_move=false;player.set_look_enabled(false);player.set_interaction_hidden(true);player.lock_interact_until_released()
 	_sheet=Note.new();_sheet.dramatic_reveal=false;_sheet.document_type="КРАСНАЯ ЗАПИСКА" if red else "ЗАПИСКА КУХАРКИ"
@@ -206,13 +218,13 @@ func _closed()->void:
 	updated()
 func jobs_open()->bool:return _boot and GameState.day==3 and GameState.phase==GameState.Phase.DAY and bool(data.get("white_read",false)) and not _reading
 func red_available()->bool:return _boot and not _reading and not data.get("praised",false) and (GameState.phase!=GameState.Phase.NIGHT or data.get("route","")=="gates")
-func other_cargo()->bool:return wood_job!=null and wood_job.busy()
-func tree_cargo()->bool:return tree_job!=null and (tree_job.carried>=0 or tree_job.wiring)
 func finish_job(id:String)->void:
-	if GameState.current_tasks.get(id,false):return
+	if (GameState.day!=3 or GameState.phase!=GameState.Phase.DAY or not data.get("white_read",false)
+		or not GameState.current_tasks.has(id) or GameState.current_tasks[id]):return
 	data.last_job=id
+	# complete_task publishes the journal and last_job together. A second
+	# state_changed would rerun every world subscriber for the same result.
 	GameState.complete_task(id)
-	updated()
 func updated()->void:
 	if _boot:GameState.state_changed.emit()
 func _three_done()->bool:
@@ -234,7 +246,10 @@ func _refresh_news()->void:
 	if outside:
 		var w:=MAN.create_sprite(); w.name="ParishionerAtPassage";speaker=w
 	else:
-		speaker=COOK.instantiate();speaker.name="CookAtNave"
+		# The shared Day 1 chunk already owns the canonical rig resources.
+		var cook_scene := ResourceLoader.load(COOK, "PackedScene") as PackedScene
+		if cook_scene == null:return
+		speaker=cook_scene.instantiate();speaker.name="CookAtNave"
 	setroot.add_child(speaker);speaker.global_position=Vector3(1.76,-.16,14.7) if outside else Vector3(-1.83,.02,7.79)
 	_news_target=Target.attach(setroot,"TellAboutCross",setroot.to_local(speaker.global_position)+Vector3.UP*.96,Vector3(.66,1.77,.61),_news_prompt,_news)
 	_targets.append(_news_target);_news_target.sync()
@@ -274,18 +289,20 @@ func _end_day()->void:
 func commit_night_route()->void:
 	if not str(data.get("route","")).is_empty():return
 	var alt:bool=data.get("red_read",false) and door!=null and door.is_open and data.get("door_stably_open",false) and candles and candles.extinguished()
-	data.route="gates" if alt else "old"
+	data.route="gates" if alt else "sleep"
 	if alt:
-		data.main_open=false;data.gate_main_used=false;data.gate_back_used=false;data.both_gates=false
-		GameState.set_churchyard_latched(true)
+		data.both_gates=false
+		if not data.get("gates_initialized",false):
+			data.gates_initialized=true
+			if not data.get("gate_back_used",false):GameState.set_churchyard_latched(true)
 func _make_gates()->void:
 	if not rail:return
 	for id in ["Main","Churchyard"]:
 		var gate=rail.get_node_or_null(id)
 		if not gate:continue
-		_targets.append(Target.attach(setroot,"WorkGate"+id,setroot.to_local(gate.global_position)+Vector3(0,1.06,-.23 if id=="Main" else .23),Vector3(1.61,.85,.55),_gate_prompt.bind(id),_work_gate.bind(id),.48))
+		_targets.append(Target.attach(setroot,"WorkGate"+id,setroot.to_local(gate.global_position)+Vector3(0,1.06,0),Vector3(1.8,1.05,1.0),_gate_prompt.bind(id),_work_gate.bind(id),.48))
 func _gate_prompt(id:String)->String:
-	if GameState.phase!=GameState.Phase.NIGHT or data.get("route","")!="gates" or data.get("praise_started",false) or data.get("praised",false) or _gate_moving:return ""
+	if not data.get("cross_straight",false) or (GameState.phase==GameState.Phase.NIGHT and data.get("route","")!="gates") or data.get("praise_started",false) or data.get("praised",false) or _gate_moving:return ""
 	var opened:bool=data.get("main_open",false) if id=="Main" else not GameState.churchyard_latched
 	if id=="Main":return "[Удерживать E] Закрыть главные ворота" if opened else "[Удерживать E] Открыть главные ворота"
 	return "[Удерживать E] Задвинуть засов калитки" if opened else "[Удерживать E] Снять засов калитки"
@@ -299,15 +316,10 @@ func _on_gate_settled(_id:StringName,_closed_gate:bool)->void:
 	_gate_moving=false;_refresh_gate_result();updated()
 func _refresh_gate_result()->void:
 	if not is_instance_valid(visit) or data.get("route","")!="gates" or data.get("praised",false):return
-	var both:bool=data.get("gate_main_used",false) and data.get("gate_back_used",false) and rail.is_gate_settled(&"Main",false) and rail.is_gate_settled(&"Churchyard",false) and door.is_open and candles.extinguished()
+	var both:bool=data.get("gate_main_used",false) and data.get("gate_back_used",false) and rail.is_gate_settled(&"Main",false) and rail.is_gate_settled(&"Churchyard",false) and door.is_open and data.get("door_stably_open",false) and candles.extinguished()
 	data.both_gates=both
 	if both:visit.wait_in_nave(NAVE_VISIT)
 	elif not visit.locked:visit.remove_actress()
-func choose_old_route()->void:
-	if data.get("route","")!="gates" or data.get("praised",false):return
-	data.route="old";data.both_gates=false
-	if visit:visit.remove_actress()
-	updated()
 func tree_sway()->void:
 	if not tree_job:return
 	for toy in tree_job.attached:
@@ -318,6 +330,8 @@ func tree_sway()->void:
 func _sync_goal()->void:
 	var goal:=""
 	if is_instance_valid(visit) and visit.locked:goal=""
+	elif GameState.phase==GameState.Phase.NIGHT:
+		goal="Вернуться в храм к ёлке" if GameState.day3_waiting_for_praise() else "Вернуться в комнату и лечь спать"
 	elif not data.get("white_read",false):goal="Прочитать записку кухарки на столе"
 	elif GameState.phase==GameState.Phase.DAY:
 		if data.get("cross_news",false):
@@ -334,16 +348,6 @@ func _sync_goal()->void:
 			goal = "%s (%d/3)" % [next_task, done_count] if not next_task.is_empty() else ""
 	elif GameState.phase==GameState.Phase.EVENING:
 		goal="Закончить день у записок"
-	elif data.get("praised",false):goal="Вернуться в комнату и лечь спать"
-	elif data.get("route","")=="gates":
-		if data.get("both_gates",false):
-			goal="Вернуться в храм к ёлке"
-		elif door and not door.is_open:
-			goal="Открыть входные двери храма"
-		elif candles and not candles.extinguished():
-			goal="Погасить все свечи (%d/%d)" % [candles.out_count(), candles.total_count()]
-		else:
-			goal="Открыть главные ворота и калитку на кладбище"
 	if goal!=_goal:_goal=goal;player.set_routine_objective(goal)
 func _physics_process(dt:float)->void:
 	if not _boot:return

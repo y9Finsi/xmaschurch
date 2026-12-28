@@ -95,11 +95,13 @@ func _roof_stance()->Vector3:
 func roof()->void:
 	if locked or r.get("roof_answer","")!="":return
 	_lock();_spawn(_roof_stance(),.63,1)
+	# Keep the visitor out of peripheral view until the hands lift.
+	actress.hide()
 	var beats=d.world.get_node_or_null("События двора")
 	if beats and beats.has_method("end_ladder_reveal"):beats.end_ladder_reveal()
 	P.sound(self,METAL,p.global_position+Vector3.UP*1.2,-17.,.86)
 	await _wait(.62)
-	_layer=CanvasLayer.new();_layer.name="ForeignHandsAtEyes";_layer.layer=9;add_child(_layer)
+	_layer=CanvasLayer.new();_layer.name="ForeignHandsAtEyes";_layer.layer=0;add_child(_layer)
 	_eyes=Eyes.new();_layer.add_child(_eyes)
 	P.sound(self,CLOTH,p.to_global(Vector3(.18,1.56,.24)),-15.,1.03)
 	_gust(_wind_level-11.,.48)
@@ -120,6 +122,7 @@ func roof()->void:
 	await p.wait_for_manual_caption()
 	reopen.kill()
 	var peel:=create_tween().set_trans(Tween.TRANS_SINE);peel.tween_property(_eyes,"amount",0.,.38)
+	actress.show()
 	var destination:Vector3=actress.global_position+Vector3.UP*1.35
 	var v:Vector3=p.head.global_position.direction_to(destination)
 	var yaw:=atan2(-v.x,-v.z)

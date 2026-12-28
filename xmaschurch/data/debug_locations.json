@@ -86,7 +86,7 @@
     {
       "id": "church_day1_morning",
       "group": "Храм и двор",
-      "title": "День 1 — утро в спальне (после Сна 1)",
+      "title": "День 1 — утро в спальне (после Сна 0)",
       "scene": "res://main.tscn",
       "day": 1,
       "phase": "day",
@@ -299,22 +299,18 @@
     {
       "id": "church_night3",
       "group": "Храм и двор",
-      "title": "Ночь 3 — свечи и тени",
+      "title": "Ночь 3 — перед сном",
       "scene": "res://main.tscn",
       "day": 3,
       "phase": "night",
-      "pos": [
-        0.0,
-        0.1,
-        2.0
-      ],
-      "yaw": 0.0
+      "spawn_node": "Пробуждение",
+      "yaw": -1.95
     },
     {
       "id": "dream_1",
       "group": "Сны",
       "title": "Сон 0 — Ёлка в лесу",
-      "scene": "res://scenes/dreams/dream_1.tscn",
+      "scene": "res://scenes/dreams/dream_0.tscn",
       "day": 0,
       "phase": "night"
     },
@@ -322,7 +318,7 @@
       "id": "dream_1_walk",
       "group": "Сны",
       "title": "Сон 0 — подъезд",
-      "scene": "res://scenes/dreams/dream_1.tscn",
+      "scene": "res://scenes/dreams/dream_0.tscn",
       "day": 0,
       "phase": "night",
       "flags": {"Dream1": {"debug_start": 1}}
@@ -331,7 +327,7 @@
       "id": "dream_1_wake",
       "group": "Сны",
       "title": "Сон 0 — после гаража",
-      "scene": "res://scenes/dreams/dream_1.tscn",
+      "scene": "res://scenes/dreams/dream_0.tscn",
       "day": 0,
       "phase": "night",
       "flags": {"Dream1": {"debug_start": 2}}
@@ -340,7 +336,7 @@
       "id": "dream_1_axe",
       "group": "Сны",
       "title": "Сон 0 — подход к ёлке",
-      "scene": "res://scenes/dreams/dream_1.tscn",
+      "scene": "res://scenes/dreams/dream_0.tscn",
       "day": 0,
       "phase": "night",
       "flags": {"Dream1": {"debug_start": 3}}
@@ -349,7 +345,7 @@
       "id": "dream_1_cutscene",
       "group": "Сны",
       "title": "Сон 0 — сразу катсцена с Ангелом",
-      "scene": "res://scenes/dreams/dream_1.tscn",
+      "scene": "res://scenes/dreams/dream_0.tscn",
       "day": 0,
       "phase": "night",
       "flags": {
@@ -362,7 +358,7 @@
       "id": "dream_2",
       "group": "Сны",
       "title": "Сон 1 — Красная комната (телефон)",
-      "scene": "res://scenes/dreams/dream_2.tscn",
+      "scene": "res://scenes/dreams/dream_1.tscn",
       "day": 1,
       "phase": "night"
     },
@@ -378,7 +374,7 @@
       "id": "dream_3",
       "group": "Сны",
       "title": "Сон 2 — Красная комната (Демоница)",
-      "scene": "res://scenes/dreams/dream_3.tscn",
+      "scene": "res://scenes/dreams/dream_2.tscn",
       "day": 2,
       "phase": "night"
     },
@@ -386,7 +382,7 @@
       "id": "dream_4",
       "group": "Сны",
       "title": "Сон 3 — Снежная дорога",
-      "scene": "res://scenes/dreams/dream_4.tscn",
+      "scene": "res://scenes/dreams/dream_3.tscn",
       "day": 3,
       "phase": "night",
       "flags": {"Dream3Story": {"debug_red_room": 1}}
@@ -395,7 +391,7 @@
       "id": "dream_4_trust_demon",
       "group": "Сны",
       "title": "Сон 3 — Снежная дорога · доверие Демонице",
-      "scene": "res://scenes/dreams/dream_4.tscn",
+      "scene": "res://scenes/dreams/dream_3.tscn",
       "day": 3,
       "phase": "night",
       "flags": {"Dream3Story": {"debug_red_room": 2}}

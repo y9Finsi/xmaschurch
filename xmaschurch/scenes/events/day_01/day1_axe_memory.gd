@@ -1,7 +1,7 @@
 extends CanvasLayer
 ## Replay the authored Sleep 0 clearing without ever running its campaign
 ## controller or adding its player. All scenery lives in a separate World3D.
-const DREAM := "res://scenes/dreams/dream_1.tscn"
+const CLEARING := "res://scenes/dreams/dream_0/forest_clearing.tscn"
 const DREAM_CHOP := preload("res://assets/audio/story_a/tree_axe_1.wav")
 const TREE_FALL := preload("res://assets/audio/story_a/tree_falling.wav")
 const TREE_IMPACT := preload("res://assets/audio/story_a/tree_lands.wav")
@@ -9,11 +9,11 @@ const EYE := Vector3(-.58, 1.63, -10.43)
 
 func play() -> void:
 	layer = 19
-	var scene := load(DREAM) as PackedScene
+	var scene := load(CLEARING) as PackedScene
 	if not scene:
 		queue_free()
 		return
-	var authored := scene.instantiate()
+	var clearing := scene.instantiate() as Node3D
 	var box := SubViewportContainer.new()
 	box.stretch = true
 	box.stretch_shrink = 2
@@ -24,13 +24,7 @@ func play() -> void:
 	viewport.own_world_3d = true
 	viewport.render_target_update_mode = SubViewport.UPDATE_ALWAYS
 	box.add_child(viewport)
-	var clearing := authored as Node3D
 	clearing.name = "SleepZeroClearing"
-	clearing.set_script(null)
-	const CLEARING_CONTENT := [&"WorldEnvironment", &"MoonLight", &"Floor", &"Forest", &"TreeInteract", &"SnowParticles", &"TreeGlow", &"Approach", &"CutsceneCam"]
-	for piece in clearing.get_children():
-		if piece.name not in CLEARING_CONTENT:
-			piece.free()
 	viewport.add_child(clearing)
 	var tree = clearing.get_node("TreeInteract")
 	var bough := tree.get_node("TreeVisual") as Node3D

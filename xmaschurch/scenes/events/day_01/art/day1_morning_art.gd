@@ -35,7 +35,7 @@ var _rinds: Node3D
 var _bread: Node3D
 var _food_steam: Node3D
 var _pot_steam: Node3D
-var _rear_material: ShaderMaterial
+@onready var _rear_rig = $Cook/Rear/Sprite
 var _bubbles: Array[MeshInstance3D] = []
 var _hours: float = 0.0
 var _cook_tween: Tween
@@ -67,7 +67,6 @@ func _process(delta: float) -> void:
 		_foley("spoon.ogg", _cook.global_position + Vector3.UP * .97, -19.0)
 		if _working:
 			_foley("cook_hum.wav", _cook.global_position + Vector3.UP * 1.47, -17.0)
-	_rear_material.set_shader_parameter("clock", _hours)
 	for i in range(_bubbles.size()):
 		var t := fposmod(_hours * (0.82 + float(i) * 0.075) + float(i) * 0.38, 1.0)
 		var bubble := _bubbles[i]
@@ -102,7 +101,7 @@ func prepare_kitchen() -> void:
 	_rear.show()
 	_rear.rotation.z = 0.0
 	_rear.position.y = 0.0
-	_rear_material.set_shader_parameter("activity", 1.0)
+	_rear_rig.set_activity(1.0)
 	_portrait.hide()
 	_working = true
 	_pot_steam.show()
@@ -118,7 +117,7 @@ func turn_cook() -> void:
 	if _front:
 		return
 	_front = true
-	_rear_material.set_shader_parameter("activity", 0.0)
+	_rear_rig.set_activity(0.0)
 	_working = false
 	_pot_steam.hide()
 	if _simmer.playing:
@@ -193,7 +192,7 @@ func start_washing() -> void:
 	_rear.position.y = 0.0
 	_rear.rotation.z = 0.0
 	_washing = true
-	_rear_material.set_shader_parameter("activity", .79)
+	_rear_rig.set_activity(.79)
 	_kitchen_foley_timer = .12
 
 
@@ -202,14 +201,14 @@ func pause_at_pavel() -> void:
 		return
 	var posture := _rear.rotation.z
 	var hesitation := create_tween().set_trans(Tween.TRANS_SINE)
-	_rear_material.set_shader_parameter("activity", 0.0)
+	_rear_rig.set_activity(0.0)
 	_kitchen_foley_timer = 2.8
 	hesitation.tween_property(_rear, "rotation:z", posture - .042, .22)
 	hesitation.tween_interval(.5)
 	hesitation.tween_property(_rear, "rotation:z", posture, .22)
 	await hesitation.finished
 	if _washing:
-		_rear_material.set_shader_parameter("activity", .79)
+		_rear_rig.set_activity(.79)
 
 
 func sip_tea(eye: Vector3) -> void:
@@ -272,7 +271,7 @@ func leave_kitchen(cross_side_exit := Callable()) -> void:
 		_cook_tween.tween_property(_cook, "position:y", _cook_home.y, .28)
 		await _cook_tween.finished
 	_portrait.hide()
-	_rear_material.set_shader_parameter("activity", 0.0)
+	_rear_rig.set_activity(0.0)
 	_rear.show()
 	var corners: Array[Node3D] = [$CookExit01, $CookExit02, $CookExit03, $CookExit04, $CookExit05]
 	for corner in corners:
@@ -308,6 +307,7 @@ func _foley(sample: String, point: Vector3, db: float) -> void:
 
 
 func _walk_beat(beat: float) -> void:
+	_rear_rig.set_walk(beat / PI)
 	var step := floori(beat / PI)
 	if step != _last_stride:
 		_last_stride = step
@@ -395,14 +395,9 @@ func _ring(at: Node3D, name_: String, rings: Array[Vector4], m: Material, segmen
 
 
 func _calibrate_rear() -> void:
-	# Feet stay on the same floor pivot as the approved front rig. The back
-	# artwork is a separate cutout, never the reversed/mirrored front face.
-	var sprite: Sprite3D = $Cook/Rear/Sprite
-	preload("res://addons/sprite_rig/live/cutout.gd").attach(sprite, .42)
-	sprite.pixel_size = 1.614 / float(sprite.texture.get_height())
-	_rear_material = sprite.material_override.duplicate() as ShaderMaterial
-	sprite.material_override = _rear_material
-	preload("res://scenes/characters/profiles/apron.tres").bind_paper(_rear_material)
+	# The separate rear drawing uses the same articulated finish, but retains
+	# the authored orientation, 1.614m canvas, and explicit activity cues.
+	_rear_rig.set_activity(1.0)
 
 
 func _build_breakfast() -> void:

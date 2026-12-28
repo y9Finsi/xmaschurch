@@ -6,10 +6,10 @@ extends CSGBox3D
 ## День 0: сон доступен только после встречи со сторожем.
 
 const DREAM_SCENES: Dictionary = {
-	0: "res://scenes/dreams/dream_1.tscn",
-	1: "res://scenes/dreams/dream_2.tscn",
+	0: "res://scenes/dreams/dream_0.tscn",
+	1: "res://scenes/dreams/dream_1.tscn",
 	2: "res://scenes/dreams/marusia_festive_dream/festive_dream.tscn",
-	3: "res://scenes/dreams/dream_4.tscn",
+	3: "res://scenes/dreams/dream_3.tscn",
 }
 
 const SLEEP_PROMPTS: Dictionary = {
@@ -43,8 +43,8 @@ func _sleep_blocker() -> String:
 		return PROMPT_DAY_EARLY
 	if GameState.phase == GameState.Phase.EVENING:
 		return PROMPT_EVENING_WAITING
-	if GameState.day == 3 and not GameState.day3_routine.get("praised", false):
-		return PROMPT_NO_DREAM
+	if GameState.day3_waiting_for_praise():
+		return "Сначала вернуться в храм к ёлке"
 	if not DREAM_SCENES.has(GameState.day):
 		return PROMPT_NO_DREAM
 	if GameState.day == 2 and GameState.day2_story_active and GameState.phase == GameState.Phase.NIGHT and not GameState.washed_night_two:
@@ -97,6 +97,8 @@ func _fall_asleep(path: String) -> void:
 	if not is_instance_valid(player):
 		return
 	_settling = true
+	# Hide resource loading under the existing cloth, breath and phone cues.
+	SceneHandoff.prepare(path)
 	var old_fade: bool = player.is_fading
 	player.is_fading = true
 	var cover := player.get("fade_rect") as ColorRect
