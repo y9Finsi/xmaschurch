@@ -43,20 +43,19 @@ light_specular = 0.69
 position = Vector3(14.72, 0, 0)
 
 [node name="SkyBounce" type="SpotLight3D" parent="Window"]
-position = Vector3(-0.38, 1.86, 0)
-light_energy = 2.12
+light_energy = 0.94
 light_color = Color(0.58, 0.73, 0.94, 1)
 light_volumetric_fog_energy = 0.0
-rotation = Vector3(-0.305424, 1.010231, 0)
-spot_angle = 36.0
-spot_range = 5.9
-spot_attenuation = 1.42
-light_specular = 0.61
-light_size = 0.22
+spot_angle = 46.0
+spot_range = 3.25
+spot_attenuation = 1.86
+light_specular = 0.17
+light_size = 0.42
 shadow_enabled = true
-shadow_blur = 1.12
+shadow_blur = 1.95
 shadow_bias = 0.046
-
+transform = Transform3D(0.2794807, -0.3364563, 0.8992707, 0, 0.9365927, 0.35042, -0.9601513, -0.09793562, 0.2617595, -0.04, 1.86, 0)
+spot_angle_attenuation = 1.50
 
 [node name="Stove" parent="." instance=ExtResource("3")]
 position = Vector3(13.79, 0.02, -2.425)
