@@ -1,0 +1,60 @@
+Xmaschurch / Dream 0 — QA, 2026-12-24
+Godot 4.8, macOS Apple M4, Metal Forward+
+MCP снимки из запущенной игры; базовые ракурсы имеют фиксированные позиции.
+
+# xc-d0-baseline-0352
+D0LOAD 3662 BODIES 0.0 STATIC_MEM 235275661 NODES 1483.0
+D0SHOT_RESULT 0
+372156124 AFTER foreground=23842 focusPolls=515 windowPolls=261 targetFocus=0 visibleTarget=0 targetActivated=false windowListAvailable=true
+
+# xc-d0-arch2-0357
+D0LOAD 1195 BODIES 0.0 STATIC_MEM 236391064 NODES 1522.0
+D0SHOT_RESULT 0
+372278517 AFTER foreground=23842 focusPolls=385 windowPolls=190 targetFocus=0 visibleTarget=0 targetActivated=false windowListAvailable=true
+
+# xc-d0-liftcheck-0357
+D0LOAD 1368 BODIES 0.0 STATIC_MEM 237391349 NODES 1546.0
+LIFT_OPEN true true
+LIFT_ARRIVAL (16.0, 0.5, 99.79) opened=false control=true
+D0SHOT_RESULT 0
+372424465 AFTER foreground=23842 focusPolls=544 windowPolls=268 targetFocus=0 visibleTarget=0 targetActivated=false windowListAvailable=true
+
+# xc-d0-courtcheck-0400
+D0LOAD 1677 BODIES 0.0 STATIC_MEM 238426231 NODES 1593.0
+TURN 0.23254524171352 0.467997654906
+D0SHOT_RESULT 0
+372463058 AFTER foreground=23842 focusPolls=340 windowPolls=171 targetFocus=0 visibleTarget=0 targetActivated=false windowListAvailable=true
+
+# Headless route 0
+DREAM1_QA DIG footing start (21.75, 0.00125, 27.42) on_floor=true ground=no previous slide
+DAY1_MORNING_ROUTE_RESULT checks=89 failures=0
+DREAM1_QA PASS branch=0 question=0 edge=false goals=["Возьмите деньги со стола", "Найти магазин", "Поищите деньги в сугробе рядом", "Найти елку в лесу", "Возьмите топор у пня", "Срубите ёлку"] pauses=5 day=1 faith=0 failures=0
+
+# Headless route 1
+DREAM1_QA DIG footing start (21.75, 0.00125, 27.42) on_floor=true ground=no previous slide
+DAY1_MORNING_ROUTE_RESULT checks=89 failures=0
+DREAM1_QA PASS branch=1 question=0 edge=false goals=["Возьмите деньги со стола", "Найти магазин", "Поищите деньги в сугробе рядом", "Найти елку в лесу", "Возьмите топор у пня", "Срубите ёлку"] pauses=5 day=1 faith=0 failures=0
+
+INVENTORY meshes=820 distinct=604 mat_slots=985 multi=97 shared_instances=216 sumtris_all_loaded_not_concurrent=404612 invalid=[] missing=[]
+
+# Metal route 0: timed sample
+D0REALPERF capped30 frames=471 p50ms=33.315 p95ms=40.133 medianfps=30.0 medianDraws=589
+DREAM1_QA DIG footing start (21.75, 0.00125, 27.42) on_floor=true ground=no previous slide
+DAY1_MORNING_ROUTE_RESULT checks=89 failures=0
+DREAM1_QA TITLE: does not replay on Day 1 reload
+DREAM1_QA PASS branch=0 question=1 edge=false goals=["Возьмите деньги со стола", "Найти магазин", "Поищите деньги в сугробе рядом", "Найти елку в лесу", "Возьмите топор у пня", "Срубите ёлку"] pauses=5 day=1 faith=0 failures=0
+372980313 AFTER foreground=23842 focusPolls=13940 windowPolls=6969 targetFocus=0 visibleTarget=0 targetActivated=false windowListAvailable=true
+{
+  "game_exit": 0,
+  "foreground_exit": 0,
+  "runtime_port": 60945,
+  "passive_debugger": {
+    "connected": true,
+    "bytes": 183032,
+    "context_seen": true,
+    "mouse_mode_seen": true,
+    "mouse_warp_seen": false
+  },
+  "launcher_failure": ""
+}
+

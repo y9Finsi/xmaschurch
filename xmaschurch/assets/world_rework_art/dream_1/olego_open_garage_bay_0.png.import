@@ -3,9 +3,10 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://c4qjassnmq272"
-path="res://.godot/imported/olego_open_garage_bay_0.png-6635fd89e03c3ccd9a0353386009c4bd.ctex"
+path.s3tc="res://.godot/imported/olego_open_garage_bay_0.png-6635fd89e03c3ccd9a0353386009c4bd.s3tc.ctex"
 metadata={
-"vram_texture": false
+"imported_formats": ["s3tc_bptc"],
+"vram_texture": true
 }
 generator_parameters={
 "md5": "c509facc99ab1334ec3f978f0ec95907"
@@ -14,7 +15,7 @@ generator_parameters={
 [deps]
 
 source_file="res://assets/world_rework_art/dream_1/olego_open_garage_bay_0.png"
-dest_files=["res://.godot/imported/olego_open_garage_bay_0.png-6635fd89e03c3ccd9a0353386009c4bd.ctex"]
+dest_files=["res://.godot/imported/olego_open_garage_bay_0.png-6635fd89e03c3ccd9a0353386009c4bd.s3tc.ctex"]
 
 [params]
 
@@ -32,7 +33,7 @@ mipmaps/limit=-1
 mipmaps/preserve_alpha_test_coverage=false
 mipmaps/alpha_test_threshold=0.5
 roughness/mode=1
-roughness/src_normal="res://assets/world_rework_art/dream_1/olego_open_garage_bay_0.png"
+roughness/src_normal=""
 process/channel_remap/red=0
 process/channel_remap/green=1
 process/channel_remap/blue=2

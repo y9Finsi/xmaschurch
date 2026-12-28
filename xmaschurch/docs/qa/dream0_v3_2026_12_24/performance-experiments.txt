@@ -1,0 +1,83 @@
+BASELINE STATIC:
+V3PERF 01-interior frames=45 p50ms=33.269 p95ms=38.137 medianDraws=222 medianPrims=157131
+V3PERF 02-exterior-door frames=45 p50ms=33.376 p95ms=37.636 medianDraws=949 medianPrims=456559
+V3PERF 03-approach frames=45 p50ms=33.187 p95ms=37.852 medianDraws=718 medianPrims=705802
+V3PERF 04-arch frames=45 p50ms=33.515 p95ms=37.329 medianDraws=933 medianPrims=809835
+V3PERF 05-court frames=45 p50ms=33.468 p95ms=37.4 medianDraws=546 medianPrims=531098
+V3PERF 06-garage frames=45 p50ms=33.332 p95ms=36.838 medianDraws=538 medianPrims=589847
+V3PERF 07-wake frames=45 p50ms=33.264 p95ms=37.104 medianDraws=291 medianPrims=437996
+V3PERF 08-window frames=45 p50ms=33.23 p95ms=37.65 medianDraws=198 medianPrims=219137
+V3PERF_RESULT 0
+{
+  "game_exit": 0,
+  "foreground_exit": 0,
+  "runtime_port": 49936,
+  "passive_debugger": {
+    "connected": true,
+    "bytes": 23832,
+    "context_seen": true,
+    "mouse_mode_seen": true,
+    "mouse_warp_seen": false
+  },
+  "launcher_failure": ""
+}
+
+MOON MASK CANDIDATE (test-only):
+V3PERF 01-interior frames=45 p50ms=33.611 p95ms=37.101 medianDraws=222 medianPrims=157131
+V3PERF 02-exterior-door frames=45 p50ms=33.389 p95ms=37.642 medianDraws=4808 medianPrims=1153727
+V3PERF 03-approach frames=45 p50ms=33.345 p95ms=37.688 medianDraws=718 medianPrims=705802
+V3PERF 04-arch frames=45 p50ms=33.471 p95ms=36.744 medianDraws=933 medianPrims=809835
+V3PERF 05-court frames=45 p50ms=33.321 p95ms=36.972 medianDraws=460 medianPrims=524672
+V3PERF 06-garage frames=45 p50ms=33.292 p95ms=37.29 medianDraws=538 medianPrims=589847
+V3PERF 07-wake frames=45 p50ms=33.376 p95ms=36.782 medianDraws=294 medianPrims=437996
+V3PERF 08-window frames=45 p50ms=33.694 p95ms=36.936 medianDraws=198 medianPrims=219137
+V3PERF_RESULT 0
+{
+  "game_exit": 0,
+  "foreground_exit": 0,
+  "runtime_port": 49949,
+  "passive_debugger": {
+    "connected": true,
+    "bytes": 25660,
+    "context_seen": true,
+    "mouse_mode_seen": true,
+    "mouse_warp_seen": false
+  },
+  "launcher_failure": ""
+}
+
+FRUSTUM CANDIDATE (test-only):
+V3DYNAMIC motion-baseline frames=417 p50ms=33.317 p95ms=37.496 medianDraws=963 p95Draws=1544 hiddenFrames=0
+V3DYNAMIC motion-frustum frames=417 p50ms=33.351 p95ms=37.221 medianDraws=953 p95Draws=1046 hiddenFrames=244
+V3FRUSTUM distance=0.96566194295883 far=false hide=false angle=4.39446559169757 limit=155.220005703901 hidden_geometry=0 hidden_lights=0
+V3PERF 01-interior frames=45 p50ms=33.343 p95ms=38.328 medianDraws=594 medianPrims=357337
+V3FRUSTUM distance=4.62000274658203 far=false hide=false angle=35.1988471329054 limit=155.220005703901 hidden_geometry=0 hidden_lights=0
+V3PERF 02-exterior-door frames=45 p50ms=33.175 p95ms=37.519 medianDraws=1322 medianPrims=656351
+V3FRUSTUM distance=4.87000274658203 far=false hide=false angle=127.303360694259 limit=155.220005703901 hidden_geometry=0 hidden_lights=0
+V3PERF 03-approach frames=45 p50ms=33.459 p95ms=36.825 medianDraws=718 medianPrims=705802
+V3FRUSTUM distance=22.0151062011719 far=false hide=false angle=147.649852193945 limit=99.5658247835283 hidden_geometry=0 hidden_lights=0
+V3PERF 04-arch frames=45 p50ms=33.095 p95ms=38.319 medianDraws=933 medianPrims=809835
+V3FRUSTUM distance=44.8811454772949 far=true hide=false angle=79.2398454294451 limit=83.6570403545774 hidden_geometry=0 hidden_lights=0
+V3PERF 05-court frames=45 p50ms=33.587 p95ms=36.419 medianDraws=546 medianPrims=531098
+V3FRUSTUM distance=66.8167877197266 far=true hide=true angle=98.3880348807658 limit=78.5257534675376 hidden_geometry=392 hidden_lights=16
+V3PERF 06-garage frames=45 p50ms=33.223 p95ms=36.838 medianDraws=538 medianPrims=589847
+V3FRUSTUM distance=71.6809997558594 far=true hide=true angle=162.619714401645 limit=77.8004376963998 hidden_geometry=392 hidden_lights=16
+V3PERF 07-wake frames=45 p50ms=33.38 p95ms=36.719 medianDraws=289 medianPrims=437996
+V3FRUSTUM distance=125.289978027344 far=true hide=false angle=58.5141145062833 limit=73.4788337092148 hidden_geometry=0 hidden_lights=0
+V3PERF 08-window frames=45 p50ms=33.371 p95ms=36.196 medianDraws=198 medianPrims=219137
+V3PERF_RESULT 0
+{
+  "game_exit": 0,
+  "foreground_exit": 0,
+  "runtime_port": 50024,
+  "passive_debugger": {
+    "connected": true,
+    "bytes": 42896,
+    "context_seen": true,
+    "mouse_mode_seen": true,
+    "mouse_warp_seen": false
+  },
+  "launcher_failure": ""
+}
+380310764 CURSOR positionPolls=3347 movedSamples=693 deliberateInputSamples=0 deliberateInputMoved=0
+380310765 AFTER foreground=16183 focusPolls=3347 windowPolls=1671 targetFocus=0 visibleTarget=0 targetActivated=false windowListAvailable=true

@@ -1,0 +1,20 @@
+# Dream 0 — imported panel blocks, 24 December 2026
+
+The existing courtyard route, collision shells, stairs, tunnel, garage, street props and story markers are not relocated. The former box-based facade builders stay available only for legacy/functional architectural details.
+
+## Real models in the original game
+
+- **Near estate:** four ordinary buildings use the actual long panel building from [cortino, Eastern European Urban Decay Vol. 1](https://cortino.itch.io/psx-slav-panel-building). Entering the stairwell and crossing the covered passage still use their original seven- and three-shape collision shells. Two imported wings flank each functional central bay; the smaller wings retain the artist's triangles, UVs and vertex normals by cutting the source longitudinally in-memory instead of compressing every window. The actual GLB files are never altered.
+- **Depth:** the uninterrupted silhouette behind the shop is split into two staggered bodies with a 3.2 m gap, 4.2 m depth difference and unequal roofs. The low distant mass beyond the trees becomes a slender actual high-rise, moved slightly behind that silhouette. The adjacent street facade uses the long model instead of repeated generated facade boxes. No new distant detail, lights, shadows or game mechanisms.
+- **Apartment window:** one low block and two imported high-rise meshes provide distinct near/mid-depth layers; the existing trees, streetlight, horizon and visibility behavior stay intact.
+- **Surface finish:** original model photography and geometry are preserved. Reuse the already available Concrete034 NormalGL/roughness on nearby neutral mineral pixels only, and the Snow004 packed powder on upward-facing roof and balcony surfaces. Existing amber atlas glass chips can emit gently; there is no whole-building fill or new illumination. Existing night/fog/post effects stay intact.
+
+## Rights and assets
+
+Both `cortino_panelak_1.glb` (180 triangles) and `cortino_panelak_2.glb` (26 triangles) and their texture atlases were already installed and tracked in the project; the same assets are used by Dream 3. The current [official creator page](https://cortino.itch.io/psx-slav-panel-building) permits personal and commercial games and prohibits resale of the raw files. Original package provenance is in [`DREAM_1_ASSET_SOURCES.md`](DREAM_1_ASSET_SOURCES.md) and [`ATTRIBUTION.md`](../assets/world_rework_art/dream_1/ATTRIBUTION.md). No source pack, raw new restricted file, new asset download or external model re-publication. The project is local; this pass does not authorize distribution of the raw assets. Reused CC0 material provenance is in [`refboard_world/SOURCES.md`](../assets/textures/refboard_world/SOURCES.md) and [`pbr_refboard/SOURCES.md`](../assets/textures/pbr_refboard/SOURCES.md).
+
+## Acceptance
+
+Live editor Godot MCP checked the panel builder script and resolved both imported scenes, new shader and actual residential/window scenes. Fresh actual Dream 0 `debug_start=1`, **CPU/headless Runtime MCP**: 74/74 checks, exit 0. Twelve imported exterior instances (1,908 mesh triangles, excluding the existing engineered tunnel/entry details), three additional window-view instances, current textures, grounded fitted bounds, original collision counts and the real tunnel lamp documented. Normal movement from the original stairwell spawn through the seven existing route waypoints reached the companions' MEET trigger; the tunnel flag and exterior threshold were crossed without teleporting between route points. No GDScript, shader-compilation or resource-load errors in that run. Existing headless process exit warnings report retained resources / dummy shader; not a native GPU memory result.
+
+Repeat: `/Applications/Godot.app/Contents/MacOS/Godot --headless --audio-driver Dummy --path <project> --fixed-fps 60 --script res://tools/qa_dream0_architecture.gd` with an isolated home and the standard local Runtime MCP endpoint. Visual composition, true in-game shots and FPS on Metal remain pending because the approved macOS background-launch guard denied native GPU starts. CPU evidence is not a screenshot or claim of visual acceptance.

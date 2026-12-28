@@ -1,0 +1,50 @@
+GROUND 08-street
+MARKED (408.0, 240.0) [[4.56631135940552, "/root/Dream1/Yard/Residential/Entrance/Sketchfab_Scene/Sketchfab_model/house_obj_cleaner_materialmerger_gles/Object_3", "(0.912216, 2.678, -0.143082)", "Worn Concrete / Photo Atlas", 814], [4.70578718185425, "/root/Dream1/Yard/Residential/Entrance/@Node3D@368/POD_Wall", "(0.940081, 2.709095, -0.010002)", "POD photo plaster", 60], [4.87348031997681, "/root/Dream1/Yard/Residential/Entrance/@Node3D@368/POD_Wall", "(0.973581, 2.746479, 0.150002)", "POD photo plaster", 4], [7.59843397140503, "/root/Dream1/Yard/Residential/Entrance/POD_ElevatorCompact2/POD_ElevatorCompact", "(1.517946, 3.353972, 2.75)", "", 1], [7.67929840087891, "/root/Dream1/Yard/Residential/Entrance/MovingElevatorCab/@StaticBody3D@1196/@MeshInstance3D@1198", "(1.534101, 3.372, 2.827156)", "", 11]]
+MARKED (559.0, 265.0) [[3.44857954978943, "/root/Dream1/Yard/Residential/Entrance/Hinge/@Node3D@1166/@MeshInstance3D@1167", "(-0.755377, 2.191725, -1.177444)", "POD rolled metal / photo", 5], [3.4854724407196, "/root/Dream1/Yard/Residential/Entrance/Hinge/@Node3D@1166/@MeshInstance3D@1167", "(-0.763456, 2.197412, -1.141899)", "POD rolled metal / photo", 6], [3.56983160972595, "/root/Dream1/Yard/Residential/Entrance/Hinge/Sketchfab_Scene/Sketchfab_model/OriginalMrsanyaDoorLeaf", "(-0.781936, 2.21042, -1.060623)", "Worn Concrete / Photo Atlas", 1], [4.52220821380615, "/root/Dream1/Yard/Residential/Entrance/Sketchfab_Scene/Sketchfab_model/house_obj_cleaner_materialmerger_gles/Object_3", "(-0.990547, 2.357265, -0.143051)", "Worn Concrete / Photo Atlas", 808], [4.66030311584473, "/root/Dream1/Yard/Residential/Entrance/@Node3D@365/POD_Wall", "(-1.020794, 2.378558, -0.010002)", "POD photo paint", 50]]
+GROUND 09-panel-close
+POD_GROUND_RESULT 0
+{
+  "game_exit": 0,
+  "foreground_exit": 0,
+  "runtime_port": 50582,
+  "passive_debugger": {
+    "connected": true,
+    "bytes": 17452,
+    "context_seen": true,
+    "mouse_mode_seen": true,
+    "mouse_warp_seen": false
+  },
+  "launcher_failure": ""
+}
+381884214 CURSOR positionPolls=550 movedSamples=50 deliberateInputSamples=0 deliberateInputMoved=0
+381884214 AFTER foreground=16183 focusPolls=550 windowPolls=274 targetFocus=0 visibleTarget=0 targetActivated=false windowListAvailable=true
+GROUND 08-street
+MARKED (408.0, 240.0) [[4.4893651008606, "/root/Dream1/Yard/Residential/Entrance/EntryIntercom/@Node3D@1197/@MeshInstance3D@1198", "(0.896845, 2.660846, -0.216499)", "POD rolled metal / photo", 3], [4.49827289581299, "/root/Dream1/Yard/Residential/Entrance/EntryIntercom/@Node3D@1195/@MeshInstance3D@1196", "(0.898624, 2.662832, -0.208)", "", 3], [4.49880075454712, "/root/Dream1/Yard/Residential/Entrance/EntryIntercom/@Node3D@1197/@MeshInstance3D@1198", "(0.898729, 2.662949, -0.207497)", "POD rolled metal / photo", 0], [4.52971363067627, "/root/Dream1/Yard/Residential/Entrance/EntryIntercom/@Node3D@1195/@MeshInstance3D@1196", "(0.904905, 2.669841, -0.178001)", "", 0], [4.54229164123535, "/root/Dream1/Yard/Residential/Entrance/EntryPaintedWallPanel/@MeshInstance3D@1194", "(0.907419, 2.672645, -0.166)", "POD photo cast", 3]]
+MARKED (559.0, 265.0) [[3.44857954978943, "/root/Dream1/Yard/Residential/Entrance/Hinge/@Node3D@1166/@MeshInstance3D@1167", "(-0.755377, 2.191725, -1.177444)", "POD rolled metal / photo", 5], [3.4854724407196, "/root/Dream1/Yard/Residential/Entrance/Hinge/@Node3D@1166/@MeshInstance3D@1167", "(-0.763456, 2.197412, -1.141899)", "POD rolled metal / photo", 6], [3.56983160972595, "/root/Dream1/Yard/Residential/Entrance/Hinge/Sketchfab_Scene/Sketchfab_model/OriginalMrsanyaDoorLeaf", "(-0.781936, 2.21042, -1.060623)", "Worn Concrete / Photo Atlas", 1], [4.52220821380615, "/root/Dream1/Yard/Residential/Entrance/Sketchfab_Scene/Sketchfab_model/house_obj_cleaner_materialmerger_gles/Object_3", "(-0.990547, 2.357265, -0.143051)", "Worn Concrete / Photo Atlas", 808], [4.66030311584473, "/root/Dream1/Yard/Residential/Entrance/@Node3D@365/POD_Wall", "(-1.020794, 2.378558, -0.010002)", "POD photo paint", 50]]
+GROUND 09-panel-close
+POD_GROUND_RESULT 0
+{
+  "game_exit": 0,
+  "foreground_exit": 0,
+  "runtime_port": 50605,
+  "passive_debugger": {
+    "connected": true,
+    "bytes": 17800,
+    "context_seen": true,
+    "mouse_mode_seen": true,
+    "mouse_warp_seen": false
+  },
+  "launcher_failure": ""
+}
+381954028 CURSOR positionPolls=526 movedSamples=224 deliberateInputSamples=0 deliberateInputMoved=0
+381954028 AFTER foreground=16183 focusPolls=526 windowPolls=262 targetFocus=0 visibleTarget=0 targetActivated=false windowListAvailable=true
+ARCH_RESULT 415/415 failures=0 real common estate triangles 243993 unique material resources 29
+DREAM1_QA TITLE: after visible wake; no thought overlap; released movement
+DAY1_MORNING_ROUTE_RESULT checks=89 failures=0
+DREAM1_QA TITLE: does not replay on Day 1 reload
+DREAM1_QA PASS branch=0 question=0 edge=false goals=["Возьмите деньги со стола", "Найти магазин", "Поищите деньги в сугробе рядом", "Найти елку в лесу", "Возьмите топор у пня", "Срубите ёлку"] pauses=5 day=1 faith=0 failures=0
+D0QA LIFT fifth-to-first ok
+DREAM1_QA TITLE: after visible wake; no thought overlap; released movement
+DAY1_MORNING_ROUTE_RESULT checks=89 failures=0
+DREAM1_QA TITLE: does not replay on Day 1 reload
+DREAM1_QA PASS branch=1 question=0 edge=false goals=["Возьмите деньги со стола", "Найти магазин", "Поищите деньги в сугробе рядом", "Найти елку в лесу", "Возьмите топор у пня", "Срубите ёлку"] pauses=5 day=1 faith=0 failures=0

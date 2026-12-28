@@ -1,0 +1,22 @@
+[gd_resource type="StandardMaterial3D" format=3]
+
+[ext_resource type="Texture2D" path="res://assets/world_rework_art/dream_1/woodwork_cc0/pine_bark_color.jpg" id="1"]
+[ext_resource type="Texture2D" path="res://assets/world_rework_art/dream_1/woodwork_cc0/pine_bark_normal.png" id="2"]
+[ext_resource type="Texture2D" path="res://assets/world_rework_art/dream_1/woodwork_cc0/pine_bark_orm.png" id="3"]
+
+[resource]
+resource_name = "Pine bark / registered CC0 PBR"
+albedo_color = Color(0.86, 0.83, 0.79, 1)
+albedo_texture = ExtResource("1")
+metallic_specular = 0.16
+roughness = 1.0
+roughness_texture = ExtResource("3")
+roughness_texture_channel = 1
+normal_enabled = true
+normal_scale = 0.56
+normal_texture = ExtResource("2")
+texture_filter = 2
+ao_enabled = true
+ao_light_affect = 0.15
+ao_texture = ExtResource("3")
+ao_texture_channel = 0

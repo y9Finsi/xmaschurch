@@ -1,0 +1,68 @@
+
+FIRST FLOOR before
+GROUND 01-final-stair
+GROUND 02-hall-entrance
+GROUND 03-hall-lift
+GROUND 04-lift-exit
+GROUND 05-door-inside
+GROUND 06-door-open
+GROUND 07-porch
+GROUND 08-street
+POD_GROUND_RESULT 0
+{
+  "game_exit": 0,
+  "foreground_exit": 0,
+  "runtime_port": 50252,
+  "passive_debugger": {
+    "connected": true,
+    "bytes": 15600,
+    "context_seen": true,
+    "mouse_mode_seen": true,
+    "mouse_warp_seen": false
+  },
+  "launcher_failure": ""
+}
+380990796 CURSOR positionPolls=667 movedSamples=151 deliberateInputSamples=0 deliberateInputMoved=0
+380990797 AFTER foreground=16183 focusPolls=667 windowPolls=333 targetFocus=0 visibleTarget=0 targetActivated=false windowListAvailable=true
+
+FIRST FLOOR after
+GROUND 01-final-stair
+GROUND 02-hall-entrance
+GROUND 03-hall-lift
+GROUND 04-lift-exit
+GROUND 05-door-inside
+GROUND 06-door-open
+GROUND 07-porch
+GROUND 08-street
+POD_GROUND_RESULT 0
+{
+  "game_exit": 0,
+  "foreground_exit": 0,
+  "runtime_port": 50327,
+  "passive_debugger": {
+    "connected": true,
+    "bytes": 15616,
+    "context_seen": true,
+    "mouse_mode_seen": true,
+    "mouse_warp_seen": false
+  },
+  "launcher_failure": ""
+}
+381116535 CURSOR positionPolls=672 movedSamples=181 deliberateInputSamples=0 deliberateInputMoved=0
+381116535 AFTER foreground=16183 focusPolls=672 windowPolls=336 targetFocus=0 visibleTarget=0 targetActivated=false windowListAvailable=true
+
+INTEGRATED
+ARCH_RESULT 415/415 failures=0 real common estate triangles 243993 unique material resources 29
+
+ROUTE 0
+DREAM1_QA TITLE: after visible wake; no thought overlap; released movement
+DAY1_MORNING_ROUTE_RESULT checks=89 failures=0
+DREAM1_QA TITLE: does not replay on Day 1 reload
+DREAM1_QA PASS branch=0 question=0 edge=false goals=["Возьмите деньги со стола", "Найти магазин", "Поищите деньги в сугробе рядом", "Найти елку в лесу", "Возьмите топор у пня", "Срубите ёлку"] pauses=5 day=1 faith=0 failures=0
+
+ROUTE 1
+D0QA LIFT fifth-to-first ok
+DREAM1_QA TITLE: after visible wake; no thought overlap; released movement
+DAY1_MORNING_ROUTE_RESULT checks=89 failures=0
+DREAM1_QA TITLE: does not replay on Day 1 reload
+DREAM1_QA PASS branch=1 question=0 edge=false goals=["Возьмите деньги со стола", "Найти магазин", "Поищите деньги в сугробе рядом", "Найти елку в лесу", "Возьмите топор у пня", "Срубите ёлку"] pauses=5 day=1 faith=0 failures=0
