@@ -1,4 +1,4 @@
-extends "res://scenes/dreams/dream_1/courtyard.gd"
+extends "res://scenes/dreams/dream_0/courtyard.gd"
 ## Split the same parts used by Dream 0 into frame and pendulums.
 var pivots: Array[Node3D] = []
 var tick := 0.0
@@ -12,6 +12,7 @@ var _grips:Array[MeshInstance3D]=[]
 const REAR_ANGLE:=.24
 const FRONT_ANGLE:=-.19
 var _push_hinge:=0.
+var _relaxed_hinge:=0.
 var _beat_tween:Tween
 var _push_contact:Vector3
 
@@ -105,6 +106,15 @@ func bind_live_rider(child:Node3D,adult:Node3D)->void:
 	adult.global_position+=Vector3(plant.x,0.,plant.z)
 	# Record the exact fitted rear exposure without altering the visible pose.
 	set_meta(&"planted_push_error_m",absf(_push_contact.y-glove.y))
+	# Pick the relaxed wrist direction that withdraws from the coat during
+	# the forward swing. Rear exposure keeps the ray-fitted contact exactly.
+	seat.rotation.x=FRONT_ANGLE
+	var forward_coat:Vector3=rider.authored_pin(&"back_contact",Vector2(.54,.574))
+	var a:=_push_hinge-.095
+	var b:=_push_hinge+.095
+	var da:float=adult.sample_arm_pin(&"palm",Vector2(.929,.625),a).distance_squared_to(forward_coat)
+	var db:float=adult.sample_arm_pin(&"palm",Vector2(.929,.625),b).distance_squared_to(forward_coat)
+	_relaxed_hinge=a if da>db else b
 	seat.rotation.x=old_pitch
 	_seat_contacts()
 
@@ -128,7 +138,7 @@ func _seat_contacts()->void:
 		# The positive pitch brings the low board back towards his hand.
 		# When the rider swings away, the same planted man relaxes his sleeve.
 		var contact:=smoothstep(FRONT_ANGLE,.21,seat.rotation.x)
-		pushing_parent.pouring_bend=lerpf(.015,_push_hinge,contact)
+		pushing_parent.pouring_bend=lerpf(_relaxed_hinge,_push_hinge,contact)
 
 
 func _fit_link(link:MeshInstance3D,a:Vector3,b:Vector3)->void:

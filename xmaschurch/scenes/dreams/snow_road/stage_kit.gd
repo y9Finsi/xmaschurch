@@ -2,8 +2,8 @@ extends Node3D
 ## Scene-scale helpers shared only by the last dream. Distances in metres.
 const Actor := preload("res://scenes/dreams/snow_road/tableau_actor.gd")
 const Swing := preload("res://scenes/dreams/snow_road/memory_swing.gd")
-const Phone := preload("res://scenes/dreams/dream_2_phone.gd")
-const APARTMENT := preload("res://scenes/dreams/dream_1/apartment.tscn")
+const Phone := preload("res://scenes/dreams/dream_1_phone.gd")
+const APARTMENT := preload("res://scenes/dreams/dream_0/apartment.tscn")
 const DRESS := "res://assets/world_rework_art/final_rooms/"
 const BLOCK := "res://assets/world_rework_art/dream_1/"
 const PROP := "res://assets/models/kitchen_props/"
