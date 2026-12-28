@@ -17,7 +17,7 @@ func run():
 	var c=Camera3D.new()
 	c.fov=72
 	if mode==4:
-		var v=load("res://scenes/dreams/dream_1/finale_room.gd").new()
+		var v=load("res://scenes/dreams/dream_0/finale_room.gd").new()
 		add_child(v)
 		v.create(func():return true,func():pass)
 		add_child(c)
@@ -43,7 +43,7 @@ func run():
 			if i in [36,64,114,154]:
 				get_viewport().get_texture().get_image().save_png(out+"/sky"+str(i)+".png")
 	else:
-		var d=load("res://scenes/dreams/dream_1.tscn").instantiate()
+		var d=load("res://scenes/dreams/dream_0.tscn").instantiate()
 		d.debug_start=mode
 		get_tree().root.add_child(d)
 		get_tree().current_scene=d

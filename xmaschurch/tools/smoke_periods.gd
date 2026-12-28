@@ -32,7 +32,7 @@ func _run() -> void:
 	var director = world.get_node("Дни")
 	var env = world.get_node("Окружение/Небо и туман")
 	var sun = world.get_node("Окружение/Солнце")
-	var note = world.get_node("%Аналой/Записка вступления/Записка")
+	var intro = world.get_node("Дни/День 0/Вступление")
 	var fails := 0
 	dock._on_reset_preview()
 	var base = env.environment
@@ -46,7 +46,7 @@ func _run() -> void:
 				path += "/" + ["День", "Вечер", "Ночь"][phase]
 			if selected.size() != 1 or selected[0] != world.get_node(path) or not selected[0].is_visible_in_tree():
 				fails += 1
-			if note.is_visible_in_tree() != (day == 0):
+			if intro.is_visible_in_tree() != (day == 0):
 				fails += 1
 			if director.preview_day != day or director.preview_phase != phase:
 				fails += 1

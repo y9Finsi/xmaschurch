@@ -1,4 +1,6 @@
 extends Node
+
+const ArchivedNight3 := preload("res://tools/archived_night3_fixture.gd")
 ## Isolated playback provenance and mixed-master checks. No microphone required.
 
 const AUDIO := "res://assets/audio/story_a/"
@@ -28,7 +30,7 @@ func _ready() -> void:
 	await _threshold()
 	await _organ()
 	await _dreams()
-	await _finale()
+	await _archived_finale()
 	await _endings()
 	if _socket != null:
 		_socket.close()
@@ -120,39 +122,51 @@ func _organ() -> void:
 
 func _dreams() -> void:
 	await _drop_world()
-	for d in [1, 2, 3]:
+	for d in [0, 1, 2]:
 		var dream: Node = (load("res://scenes/dreams/dream_%d.tscn" % d) as PackedScene).instantiate()
 		GameState.reset_game()
-		GameState.day = d - 1
+		GameState.day = d
+		GameState.phase = GameState.Phase.NIGHT
 		GameState.skip_day_spawn = true
+		if d == 0:
+			dream.debug_start = 3 # Isolated audio fixture, using the existing clearing debug entry.
 		_begin()
 		add_child(dream)
-		if d == 1:
-			var tree: Node = dream.find_child("TreeInteract", true, false)
-			_check(tree != null, "first dream tree")
-			if tree:
-				for hit in 3:
-					tree.interact()
+		if d == 0:
+			await get_tree().process_frame
+			var tree: Node = dream.get_node_or_null(^"TreeInteract")
+			_check(is_instance_valid(tree), "Dream 0 has the authored tree")
+			if is_instance_valid(tree):
+				dream._axe.interact(dream._player)
+				for hit in tree.chops_required:
+					tree.interact(dream._player)
 					await get_tree().create_timer(.49).timeout
-				await get_tree().create_timer(5.5).timeout
-				var drone := tree.get_node_or_null("UnderTree") as AudioStreamPlayer
-				_check(is_instance_valid(drone) and drone.playing and (drone.stream as AudioStreamOggVorbis).loop, "chopped tree and pinned music loop")
-		elif d == 2:
+				var deadline := get_tree().create_timer(18.0, false)
+				var drone: AudioStreamPlayer
+				while not is_instance_valid(drone) and deadline.time_left > 0.0:
+					await get_tree().process_frame
+					drone = tree.get_node_or_null(^"UnderTree") as AudioStreamPlayer
+				_check(is_instance_valid(drone) and drone.playing and (drone.stream as AudioStreamOggVorbis).loop,
+						"Dream 0 chopped tree starts the pinned score")
+		elif d == 1:
 			await get_tree().create_timer(2.0).timeout
 			var ambient := dream.find_child("RedRoomMemory", true, false) as AudioStreamPlayer
-			_check(ambient != null and ambient.playing and (ambient.stream as AudioStreamOggVorbis).loop and ambient.stream.resource_path.is_empty(), "second dream uses a private looping copy")
+			_check(ambient != null and ambient.playing and (ambient.stream as AudioStreamOggVorbis).loop and ambient.stream.resource_path.is_empty(),
+					"Dream 1 phone room uses a private looping copy")
 		else:
 			await get_tree().create_timer(5.6).timeout
 			var ambient := dream.find_child("RedRoomIntrusion", true, false) as AudioStreamPlayer
-			_check(ambient != null and ambient.playing and (ambient.stream as AudioStreamOggVorbis).loop, "third dream remains audible through demon reveal")
+			_check(ambient != null and ambient.playing and (ambient.stream as AudioStreamOggVorbis).loop,
+					"Dream 2 direct Red Room plays the intrusion loop")
 		await _finish_record("dream_%d" % d)
 		dream.queue_free()
 		await get_tree().process_frame
 
 
-func _finale() -> void:
+func _archived_finale() -> void:
 	await _new_world(3, GameState.Phase.NIGHT)
-	var finale = _world.get_node("Дни/День 3/Ночь/Финал")
+	var finale = ArchivedNight3.mount(_world)
+	await get_tree().process_frame
 	var actor: Node3D = finale.demon_final
 	var door := _world.get_node("Храм/Здание/Structure/Doors/MainDoor") as Node3D
 	var wind := _world.get_node("%Ветер") as AudioStreamPlayer3D
@@ -178,7 +192,7 @@ func _finale() -> void:
 	if score:
 		await _mcp_node(score, "actor cue after the pause")
 	await get_tree().create_timer(2.4).timeout
-	await _finish_record("night_three_entrance_altar")
+	await _finish_record("archived_night_three_entrance_altar")
 	await _drop_world()
 
 

@@ -46,7 +46,7 @@ func run()->void:
 ## bed; leave the same recorder running in the parent. No state seeding here.
 func resume_red_room(trust_demon:bool,old:=false,interest:=true)->bool:
 	var room_scene:=get_tree().current_scene
-	if not must(room_scene and room_scene.scene_file_path=="res://scenes/dreams/dream_3.tscn","joint entry must be the Red Room"):return false
+	if not must(room_scene and room_scene.scene_file_path=="res://scenes/dreams/dream_2.tscn","joint entry must be the Red Room"):return false
 	var bath_before:int=GameState.bath_answer
 	var back_before:=GameState.churchyard_latched
 	p=get_tree().get_first_node_in_group("player")
@@ -77,7 +77,7 @@ func resume_red_room(trust_demon:bool,old:=false,interest:=true)->bool:
 
 func first_snow_step()->void:
 	var dream:=get_tree().current_scene
-	if not must(dream and dream.scene_file_path=="res://scenes/dreams/dream_4.tscn","Snow Road arrived"):return
+	if not must(dream and dream.scene_file_path=="res://scenes/dreams/dream_3.tscn","Snow Road arrived"):return
 	var walker:Node=dream.get_node("Player")
 	for i in 600:
 		if walker.can_move and not walker.is_fading and not SceneHandoff.busy:break
@@ -113,13 +113,13 @@ func boot()->bool:
 	print("D3_WALK_START ",p.global_position," F1 menu=",DebugMenu._menu_open)
 	return must(d._boot and not DebugMenu._menu_open,"F1 released input")
 
-func run_from_world(world_:Node,player_:Node,old:=false,interest:=true)->void:
+func run_from_world(world_:Node,player_:Node,ignore_red:=false,interest:=true)->void:
 	grab_world(world_,player_);previous=p.global_position
 	segment="bedroom";var doors:Node=w.get_node("%Здание/Structure/Doors")
 	if not await open_(w.get_node("Жилое крыло/Вход в спальню/Дверь"),Vector3.UP*1.0):return
 	segment="two letters"
 	if not await read_at(false):return
-	if not old and not await read_at(true):return
+	if not ignore_red and not await read_at(true):return
 	segment="wing door"
 	if not await open_(doors.get_node("WingDoor"),Vector3.UP*1.1):return
 	segment="tree"
@@ -141,7 +141,7 @@ func run_from_world(world_:Node,player_:Node,old:=false,interest:=true)->void:
 	segment="news"
 	if not await act(d._news_target):return
 	await lines_until(func():return not d._news_busy,10.);if bad:return
-	if not old:
+	if not ignore_red:
 		segment="extinguish"
 		for flame:Node3D in d.candles.targets:
 			if not await act(flame,.77):return
@@ -183,8 +183,9 @@ func run_from_world(world_:Node,player_:Node,old:=false,interest:=true)->void:
 	if not must(GameState.phase==GameState.Phase.EVENING,"returning inside starts evening"):return
 	segment="clock out";if not await act(d._end_target):return
 	await wait_(2.2)
-	if old:
-		if must(d.data.route=="old" and w.get_node("Дни/День 3/Ночь/Финал")._stage==1,"old candle route active"):await old_finale()
+	if not must(not w.has_node("Дни/День 3/Ночь/Финал"),"no legacy night encounter"):return
+	if ignore_red:
+		if must(d.data.route=="sleep" and not d.data.get("praised",false),"ordinary night does not require the red note"):await bed_to_snow()
 		return
 	if not must(d.data.route=="gates","open portal + actually extinguished candles"):return
 	segment="main gate"
@@ -206,71 +207,14 @@ func run_from_world(world_:Node,player_:Node,old:=false,interest:=true)->void:
 	if not await nav(Vector3(0,.06,10.65)):return
 	if not await straight(Vector3(-1.2,.06,8.81),true):return
 	await lines_until(func():return d.data.get("praised",false),34.)
-	if bad:return
+	if not bad:await bed_to_snow()
+
+func bed_to_snow()->void:
 	segment="bed"
 	var bed:Node3D=w.get_node("Жилое крыло/Спальня/Кровать")
 	if not await act(bed,0.,Vector3.UP*.14):return
-	await wait_(6.5)
-	if must(get_tree().current_scene and get_tree().current_scene.scene_file_path=="res://scenes/dreams/dream_4.tscn" and GameState.day==3,"actual bed begins Snow Road"):await first_snow_step()
-
-## Exercise the legacy route, not just the decision that starts it. All input
-## goes through the same runtime-MCP key/capsule/ray paths as the new route.
-func old_finale()->void:
-	var f:Node=w.get_node("Дни/День 3/Ночь/Финал")
-	segment="four altar stands"
-	for altar_candle:Node3D in f.get_node("Candles").get_children():
-		if not await act(altar_candle,altar_candle.get_hold_duration()+.12,Vector3.UP*.88):return
-	if not must(f._lit_count==4 and f._stage==2,"four physical candle wicks raised from altar"):return
-	segment="altar cross"
-	var cross:Node3D=f.get_node("CrossPickup")
-	if not await act(cross):return
-	if not must(f._stage==3,"altar cross in hand"):return
-	segment="front yard"
-	if not await nav(Vector3(0,.02,9.6)):return
-	if not d.door.is_open and not await open_(d.door,Vector3.UP*1.05):return
-	if not await nav(Vector3(1.5,-.14,16.7)):return
-	await ticks(8)
-	if not must(f._in_arena and f._stage==4,"front yard engages actual shadows"):return
-	segment="three waves"
-	var last:Node3D
-	var pulse:=0
-	for i in 12600:
-		if f._stage==5:break
-		var best:Node3D;var distance:=1000.
-		for candidate:Node3D in f._shadows:
-			if not candidate.active or not candidate._engaged:continue
-			var near:float=p.global_position.distance_squared_to(candidate.global_position)
-			if near<distance:distance=near;best=candidate
-		if best:
-			aim(best.global_position+Vector3.UP*1.24);p.raycast.force_raycast_update()
-			if not matches(best,p.raycast.get_collider()):best=null
-		if best!=last:
-			if last:await key(KEY_E,false)
-			last=best
-			if last:await key(KEY_E,true);actions+=1
-		if i%300==0:
-			print("D3_OLD_WAVE ",f._wave_index," wave_remaining=",f._wave_remaining," hp=",f._hp," distance²=",distance," target=",last," pos=",p.global_position)
-		pulse+=1
-		await ticks(1)
-	if last:await key(KEY_E,false)
-	if not must(f._stage==5 and f._wave_index==3 and f._hp>0,"three completed prayer waves, living player"):return
-	segment="altar apparition"
-	var actor:Node3D=f.get_node("DemonFinalInteract")
-	if not await nav(Vector3(0,-.14,14.4)):return
-	if not await open_(d.door,Vector3.UP*1.05):return
-	if not await nav(Vector3(0,.02,9.6)):return
-	if not await act(actor,0.,Vector3.UP*1.2):return
-	var seen:Dictionary={}
-	for i in 1400:
-		var scene:=get_tree().current_scene
-		if scene and scene.scene_file_path=="res://scenes/dreams/dream_4.tscn":break
-		if is_instance_valid(p) and p._hint_manual:
-			seen[str(p.hint_label.text)]=true
-			await tap()
-		await ticks(3)
-	if not must(seen.size()>=3,"three separate original altar lines advanced by E"):return
-	print("D3_OLD_FINAL altar_lines=",seen.size()," held_input_ticks=",pulse)
-	await first_snow_step()
+	var arrived := await preload("res://tools/festive_campaign_driver.gd").wait_scene(get_tree(), "res://scenes/dreams/dream_3.tscn")
+	if must(arrived and GameState.day==3,"actual bed begins Snow Road"):await first_snow_step()
 
 func ticks(n:int)->void:
 	for i in n:await get_tree().physics_frame

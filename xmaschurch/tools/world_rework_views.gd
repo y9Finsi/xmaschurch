@@ -43,12 +43,9 @@ func _ready() -> void:
 	assert(stat.visible and stat.material != null)
 	var mcp := await _connect_mcp()
 	if mcp:
-		var arena := world.get_node("Дни/День 3/Ночь/Финал/FrontYard") as Area3D
-		var state := await _request(mcp, "runtime.get_node_state", {"node_path": str(arena.get_path())})
-		var bounds := arena.get_node("Bounds") as CollisionShape3D
-		print("MCP_ARENA ", state.get("class", ""), " center=", state.get("properties", {}).get("position", ""), " size=", bounds.shape.size)
-	if night:
-		world.get_node("Дни/День 3/Ночь/Финал/ApproachLights").show()
+		var yard := world.get_node(^"Двор") as Node3D
+		var state := await _request(mcp, "runtime.get_node_state", {"node_path": str(yard.get_path())})
+		print("MCP_YARD ", state.get("class", ""), " center=", state.get("properties", {}).get("position", ""))
 	for view in VIEWS:
 		if (night and view[0] != "square") or (args.has("narrow") and view[0] != "nave") or (not only.is_empty() and view[0] != only):
 			continue

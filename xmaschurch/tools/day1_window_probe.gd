@@ -50,28 +50,37 @@ func _watched(capture: bool) -> void:
 	await _begin()
 	_place(Vector3(12.0,.07,-6.35), _beats._porch_position + Vector3.UP * .28)
 	_check(await _until(func(): return GameState.day1_routine.get("woman_bedroom_distant_seen", false), 3.2), "porch silhouette actually seen through the aperture")
-	_check(not is_instance_valid(_beats._close_face), "no close bust before approach")
+	_check(not is_instance_valid(_beats._close_face), "no close figure before approach")
+	var porch: Node3D = _beats._night_demoness
+	var rig_id: int = porch.actor.get_instance_id()
+	_check(porch.actor.rig_def.id == "demon_girl_angry" and porch.actor.visible and not _beats.figure.visible,
+		"porch uses the dark canonical pose, not the old ghost card")
 	if capture:
 		await _wait(.50)
 	_place(Vector3(12.0,.07,-7.55), PANE)
-	_check(await _until(func(): return not _beats.figure.visible, 1.4), "porch silhouette disappears upon approach")
-	_check(not is_instance_valid(_beats._close_face), "glass remains empty before close reveal")
-	_check(await _until(func(): return GameState.day1_routine.get("woman_bedroom_seen", false), 2.2), "bust eye contact records a real night sighting")
-	_check(_player.can_move and _player._look_enabled, "look and movement remain unlocked")
+	_check(await _until(func(): return not porch.actor.visible, 1.4), "porch silhouette disappears upon approach")
+	_check(not is_instance_valid(_beats._close_face), "glass remains empty on the beat before the snap")
+	_check(await _until(func(): return is_instance_valid(_beats._close_face), 1.0), "near figure snaps in after the short gap")
 	var portrait: Node3D = _beats._close_face
-	_check(is_instance_valid(portrait) and portrait.global_position.is_equal_approx(PANE), "portrait is registered to the actual pane")
-	if is_instance_valid(portrait):
-		var hands: MeshInstance3D = portrait.get_node("OutsideActor/HandsAtOutsideGlass")
-		var bounds := hands.mesh.get_aabb()
-		_check(bounds.end.z < -.0125 and bounds.position.z <= -.16, "palms contact exterior; arms recede toward shoulders")
-		_check(await _until(func(): return portrait.get("_age") >= 1.5, 2.0), "hold reaches organic tilt and grin")
-		_check(portrait.get_node("OutsideActor/NeckPivot").rotation_degrees.z < -9.0
-			and portrait.get("_face_material").get_shader_parameter("expression") > 1.95, "delayed head incline and registered grin")
-	_check(await _until(func(): return GameState.day1_routine.get("night_window_seen", false), 2.2), "watched beat resolves once")
-	var residue: Node3D = _beats._window_impressions
-	_check(is_instance_valid(residue) and not residue.get_node("OutsideActor").visible
-		and residue.get_node("PressureOnGlass").material_override.get_shader_parameter("intensity") > .45,
-		"both contact impressions linger after the bust disappears")
+	_check(_beats._scare_played and portrait.actor.get_instance_id() == rig_id, "sting starts with the same rig's close reveal")
+	_check(await _until(func(): return GameState.day1_routine.get("woman_bedroom_seen", false), 1.0), "eye contact records a real night sighting")
+	_check(_player.can_move and _player._look_enabled, "look and movement remain unlocked")
+	_check(portrait.global_position.is_equal_approx(PANE) and portrait.actor.position.z <= -.18,
+		"human-size close pose stays physically outside the pane")
+	var eyes: Resource = portrait.actor.rig_def.get_layer("eyes")
+	_check(portrait.actor.rig_def.id == "demon_girl_grin" and eyes.texture_path.ends_with("/grin/eyes.png"),
+		"close scare uses the canonical grin and its original eyes")
+	_check(not portrait.has_node("HandsAtOutsideGlass") and is_equal_approx(portrait.actor.world_height,1.78),
+		"the original grin silhouette does not reintroduce a glass hand overlay")
+	_check(await _until(func(): return portrait._deposit >= .30, 1.0), "exhaled condensation blooms on the glass")
+	var deposit: Vector3 = portrait.get_node("BreathOnNorthGlass").global_position
+	_check(absf(deposit.z-PANE.z) < .02, "deposit is at the exterior glass surface")
+	_check(await _until(func(): return GameState.day1_routine.get("night_window_seen", false), 1.6), "watched beat resolves once")
+	var residue: Node3D = _beats._window_condensate
+	_check(is_instance_valid(residue) and not residue.actor.visible
+		and residue.get_node("BreathOnNorthGlass").global_position.is_equal_approx(deposit)
+		and residue.get_node("BreathOnNorthGlass").material_override.get_shader_parameter("density") > .26,
+		"breath stain does not follow the actor and lingers after departure")
 	if capture:
 		await _wait(1.23)
 	_door.set_open_immediate(true)
@@ -103,8 +112,8 @@ func _missed(saw_porch: bool) -> void:
 	_check(GameState.day1_routine.get("night_window_seen", false), route + " E resolves window task")
 	_check(GameState.day1_routine.get("woman_bedroom_distant_seen", false) == saw_porch
 		and not GameState.day1_routine.get("woman_bedroom_seen", false)
-		and not is_instance_valid(_beats._close_face) and not is_instance_valid(_beats._window_impressions),
-		route + " resolves without inventing a close sighting or prints")
+		and not is_instance_valid(_beats._close_face) and not is_instance_valid(_beats._window_condensate),
+		route + " resolves without inventing a close sighting or breath condensation")
 	await _close(route,Vector3(12.0,.07,-7.55),Vector2.ZERO)
 	await _clear()
 
@@ -117,8 +126,8 @@ func _turned_mid_scare() -> void:
 	_check(await _until(func(): return is_instance_valid(_beats._close_face), 2.0), "turn-away route reaches close beat")
 	_place(Vector3(12.0,.07,-7.55),Vector3(12.0,1.65,-4.0))
 	_check(await _until(func(): return GameState.day1_routine.get("night_window_seen", false), 3.6), "looking away does not leave an unfinished event")
-	_check(not GameState.day1_routine.get("woman_bedroom_seen", false) and not _beats._face_laughed,
-		"turning before exposure threshold awards neither close sight nor laugh")
+	_check(not GameState.day1_routine.get("woman_bedroom_seen", false) and _beats._scare_played,
+		"turning away after the initial scare records no eye contact")
 	await _close("turned mid-scare",Vector3(12.0,.07,-7.55),Vector2.ZERO)
 	await _clear()
 

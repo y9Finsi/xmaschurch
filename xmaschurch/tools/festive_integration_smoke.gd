@@ -4,14 +4,14 @@ extends "res://tools/smoke_sleep.gd"
 const START := "res://scenes/ui/startup.tscn"
 const CHURCH := "res://main.tscn"
 const FESTIVE := "res://scenes/dreams/marusia_festive_dream/festive_dream.tscn"
-const RED_ROOM := "res://scenes/dreams/dream_3.tscn"
-var _step := "startup"
+const RED_ROOM := "res://scenes/dreams/dream_2.tscn"
+var _step := "startup":
+	set(value):
+		_step = value
+		_qa_watchdog_name = "Festive integration at " + value
 
 func _ready() -> void:
-	get_tree().create_timer(110.0).timeout.connect(func():
-		push_error("Festive integration timeout: " + _step)
-		get_tree().quit(1)
-	)
+	_arm_wall_watchdog(110, "Festive integration")
 	call_deferred("_exercise_game")
 
 func _require(test: bool, message: String) -> bool:
@@ -23,7 +23,10 @@ func _require(test: bool, message: String) -> bool:
 func _exercise_game() -> void:
 	var tree := get_tree()
 	tree.current_scene = null
-	if not _require(OS.get_user_data_dir().replace("\\", "/").ends_with("/xmaschurch-festive-integration"), "Expected the isolated user profile"):
+	var actual_profile := OS.get_user_data_dir().replace("\\", "/")
+	var expected_profile := OS.get_environment("XMAS_TEST_USER_DATA").replace("\\", "/")
+	if not _require(actual_profile.ends_with("/xmaschurch-festive-integration") or (
+			not expected_profile.is_empty() and actual_profile == expected_profile), "Expected the isolated user profile"):
 		return
 	if "direct-room" in OS.get_cmdline_user_args():
 		await _exercise_direct_red_room()
@@ -146,6 +149,7 @@ func _wake_restored() -> bool:
 
 func _exercise_direct_red_room() -> void:
 	var tree := get_tree()
+	_step = "direct room entry"
 	GameState.reset_game()
 	GameState.day = 2
 	GameState.set_phase(GameState.Phase.NIGHT)
@@ -168,11 +172,27 @@ func _exercise_direct_red_room() -> void:
 	if not _require(is_instance_valid(controller._choice_ui), "The original choice did not appear"):
 		return
 	var trust_demon := OS.get_cmdline_user_args().has("trust-demon")
-	controller._choose(red_room, trust_demon)
+	var button_path := "ChoiceRoot/BlackBacking/Choices/Response01" if trust_demon else "ChoiceRoot/BlackBacking/Choices/Response00"
+	var answer := controller._choice_ui.get_node_or_null(button_path) as Button
+	var controls_limit := tree.create_timer(8.0, false)
+	while is_instance_valid(answer) and answer.disabled and controls_limit.time_left > 0.0:
+		await tree.process_frame
+	if not _require(is_instance_valid(answer) and answer.is_visible_in_tree() and not answer.disabled, "The authored Red Room response was not actionable"):
+		return
+	answer.grab_focus()
+	for down in [true, false]:
+		var key := InputEventKey.new()
+		key.keycode = KEY_ENTER
+		key.physical_keycode = KEY_ENTER
+		key.pressed = down
+		Input.parse_input_event(key)
+		Input.flush_buffered_events()
+		await tree.process_frame
 	var after := "...холод" if trust_demon else "Нет. Я дойду"
 	if not _require(await _read_manual_caption(red_room._player, after), "The original choice answer did not play"):
 		return
-	if not _require(await SceneHandoff.destination_revealed == CHURCH, "The ordinary Red Room did not lead back to the church"):
+	_step = "direct room wake"
+	if not _require(await FestiveCampaign.wait_scene(tree, CHURCH, 38.0), "The ordinary Red Room did not lead back to the church"):
 		return
 	var expected := GameState.RedRoomAnswer.TRUST_DEMON if trust_demon else GameState.RedRoomAnswer.TRUST_ANGEL
 	if not _require(GameState.day == 3 and GameState.phase == GameState.Phase.DAY and GameState.red_room_answer == expected, "The original room did not preserve the choice and advance to Day 3"):
@@ -181,5 +201,5 @@ func _exercise_direct_red_room() -> void:
 		return
 	if not await _wake_restored():
 		return
-	print("DIRECT_RED_ROOM PASS trust_demon=", trust_demon)
+	print("DIRECT_RED_ROOM PASS trust_demon=", trust_demon, " faith=", GameState.faith, " temptation=", GameState.temptation)
 	tree.quit()

@@ -132,8 +132,6 @@ func _load(key: Vector2i) -> void:
 		if beats:
 			beats.begin_ladder_reveal()
 			beats.update_ladder_reveal(2.2)
-	if key == Vector2i(3, 2):
-		world.get_node("Дни/День 3/Ночь/Финал/ApproachLights").show()
 
 
 func _connect_mcp() -> WebSocketPeer:

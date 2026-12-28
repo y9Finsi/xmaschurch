@@ -1,6 +1,9 @@
 extends Node
 
+const ArchivedNight3 := preload("res://tools/archived_night3_fixture.gd")
+
 const CURRENT_DAY_FLOW := preload("res://scripts/day_flow.gd")
+const SNOW := "res://scenes/dreams/dream_3.tscn"
 
 var world: Node3D
 var player: CharacterBody3D
@@ -19,6 +22,8 @@ func _ready() -> void:
 	out = args[0]
 	baseline = "baseline" in args
 	get_tree().create_timer(170).timeout.connect(func(): get_tree().quit(7))
+	# The real handoff must be free to unload its world, not this observer.
+	get_tree().current_scene = null
 	if not "sound-only" in args:
 		wire = await _connect_mcp()
 		if not wire:
@@ -32,10 +37,10 @@ func _ready() -> void:
 		await _both_routes()
 		await _roof()
 	else:
-		await _finale("side", 1.26, 1.95)
+		await _archived_finale("side", 1.26, 1.95)
 		if not baseline:
-			await _finale("front", 0.0, 2.12)
-			await _finale("close", -0.62, 1.08)
+			await _archived_finale("front", 0.0, 2.12)
+			await _archived_finale("close", -0.62, 1.08)
 	print("NIGHT_PROBE_RESULT fails=", fails)
 	if wire:
 		wire.close()
@@ -43,9 +48,13 @@ func _ready() -> void:
 
 
 func _world(day: int, phase: int) -> void:
-	if is_instance_valid(world):
+	var tree := get_tree()
+	if is_instance_valid(tree.current_scene):
+		tree.unload_current_scene()
+		await tree.process_frame
+	elif is_instance_valid(world):
 		world.queue_free()
-		await get_tree().process_frame
+		await tree.process_frame
 	if DisplayServer.get_name() != "headless":
 		RenderingServer.force_draw(false)
 	GameState.reset_game()
@@ -55,7 +64,9 @@ func _world(day: int, phase: int) -> void:
 	GameState.skip_day_spawn = true
 	GameState._load_tasks_for_day(day)
 	world = (load("res://main.tscn") as PackedScene).instantiate()
-	add_child(world)
+	await tree.process_frame
+	tree.root.add_child(world)
+	tree.current_scene = world
 	player = world.get_node("Игрок") as CharacterBody3D
 	cam = player.get_node("Camera3D") as Camera3D
 	await get_tree().process_frame
@@ -74,9 +85,10 @@ func _set_view(feet: Vector3, target: Vector3) -> void:
 		await get_tree().physics_frame
 
 
-func _finale(approach: String, x: float, z: float) -> void:
+func _archived_finale(approach: String, x: float, z: float) -> void:
 	await _world(3, GameState.Phase.NIGHT)
-	var finale = world.get_node("Дни/День 3/Ночь/Финал")
+	var finale = ArchivedNight3.mount(world)
+	await get_tree().process_frame
 	finale._enter_final_silence()
 	var actor = finale.demon_final
 	var feet: Vector3 = actor.global_position + Vector3(x, 0.008, z)
@@ -100,10 +112,11 @@ func _finale(approach: String, x: float, z: float) -> void:
 	var completed_frames: Array[int] = [0, 0, 0]
 	var last_pose := -1
 	var sampled: Array[int] = []
+	var confirmed: Array[int] = []
 	var last_frame := 0
 	for frame in 1200:
 		await get_tree().physics_frame
-		if actor._choice_ui:
+		if not is_instance_valid(actor) or get_tree().current_scene != world:
 			break
 		if frame in [70, 260, 560] and approach == "side":
 			var move := InputEventMouseMotion.new()
@@ -140,12 +153,12 @@ func _finale(approach: String, x: float, z: float) -> void:
 			last_pose = pose
 			# Hold each completed line for the old cinematic display budget;
 			# the current version must still be waiting before a fresh E.
-			if not baseline and completed_frames[pose - 1] >= roundi(durations[pose - 1] * 60):
-				_check(player._hint_manual, "%s line %d still awaits confirmation" % [approach, pose])
+			if full and pose not in confirmed and completed_frames[pose - 1] >= roundi(durations[pose - 1] * 60):
+				confirmed.append(pose)
+				if not baseline:
+					_check(player._hint_manual, "%s line %d still awaits confirmation" % [approach, pose])
 				await _press_e()
 		last_frame = frame
-		if baseline and frame == 110:
-			await _press_e()
 	for i in 3:
 		var seconds := completed_frames[i] / 60.0
 		print("NIGHT_DIALOGUE ", approach, " pose=", i + 1, " full_visible_seconds=", seconds, " target=", durations[i], " (fade excluded)")
@@ -156,14 +169,16 @@ func _finale(approach: String, x: float, z: float) -> void:
 		for rect in canvas_images:
 			ends.append(rect.end.y)
 		_check(ends.max() - ends.min() <= 5, "%s pose feet consistent to <=5 atlas pixels: %s" % [approach, ends])
-	_check(actor._choice_ui != null, approach + " choice at frame " + str(last_frame))
-	if actor._choice_ui:
-		var one: CanvasLayer = actor._choice_ui
-		actor._show_final_choice(player)
-		_check(one == actor._choice_ui, approach + " duplicate choice suppressed")
-	_check(Input.mouse_mode == Input.MOUSE_MODE_VISIBLE, approach + " visible mouse for choice")
-	if approach == "side":
-		await _shot(approach + "-choice")
+	var arrival := get_tree().current_scene
+	_check(is_instance_valid(arrival) and arrival.scene_file_path == SNOW and GameState.day == 3,
+			approach + " archived altar captions enter SnowRoad at frame " + str(last_frame))
+	_check(GameState.last_ending.is_empty() and GameState.snow_road_choice == GameState.SnowRoadChoice.UNSET,
+			approach + " no premature ending or score-based choice at the altar")
+	if is_instance_valid(arrival) and arrival.scene_file_path == SNOW:
+		if SceneHandoff.busy:
+			await SceneHandoff.destination_revealed
+		if approach == "side":
+			await _shot(approach + "-snow-road")
 
 
 func _bedroom() -> void:
@@ -366,7 +381,8 @@ func _sound_probe() -> void:
 	organ._minigame._close(false)
 	_check(was_playing and not pipe.playing and not organ._minigame._active and player.can_move, "organ audio plays in minigame and stops on exit")
 	await _world(3, GameState.Phase.NIGHT)
-	var finale = world.get_node("Дни/День 3/Ночь/Финал")
+	var finale = ArchivedNight3.mount(world)
+	await get_tree().process_frame
 	var wind: AudioStreamPlayer3D = world.get_node("%Ветер")
 	_check(wind.playing, "ambient wind present before finale")
 	finale._enter_final_silence()

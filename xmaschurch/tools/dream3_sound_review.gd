@@ -12,7 +12,7 @@ func _ready()->void:
 	process_mode=Node.PROCESS_MODE_ALWAYS
 	check_all.call_deferred()
 func check_all()->void:
-	var w:Node3D=preload("res://scenes/dreams/dream_4.tscn").instantiate()
+	var w:Node3D=preload("res://scenes/dreams/dream_3.tscn").instantiate()
 	w.set_script(null)
 	w.get_node("Dream3Story").set_script(null)
 	w.process_mode=Node.PROCESS_MODE_PAUSABLE

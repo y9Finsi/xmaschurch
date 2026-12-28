@@ -4,10 +4,29 @@ const FestiveCampaign := preload("res://tools/festive_campaign_driver.gd")
 
 const QALifecycle := preload("res://tools/qa_scene_lifecycle.gd")
 
-# Keep the runner alive across real scene changes. Skip only dream gameplay.
+# Lifecycle fixture, not campaign E2E: keep the runner across real scene changes.
+# `intro-only` verifies Day 0 -> the actual first dream without seeding a wake.
+var _qa_wall_deadline_msec := 0
+var _qa_watchdog_name := ""
+
 func _ready() -> void:
-	get_tree().create_timer(220.0 * QALifecycle.requested_cycles()).timeout.connect(func(): get_tree().quit(1))
+	_arm_wall_watchdog(220 * QALifecycle.requested_cycles(), "Sleep lifecycle")
 	call_deferred("_run")
+
+
+func _arm_wall_watchdog(seconds: int, label: String) -> void:
+	# Background Godot resource reads cannot complete on simulated frames.
+	# A wall timer avoids quitting in the middle of those reads during QA.
+	process_mode = Node.PROCESS_MODE_ALWAYS
+	_qa_wall_deadline_msec = Time.get_ticks_msec() + seconds * 1000
+	_qa_watchdog_name = label
+
+
+func _process(_delta: float) -> void:
+	if _qa_wall_deadline_msec > 0 and Time.get_ticks_msec() >= _qa_wall_deadline_msec:
+		_qa_wall_deadline_msec = 0
+		push_error(_qa_watchdog_name + " timed out")
+		get_tree().quit(1)
 
 
 func _run() -> void:
@@ -40,7 +59,8 @@ func _cycle(probe: QALifecycle) -> bool:
 	GameState.reset_game()
 	tree.change_scene_to_file("res://main.tscn")
 	await tree.scene_changed
-	await _intro(tree.current_scene)
+	if not await _intro(tree.current_scene):
+		return false
 	for night in 3:
 		var world := tree.current_scene
 		var player = world.get_node("Игрок")
@@ -77,6 +97,16 @@ func _cycle(probe: QALifecycle) -> bool:
 			push_error("Перешёл не в тот сон")
 			return false
 		print("DREAM ",expected)
+		if night == 0 and OS.get_cmdline_user_args().has("intro-only"):
+			if not await FestiveCampaign.wait_scene(tree, expected):
+				return false
+			assert(GameState.day == 0 and GameState.current_tasks.get("bedroom", false))
+			print("DAY0_INTRO_ROUTE PASS real bed -> ", expected)
+			return true
+		# Do not request the seeded wake while the first covered handoff is
+		# still creating and revealing the dream to the player.
+		if not await FestiveCampaign.wait_scene(tree, expected):
+			return false
 		await tree.create_timer(1.2).timeout
 		probe.watch(tree.current_scene)
 		var dream := tree.current_scene
@@ -87,8 +117,8 @@ func _cycle(probe: QALifecycle) -> bool:
 				return false
 		else:
 			dream.finish_dream()
-		if night == 0:
-			await tree.scene_changed
+			if not await FestiveCampaign.wait_scene(tree, "res://main.tscn", 32.0):
+				return false
 		world = tree.current_scene
 		player = world.get_node("Игрок")
 		if night == 0:
@@ -173,7 +203,7 @@ func _caption_tap() -> void:
 		await get_tree().process_frame
 
 
-func _intro(world: Node) -> void:
+func _intro(world: Node) -> bool:
 	var tree := get_tree()
 	var intro = world.get_node("Дни/День 0/Вступление")
 	var cold = world.get_node("Дни/День 0/Начальная сцена")
@@ -186,7 +216,12 @@ func _intro(world: Node) -> void:
 	while not actor.can_move:
 		await tree.process_frame
 	assert(not GameState.is_gate_open() and not bed.can_sleep())
-	assert(not intro._note.available and intro._wind_audio.volume_db <= -79)
+	# The disabled introduction note was removed, not hidden. Preserve the
+	# authored altar approach, candle markers and the active confession trail.
+	assert(not world.has_node("Храм/Мебель/Аналой/Записка вступления"))
+	assert(not intro.has_node("LightSteps") and not intro.has_node("WetTrail"))
+	assert(intro.has_node("Flames/Side") and intro.has_node("Flames/Columns"))
+	assert(world.has_node("Исповедь/Мокрый след") and intro._wind_audio.volume_db <= -79)
 	print("THRESHOLD ", actor.global_position)
 	if "bless" in OS.get_cmdline_user_args():
 		await tree.create_timer(6.0).timeout
@@ -257,3 +292,4 @@ func _intro(world: Node) -> void:
 	await tree.create_timer(.2).timeout
 	assert(actor._hint_full_text == Day0Data.WING)
 	print("INTRO_RESULT fails=0 choice=", choice)
+	return true

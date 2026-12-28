@@ -21,12 +21,10 @@ var expression := 0
 func _ready() -> void:
 	Input.mouse_mode = Input.MOUSE_MODE_VISIBLE
 	var labels := {"demon_girl_3d":"Дьяволица", "cook_3d":"Повар", "angelessa_3d":"Ангелесса",
-		"watchman":"Сторож", "bedroom_demoness":"В окне"}
+		"angel_3d":"Ангел", "watchman":"Сторож", "bedroom_demoness":"Дьяволица · у окна"}
 	for scene in actors:
 		var key := scene.resource_path.get_file().get_basename()
 		panel.get_node("Choose").add_item(labels.get(key,key))
-	for id in ["angel","demon"]:
-		cards.append(load("res://assets/characters/%s/%s.character.tres" % [id,id]))
 	for dir in DirAccess.get_directories_at("res://assets/characters/parishioners"):
 		var path := "res://assets/characters/parishioners/%s/%s.character.tres" % [dir,dir]
 		if ResourceLoader.exists(path):
@@ -66,11 +64,6 @@ func select(index: int) -> void:
 		$Camera.environment.ambient_light_energy=.56
 	if actor is CharacterSprite:
 		actor.texture_filter = BaseMaterial3D.TEXTURE_FILTER_NEAREST
-		if actor.base_texture == preload("res://assets/characters/angel/angel.png"):
-			var halo := ShaderMaterial.new()
-			halo.shader = preload("res://assets/characters/angel/effects/angel_glow.gdshader")
-			halo.set_shader_parameter("sprite_tex",actor.base_texture)
-			actor.material_override = halo
 	if actor.has_method("relax_to_cheek"):
 		actor.start_with_hands_on_lap = true
 	var tunable := "motion_profile" in actor and actor.motion_profile != null

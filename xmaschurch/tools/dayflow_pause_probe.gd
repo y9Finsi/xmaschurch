@@ -29,16 +29,13 @@ func spawn(day: int) -> void:
 	add_child(world)
 	await frames(3)
 func pause_pressed() -> void:
-	var key := InputEventAction.new()
-	key.action = "pause"
-	key.pressed = true
-	Input.parse_input_event(key)
-	await frames(1)
-	var release := InputEventAction.new()
-	release.action = "pause"
-	release.pressed = false
-	Input.parse_input_event(release)
-	await frames(1)
+	for down in [true, false]:
+		var key := InputEventKey.new()
+		key.keycode = KEY_ESCAPE
+		key.physical_keycode = KEY_ESCAPE
+		key.pressed = down
+		Input.parse_input_event(key)
+		await frames(1)
 func run() -> void:
 	await spawn(1)
 	var menu := world.get_node("Системы/Пауза")
@@ -65,5 +62,46 @@ func run() -> void:
 	await pause_pressed()
 	await get_tree().create_timer(.75, true).timeout
 	check(GameState.phase == GameState.Phase.NIGHT,"night enters after resume")
+	if not expect_old:
+		await locked_pause_round_trip(menu)
+		await queued_transition_pause(menu)
 	print("DAYFLOW_PAUSE_RESULT checks=",checked," fails=",misses," baseline=",expect_old)
 	get_tree().quit(1 if misses else 0)
+
+
+func locked_pause_round_trip(menu: Node) -> void:
+	var actor := get_tree().get_first_node_in_group("player")
+	var prior_mouse := Input.mouse_mode
+	var prior_move := bool(actor.can_move)
+	var prior_mode := actor.process_mode
+	actor.can_move = false
+	actor.process_mode = Node.PROCESS_MODE_DISABLED
+	actor.mask_world_hud(true, get_instance_id())
+	Input.mouse_mode = Input.MOUSE_MODE_VISIBLE
+	await pause_pressed()
+	check(get_tree().paused and menu.is_pause_open(), "Escape opens pause with disabled choice/cinematic controller")
+	if get_tree().paused:
+		menu._set_page("graphics")
+		await pause_pressed()
+		check(get_tree().paused and menu._page == "settings", "Escape goes back from graphics to settings")
+		await pause_pressed()
+		check(get_tree().paused and menu._page == "main", "Escape goes back from settings to pause root")
+		await pause_pressed()
+	check(not get_tree().paused and not actor.can_move and actor.process_mode == Node.PROCESS_MODE_DISABLED
+		and actor.is_world_hud_masked() and Input.mouse_mode == Input.MOUSE_MODE_VISIBLE,
+		"resuming pause restored original lock and preserved other HUD mask")
+	actor.mask_world_hud(false, get_instance_id())
+	actor.can_move = prior_move
+	actor.process_mode = prior_mode
+	Input.mouse_mode = prior_mouse
+
+
+func queued_transition_pause(menu: Node) -> void:
+	SceneHandoff.busy = true
+	await pause_pressed()
+	check(not get_tree().paused and not menu.is_pause_open(), "Escape does not interrupt the transition cover")
+	SceneHandoff.busy = false
+	await frames(3)
+	check(get_tree().paused and menu.is_pause_open(), "Escape during the cover is honoured when input returns")
+	if get_tree().paused:
+		await pause_pressed()

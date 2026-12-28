@@ -1,5 +1,6 @@
 extends Node
 
+const WorldStream := preload("res://scripts/world_scene_stream.gd")
 var failures := 0
 
 
@@ -10,6 +11,9 @@ func check(ok: bool, label: String) -> void:
 
 
 func _ready() -> void:
+	get_tree().create_timer(60.0, true, false, true).timeout.connect(func():
+		push_error("WORLD_RESULT timeout")
+		get_tree().quit(1))
 	var world := preload("res://main.tscn").instantiate()
 	var flow = world.get_node("Системы/Смена дня")
 	var intro = world.get_node("Дни/День 0/Вступление")
@@ -23,13 +27,11 @@ func _ready() -> void:
 	check(cold.get_node(cold.camera_path) == world.get_node("Дни/День 0/Камера вступления"), "ColdStart Camera")
 	check(cold.get_node(cold.door_path) == intro.get_node(intro.DOOR_PATH), "MainDoor")
 	check(intro.get_node(intro.ALTAR_PATH) == world.get_node("Храм/Мебель/Аналой"), "AltarInteract")
-	var locations: Dictionary = JSON.parse_string(FileAccess.get_file_as_string("res://data/debug_locations.json"))
-	for entry in locations.locations:
-		if entry.scene == "res://main.tscn" and entry.has("spawn_node"):
-			check(world.find_child(entry.spawn_node, true, false) != null, "Точка перехода " + entry.spawn_node)
 	var desk := world.get_node("%Аналой") as Node3D
 	check(desk.has_node("Стол с книгой/Столешница"), "Модель аналоя")
-	check(desk.is_ancestor_of(intro.get_node(intro.note_path)), "Записка на аналое")
+	check(not desk.has_node("Записка вступления"), "Удалена недоступная записка вступления")
+	check(not intro.has_node("LightSteps") and not intro.has_node("WetTrail") and world.has_node("Исповедь/Мокрый след"), "Нет дубликатов шагов света и следов; следы исповеди на месте")
+	check(intro.has_node("Flames/Side") and intro.has_node("Flames/Columns"), "Сохранены общие маркеры свечей")
 	check(world.get_node("%Скамьи").get_child_count() == 8, "Скамьи")
 	var stages := world.get_node("Дни").get_children()
 	var sample := stages[2] as CharacterStage
@@ -49,7 +51,11 @@ func _ready() -> void:
 	GameState._load_tasks_for_day(1)
 	GameState.skip_day_spawn = true
 	GameState.phase = GameState.Phase.DAY
-	add_child(world)
+	var tree := get_tree()
+	await tree.process_frame
+	tree.current_scene = null
+	tree.root.add_child(world)
+	tree.current_scene = world
 	var door = intro.get_node(intro.DOOR_PATH)
 	check(door._leaves.size() == 2, "Две створки входной двери")
 	check(door.has_node("Door_I_A/Ручка") and door.has_node("Door_I_B/Ручка"), "Ручки двери")
@@ -88,42 +94,62 @@ func _ready() -> void:
 			spot.hold_interact()
 	check(GameState.current_tasks.clean_yard, "Прежняя уборка работает в День 2")
 	await check_sauna(world)
+	# Check the catalog's interior targets only after the actual portal made
+	# the streamed room present, not on the untouched placeholder tree.
+	var locations: Dictionary = JSON.parse_string(FileAccess.get_file_as_string("res://data/debug_locations.json"))
+	for entry in locations.locations:
+		if entry.scene == "res://main.tscn" and entry.has("spawn_node"):
+			check(world.find_child(entry.spawn_node, true, false) != null, "Точка перехода " + entry.spawn_node)
 	for d in range(4):
 		GameState.day = d
 		GameState.state_changed.emit()
-		for stage in stages:
+		await tree.process_frame
+		# The streamed Day 1 stage can replace a placeholder during reset.
+		stages = world.get_node(^"Дни").get_children()
+		for stage: Node in stages:
+			if not stage is CharacterStage:
+				check(false, "Неактивный узел дня: " + stage.name)
+				continue
 			check(stage.visible == (stage.day == d), "Видимость " + stage.name)
 			check(stage.can_process() == (stage.day == d), "Обработка " + stage.name)
 		for period in range(3):
 			GameState.phase = period
 			GameState.state_changed.emit()
-			for stage in stages:
+			for stage: Node in world.get_node(^"Дни").get_children():
+				if not stage is CharacterStage:
+					continue
 				for layer in stage.get_children():
 					if layer is CharacterStage:
 						var active: bool = stage.day == d and layer.phase == period
 						check(layer.is_visible_in_tree() == active, str(layer.get_path()))
 						check(layer.can_process() == active, "Process " + str(layer.get_path()))
 	check(world.get_node("Системы/Дневник").can_process(), "DiaryUI")
-	var finale = world.get_node("Дни/День 3/Ночь/Финал")
-	check(finale._stage == finale.Stage.LIGHT_CANDLES, "Запуск финала")
+	await tree.process_frame
+	var day3 := tree.get_first_node_in_group("day3_director")
+	check(is_instance_valid(day3) and day3._boot and is_instance_valid(day3.candles), "Действующий контроллер Дня 3")
+	if is_instance_valid(day3) and day3._boot:
+		day3.commit_night_route()
+		check(day3.data.get("route") == "sleep", "Обычная ночь Дня 3 ведёт к сну без старого финала")
+	check(not world.has_node(^"Дни/День 3/Ночь/Финал"), "Архивная сцена не входит в действующую ночь Дня 3")
 	print("WORLD_RESULT fails=", failures)
 	get_tree().quit(int(failures > 0))
 
 
 func check_sauna(world: Node) -> void:
 	var bed = world.get_node("Жилое крыло/Спальня/Кровать")
-	var inside = world.get_node("Двор/Баня")
-	var outside = world.get_node("Двор/Сруб")
-	var enter = outside.get_node("Крыльцо/Вход в баню")
-	var leave = inside.get_node("SaunaExitPortal")
-	var wash = inside.get_node("WashInteract")
-	var player = world.get_node("Игрок")
-	for portal in [enter, leave, enter]:
-		portal.interact(player)
-		portal.interact(player)
-		await get_tree().create_timer(1.5).timeout
-		var dest = portal.get_node(portal.destination)
-		check(player.global_position.distance_to(dest.global_position) < 0.15 and player.is_on_floor(), "Переход " + portal.name)
+	var enter := world.get_node(^"Двор/Сруб/Крыльцо/Вход в баню")
+	var player := world.get_node(^"Игрок") as CharacterBody3D
+	check(world.get_node_or_null(WorldStream.SAUNA_NODE) is InstancePlaceholder and not world.sauna_is_ready(), "Баня ещё не загружена в начале прохода")
+	if not await _pass_sauna_portal(enter, player):
+		return
+	var inside := world.get_node_or_null(WorldStream.SAUNA_NODE) as Node3D
+	check(is_instance_valid(inside), "Портал дождался бани и её коллизий")
+	if not is_instance_valid(inside):
+		return
+	var leave := inside.get_node(^"SaunaExitPortal")
+	var wash := inside.get_node(^"WashInteract")
+	if not await _pass_sauna_portal(leave, player) or not await _pass_sauna_portal(enter, player):
+		return
 	wash.hold_interact()
 	check(not wash._at_glass and not GameState.washed_night_two, "Спокойное мытьё днём")
 	for accept in [false, true]:
@@ -148,3 +174,19 @@ func check_sauna(world: Node) -> void:
 		check(not GameState.finish_wash(not accept), "Повторный выбор")
 		check(GameState.washed_night_two and GameState.faith == int(not accept) and GameState.temptation == int(accept), "Очки за выбор")
 		check(player.can_process() and not wash._at_glass and not wash._choice_ui, "Возврат управления")
+
+
+func _pass_sauna_portal(portal: Node, player: CharacterBody3D) -> bool:
+	portal.interact(player)
+	portal.interact(player) # Duplicate E must not start a second teleport.
+	var timeout := get_tree().create_timer(12.0, false)
+	var arrived := false
+	while timeout.time_left > 0.0:
+		await get_tree().physics_frame
+		var dest := portal.get_node_or_null(portal.destination) as Marker3D
+		arrived = is_instance_valid(dest) and not portal._busy and not player.is_fading \
+				and player.global_position.distance_to(dest.global_position) < 0.15 and player.is_on_floor()
+		if arrived:
+			break
+	check(arrived, "Переход " + portal.name)
+	return arrived

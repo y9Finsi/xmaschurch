@@ -1,6 +1,6 @@
 extends Node
-## Graphical verification: the real cook event, camera + physics ray,
-## one-shot and pause gates, plus snapshots from Godot's Runtime MCP.
+## Historical graphical fixture: explicitly seed the archived Day 3 cook task.
+## The shipped Day 3 does not load it. Keep the camera/physics/one-shot contract test.
 
 var _failures := 0
 var _checks := 0
@@ -67,6 +67,9 @@ func _run() -> void:
 	_check(_camera.is_position_in_frustum(_target), "target truly in the player's view")
 
 	_camera.look_at(_camera.global_position + Vector3.BACK * -4.0)
+	# Only the fixture sets up the archived condition; never add a live task.
+	GameState.day3_routine["white_read"] = true
+	GameState.current_tasks["cook"] = false
 	GameState.complete_task("cook")
 	await _ticks(36)
 	_check(not _lamp._played, "meal while frame points away does not burn event")

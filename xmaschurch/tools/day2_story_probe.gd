@@ -14,6 +14,7 @@ var inputs := 0
 var recorder: Node
 var walking:=false
 var photo_only := false
+var avoid_scare_view := 0.
 var last_read_line := ""
 var seam_observed:=Transform3D.IDENTITY
 var seam_lens:=0.
@@ -39,6 +40,7 @@ func _ready() -> void:
 	night_only = "night" in args
 	require_mcp = "mcp" in args
 	photo_only = "photo" in args
+	avoid_scare_view = -12. if "chase-look-down" in args else (12. if "chase-look-up" in args else 0.)
 	for arg in args:
 		if arg.begins_with("/"):
 			frames_dir = arg
@@ -160,6 +162,11 @@ func _walk_world(goal: Vector3) -> bool:
 			if not took_silhouette and is_instance_valid(story._shade):
 				took_silhouette = true
 				await _tick(35)
+				var vp := story._shade.get_node_or_null("PerchedRigViewport") as SubViewport
+				var puppet := vp.get_node_or_null("PerchedRig") as SpriteRig if vp else null
+				var perched := story._shade.get_node_or_null("Силуэт Демонессы на ветви") as MeshInstance3D
+				_check(puppet != null and puppet.get_layer_keys().size() >= 9, "actual branch silhouette uses articulated demon rig")
+				_check(vp != null and perched != null and perched.material_override is ShaderMaterial and perched.material_override.get_shader_parameter("portrait") == vp.get_texture(), "perched material receives same live rig alpha")
 				await _shot("03-silhouette")
 			await _forward(false)
 			paused_here = true
@@ -176,7 +183,10 @@ func _walk_world(goal: Vector3) -> bool:
 			return true
 		# Keep the horizon steady over near waypoints; only interaction shots pitch down.
 		var eyes:Vector3=player.get_node("Head").global_position
-		_look(Vector3(goal.x,eyes.y+clampf((goal.y-player.global_position.y)*.21,-.10,.10),goal.z))
+		var look_height := clampf((goal.y-player.global_position.y)*.21,-.10,.10)
+		if GameState.day2_stage in [S.ESCAPED,S.CHASE] and not is_zero_approx(avoid_scare_view):
+			look_height = avoid_scare_view * Vector2(diff.x,diff.z).length()
+		_look(Vector3(goal.x,eyes.y+look_height,goal.z))
 		await _tick()
 	await _forward(false)
 	print("DAY2 WALK stopped ",player.global_position, " expected ",goal)
@@ -214,11 +224,10 @@ func _visual_beat(tag:String)->void:
 				shown=shown and player.get_world_3d().direct_space_state.intersect_ray(trace).is_empty()
 			_check(shown and arm.lift>.97 and (arm.soil<.02 if clean else arm.soil>.98),
 				"both real WRAD hands visible at "+tag)
-		"сын_игрушка":
+		"дочь_встреча":
 			var stage:Node=story._evening.room
-			var toy:Node3D=stage.child.get_node("Подарок сына")
-			var face:Vector3=stage.child.global_position+Vector3.UP*.83
-			_check(stage.room.scene_file_path.ends_with("dream_1/apartment.tscn") and stage.eye.get_world_3d()!=player.get_world_3d() and stage.eye.is_position_in_frustum(toy.global_position) and stage.eye.is_position_in_frustum(face) and stage.son.gift_at_hand and stage.son.raised_before and stage.son.last_grip.distance_to(toy.global_position)<.008 and not stage.child.get_node("Actor").is_visible_in_tree(), "real retained sofa-room frames son and matching ornament")
+			var face:Vector3=stage.child.global_position+Vector3.UP*1.25
+			_check(stage.room.scene_file_path.ends_with("dream_0/apartment.tscn") and stage.eye.get_world_3d()!=player.get_world_3d() and stage.eye.is_position_in_frustum(face) and stage.daughter.current.id == "girl_vision_down" and stage.child.get_node_or_null("Подарок дочери") == null and not stage.child.get_node("Actor").is_visible_in_tree(), "real retained sofa-room frames the daughter with both hands lowered")
 		"тень_до_поворота":
 			_check(story._spoken_scare and story._shadow_elapsed<.77 and story.cemetery._angels.all(func(n):return n.pose==0), "ground shadow starts before any statue changes its pose")
 		"шов_до":
@@ -240,7 +249,7 @@ func _visual_beat(tag:String)->void:
 			_check(high.is_empty() and not low.is_empty(), "physical aperture transmits eye ray, real lower wall blocks boots")
 			_check(actor.visible and story._evening._opening.below_sill_blocks(eye.global_position,actor.global_position+Vector3.UP*.18) and eye.is_position_in_frustum(pt) and pt.z<pane.global_position.z and not story._evening.sauna.get_node("SaunaScareSprite").visible,"one original demoness framed behind glass")
 	if frames_dir.is_empty() or DisplayServer.get_name()=="headless":return
-	var wanted:Dictionary={"сын_игрушка":"12-son","тень_до_поворота":"05b-shadow","наблюдатели_калитка":"07a-watcher-position","ладони_грязь":"08-dirt","наблюдатели_баня":"08c-cabin","ладони_чистые":"09-clean","шов_до":"10-tile-before","улыбка_стекло":"11-window","шов_после":"13-tile-after","вышел_из_бани":"14-porch"}
+	var wanted:Dictionary={"дочь_встреча":"12-daughter","тень_до_поворота":"05b-shadow","наблюдатели_калитка":"07a-watcher-position","ладони_грязь":"08-dirt","наблюдатели_баня":"08c-cabin","ладони_чистые":"09-clean","шов_до":"10-tile-before","улыбка_стекло":"11-window","шов_после":"13-tile-after","вышел_из_бани":"14-porch"}
 	if not wanted.has(tag):return
 	if tag=="вышел_из_бани":
 		while is_instance_valid(player) and player.is_fading:await get_tree().process_frame
@@ -441,7 +450,7 @@ func _night_route() -> void:
 		arrivals.append(int(gate_info.id))
 		_check(_physical_gap(gate_info) and not _physical_gap(cemetery.day2_breach_info(1-int(gate_info.id))),"one real traversable breach and one closed panel: "+str(gate_info.label))
 		if not await _exit_graves(gate_info): return _fail_end("move to actual breach "+str(gate_info))
-		var first_turn := retries == 0
+		var first_turn := retries == 0 and is_zero_approx(avoid_scare_view)
 		var station := int(gate_info.station)
 		var path_x:Callable = cemetery.west_track if int(gate_info.side)<0 else cemetery._woodline
 		while station > cemetery.JUNCTION:
@@ -459,6 +468,8 @@ func _night_route() -> void:
 						_check(pos.distance_to(story._angels[1].node.global_position)<.01,"observed stone does not slide")
 					break
 				if GameState.day2_stage==S.CHASE:
+					if not is_zero_approx(avoid_scare_view):
+						_check(not story._scare_shown and story._angels.size()==3,"pursuit starts without a forward flash or backwards look")
 					break
 		if attempt < retries:
 			await _flow_until(S.SEARCH,2400)
@@ -557,7 +568,7 @@ func _bath_until(step:int,limit:=1100)->void:
 			var capture := ""
 			if text.contains("такие грязные"): capture="08-dirty-hands"
 			elif text.contains("Тише, тише"): capture="11-grin"
-			elif text.contains("какую игрушку"): capture="12-son"
+			elif text.contains("Папа! Ты наконец-то вернулся!"): capture="12-daughter"
 			if capture!="" and not _illustrated.has(capture):
 				_illustrated[capture]=true
 				await _tick(16)
@@ -652,7 +663,7 @@ func _rooms(e:Node)->void:
 	for f in 90:
 		if is_instance_valid(e.choice):break
 		await _tick()
-	if not is_instance_valid(e.choice):return _fail_end("shower, Demoness, son and agreement prompt")
+	if not is_instance_valid(e.choice):return _fail_end("shower, Demoness, daughter and agreement prompt")
 	await _press(KEY_ESCAPE)
 	await _tick(5)
 	_check(is_instance_valid(e.choice) and GameState.day2_bath==B.CHOICE and GameState.bath_answer==GameState.BathAnswer.UNSET and GameState.faith==faith and GameState.temptation==temptation,"Escape keeps the mandatory pact open without choosing or scoring")
@@ -698,7 +709,7 @@ func _rooms(e:Node)->void:
 		var church := get_tree().current_scene
 		await jobs.run_from_world(church, church.get_node("Игрок"), OS.get_cmdline_user_args().has("old"), not OS.get_cmdline_user_args().has("reject-roof"))
 		var snow:=get_tree().current_scene
-		_check(not jobs.bad and is_instance_valid(snow) and snow.scene_file_path=="res://scenes/dreams/dream_4.tscn",
+		_check(not jobs.bad and is_instance_valid(snow) and snow.scene_file_path=="res://scenes/dreams/dream_3.tscn",
 			"continuous pilgrimage -> festive audience -> playable Dream 3")
 		jobs.queue_free()
 	await _finish()
@@ -775,6 +786,8 @@ func _start_at_f1()->void:
 	var boot:=Node.new();boot.name="NightTwoAcceptanceBoot"
 	get_tree().root.add_child(boot)
 	get_tree().current_scene=boot
+	# Debug locations are lazy; load the catalogue before looking up its fixture.
+	DebugMenu._ensure_debug_ui()
 	var record:Dictionary={}
 	for entry in DebugMenu._locations:
 		if entry.get("id")=="day2_pilgrimage":record=entry;break
