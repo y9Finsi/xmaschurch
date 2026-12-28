@@ -9,7 +9,7 @@ const DOOR_STYLE := preload("res://scenes/props/main_door_hardware.gd")
 
 const CABIN_PULL := preload("res://scenes/yard/cabin_pull.tscn")
 const CABIN_DOOR_RELIEF := preload("res://assets/materials/finish_library/cabin_door_relief.gdshader")
-const WORN_WOOD := preload("res://assets/textures/sauna/Worn Wood.png")
+const WORN_WOOD := preload("res://assets/models/three_cabins/Three Cabins/Textures/Worn Wood.png")
 const WORN_WOOD_RELIEF := preload("res://assets/textures/sauna/Worn Wood NM.png")
 
 

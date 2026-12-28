@@ -1,6 +1,8 @@
 extends StaticBody3D
 
 const Cues := preload("res://scripts/game_cues.gd")
+const DemonIdentity := preload("res://scenes/characters/demon_identity.gd")
+const Demon := preload("res://scenes/characters/demon_girl_3d.gd")
 
 const STEAM := preload("res://assets/audio/foley_b/stove_steam.ogg")
 const WASH := preload("res://assets/audio/foley_b/wash_loop.ogg")
@@ -16,6 +18,7 @@ const UI := preload("res://scenes/ui/tape_ui.gd")
 
 var _used := false
 var _at_glass := false
+var _fallback_demoness: Demon
 var _choice_ui: CanvasLayer
 var _player: Node
 var _mouse_mode: Input.MouseMode
@@ -30,9 +33,10 @@ func _ready() -> void:
 		_watch_stove_range()
 	if action_kind == "wash":
 		GameState.state_changed.connect(_check_phase)
-		var figure := $"../SaunaScareSprite" as Sprite3D
-		preload("res://addons/sprite_rig/live/cutout.gd").attach(figure, .55, preload("res://scenes/characters/profiles/apparition.tres"))
-		figure.pixel_size = 1.25 / figure.texture.get_height()
+		# Keep the marker used by the alternate Day 2 route. The old ghost
+		# drawing is never enabled, even on a restored fallback wash.
+		var marker := $"../SaunaScareSprite" as Sprite3D
+		marker.texture = null
 
 
 func _check_phase() -> void:
@@ -107,12 +111,27 @@ func hold_interact() -> void:
 		end_hold()
 		if GameState.needs_wash():
 			_at_glass = true
+			_show_fallback_demoness()
 			Cues.scare(self,1.14)
 			_set_stove_quiet(true)
-			$"../SaunaScareSprite".visible = true
 			_say(player, "«А жена купила ёлку без тебя…»", "Шёпот за стеклом")
 		else:
 			_say(player, "Смыл с себя всю грязь и воск.")
+
+
+func _show_fallback_demoness() -> void:
+	var marker := $"../SaunaScareSprite" as Sprite3D
+	if not is_instance_valid(_fallback_demoness):
+		_fallback_demoness = load(DemonIdentity.SCENE).instantiate() as Demon
+		_fallback_demoness.name = "CanonicalSaunaDemoness"
+		_fallback_demoness.world_height = 1.74
+		_fallback_demoness.prepare_window_staging(1)
+		_fallback_demoness.prepare_window_scare_pose()
+		marker.add_child(_fallback_demoness)
+		_fallback_demoness.position = Vector3(-.085, -1.36, -.095)
+		_fallback_demoness.rotation.y = -.13
+		_fallback_demoness.set_window_ink(true)
+	marker.show()
 
 
 func _show_choice(player: Node) -> void:
@@ -141,7 +160,7 @@ func _choose(accepted: bool) -> void:
 
 
 func _input(event: InputEvent) -> void:
-	if _choice_ui and event.is_action_pressed("ui_cancel"):
+	if _choice_ui and event.is_action_pressed("ui_cancel") and not DebugMenu.is_pause_press(event):
 		get_viewport().set_input_as_handled()
 		cancel_wash()
 
@@ -186,6 +205,8 @@ func _foley(stream: AudioStream, volume_db: float, label: String) -> AudioStream
 
 
 func debug_start() -> void:
+	if not OS.is_debug_build():
+		return
 	var player := get_tree().get_first_node_in_group("player") as Node3D
 	if not player:
 		return

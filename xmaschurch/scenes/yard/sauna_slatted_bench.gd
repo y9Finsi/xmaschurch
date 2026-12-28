@@ -2,7 +2,7 @@
 extends Node3D
 ## Visible slatted benches; parent scene retains original collision and interaction nodes.
 const FORM := preload("res://scenes/props/crafted_fixture_mesh.gd")
-const COLOR := preload("res://assets/textures/sauna/Worn Wood.png")
+const COLOR := preload("res://assets/models/three_cabins/Three Cabins/Textures/Worn Wood.png")
 const NORMAL_MAP := preload("res://assets/textures/sauna/Worn Wood NM.png")
 const TIMBER_LOOK := preload("res://scenes/yard/sauna_timber_finish.gdshader")
 

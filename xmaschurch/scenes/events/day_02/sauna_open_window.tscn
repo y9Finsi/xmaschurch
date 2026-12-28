@@ -1,0 +1,48 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scenes/events/day_02/day2_real_window.gd" id="1_controller"]
+[ext_resource type="ArrayMesh" path="res://scenes/yard/sauna_window_baked/sauna_window_rear_wall.res" id="2_wall"]
+[ext_resource type="ConcavePolygonShape3D" path="res://scenes/yard/sauna_window_baked/sauna_window_rear_collision.res" id="3_shape"]
+[ext_resource type="Material" path="res://assets/materials/grounds/snow.tres" id="4_snow"]
+[ext_resource type="PackedScene" path="res://scenes/props/spruce_a.tscn" id="5_pine"]
+
+[sub_resource type="BoxMesh" id="SnowLedge"]
+material = ExtResource("4_snow")
+size = Vector3(9, 0.1, 8)
+
+[sub_resource type="StandardMaterial3D" id="SkyNight"]
+shading_mode = 0
+cull_mode = 2
+albedo_color = Color(0.14902, 0.196078, 0.278431, 1)
+
+[sub_resource type="QuadMesh" id="DistantSky"]
+material = SubResource("SkyNight")
+size = Vector2(10, 5)
+
+[node name="Настоящий проём душевой" type="Node3D"]
+script = ExtResource("1_controller")
+
+[node name="OpenWall" type="StaticBody3D" parent="."]
+
+[node name="Timber" type="MeshInstance3D" parent="OpenWall"]
+mesh = ExtResource("2_wall")
+
+[node name="Collision" type="CollisionShape3D" parent="OpenWall"]
+shape = ExtResource("3_shape")
+
+[node name="Снег за баней" type="MeshInstance3D" parent="."]
+position = Vector3(2.15, 0.04, -5.35)
+mesh = SubResource("SnowLedge")
+
+[node name="NearPine" parent="." instance=ExtResource("5_pine")]
+position = Vector3(-0.4, 0, -6.8)
+scale = Vector3(0.76, 0.76, 0.76)
+
+[node name="FarPine" parent="." instance=ExtResource("5_pine")]
+position = Vector3(4.7, 0.02, -8.4)
+scale = Vector3(0.76, 0.76, 0.76)
+
+[node name="DistantSky" type="MeshInstance3D" parent="."]
+position = Vector3(2.35, 2, -11.4)
+mesh = SubResource("DistantSky")
+cast_shadow = 0

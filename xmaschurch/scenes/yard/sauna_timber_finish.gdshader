@@ -13,6 +13,10 @@ uniform float near_floor : hint_range(0.,1.) = .1;
 uniform bool grain_y = false;
 uniform bool bath_floor = false;
 uniform bool use_part_tint = false;
+// Only the log shell uses the shared cabin origin. Furniture and floorboards
+// retain their old object-relative designer grain and damp patches.
+uniform bool join_log_courses = false;
+instance uniform vec3 sauna_shell_origin = vec3(0.0);
 varying vec3 p;
 varying vec3 n_local;
 varying flat vec3 x_basis;
@@ -27,6 +31,15 @@ void vertex() {
 	y_basis = normalize(MODELVIEW_MATRIX[1].xyz);
 	z_basis = normalize(MODELVIEW_MATRIX[2].xyz);
 	room_y = (MODEL_MATRIX * vec4(VERTEX,1.)).y - MODEL_MATRIX[3].y;
+	if (join_log_courses) {
+		p = (MODEL_MATRIX * vec4(VERTEX, 1.0)).xyz - sauna_shell_origin;
+		p.y -= 1.38; // Match the standard wall's original vertical origin.
+		room_y = p.y;
+		n_local = MODEL_NORMAL_MATRIX * NORMAL;
+		x_basis = VIEW_MATRIX[0].xyz;
+		y_basis = VIEW_MATRIX[1].xyz;
+		z_basis = VIEW_MATRIX[2].xyz;
+	}
 }
 
 vec2 texels(vec2 uv) {
@@ -45,7 +58,7 @@ void fragment() {
 	weight /= max(dot(weight,vec3(1.)),.001);
 	vec2 u = (grain_y ? p.zy : p.yz) * scale_m;
 	vec2 v = p.xz*scale_m + vec2(.37,.19);
-	vec2 w = p.xy*scale_m + vec2(.18,.47);
+	vec2 w = p.xy*scale_m + vec2(.18, join_log_courses ? 0.0 : .47);
 	vec2 a=relief_at(u);
 	vec2 b=relief_at(v);
 	vec2 c=relief_at(w);
