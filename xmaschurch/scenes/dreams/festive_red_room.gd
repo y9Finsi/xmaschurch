@@ -27,6 +27,7 @@ const COPY := [
 @onready var _voice_anchor: Marker3D = $AngelChair/VoiceAnchor
 var _actor: CharacterBody3D
 var awaiting_hero := false
+var _retry_wake := false
 
 func play(actor: CharacterBody3D, destination: String) -> void:
 	_actor = actor
@@ -47,26 +48,36 @@ func play(actor: CharacterBody3D, destination: String) -> void:
 	if SceneHandoff.covering(destination):
 		await SceneHandoff.destination_revealed
 
-	_allow_approach()
-	await conversation_requested
-	await _turn_to_angel()
+	await _await_chair(false)
 	for line in COPY:
 		await _actor.say_manual_line(line[1], line[0])
 		if line.size() > 2:
 			await get_tree().create_timer(line[2], false).timeout
 
-func _allow_approach() -> void:
+func retry_wake() -> void:
+	await _await_chair(true)
+
+
+func _await_chair(retry: bool) -> void:
+	_allow_approach(retry)
+	await conversation_requested
+	await _turn_to_angel()
+
+
+func _allow_approach(retry: bool) -> void:
 	Input.mouse_mode = Input.MOUSE_MODE_CAPTURED
 	_actor.set_look_enabled(true)
 	_actor.can_move = true
 	_actor.set_interaction_hidden(false)
+	_actor.crosshair.visible = TapePreferences.aim and not _actor.is_world_hud_masked()
 	_actor.lock_interact_until_released()
 	awaiting_hero = true
-	_actor.show_temp_hint("Подойти к креслу напротив Ангелессы", 3.2, false, "")
+	_retry_wake = retry
+	_actor.show_temp_hint("Не удалось проснуться. Подойти к креслу и повторить" if retry else "Подойти к креслу напротив Ангелессы", 3.2, false, "")
 
 func interaction_prompt(kind: String) -> String:
 	if kind == "chair" and awaiting_hero and _actor.global_position.distance_to(chair.global_position) < 1.85:
-		return "[E] Поговорить с Ангелессой"
+		return "[E] Повторить пробуждение" if _retry_wake else "[E] Поговорить с Ангелессой"
 	return ""
 
 func use_fixture(kind: String) -> void:

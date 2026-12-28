@@ -1,0 +1,146 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" path="res://assets/dream0_estate_v2/arch_edmar.glb" id="home"]
+
+[sub_resource type="StandardMaterial3D" id="Metal"]
+albedo_color = Color(0.18, 0.19, 0.17, 1)
+roughness = 0.84
+metallic = 0.15
+
+[sub_resource type="StandardMaterial3D" id="Glass"]
+albedo_color = Color(0.95, 0.77, 0.48, 1)
+roughness = 0.42
+metallic = 0.0
+emission_enabled = true
+emission = Color(0.95, 0.71, 0.37, 1)
+emission_energy_multiplier = 0.68
+
+[sub_resource type="StandardMaterial3D" id="Rust"]
+albedo_color = Color(0.19, 0.115, 0.07, 1)
+roughness = 0.87
+metallic = 0.1
+
+[sub_resource type="BoxShape3D" id="LeftWingShape"]
+size = Vector3(8.0535, 15.8, 6.84)
+
+[sub_resource type="BoxMesh" id="LeftConduitMesh"]
+material = SubResource("Rust")
+size = Vector3(0.045, 0.045, 6.76)
+
+[sub_resource type="BoxShape3D" id="RightWingShape"]
+size = Vector3(8.0535, 15.8, 6.84)
+
+[sub_resource type="BoxMesh" id="RightConduitMesh"]
+material = SubResource("Rust")
+size = Vector3(0.045, 0.045, 6.76)
+
+[sub_resource type="BoxShape3D" id="UpperMassShape"]
+size = Vector3(3.64, 12.33, 6.84)
+
+[sub_resource type="BoxMesh" id="NorthFixtureHousingMesh"]
+material = SubResource("Metal")
+size = Vector3(0.55, 0.14, 0.23)
+
+[sub_resource type="BoxMesh" id="NorthDiffuserMesh"]
+material = SubResource("Glass")
+size = Vector3(0.46, 0.065, 0.17)
+
+[sub_resource type="BoxMesh" id="MiddleFixtureHousingMesh"]
+material = SubResource("Metal")
+size = Vector3(0.55, 0.14, 0.23)
+
+[sub_resource type="BoxMesh" id="MiddleDiffuserMesh"]
+material = SubResource("Glass")
+size = Vector3(0.46, 0.065, 0.17)
+
+[sub_resource type="BoxMesh" id="SouthFixtureHousingMesh"]
+material = SubResource("Metal")
+size = Vector3(0.55, 0.14, 0.23)
+
+[sub_resource type="BoxMesh" id="SouthDiffuserMesh"]
+material = SubResource("Glass")
+size = Vector3(0.46, 0.065, 0.17)
+
+[node name="EstateArch" type="Node3D"]
+
+[node name="AuthorEdmar" parent="." instance=ExtResource("home")]
+
+[node name="LeftWingBody" type="StaticBody3D" parent="."]
+position = Vector3(-5.84675, 7.9, 0)
+
+[node name="Shape" type="CollisionShape3D" parent="LeftWingBody"]
+shape = SubResource("LeftWingShape")
+
+[node name="LeftConduit" type="MeshInstance3D" parent="."]
+position = Vector3(-1.72, 3.24, 0)
+mesh = SubResource("LeftConduitMesh")
+
+[node name="RightWingBody" type="StaticBody3D" parent="."]
+position = Vector3(5.84675, 7.9, 0)
+
+[node name="Shape" type="CollisionShape3D" parent="RightWingBody"]
+shape = SubResource("RightWingShape")
+
+[node name="RightConduit" type="MeshInstance3D" parent="."]
+position = Vector3(1.72, 3.24, 0)
+mesh = SubResource("RightConduitMesh")
+
+[node name="UpperMassBody" type="StaticBody3D" parent="."]
+position = Vector3(0, 9.635, 0)
+
+[node name="Shape" type="CollisionShape3D" parent="UpperMassBody"]
+shape = SubResource("UpperMassShape")
+
+[node name="NorthFixtureHousing" type="MeshInstance3D" parent="."]
+position = Vector3(0, 3.36, 2.52)
+mesh = SubResource("NorthFixtureHousingMesh")
+
+[node name="NorthDiffuser" type="MeshInstance3D" parent="."]
+position = Vector3(0, 3.27, 2.52)
+mesh = SubResource("NorthDiffuserMesh")
+
+[node name="NorthLamp" type="OmniLight3D" parent="."]
+position = Vector3(0, 3.08, 2.52)
+light_color = Color(1, 0.75, 0.48, 1)
+light_energy = 0.65
+light_specular = 0.14
+omni_range = 5.2
+omni_attenuation = 1.5
+shadow_enabled = true
+shadow_bias = 0.06
+
+[node name="MiddleFixtureHousing" type="MeshInstance3D" parent="."]
+position = Vector3(0, 3.36, 0.0)
+mesh = SubResource("MiddleFixtureHousingMesh")
+
+[node name="MiddleDiffuser" type="MeshInstance3D" parent="."]
+position = Vector3(0, 3.27, 0.0)
+mesh = SubResource("MiddleDiffuserMesh")
+
+[node name="TunnelLamp" type="OmniLight3D" parent="."]
+position = Vector3(0, 3.08, 0.0)
+light_color = Color(1, 0.75, 0.48, 1)
+light_energy = 2.85
+light_specular = 0.14
+omni_range = 5.2
+omni_attenuation = 1.5
+shadow_enabled = true
+shadow_bias = 0.06
+
+[node name="SouthFixtureHousing" type="MeshInstance3D" parent="."]
+position = Vector3(0, 3.36, -2.52)
+mesh = SubResource("SouthFixtureHousingMesh")
+
+[node name="SouthDiffuser" type="MeshInstance3D" parent="."]
+position = Vector3(0, 3.27, -2.52)
+mesh = SubResource("SouthDiffuserMesh")
+
+[node name="SouthLamp" type="OmniLight3D" parent="."]
+position = Vector3(0, 3.08, -2.52)
+light_color = Color(1, 0.75, 0.48, 1)
+light_energy = 0.65
+light_specular = 0.14
+omni_range = 5.2
+omni_attenuation = 1.5
+shadow_enabled = true
+shadow_bias = 0.06

@@ -67,8 +67,30 @@ func say(text: String, duration: float = 3.2, spoken := false, speaker := "ГГ 
 
 
 func say_manual(text: String, speaker := "ГГ · мысль") -> void:
-	if is_instance_valid(_player) and _player.has_method("say_manual_line"):
+	if not is_instance_valid(_player) or not _player.has_method("say_manual_line"):
+		return
+	if speaker != "Ангел" or not is_instance_valid(angel_sprite) or not angel_sprite.has_method("set_mouth_open"):
 		await _player.say_manual_line(text, speaker)
+		return
+	# Same caption/confirmation as before. Articulate only revealed glyphs
+	# rather than moving the mouth while the player reads a complete line.
+	_player.show_manual_caption(text,speaker)
+	var serial: int = _player._hint_serial
+	var last_count := -1
+	while is_instance_valid(_player) and is_instance_valid(angel_sprite) and _player._hint_manual and _player._hint_serial==serial:
+		var reveal = _player._hint_reveal
+		var label: Label = _player.hint_label
+		var count := label.visible_characters
+		if not reveal.is_active():
+			angel_sprite.call("set_mouth_open",0.)
+		elif count != last_count and count>0 and count<=label.text.length():
+			var letter := label.text[count-1].to_lower()
+			var opening := .82 if "аеёиоуыэюяaeiouy".contains(letter) and not letter.is_empty() else (.30 if letter != letter.to_upper() else 0.)
+			angel_sprite.call("set_mouth_open",opening)
+		last_count=count
+		await get_tree().physics_frame
+	if is_instance_valid(angel_sprite):
+		angel_sprite.call("set_mouth_open",0.)
 
 
 func set_player_locked(locked: bool) -> void:
@@ -78,15 +100,26 @@ func set_player_locked(locked: bool) -> void:
 
 
 func finish_dream() -> void:
-	await _return_to_church(SceneHandoff.MORNING)
+	if await request_wake() != OK and is_inside_tree():
+		set_player_locked(false)
 
 
-func _return_to_church(style: StringName, already_black := false, cached: PackedScene = null) -> void:
+## Callers with a chair, choice overlay or another authored lock restore their
+## own controls after a rejected request. The optional outcome commits once.
+func request_wake(outcome := Callable()) -> Error:
+	return await _return_to_church(SceneHandoff.MORNING, false, null, outcome)
+
+
+func _return_to_church(style: StringName, already_black := false, cached: PackedScene = null,
+		outcome := Callable()) -> Error:
 	if _finishing:
-		return
+		return ERR_BUSY
 	_finishing = true
-	var advance := func(): GameState.advance_phase()
+	var advance := func():
+		if outcome.is_valid():
+			outcome.call()
+		GameState.advance_phase()
 	var result := await SceneHandoff.go(CHURCH_SCENE, style, advance, already_black, cached)
 	if result != OK and is_inside_tree():
 		_finishing = false
-		set_player_locked(false)
+	return result

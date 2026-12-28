@@ -7,13 +7,15 @@ const BOWL_ROOT_DROP := 1.65
 const BROTH_FROM_ROOT := 1.13
 const FIR := "res://assets/retroworld/3D_Retro_World 0.01/GLTF/Vegetation/Trees/Picea Abies/Picea_Abies_A.glb"
 # The campaign owns the choice and the transition to Day 3.
-const RED_ROOM := "res://scenes/dreams/dream_3.tscn"
+const RED_ROOM := "res://scenes/dreams/dream_2.tscn"
 const SNOW_FINISH := preload("res://assets/materials/grounds/snow.tres")
 const FROST := preload("res://assets/shaders/winter_conifer.gdshader")
 const Atmosphere := preload("res://scenes/dreams/marusia_festive_dream/festive_atmosphere.gd")
 var atmosphere := Atmosphere.new()
 var world := WorldEnvironment.new()
-var tree_solids: Array[StaticBody3D] = []
+var landings: Array[AnimatableBody3D] = []
+var soup_ceramic: AnimatableBody3D
+var soup_ceramic_y := 0.0
 var tree_solid := false
 
 @onready var player = $Player
@@ -33,7 +35,6 @@ var recovering := false
 var route_root: Node3D
 var snow: CPUParticles3D
 var crown := Node3D.new()
-var tables: Array[Node3D] = []
 var jelly_body: Node3D
 var wobble: Tween
 var elapsed := 0.0
@@ -75,12 +76,13 @@ func _ready() -> void:
 	_make_landscape()
 	_make_route()
 	_make_snow()
-	_play_loop(holiday, preload("res://scenes/dreams/marusia_festive_dream/feast.ogg"), -12.0)
 	player.can_move = false
 	player.set_look_enabled(false)
 	# The bedroom handoff keeps the entire opening visible after the cover lifts.
 	if SceneHandoff.covering(scene_file_path):
-		await SceneHandoff.destination_revealed
+		if not await SceneHandoff.wait_until_revealed(self):
+			return
+	_play_loop(holiday, preload("res://scenes/dreams/marusia_festive_dream/feast.ogg"), -12.0)
 	_begin_story()
 
 
@@ -89,7 +91,6 @@ func _make_environment() -> void:
 	environment.background_mode = Environment.BG_SKY
 	sky_material = ShaderMaterial.new()
 	sky_material.shader = preload("res://assets/shaders/winter_night_sky.gdshader")
-	sky_material.set_shader_parameter("nadir",Color("#637c8e"))
 	var sky := Sky.new()
 	sky.process_mode = Sky.PROCESS_MODE_INCREMENTAL
 	sky.sky_material = sky_material
@@ -107,9 +108,6 @@ func _make_environment() -> void:
 	sun.directional_shadow_mode = DirectionalLight3D.SHADOW_ORTHOGONAL
 	sun.directional_shadow_max_distance = 38.0
 	sun.shadow_opacity = .52
-	environment.tonemap_mode = Environment.TONE_MAPPER_FILMIC
-	environment.tonemap_exposure = .83
-	environment.tonemap_white = 3.5
 	add_child(sun)
 	rim_key.name="CanopyFill"
 	rim_key.rotation_degrees=Vector3(-23,134,0)
@@ -149,12 +147,12 @@ func _make_landscape() -> void:
 		var table := Node3D.new()
 		route_root.add_child(table)
 		table.position = [Vector3(-15,19,-4),Vector3(17,15,-26)][i]
-		tables.append(table)
 		_model(KITCHEN+"table_02.glb",Vector3(0,-3.3,0),Vector3(6.6,3.3,4.8),table)
 		_kit("carpet_round_large",Vector3.ZERO,Vector3(5.5,.075,4.15),table)
 		_kit("hot_chocolate_decorated",Vector3(-1.5,.1,-.9),Vector3(1,.95,.9),table)
 		_kit("gingerbread_house_decorated",Vector3(.95,.1,-.5),Vector3(2.1,2.1,1.9),table)
 		_kit("plate_decorated_B",Vector3(-.6,.1,1.1),Vector3(1.85,.38,1.85),table)
+		_register_scenery_drift(table, .61, 1.25 + i * 2.4, 1, .92, 34.0)
 
 func _make_route() -> void:
 	var start := Vector3(0,20,0)
@@ -165,42 +163,48 @@ func _make_route() -> void:
 	_model(KITCHEN+"clean_plate.glb",Vector3(1.87,20.06,-1.13),Vector3(2.3,.19,2.35),route_root)
 	_sandwich(route_root,Vector3(1.87,20.26,-1.13),.94)
 	_kit("hot_chocolate_decorated",Vector3(2.42,20.05,-2.16),Vector3(.8,.96,.8),route_root)
+	if RenderingServer.get_current_rendering_method() != "gl_compatibility":
+		# Giant cocoa cup gets a correspondingly oversized partial cocoa rim.
+		var traces := preload("res://scenes/environment/local_traces/local_traces.gd")
+		traces.mark(route_root,"CocoaRingAtFirstCup",traces.RING,Vector3(2.18,20.03,-2.12),Vector2(.63,.60),.32,Color("#6b3f24b0"))
 	soldier.name = "FloatingNutcracker"
 	route_root.add_child(soldier)
 	_model(DECOR+"nutcracker-soldier.glb",Vector3.DOWN*7,Vector3(5.23,14,4.59),soldier)
 	_float_soldier()
 	player.position.z = 1.35
 	player.head.rotation.x = -.25
-	_lamp(route_root,Vector3(1.1,22.55,-1.1),Color("#ffcf85"),.68,6.8)
+	_lamp(route_root,Vector3(1.1,22.55,-1.1),Color("#ffcf85"),.74,6.8)
 	for i in 3:
 		var cup := _model(KITCHEN+"glass_of_water_02.glb",[Vector3(-4.3,18.3,-10.8),Vector3(6.5,20.2,-9.6),Vector3(4.5,21.6,-12.1)][i],Vector3(1.45,3.1,1.45),route_root)
 		cup.rotation.z = [-.21,.25,-.16][i]
+		_register_scenery_drift(cup, .24, .72 + i * 1.43, 0, .55, 21.0)
 	var jelly := Vector3(0,20.3,-5.8)
-	_platform(jelly,Vector3(3.2,.65,3.2))
-	_model(KITCHEN+"clean_plate.glb",jelly-Vector3.UP*.94,Vector3(4.12,.33,4.12),route_root)
+	var jelly_landing := _platform(jelly, Vector3(3.2,.65,3.2))
+	_model(KITCHEN+"clean_plate.glb", Vector3.DOWN*.94, Vector3(4.12,.33,4.12), jelly_landing)
 	jelly_body=Node3D.new()
-	route_root.add_child(jelly_body)
-	jelly_body.position=jelly-Vector3.UP*.63
+	jelly_landing.add_child(jelly_body)
+	jelly_body.position=Vector3.DOWN*.63
 	_aspic(jelly_body,Vector3.ZERO,Vector3(3.22,.63,3.20))
 	var fork := Vector3(-.6,21.2,-10)
 	_author_landing("table_fork", fork)
 	var bread:=Vector3(.3,21.7,-14.4)
-	_platform(bread,Vector3(3.2,.6,3.1))
-	_sandwich(route_root,bread-Vector3.UP*.68,1.70)
+	var bread_landing := _platform(bread, Vector3(3.2,.6,3.1))
+	_sandwich(bread_landing, Vector3.DOWN*.68, 1.70)
 	var spoon:=Vector3(.6,22.2,-19)
 	_author_landing("serving_spoon", spoon)
 	_mount_soup(spoon - Vector3.UP * BOWL_ROOT_DROP)
 	for i in 2:
 		var pos: Vector3=[Vector3(-.3,22.3,-24),Vector3(.5,22.8,-29)][i]
 		var size: Vector3=[Vector3(3.4,1.9,3.5),Vector3(3.8,2.8,3.9)][i]
-		_platform(pos,size)
-		_kit(["present_C_red","present_A_green"][i],pos-Vector3.UP*size.y,Vector3(size.x,size.y*1.07,size.z),route_root)
+		var present_landing := _platform(pos, size)
+		_kit(["present_C_red","present_A_green"][i],Vector3.DOWN*size.y,Vector3(size.x,size.y*1.07,size.z),present_landing)
 	_author_landing("bridge_axe", Vector3(0,23.1,-39))
-	var ledge:=Vector3(0,23.1,-45)
-	_platform(ledge,Vector3(6,.6,4))
-	_model(ROOM_ASSETS+"yard_branch.glb",ledge-Vector3.UP*.81,Vector3(6.7,.76,4),route_root)
+	# Keep the approach overlapped with the visible axe tip, but put the
+	# checkpoint's centre beyond the axe triangles even across the walk snap.
+	var ledge:=Vector3(0,23.1,-45.55)
+	var ledge_landing := _platform(ledge, Vector3(6,.6,4))
+	_model(ROOM_ASSETS+"yard_branch.glb",Vector3.DOWN*.81,Vector3(6.7,.76,4),ledge_landing)
 
-	var first_tree_visual := route_root.get_child_count()
 	route_root.add_child(crown)
 	crown.name = "ToyCrown"
 	var fir := _pine(Vector3(0,8.7,-63),Vector3(15.6,31.9,15.7),crown,.59,0)
@@ -220,31 +224,28 @@ func _make_route() -> void:
 		if route.size() in COOKIE_LANDINGS:
 			_cookie_landing(p, angle)
 		else:
-			_platform(p, Vector3(3.3, .35, 3.3))
-			_ornament(p, angle, i)
+			var ornament_landing := _platform(p, Vector3(3.3, .35, 3.3), crown)
+			_ornament(ornament_landing, angle, i)
 	var final := Vector3(0, route.back().y + .65, tree_center.z)
-	_platform(final, Vector3(4.5, .5, 4))
-	_kit("train_wagon", final - Vector3.UP * 2.7, Vector3(4.65, 2.7, 4.05), crown)
-	_make_star(final, angle)
+	var final_landing := _platform(final, Vector3(4.5, .5, 4), crown)
+	_kit("train_wagon", Vector3.DOWN * 2.7, Vector3(4.65, 2.7, 4.05), final_landing)
+	_make_star(final_landing, angle)
 	_make_route_guide()
-	for child in route_root.get_children().slice(first_tree_visual):
-		if child == crown:
-			continue
-		child.reparent(crown)
-		if child is StaticBody3D:
-			tree_solids.append(child)
-			child.collision_layer = 0
-			child.collision_mask = 0
+	for i in range(FIRST_TREE_LANDING, landings.size()):
+		landings[i].collision_layer = 0
+		landings[i].collision_mask = 0
 	crown.position.y = -29.0
 
 
 func _cookie_landing(p: Vector3, angle: float) -> void:
 	# The baked cookie itself is the landing; no invisible square or topper.
 	# Spare boughs, miniature firs and lanterns formerly blocked this jump.
-	var cookie := _kit("cookie", p - Vector3.UP * .562, Vector3(3.70, .62, 3.86), crown)
-	cookie.name = "CookieLanding%02d" % route.size()
+	var cookie_index := route.size()
+	var landing := _landing(p, crown)
+	var cookie := _kit("cookie", Vector3.DOWN * .562, Vector3(3.70, .62, 3.86), landing)
+	cookie.name = "CookieLanding%02d" % cookie_index
 	cookie.rotation.y = angle + .35
-	_attach_support_surface(_landing(p), cookie)
+	_attach_support_surface(landing, cookie)
 
 
 func _make_route_guide() -> void:
@@ -267,19 +268,18 @@ func _place_route_guide() -> void:
 	var target := maxi(latest_landing + 1, FIRST_TREE_LANDING)
 	route_guide.visible = tree_solid and latest_landing >= 7 and target < route.size() - 1
 	if route_guide.visible:
-		route_guide.position = route[target] + Vector3.UP * (.45 + .075 * sin(elapsed * 3.1))
+		route_guide.position = crown.to_local(landing_position(target)) + Vector3.UP * (.45 + .075 * sin(elapsed * 3.1))
 
-func _ornament(p:Vector3,angle:float,index:int) -> void:
+func _ornament(landing: Node3D, angle: float, index: int) -> void:
 	var toy:String=["train_wagon","present_C_red","train_tender_presents_A","bell_decorated","present_sphere_B_blue","train_locomotive","present_A_green","present_sphere_A_red"][index%8]
 	var h:=2.26 if "train" in toy else 2.48
 	# Locomotive boiler, bell clapper, ribbon and wheels project below the playable top, as on a hanging toy.
-	var prop:=_kit(toy,p-Vector3.UP*h,Vector3(3.5,h,3.35),crown)
+	var prop:=_kit(toy,Vector3.DOWN*h,Vector3(3.5,h,3.35),landing)
 	prop.rotation.y=angle+.34
 
-func _make_star(final:Vector3,angle:float)->void:
-	var doorway:=Node3D.new()
-	crown.add_child(doorway)
-	doorway.position=final
+func _make_star(landing: Node3D, angle: float) -> void:
+	var doorway := Node3D.new()
+	landing.add_child(doorway)
 	doorway.rotation.y=angle
 	var star:=_model(DECOR+"christmas-tree-star-gold.glb",Vector3(0,-.8,-2.27),Vector3(7.75,7.45,.99),doorway)
 	for mesh:MeshInstance3D in star.find_children("*","MeshInstance3D",true,false):
@@ -300,7 +300,7 @@ func _make_star(final:Vector3,angle:float)->void:
 	# Two modelled beacons mark the front edge of the final landing without lifting the fog or sky.
 	for side:float in [-1.,1.]:
 		_kit("lantern_mini",Vector3(side*1.68,.04,.68),Vector3(.58,.88,.58),doorway)
-		_lamp(doorway,Vector3(side*1.68,.85,.77),Color("#ffd09d"),1.35,3.8)
+		_lamp(doorway,Vector3(side*1.68,.85,.77),Color("#ffd09d"),1.47,3.8)
 	star_light=_lamp(doorway,Vector3(-.72,2.3,1.62),Color("#f3ab8b"),2.6,6.5)
 
 func _lamp(parent:Node3D,where:Vector3,color:Color,power:float,radius:float)->OmniLight3D:
@@ -312,14 +312,32 @@ func _lamp(parent:Node3D,where:Vector3,color:Color,power:float,radius:float)->Om
 	lamp.omni_range=radius
 	return lamp
 
-func _landing(top: Vector3) -> StaticBody3D:
+func _landing(top: Vector3, parent: Node3D = null) -> AnimatableBody3D:
 	route.append(top)
-	var body := StaticBody3D.new()
+	var body := AnimatableBody3D.new()
 	body.position = top
 	body.name = "Landing%02d" % (route.size() - 1)
 	body.set_meta(&"festive_landing", route.size() - 1)
-	route_root.add_child(body)
+	(parent if parent != null else route_root).add_child(body)
+	landings.append(body)
 	return body
+
+
+func landing_position(index: int) -> Vector3:
+	return landings[index].global_position
+
+
+func _animate_landings() -> void:
+	# Slow, phase-related travel keeps adjacent rises comfortably inside
+	# the existing jump arc. The opening table stays fixed as the spawn.
+	for index in range(1, landings.size()):
+		landings[index].position.y = route[index].y + _landing_lift(index)
+	if is_instance_valid(soup_ceramic):
+		soup_ceramic.position.y = soup_ceramic_y + _landing_lift(soup_index)
+
+
+func _landing_lift(index: int) -> float:
+	return (.13 if index < FIRST_TREE_LANDING else .23) * sin(elapsed * 1.22 + float(index) * .55)
 
 
 func _authored_prop(stem: String, at: Vector3) -> Node3D:
@@ -344,19 +362,22 @@ func _author_landing(stem: String, top: Vector3) -> void:
 	var visual := _authored_prop(stem, top)
 	if visual:
 		_attach_support_surface(body, visual)
+		visual.reparent(body)
 
 
 func _mount_soup(at: Vector3) -> void:
 	var visual := _authored_prop("beet_stew", at)
 	if visual == null:
 		return
-	var ceramic := StaticBody3D.new()
-	ceramic.name = "BeetStewCeramic"
-	route_root.add_child(ceramic)
-	ceramic.position = at
-	# The ceramic shell and handles are solid. Broth and food garnish are
-	# not a second invisible landing; entering the actual broth resets.
-	_attach_support_surface(ceramic, visual, ["Frosted blue enamel", "Worn enamel lip", "Oxidized bail handles"])
+	soup_ceramic = AnimatableBody3D.new()
+	soup_ceramic.name = "BeetStewCeramic"
+	soup_ceramic.position = at
+	soup_ceramic_y = at.y
+	route_root.add_child(soup_ceramic)
+	# The rim and spoon share vertical travel but have separate collision IDs:
+	# touching the soup bowl shouldn't count as a completed spoon jump.
+	_attach_support_surface(soup_ceramic, visual, ["Frosted blue enamel", "Worn enamel lip", "Oxidized bail handles"])
+	visual.reparent(soup_ceramic)
 
 
 func _attach_support_surface(body: StaticBody3D, visual: Node3D, only_materials: Array = []) -> void:
@@ -406,8 +427,10 @@ func _support_box(body: StaticBody3D, top_offset: Vector3, size: Vector3, yaw :=
 	body.add_child(shape)
 
 
-func _platform(top: Vector3, size: Vector3) -> void:
-	_support_box(_landing(top), Vector3.ZERO, size)
+func _platform(top: Vector3, size: Vector3, parent: Node3D = null) -> AnimatableBody3D:
+	var body := _landing(top, parent)
+	_support_box(body, Vector3.ZERO, size)
+	return body
 
 
 func _material(color: Color, roughness := .75, metallic := 0.0, glow := Color.BLACK) -> StandardMaterial3D:
@@ -473,11 +496,17 @@ func _kit(id:String,p:Vector3,size:Vector3,parent:Node3D)->Node3D:
 	var prop:=_model(KIT+id+".gltf",p,size,parent)
 	var hard:=.75 if ("bell" in id or "sphere" in id or "lantern" in id or "train" in id) else .19
 	if "plate" in id or "chocolate" in id: hard=.55
+	var family := 0
+	if "carpet" in id: family = 1
+	elif "cookie" in id or "gingerbread" in id: family = 2
+	elif "plate" in id or "chocolate" in id: family = 3
+	elif "bell" in id or "lantern" in id: family = 4
+	elif "present_sphere" in id: family = 5
 	for part:MeshInstance3D in prop.find_children("*","MeshInstance3D",true,false):
 		for ix in part.mesh.get_surface_count():
 			var source:=part.get_active_material(ix) as StandardMaterial3D
 			if not source:continue
-			var key:=str(source.get_instance_id())+":"+str(hard)
+			var key:=str(source.get_instance_id())+":"+str(hard)+":"+str(family)
 			if not finish_cache.has(key):
 				var coat:=ShaderMaterial.new()
 				coat.shader=LACQUER
@@ -486,6 +515,9 @@ func _kit(id:String,p:Vector3,size:Vector3,parent:Node3D)->Node3D:
 				coat.set_shader_parameter("wear_map",PAINT_R)
 				coat.set_shader_parameter("lacquer_normal",PAINT_N)
 				coat.set_shader_parameter("hard_finish",hard)
+				coat.set_shader_parameter("surface_family",family)
+				if family == 1:
+					coat.set_shader_parameter("fiber_normal",preload("res://assets/textures/dream_opaque/Fabric036_paired_gl.png"))
 				coat.set_shader_parameter("glowing",.55 if "glow" in source.resource_name.to_lower() else 0.)
 				finish_cache[key]=coat
 			part.set_surface_override_material(ix,finish_cache[key])
@@ -631,27 +663,26 @@ func _physics_process(delta: float) -> void:
 	elapsed += delta
 	for drifter in drifters: drifter.glide(delta,pos)
 	_float_soldier()
-	for i in tables.size():
-		tables[i].rotation.z = .055 * sin(elapsed * .72 + i * 2.4)
 	reveal = atmosphere.advance_reveal(delta, highest_landing >= 7)
 	_score(delta)
 	crown.position.y = lerpf(-29.0, 0.0, reveal)
+	_animate_landings()
 	if not tree_solid and reveal >= 1.0:
 		tree_solid = true
-		for landing in tree_solids:
-			landing.collision_layer = 1
-			landing.collision_mask = 1
+		for i in range(FIRST_TREE_LANDING, landings.size()):
+			landings[i].collision_layer = 1
+			landings[i].collision_mask = 1
 		player.show_temp_hint("Ёлка поднялась. Огонёк покажет следующий прыжок.", 2.8)
 	star_light.light_energy = 2.6 + .14 * sin(elapsed * 1.3)
 	snow.global_position = pos + Vector3(0, 4, 0)
 	snow.emitting = true
-	var spoon := route[soup_index]
+	var spoon := landing_position(soup_index)
 	var broth_y := spoon.y - BOWL_ROOT_DROP + BROTH_FROM_ROOT
 	if Vector2(pos.x - spoon.x, pos.z - spoon.z).length() < BROTH_RADIUS \
 			and pos.y < broth_y + .02 and pos.y > spoon.y - BOWL_ROOT_DROP - .18:
 		_return_to(soup_index - 2, "Нет, только не борщ…")
 		return
-	if pos.y < route[checkpoint].y - 6.5:
+	if pos.y < landing_position(checkpoint).y - 6.5:
 		_return_to(checkpoint, "Ещё раз.")
 		return
 	_record_landing(_supported_landing())
@@ -680,7 +711,7 @@ func _return_to(index: int, caption: String) -> void:
 	recovering = true
 	latest_landing = index
 	_place_route_guide()
-	player.global_position = route[index] + Vector3(0, .08, 0)
+	player.global_position = landing_position(index) + Vector3(0, .08, 0)
 	player.velocity = Vector3.ZERO
 	# Snap once to the trunk on recovery. Head and body remain under mouse
 	# control immediately after this, not a separate scripted camera.
@@ -725,6 +756,8 @@ func _enter_room() -> void:
 	if room_entered or SceneHandoff.busy:
 		return
 	room_entered = true
+	# Warm the renumbered Red Room under the existing doorway fade.
+	SceneHandoff.prepare(RED_ROOM)
 	player.can_move = false
 	player.set_look_enabled(false)
 	player.velocity = Vector3.ZERO
@@ -831,43 +864,76 @@ func _build_tree_door(base: Node3D, star: Node3D) -> void:
 
 
 func _build_invitation_door(base: Node3D) -> void:
-	# Opening portrait vignette; the playable door at the star is separate.
-	var arch:=_model("res://assets/models/molefay_church_fence/iron_rail_arch.glb",Vector3(0,-.05,-.10),Vector3(2.83,3.73,.46),base)
-	arch.name="WroughtIronFrame"
-	var hinge:=Node3D.new()
-	base.add_child(hinge)
-	hinge.position=Vector3(1.02,0,.03)
-	hinge.rotation.y=1.99
-	_model("res://assets/models/psx_furniture_clean/PSX_Furniture_1_Clean_GLB/GLB_Photo/door_house.glb",Vector3(-1,0,0),Vector3(2,3.24,.17),hinge)
-	var aperture:=QuadMesh.new()
-	aperture.size=Vector2(2.08,3.31)
-	var glow:=ShaderMaterial.new()
-	glow.shader=preload("res://scenes/dreams/marusia_festive_dream/shaders/family_threshold.gdshader")
-	_mesh(aperture,Vector3(0,1.64,-.11),glow,base)
-	_portrait(base,DECOR+"wife.png",.52,3.13,.01,.58)
-	_portrait(base,DECOR+"daughter.png",-.55,2.29,.08,.08)
+	# The family vignette is separate from the playable threshold at the star.
+	# Give it the same finished oak and bronze, without an iron gate across the opening.
+	const Finish = preload("res://scenes/dreams/marusia_festive_dream/tree_door_finish.gd")
+	var stile := Finish.wood(false, false)
+	var rail := Finish.wood(true, false)
+	var panel := Finish.wood(false, true)
+	var frame := Node3D.new()
+	frame.name = "FamilyDoorFrame"
+	base.add_child(frame)
+	for side: float in [-1., 1.]:
+		_door_trim(frame, Vector3(1.18*side, 1.65, -.31), Vector3(.19, 3.3, .9), stile)
+		_door_trim(frame, Vector3(1.24*side, 1.68, .17), Vector3(.24, 3.42, .11), stile)
+	_door_trim(frame, Vector3(0, 3.32, -.31), Vector3(2.55, .19, .9), rail)
+	_door_trim(frame, Vector3(0, 3.43, .17), Vector3(2.72, .16, .13), rail)
+	_door_trim(frame, Vector3(0, -.05, -.34), Vector3(2.59, .16, .99), rail)
+
+	var leaf := Node3D.new()
+	leaf.name = "FamilyDoorLeaf"
+	base.add_child(leaf)
+	leaf.position = Vector3(1.08, .03, .11)
+	leaf.rotation.y = 2.08
+	_door_trim(leaf, Vector3(-1.08, 1.58, 0), Vector3(2.16, 3.16, .11), stile)
+	for y: float in [.80, 2.35]:
+		_door_trim(leaf, Vector3(-1.08, y, -.065), Vector3(1.77, 1.36, .07), rail)
+		_door_trim(leaf, Vector3(-1.08, y, -.107), Vector3(1.62, 1.20, .032), panel)
+	_door_trim(leaf, Vector3(-1.91, 1.54, -.08), Vector3(.13, .25, .065), Finish.BRONZE)
+	var knob := SphereMesh.new()
+	knob.radius = .074
+	knob.height = .148
+	knob.radial_segments = 24
+	knob.rings = 12
+	_mesh(knob, Vector3(-1.91, 1.56, -.16), Finish.BRONZE, leaf)
+
+	# The room is behind the door's reveal, not wallpaper pasted to its front.
+	var aperture := QuadMesh.new()
+	aperture.size = Vector2(2.23, 3.33)
+	var glow := ShaderMaterial.new()
+	glow.shader = preload("res://scenes/dreams/marusia_festive_dream/shaders/family_threshold.gdshader")
+	_mesh(aperture, Vector3(0, 1.66, -.80), glow, base)
+	_lamp(base, Vector3(-.63, 2.88, .88), Color("#ffddbc"), 1.08, 4.6)
+
+	# The Snow Road actor selects the Dinner roles by name. This resolves the
+	# existing Liza and daughter rigs, including their painted layers and motion.
+	var dinner := Node3D.new()
+	dinner.name = "Dinner"
+	base.add_child(dinner)
+	_invitation_actor(dinner, &"Liza", 0, 1, Vector3(.55, .035, -.41), 2.95, .50)
+	_invitation_actor(dinner, &"Daughter", 1, 0, Vector3(-.56, .035, -.19), 2.21, .08)
 
 
-func _portrait(base: Node3D, path: String, x: float, height: float, depth: float, delay: float) -> void:
-	# The artist's local portraits are optional; the door and lines play without them.
-	if "--without-local-family-art" in OS.get_cmdline_user_args() or not ResourceLoader.exists(path, "Texture2D"):
-		return
-	var art := load(path) as Texture2D
-	if not art:
-		return
-	var figure := Sprite3D.new()
-	base.add_child(figure)
-	figure.texture = art
-	figure.pixel_size = height/art.get_height()
-	figure.position = Vector3(x*1.88,height*.51,depth)
-	figure.rotation.z = .12 * signf(x)
-	figure.modulate.a = 0
-	figure.no_depth_test = false
-	figure.render_priority = 2 if depth > .05 else 1
-	var peek := figure.create_tween().set_parallel().set_trans(Tween.TRANS_SINE)
-	peek.tween_property(figure,"rotation:z",.035*signf(x),1.3).set_delay(delay)
-	peek.tween_property(figure,"position:x",x,.97).set_delay(delay)
-	peek.tween_property(figure,"modulate:a",1,.5).set_delay(delay)
+func _invitation_actor(parent: Node3D, actor_name: StringName, role: int, pose: int, rest: Vector3, height: float, delay: float) -> void:
+	const TableauActor = preload("res://scenes/dreams/snow_road/tableau_actor.gd")
+	var actor := TableauActor.new()
+	actor.name = actor_name
+	actor.role = role
+	actor.next_pose = pose
+	actor.alternate = false
+	actor.stage_locked_facing = true
+	actor.position = rest + Vector3(signf(rest.x)*.23, 0, 0)
+	actor.rotation.z = .055*signf(rest.x)
+	actor.scene_opacity = 0.0
+	parent.add_child(actor)
+	if actor.current:
+		var density := float(actor.current.get_meta(&"texels_per_m", 512.0))
+		var standing_height := maxf(float(actor.current.feet_pivot.y)/density, .1)
+		actor.scale = Vector3.ONE*(height/standing_height)
+	var peek := actor.create_tween().set_parallel().set_trans(Tween.TRANS_SINE)
+	peek.tween_property(actor, "rotation:z", .018*signf(rest.x), 1.3).set_delay(delay)
+	peek.tween_property(actor, "position:x", rest.x, .97).set_delay(delay)
+	peek.tween_property(actor, "scene_opacity", 1.0, .55).set_delay(delay)
 
 
 func _begin_story() -> void:
@@ -946,31 +1012,39 @@ func _old_neighbourhood()->void:
 		estate.rotation.y=[-.48,.81,-.32,.30,-.76,.54,.24][i]
 		var dim:=Vector3(17,21,10) if i%3==0 else (Vector3(21,14,9) if i%3==1 else Vector3(15,26,10))
 		_model(FACADES[i%3],Vector3.ZERO,dim,estate)
-		estate.set_meta(&"drift_mass",.87+.02*(i%3))
-		estate.set_meta(&"sway_phase",.61+i*1.76)
-		estate.set_meta(&"sway_period",24.+float(i%4)*4.)
-		estate.set_meta(&"drift_tier",2)
-		var floater:=ROAD.RoadDrifter.new(estate,null)
-		# Use the Snow Road's mass, proximity, swept hull, response and glide integration.
-		# Unlike that chapter's bottle, this stream passes *around* the festive crown.
-		floater.settled=false
-		floater.near_radius=22.
-		floater.far_radius=82.
-		floater.maximum_lift=.50+.08*(i%3)
-		floater.hem_slide=.55
-		floater.roll_limit=.036
-		floater.berth_x=maxf(floater.clear_x+3.0,absf(floater.anchor.x)+2.4)
-		floater.lane_at_shoulder=floater.berth_x+1.
-		floater.elbow=4.8
-		floater.length_z=18.+float(i%3)*3.2
-		drifters.append(floater)
+		estate.name = "DriftingEstate%02d" % i
+		_register_scenery_drift(estate, .80 + .03 * (i % 3), .61 + i * 1.76, 2, 1.8 + .22 * (i % 3), 59.0 + i * 2.7)
 	for i in 2:
 		var tv:=_model(TV,[Vector3(6,23,-14),Vector3(-12,33,-66)][i],Vector3(3.1,3.8,2.1),route_root)
 		tv.rotation.y=[-.85,.46][i]
+		_register_scenery_drift(tv, .43, 1.81 + i * 2.5, 1, .83, 37.0)
 		for part:MeshInstance3D in tv.find_children("*","MeshInstance3D",true,false):
 			for ix in part.mesh.get_surface_count():
 				var original:=part.get_active_material(ix)
 				if original and "screen_crt" in original.resource_name:
 					var signal_mat:=ShaderMaterial.new()
-					signal_mat.shader=preload("res://scenes/dreams/dream_1/apartment_crt.gdshader")
+					signal_mat.shader=preload("res://scenes/dreams/dream_0/apartment_crt.gdshader")
 					part.set_surface_override_material(ix,signal_mat)
+
+
+func _register_scenery_drift(prop: Node3D, mass: float, phase: float, tier: int, lift: float, travel: float) -> void:
+	# Same swept-hull, weight-dependent lift and glide integration as Snow Road.
+	# These decorative props stay outside the playable lane; no collision or
+	# second motion script is added to them.
+	prop.set_meta(&"drift_mass", mass)
+	prop.set_meta(&"sway_phase", phase)
+	prop.set_meta(&"sway_period", 19.0 + 2.8 * tier + phase * .48)
+	prop.set_meta(&"drift_tier", tier)
+	var drifter := ROAD.RoadDrifter.new(prop, null)
+	drifter.settled = false
+	drifter.near_radius = [11.0, 23.0, 48.0][tier]
+	drifter.far_radius = [31.0, 65.0, 125.0][tier]
+	drifter.maximum_lift = lift
+	drifter.top_speed = maxf(drifter.top_speed, [.29, .36, .55][tier])
+	drifter.hem_slide = [.24, .41, .72][tier]
+	drifter.roll_limit = minf(drifter.roll_limit, [.12, .08, .04][tier])
+	drifter.berth_x = maxf(drifter.clear_x + 1.5, absf(drifter.anchor.x) + 1.7 + tier)
+	drifter.lane_at_shoulder = drifter.berth_x + .8
+	drifter.elbow = 5.0 + float(tier)
+	drifter.length_z = travel
+	drifters.append(drifter)

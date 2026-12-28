@@ -1,0 +1,8 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" path="res://assets/dream0_estate_v2/chosen_edmar.glb" id="authored"]
+[ext_resource type="PackedScene" path="res://scenes/dreams/dream_0/v8_pilot/selective_backdrop.tscn" id="backdrop"]
+
+[node name="EstateV8Pilot" instance=ExtResource("authored")]
+
+[node name="V8SelectiveBackdrop" parent="." instance=ExtResource("backdrop")]

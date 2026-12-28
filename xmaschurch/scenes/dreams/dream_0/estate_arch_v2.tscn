@@ -1,0 +1,305 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" path="res://assets/dream0_estate_v2/arch_1464a.glb" id="home"]
+[ext_resource type="Material" path="res://assets/materials/panelka_pack/panel_wall.tres" id="panel"]
+[ext_resource type="Material" path="res://assets/materials/panelka_pack/tunnel_bricks.tres" id="brick"]
+
+[sub_resource type="StandardMaterial3D" id="Metal"]
+albedo_color = Color(0.18, 0.19, 0.17, 1)
+roughness = 0.84
+metallic = 0.15
+
+[sub_resource type="StandardMaterial3D" id="Paint"]
+albedo_color = Color(0.23, 0.33, 0.31, 1)
+roughness = 0.89
+metallic = 0.0
+
+[sub_resource type="StandardMaterial3D" id="Glass"]
+albedo_color = Color(0.95, 0.77, 0.48, 1)
+roughness = 0.42
+metallic = 0.0
+emission_enabled = true
+emission = Color(0.95, 0.71, 0.37, 1)
+emission_energy_multiplier = 0.68
+
+[sub_resource type="StandardMaterial3D" id="Rust"]
+albedo_color = Color(0.19, 0.115, 0.07, 1)
+roughness = 0.87
+metallic = 0.1
+
+[sub_resource type="BoxShape3D" id="LeftWingShape"]
+size = Vector3(11.629999999999999, 15.98, 11.3)
+
+[sub_resource type="BoxMesh" id="LeftTunnelLinerMesh"]
+material = ExtResource("panel")
+size = Vector3(0.18, 3.54, 11.35)
+
+[sub_resource type="BoxMesh" id="LeftTileDadoMesh"]
+material = ExtResource("brick")
+size = Vector3(0.025, 1.06, 11.35)
+
+[sub_resource type="BoxMesh" id="LeftPaintTrimMesh"]
+material = SubResource("Paint")
+size = Vector3(0.03, 0.07, 11.35)
+
+[sub_resource type="BoxMesh" id="LeftN5_68PierMesh"]
+material = ExtResource("panel")
+size = Vector3(0.24, 3.54, 0.56)
+
+[sub_resource type="BoxMesh" id="Left5_68PierMesh"]
+material = ExtResource("panel")
+size = Vector3(0.24, 3.54, 0.56)
+
+[sub_resource type="BoxMesh" id="LeftN3_82RiserMesh"]
+material = SubResource("Metal")
+size = Vector3(0.08, 1.12, 0.08)
+
+[sub_resource type="BoxMesh" id="Left0_0RiserMesh"]
+material = SubResource("Metal")
+size = Vector3(0.08, 1.12, 0.08)
+
+[sub_resource type="BoxMesh" id="Left3_82RiserMesh"]
+material = SubResource("Metal")
+size = Vector3(0.08, 1.12, 0.08)
+
+[sub_resource type="BoxMesh" id="LeftConduitMesh"]
+material = SubResource("Rust")
+size = Vector3(0.09, 0.09, 11.35)
+
+[sub_resource type="BoxShape3D" id="RightWingShape"]
+size = Vector3(11.629999999999999, 15.98, 11.3)
+
+[sub_resource type="BoxMesh" id="RightTunnelLinerMesh"]
+material = ExtResource("panel")
+size = Vector3(0.18, 3.54, 11.35)
+
+[sub_resource type="BoxMesh" id="RightTileDadoMesh"]
+material = ExtResource("brick")
+size = Vector3(0.025, 1.06, 11.35)
+
+[sub_resource type="BoxMesh" id="RightPaintTrimMesh"]
+material = SubResource("Paint")
+size = Vector3(0.03, 0.07, 11.35)
+
+[sub_resource type="BoxMesh" id="RightN5_68PierMesh"]
+material = ExtResource("panel")
+size = Vector3(0.24, 3.54, 0.56)
+
+[sub_resource type="BoxMesh" id="Right5_68PierMesh"]
+material = ExtResource("panel")
+size = Vector3(0.24, 3.54, 0.56)
+
+[sub_resource type="BoxMesh" id="RightN3_82RiserMesh"]
+material = SubResource("Metal")
+size = Vector3(0.08, 1.12, 0.08)
+
+[sub_resource type="BoxMesh" id="Right0_0RiserMesh"]
+material = SubResource("Metal")
+size = Vector3(0.08, 1.12, 0.08)
+
+[sub_resource type="BoxMesh" id="Right3_82RiserMesh"]
+material = SubResource("Metal")
+size = Vector3(0.08, 1.12, 0.08)
+
+[sub_resource type="BoxMesh" id="RightConduitMesh"]
+material = SubResource("Rust")
+size = Vector3(0.09, 0.09, 11.35)
+
+[sub_resource type="BoxShape3D" id="UpperMassShape"]
+size = Vector3(3.64, 12.440000000000001, 11.3)
+
+[sub_resource type="BoxMesh" id="TunnelSoffitMesh"]
+material = ExtResource("panel")
+size = Vector3(3.64, 0.18, 11.35)
+
+[sub_resource type="BoxMesh" id="NorthLintelMesh"]
+material = ExtResource("panel")
+size = Vector3(4.16, 0.33, 0.66)
+
+[sub_resource type="BoxMesh" id="SouthLintelMesh"]
+material = ExtResource("panel")
+size = Vector3(4.16, 0.33, 0.66)
+
+[sub_resource type="BoxMesh" id="NorthFixtureHousingMesh"]
+material = SubResource("Metal")
+size = Vector3(0.64, 0.15, 0.25)
+
+[sub_resource type="BoxMesh" id="NorthDiffuserMesh"]
+material = SubResource("Glass")
+size = Vector3(0.53, 0.07, 0.19)
+
+[sub_resource type="BoxMesh" id="MiddleFixtureHousingMesh"]
+material = SubResource("Metal")
+size = Vector3(0.64, 0.15, 0.25)
+
+[sub_resource type="BoxMesh" id="MiddleDiffuserMesh"]
+material = SubResource("Glass")
+size = Vector3(0.53, 0.07, 0.19)
+
+[sub_resource type="BoxMesh" id="SouthFixtureHousingMesh"]
+material = SubResource("Metal")
+size = Vector3(0.64, 0.15, 0.25)
+
+[sub_resource type="BoxMesh" id="SouthDiffuserMesh"]
+material = SubResource("Glass")
+size = Vector3(0.53, 0.07, 0.19)
+
+[node name="EstateArch" type="Node3D"]
+
+[node name="Author1464A" parent="." instance=ExtResource("home")]
+
+[node name="LeftWingBody" type="StaticBody3D" parent="."]
+position = Vector3(-7.635, 7.99, 0)
+
+[node name="Shape" type="CollisionShape3D" parent="LeftWingBody"]
+shape = SubResource("LeftWingShape")
+
+[node name="LeftTunnelLiner" type="MeshInstance3D" parent="."]
+position = Vector3(-1.91, 1.77, 0)
+mesh = SubResource("LeftTunnelLinerMesh")
+
+[node name="LeftTileDado" type="MeshInstance3D" parent="."]
+position = Vector3(-1.807, 0.53, 0)
+mesh = SubResource("LeftTileDadoMesh")
+
+[node name="LeftPaintTrim" type="MeshInstance3D" parent="."]
+position = Vector3(-1.79, 1.06, 0)
+mesh = SubResource("LeftPaintTrimMesh")
+
+[node name="LeftN5_68Pier" type="MeshInstance3D" parent="."]
+position = Vector3(-1.94, 1.77, -5.68)
+mesh = SubResource("LeftN5_68PierMesh")
+
+[node name="Left5_68Pier" type="MeshInstance3D" parent="."]
+position = Vector3(-1.94, 1.77, 5.68)
+mesh = SubResource("Left5_68PierMesh")
+
+[node name="LeftN3_82Riser" type="MeshInstance3D" parent="."]
+position = Vector3(-1.78, 2.88, -3.82)
+mesh = SubResource("LeftN3_82RiserMesh")
+
+[node name="Left0_0Riser" type="MeshInstance3D" parent="."]
+position = Vector3(-1.78, 2.88, 0.0)
+mesh = SubResource("Left0_0RiserMesh")
+
+[node name="Left3_82Riser" type="MeshInstance3D" parent="."]
+position = Vector3(-1.78, 2.88, 3.82)
+mesh = SubResource("Left3_82RiserMesh")
+
+[node name="LeftConduit" type="MeshInstance3D" parent="."]
+position = Vector3(-1.67, 3.18, 0)
+mesh = SubResource("LeftConduitMesh")
+
+[node name="RightWingBody" type="StaticBody3D" parent="."]
+position = Vector3(7.635, 7.99, 0)
+
+[node name="Shape" type="CollisionShape3D" parent="RightWingBody"]
+shape = SubResource("RightWingShape")
+
+[node name="RightTunnelLiner" type="MeshInstance3D" parent="."]
+position = Vector3(1.91, 1.77, 0)
+mesh = SubResource("RightTunnelLinerMesh")
+
+[node name="RightTileDado" type="MeshInstance3D" parent="."]
+position = Vector3(1.807, 0.53, 0)
+mesh = SubResource("RightTileDadoMesh")
+
+[node name="RightPaintTrim" type="MeshInstance3D" parent="."]
+position = Vector3(1.79, 1.06, 0)
+mesh = SubResource("RightPaintTrimMesh")
+
+[node name="RightN5_68Pier" type="MeshInstance3D" parent="."]
+position = Vector3(1.94, 1.77, -5.68)
+mesh = SubResource("RightN5_68PierMesh")
+
+[node name="Right5_68Pier" type="MeshInstance3D" parent="."]
+position = Vector3(1.94, 1.77, 5.68)
+mesh = SubResource("Right5_68PierMesh")
+
+[node name="RightN3_82Riser" type="MeshInstance3D" parent="."]
+position = Vector3(1.78, 2.88, -3.82)
+mesh = SubResource("RightN3_82RiserMesh")
+
+[node name="Right0_0Riser" type="MeshInstance3D" parent="."]
+position = Vector3(1.78, 2.88, 0.0)
+mesh = SubResource("Right0_0RiserMesh")
+
+[node name="Right3_82Riser" type="MeshInstance3D" parent="."]
+position = Vector3(1.78, 2.88, 3.82)
+mesh = SubResource("Right3_82RiserMesh")
+
+[node name="RightConduit" type="MeshInstance3D" parent="."]
+position = Vector3(1.67, 3.18, 0)
+mesh = SubResource("RightConduitMesh")
+
+[node name="UpperMassBody" type="StaticBody3D" parent="."]
+position = Vector3(0, 9.760000000000002, 0)
+
+[node name="Shape" type="CollisionShape3D" parent="UpperMassBody"]
+shape = SubResource("UpperMassShape")
+
+[node name="TunnelSoffit" type="MeshInstance3D" parent="."]
+position = Vector3(0, 3.52, 0)
+mesh = SubResource("TunnelSoffitMesh")
+
+[node name="NorthLintel" type="MeshInstance3D" parent="."]
+position = Vector3(0, 3.42, 5.68)
+mesh = SubResource("NorthLintelMesh")
+
+[node name="SouthLintel" type="MeshInstance3D" parent="."]
+position = Vector3(0, 3.42, -5.68)
+mesh = SubResource("SouthLintelMesh")
+
+[node name="NorthFixtureHousing" type="MeshInstance3D" parent="."]
+position = Vector3(0, 3.31, 4.6)
+mesh = SubResource("NorthFixtureHousingMesh")
+
+[node name="NorthDiffuser" type="MeshInstance3D" parent="."]
+position = Vector3(0, 3.21, 4.6)
+mesh = SubResource("NorthDiffuserMesh")
+
+[node name="NorthLamp" type="OmniLight3D" parent="."]
+position = Vector3(0, 3.08, 4.6)
+light_color = Color(1, 0.75, 0.48, 1)
+light_energy = 0.85
+light_specular = 0.14
+omni_range = 5.7
+omni_attenuation = 1.5
+shadow_enabled = true
+shadow_bias = 0.06
+
+[node name="MiddleFixtureHousing" type="MeshInstance3D" parent="."]
+position = Vector3(0, 3.31, 0.0)
+mesh = SubResource("MiddleFixtureHousingMesh")
+
+[node name="MiddleDiffuser" type="MeshInstance3D" parent="."]
+position = Vector3(0, 3.21, 0.0)
+mesh = SubResource("MiddleDiffuserMesh")
+
+[node name="TunnelLamp" type="OmniLight3D" parent="."]
+position = Vector3(0, 3.08, 0.0)
+light_color = Color(1, 0.75, 0.48, 1)
+light_energy = 2.85
+light_specular = 0.14
+omni_range = 5.7
+omni_attenuation = 1.5
+shadow_enabled = true
+shadow_bias = 0.06
+
+[node name="SouthFixtureHousing" type="MeshInstance3D" parent="."]
+position = Vector3(0, 3.31, -4.6)
+mesh = SubResource("SouthFixtureHousingMesh")
+
+[node name="SouthDiffuser" type="MeshInstance3D" parent="."]
+position = Vector3(0, 3.21, -4.6)
+mesh = SubResource("SouthDiffuserMesh")
+
+[node name="SouthLamp" type="OmniLight3D" parent="."]
+position = Vector3(0, 3.08, -4.6)
+light_color = Color(1, 0.75, 0.48, 1)
+light_energy = 0.85
+light_specular = 0.14
+omni_range = 5.7
+omni_attenuation = 1.5
+shadow_enabled = true
+shadow_bias = 0.06

@@ -1,0 +1,8 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" path="res://assets/dream0_estate_v2/chosen_mrsanya.glb" id="authored"]
+[ext_resource type="PackedScene" path="res://scenes/dreams/dream_0/v10_architecture/tower_upper_backing.tscn" id="local_partition"]
+
+[node name="SovietHouseV10" instance=ExtResource("authored")]
+
+[node name="V10UpperWindowBacking" parent="." instance=ExtResource("local_partition")]

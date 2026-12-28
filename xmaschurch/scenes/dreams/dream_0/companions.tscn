@@ -1,0 +1,22 @@
+[gd_scene format=3 uid="uid://bx5n0m55gy0cy"]
+
+[ext_resource type="Script" uid="uid://cohxi5c324r5x" path="res://scenes/dreams/dream_0/companions.gd" id="2"]
+[ext_resource type="Script" uid="uid://bmr1ljbs6v5tf" path="res://scenes/dreams/snow_road/tableau_actor.gd" id="2_20x5d"]
+
+[node name="Companions" type="Node3D" unique_id=1250605389]
+script = ExtResource("2")
+
+[node name="Vasya" type="Node3D" parent="." unique_id=200143040]
+transform = Transform3D(0.5547679, 0, 0.9032344, 0, 1.07, 0, -0.9032344, 0, 0.5547679, 0.63, 0, 0.08)
+script = ExtResource("2_20x5d")
+cast_pose = "friend_cap"
+
+[node name="Quiet" type="Node3D" parent="." unique_id=506176925]
+transform = Transform3D(0.47766823, -0.09141526, 0.8276933, 0, 0.9541978, 0.105387166, -0.83272624, -0.052437607, 0.47478124, -0.12, 0, -0.96)
+script = ExtResource("2_20x5d")
+cast_pose = "guest_jacket"
+
+[node name="Curly" type="Node3D" parent="." unique_id=628672322]
+transform = Transform3D(-0.15459676, -0.10267321, 1.0233073, 0, 1.0348043, 0.103826754, -1.0284454, 0.015433923, -0.15382442, -0.11, 0, 1.25)
+script = ExtResource("2_20x5d")
+cast_pose = "friend_curls"

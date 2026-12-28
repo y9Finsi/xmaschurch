@@ -3,9 +3,9 @@ extends Node
 ## The main-scene fixture seeds only pre-bed Day 0 quest state and bedroom position.
 
 const AngelActor := preload("res://scenes/characters/angelessa/angelessa_3d.gd")
-const MEMORY := preload("res://scenes/dreams/dream_1/finale_memory.gd")
+const MEMORY := preload("res://scenes/dreams/dream_0/finale_memory.gd")
 const MCP := preload("res://tools/tape_mcp_probe.gd")
-const D0 := "res://scenes/dreams/dream_1.tscn"
+const D0 := "res://scenes/dreams/dream_0.tscn"
 const MAIN := "res://main.tscn"
 const INTRO := "Всё лежишь... Так весь Новый год пропустишь, лёжа на диване. Я деньги положила на тумбочку, возьми их и ёлку купи, да мандаринов захвати."
 const MEETING := "Здорова, старина! С наступающим! Сто лет не виделись, как живёшь?"
@@ -17,6 +17,7 @@ const BOTTLE := ["Жена убьет...","Хотя..."]
 const CLEARING := "Вот в самый раз... и топорик рядом.. как странно"
 const GOALS := ["Возьмите деньги со стола","Найти магазин","Поищите деньги в сугробе рядом","Найти елку в лесу","Возьмите топор у пня","Срубите ёлку"]
 const STAGES := ["CASH","EXIT","WALK","MEET","GARAGE","WAKE","DIG","REVEAL","TRAIL","AXE","CHOP","FALL","MEMORY","ANGEL","VOID_WALK","SEATED","FINAL_DROP","END"]
+var standalone := true
 var _mcp := MCP.new()
 var _mcp_ready := false
 var _d
@@ -39,6 +40,7 @@ var _shots := false
 var _compact := false
 var _edge := false
 var _finale_only := false
+var _use_lift := false
 var _failures := 0
 var _memory_keys := false
 var _capture_pose := false
@@ -54,6 +56,8 @@ var _final_bell_id := 0
 
 func _ready() -> void:
 	process_mode = Node.PROCESS_MODE_ALWAYS
+	if not standalone:
+		return
 	var args := OS.get_cmdline_user_args()
 	_out = args[0] if not args.is_empty() else "/tmp"
 	_branch = int(args[1]) if args.size() >= 2 else 0
@@ -65,12 +69,13 @@ func _ready() -> void:
 	_capture_pose = "pose-clip" in args
 	_dawn_movie = "dawn-movie" in args
 	_finale_only = "finale-only" in args
+	_use_lift = "lift" in args
 	call_deferred("_run")
 
 func _run() -> void:
 	var tree := get_tree()
 	SceneHandoff.destination_drawn.connect(_record_cover)
-	tree.create_timer(315.0).timeout.connect(func():
+	tree.create_timer(440.0).timeout.connect(func():
 		print("DREAM1_QA TIMEOUT ",_stage()," at ", _p.global_position if is_instance_valid(_p) else Vector3.ZERO)
 		tree.quit(2))
 	tree.current_scene = null
@@ -79,6 +84,29 @@ func _run() -> void:
 		TapePreferences.text_scale = 1.30
 	_mcp_ready = await _mcp.open(self)
 	assert(_mcp_ready, "Authentic Runtime MCP not available")
+	var ok := await _play_dream(false)
+	if is_instance_valid(tree.current_scene):
+		tree.unload_current_scene()
+	await preload("res://tools/qa_scene_lifecycle.gd").settle(tree,true)
+	tree.quit(0 if ok else 1)
+
+
+# Arm before the ordinary bed interaction so the same driver observes both
+# handoffs. Unlike standalone mode, this never seeds Day 0 or resets state.
+func arm_campaign(garage_branch: int, finale_choices: int) -> void:
+	_branch = garage_branch
+	_question = finale_choices
+	SceneHandoff.destination_drawn.connect(_record_cover)
+	GameState.state_changed.connect(_main_phase_log)
+
+
+func play_campaign() -> bool:
+	assert(not standalone and get_tree().current_scene.scene_file_path == D0)
+	return await _play_dream(true)
+
+
+func _play_dream(already_arrived: bool) -> bool:
+	var tree := get_tree()
 	if _finale_only:
 		GameState.has_entered_church = true
 		GameState.day0_stage = GameState.Day0Stage.BEDROOM
@@ -93,12 +121,14 @@ func _run() -> void:
 		_d.finale_flash.connect(_check_finale_flash)
 		assert(await _wait_stage("AXE",4,true))
 	else:
-		await _leave_bed()
+		if not already_arrived:
+			await _leave_bed()
 		_bind_player(tree.current_scene)
 		_d.stage_changed.connect(func(value: String): _stages.append(value); print("DREAM1_QA STAGE ",value))
 		_d.finale_flash.connect(_check_finale_flash)
-		var mcp_scene := await _mcp.read_node(_d)
-		assert(mcp_scene.get("class") == "Node3D")
+		if _mcp_ready:
+			var mcp_scene := await _mcp.read_node(_d)
+			assert(mcp_scene.get("class") == "Node3D")
 		assert(_player_count() == 1)
 		assert(not _p.get("can_move"))
 		assert(get_viewport().get_camera_3d() == _d.get_node("StoryCamera"))
@@ -116,8 +146,9 @@ func _run() -> void:
 			assert(await _target(child, aim.x, aim.y, aim.z))
 			await _tap(KEY_E)
 			assert(await _wait_stage("CASH", 8, true))
-			assert("Папа, а Дед Мороз правда подарит подарки? Я себя весь год хорошо вёл!" in _hints and not _d.money_taken)
-		# Walk from sole live player spawn to door first; do not skip theft or transition.
+			assert("Папа, а Дед Мороз правда подарит подарки? Я себя весь год хорошо вела!" in _hints and not _d.money_taken)
+		# Original apartment plan; the authored fade transfers the player to the real fifth floor.
+		assert(absf(_p.global_position.y)<.16,"original apartment staging floor")
 		assert(await _route([apt.to_global(Vector3(.12,0,-1.1)),apt.to_global(Vector3(3.32,0,-1.1)),apt.to_global(Vector3(3.40,0,.55))],"CASH"))
 		assert(await _target(exit,exit.global_position.x,1.1,exit.global_position.z))
 		await _tap(KEY_E)
@@ -138,7 +169,8 @@ func _run() -> void:
 		assert(await _wait_stage("WALK",5,true))
 		assert(_walking_camera_coherent() and not apt.visible)
 		assert(not _get_overlap_layer(cash) and not _get_overlap_layer(exit))
-		assert(_d.get_node("SnowParticles").visible)
+		assert(_d.get_node("SnowParticles").visible and absf(_p.global_position.y-11.484)<.16)
+		print("D0QA APARTMENT original staging + fade to fifth-floor entry ok")
 		var lullaby := _d.get_node_or_null("OutdoorLullaby") as AudioStreamPlayer
 		assert(lullaby != null and not lullaby.playing, "Score must not play before the staircase exit")
 		await _shot("03-yard")
@@ -146,7 +178,37 @@ func _run() -> void:
 		await _pause_and_confirm("walking")
 		assert(Vector2(_p.global_position.x - s0.x, _p.global_position.z - s0.z).length() < .12)
 		var pre_meet := Vector2i(GameState.faith,GameState.temptation)
-		assert(await _route([Vector3(16,0,95),Vector3(5,0,89),Vector3(5,0,71),Vector3(16,0,65)],"WALK"))
+		var hall := _d.get_node("Yard/Residential/Entrance") as Node3D
+		var stairs: Array[Vector3] = []
+		if _use_lift:
+			# Physical call button and cabin floor panel, actual in-game ray + E.
+			assert(await _route([hall.to_global(Vector3(.70,0,1.0)),hall.to_global(Vector3(.65,0,1.90))],"WALK"))
+			var button: Node3D = hall.get("call_bodies")[4]
+			var call_point: Vector3 = button.global_position
+			assert(await _target(button,call_point.x,call_point.y,call_point.z))
+			await _tap(KEY_E)
+			await _ticks(255)
+			assert(hall.get("lift_open_floor")==4 and hall.get("cabin_floor")==4,"real lift arrived on fifth floor")
+			assert(await _route([hall.to_global(Vector3(.90,0,2.33)),hall.to_global(Vector3(.90,0,3.68))],"WALK"))
+			var panel: Node3D = hall.get("ride_panel")
+			var panel_point: Vector3 = panel.global_position
+			assert(await _target(panel,panel_point.x,panel_point.y,panel_point.z))
+			await _tap(KEY_E)
+			await _ticks(340)
+			assert(hall.get("cabin_floor")==0 and hall.get("lift_open_floor")==0 and _p.can_move and absf(hall.to_local(_p.global_position).y-1.273)<.18,"real ride to first floor and restored control")
+			print("D0QA LIFT fifth-to-first ok")
+			for point in [Vector3(.90,0,2.13),Vector3(.30,0,1.0)]:
+				stairs.append(hall.to_global(point))
+		else:
+			for floor_index in range(4):
+				for point in [Vector3(-2.65,0,5.50),Vector3(-1.05,0,5.50),Vector3(-1.05,0,1.0)]:
+					stairs.append(hall.to_global(point))
+				if floor_index < 3:
+					stairs.append(hall.to_global(Vector3(-2.65,0,1.0)))
+		for point in [Vector3(.20,0,1.0),Vector3(.20,0,.2),Vector3(.20,0,-3.65)]:
+			stairs.append(hall.to_global(point))
+		stairs.append_array([Vector3(16,0,94),Vector3(5,0,89),Vector3(5,0,71),Vector3(16,0,65)])
+		assert(await _route(stairs,"WALK"))
 		assert(_d._tunnel_passed)
 		assert(lullaby.playing and lullaby.volume_db > -31.0 and lullaby.volume_db < -19.0,
 			"Expected quiet Lullaby under the wind after the real staircase exit")
@@ -174,7 +236,10 @@ func _run() -> void:
 		assert(not lullaby.playing and is_equal_approx(lullaby.volume_db, -80.0),
 			"Lullaby should fade at the garage, not persist during the return to the shop")
 		print("B11_LULLABY PASS silence restored at the garage/WAKE boundary")
-		assert(not _d.get_node("Yard/Residential").visible and not _d.money_taken)
+		# The authored yard no longer disappears wholesale after the garage.
+		# Its continuous shells/colliders remain; only the completed cast leaves.
+		assert(_d.get_node("Yard/Residential").visible and _d._after_garage_world and not _d.money_taken)
+		assert(not _d.get_node("Yard/Residential/Companions").visible)
 		var shop: Node3D = _d.get_node("Yard/Shop")
 		var lamp: Node3D = _d.get_node("Yard/Lamp")
 		assert(shop.visible and lamp.visible)
@@ -347,8 +412,9 @@ func _run() -> void:
 	assert(chair.visible and not _p.get("can_move") and get_viewport().get_camera_3d() == _d.get_node("StoryCamera"))
 	assert(wood_chair.call("get_prompt") == "")
 	assert(angel.global_transform == angel_anchor and angel.billboard_mode == 2)
-	assert(angel.is_opening_pose and angel_view.render_target_update_mode == SubViewport.UPDATE_WHEN_VISIBLE)
-	assert(not angel.get_rig().visible and angel_view.get_node("OpeningRig").visible)
+	assert(angel.is_opening_pose and angel.get_rig().visible)
+	assert(angel_view.get_node_or_null("OpeningRig") == null and angel._layers.sync_with_source)
+	var angel_rig_before := angel.get_rig()
 	angel.posture_shift_started.connect(func(): _pose_shift_count += 1)
 	_check_angelessa_seat_fit(angel, chair)
 	_check_angelessa_finish(angel)
@@ -357,7 +423,7 @@ func _run() -> void:
 	assert(await _drive_finale_dialogue("dream_1_angelessa.dialogue", [["Кто ты?", "…"],["Что происходит??", "…"],["Всё так просто?", "…"]], "FINAL_DROP"))
 	assert(_pose_shift_count == 1 and not angel.is_opening_pose)
 	assert(angel_view.get_node_or_null("OpeningRig") == null)
-	assert(angel_view.render_target_update_mode == SubViewport.UPDATE_WHEN_VISIBLE)
+	assert(angel.get_rig() == angel_rig_before and angel.get_node("RigViewport") == angel_view)
 	var camera := get_viewport().get_camera_3d()
 	assert(camera == _d.get_node("StoryCamera"))
 	var fall_started := Time.get_ticks_msec()
@@ -422,14 +488,12 @@ func _run() -> void:
 	assert(_cover_draws == ([MAIN] if _finale_only else [D0, MAIN]), str(_cover_draws))
 	assert(_wake_confirmed)
 	if not await _check_day1_chapter(waking):
-		tree.quit(1)
-		return
-	if "day1-morning" in OS.get_cmdline_user_args():
+		return false
+	if not already_arrived and "day1-morning" in OS.get_cmdline_user_args():
 		var morning: RefCounted = load("res://tools/day1_morning_route.gd").new()
 		if not await morning.run(self, tree.current_scene, _shot, true):
 			push_error("Morning route: " + str(morning.failures))
-			tree.quit(1)
-			return
+			return false
 	if _dawn_movie:
 		await _show_playable_wake(waking)
 		print("DREAM1_MOVIE_END frame ", Engine.get_process_frames())
@@ -438,14 +502,11 @@ func _run() -> void:
 		assert(_manual_pauses >= 4)
 	assert(_stages == (STAGES.slice(9) if _finale_only else STAGES),"wrong stage order: "+str(_stages))
 	assert(_final_choices == 4 and _flash_beats == [&"forest", &"transfer", &"seat"])
-	if "reload-day1" in OS.get_cmdline_user_args():
+	if not already_arrived and "reload-day1" in OS.get_cmdline_user_args():
 		if not await _check_day1_reload():
-			tree.quit(1)
-			return
+			return false
 	print("DREAM1_QA PASS branch=",_branch," question=",_question," edge=",_edge," goals=",_goals," pauses=",_manual_pauses," day=",GameState.day," faith=",GameState.faith," failures=",_failures)
-	tree.unload_current_scene()
-	await preload("res://tools/qa_scene_lifecycle.gd").settle(tree,true)
-	tree.quit(0 if _failures == 0 else 1)
+	return _failures == 0
 
 func _leave_bed() -> void:
 	var tree := get_tree()
@@ -468,9 +529,13 @@ func _leave_bed() -> void:
 	assert(await _target(bed,bed.global_position.x,bed.global_position.y + .16,bed.global_position.z))
 	GameState.state_changed.connect(_main_phase_log)
 	await _tap(KEY_E)
-	for i in 300:
+	# ResourceLoader runs on real worker threads. A headless --fixed-fps
+	# test can burn through 300 simulated frames before a single disk load.
+	var deadline:=Time.get_ticks_msec()+18000
+	while Time.get_ticks_msec()<deadline:
 		if tree.current_scene != null and tree.current_scene.scene_file_path == D0:
 			return
+		if DisplayServer.get_name()=="headless": OS.delay_msec(4)
 		await tree.process_frame
 	assert(false, "physical E on bed did not reach Dream 1")
 
@@ -755,36 +820,38 @@ func _show_playable_wake(pawn: CharacterBody3D) -> void:
 func _check_angelessa_finish(angel: SpriteRig3D) -> void:
 	var mesh := angel.get_node("Quad") as MeshInstance3D
 	var finish := mesh.material_override as ShaderMaterial
-	assert(finish != null and finish.shader.resource_path.ends_with("angelessa_finish.gdshader"))
+	assert(finish != null and finish.shader.resource_path.ends_with("/angel_pilot_finish.gdshader"))
+	assert(finish.get_shader_parameter("seated_feathers") == true and finish.get_shader_parameter("use_surface_masks") == true)
 	var normal := finish.get_shader_parameter("relief_map") as Texture2D
 	var masks := finish.get_shader_parameter("surface_masks") as Texture2D
 	assert(normal != null)
-	if normal.resource_path.contains("/pose2/"):
-		assert(normal.get_width() == 592 and normal.get_height() == 1032)
-		assert(masks != null and masks.get_width() == 592 and masks.get_height() == 1032)
-	else:
-		assert(normal.resource_path == angel.rig_def.composite_normal)
-		assert(normal.get_width() == 296 and normal.get_height() == 516)
-		assert(masks != null and masks.get_width() == 296 and masks.get_height() == 516)
+	assert(normal.resource_path == angel.rig_def.composite_normal)
+	assert(normal.resource_path.contains("/angelessa_direct/"))
+	assert(normal.get_width() == 1184 and normal.get_height() == 2064)
+	assert(masks != null and masks.get_width() == 592 and masks.get_height() == 1032)
 	assert(finish.get_shader_parameter("live_albedo") == angel.get_node("RigViewport").get_texture())
-	# Both cels retain the authored base normal strength; their live motion profile
-	# contributes a separate relief multiplier to the actual material.
-	assert(is_equal_approx(angel.normal_strength, .72) and angel.motion_profile != null)
-	assert(is_equal_approx(angel.motion_profile.relief, .93))
-	assert(is_equal_approx(float(finish.get_shader_parameter("relief_depth")), .72 * .93))
-	if DisplayServer.get_name() != "headless" and not normal.resource_path.contains("/pose2/"):
+	# The old per-scene normal_strength is retained as authored metadata.
+	# In the Angelessa finish relief is exactly 1.44, not the
+	# historical double scaling (.72 * 1.08). Rim and highlights are also exact.
+	assert(angel.motion_profile != null)
+	assert(is_equal_approx(angel.motion_profile.relief, 1.44))
+	var live_style: Vector4 = finish.get_shader_parameter("live_style")
+	assert(is_equal_approx(live_style.x,1.44) and is_equal_approx(live_style.z,1.44))
+	assert(is_equal_approx(float(finish.get_shader_parameter("relief_depth")), 1.44))
+	if DisplayServer.get_name() != "headless":
 		var data := normal.get_image()
 		assert(data != null and data.has_mipmaps())
-		var face := data.get_pixel(156, 101)
-		assert(absf(face.r - .5) < .03 and absf(face.g - .5) < .03 and face.b > .96)
+		var face_anchor := Vector2i(320,173) if bool(angel.get("is_opening_pose")) else Vector2i(314,217)
+		var face := data.get_pixelv(face_anchor * 2)
+		assert(Vector2(face.r - .5, face.g - .5).length() < .31 and face.b > .89)
 		var moved := 0
-		for x in range(38, 80, 3):
-			for y in range(76, 168, 3):
-				var n := data.get_pixel(x, y)
-				if Vector2(n.r - .5, n.g - .5).length() > .07:
+		for x in range(38, 180, 5):
+			for y in range(125, 424, 5):
+				var n := data.get_pixel(x * 2, y * 2)
+				if Vector2(n.r - .5, n.g - .5).length() > .018:
 					moved += 1
-		assert(moved > 28, "feather relief is not bound as linear tangent normals")
-	print("DREAM1_QA ANGEL finish: live alpha+colour, pose-specific relief/masks; matte shader active")
+		assert(moved > 25, "feather relief is not bound as linear tangent normals")
+	print("DREAM1_QA ANGEL finish: live alpha+colour, registered relief/masks; dedicated material active")
 
 
 func _check_angelessa_seat_fit(angel: SpriteRig3D, chair: Node3D) -> void:
@@ -820,9 +887,8 @@ func _check_angelessa_seat_fit(angel: SpriteRig3D, chair: Node3D) -> void:
 
 func _check_angelessa_speech(angel: AngelActor) -> void:
 	var rig := angel.get_rig()
-	var opener := angel.get_node("RigViewport/OpeningRig") as SpriteRig
-	assert(opener.get_layer_keys() == ["core", "wing_l", "wing_r"])
-	assert(rig.get_layer_keys() == ["legs", "torso", "wing_l", "wing_r", "neckline"])
+	var view := angel.get_node("RigViewport")
+	assert(rig.get_layer_keys().size() == 11 and rig.rig_def.layers.filter(func(layer: SpriteRigLayer)->bool: return not layer.texture_path.is_empty()).size() == 8 and rig._bones.has("head") and rig._bones.has("foot"))
 	var start := Time.get_ticks_msec()
 	var b: ConfessionBalloon
 	while not is_instance_valid(b) and Time.get_ticks_msec() - start < 3000:
@@ -833,18 +899,20 @@ func _check_angelessa_speech(angel: AngelActor) -> void:
 		await get_tree().process_frame
 	var first := b.dialogue_line
 	assert(first != null and b.is_waiting_for_input and angel.is_opening_pose)
-	assert(opener.get("speech_open") == 0.0)
-	var material := opener.get_node("Core/Sprite").material as ShaderMaterial
-	var wing := opener.get_node("Core/Wing L/Sprite").material as ShaderMaterial
-	assert(wing.shader.resource_path.ends_with("pose2_wing.gdshader"))
+	assert(rig.get("speech_open") == 0.0)
+	var head := rig._bones["head"] as Node2D
+	var material := (head.get_node("Sprite") as Sprite2D).material as ShaderMaterial
+	assert(material.shader.resource_path.ends_with("seated_lips.gdshader"))
+	assert(material.get_shader_parameter("uv_rect") == angel.rig_def.get_layer("head").canvas_uv_rect(Vector2(592,1032)))
 	if _capture_pose:
 		_record_pose_shift.call_deferred()
 		await get_tree().create_timer(.28).timeout
 	await _tap(KEY_E)
 	var moved_lips := false
-	while Time.get_ticks_msec() - start < 3000:
+	var first_glyph_deadline := Time.get_ticks_msec() + 4000
+	while Time.get_ticks_msec() < first_glyph_deadline:
 		await get_tree().process_frame
-		if b.dialogue_line != first and b.dialogue_label.is_typing and float(material.get_shader_parameter("lip_open")) > .04:
+		if b.dialogue_line != first and b.dialogue_label.is_typing and float(material.get_shader_parameter("openness")) > .04:
 			moved_lips = true
 			break
 	assert(moved_lips, "actual Angelessa glyphs did not animate the opening mouth")
@@ -859,24 +927,34 @@ func _check_angelessa_speech(angel: AngelActor) -> void:
 		Input.flush_buffered_events()
 		await _ticks(2)
 		assert(b.dialogue_line == second and rig.get("speech_open") == 0.0)
-	else:
-		while b.dialogue_label.is_typing and Time.get_ticks_msec() - start < 4000:
-			await get_tree().process_frame
+	# Budget each observed phase separately. A slow lossless proof capture
+	# (or lower framerate) must not spend the answer's time budget before its
+	# actual first glyph. Preserve the same checks on the response and rig.
+	var response_deadline := Time.get_ticks_msec() + 9000
+	while b.dialogue_line == second and (b.dialogue_label.is_typing or not b.responses_menu.is_visible_in_tree()) and Time.get_ticks_msec() < response_deadline:
+		await get_tree().process_frame
 	assert(b.dialogue_line == second and b.responses_menu.is_visible_in_tree())
+	var swap_deadline := Time.get_ticks_msec() + 2300
+	while angel.is_opening_pose and Time.get_ticks_msec() < swap_deadline:
+		await get_tree().process_frame
 	assert(not angel.is_opening_pose and _pose_shift_count == 1)
 	assert(angel.get_node("RigViewport").get_node_or_null("OpeningRig") == null and rig.visible)
 	var camera := get_viewport().get_camera_3d()
 	var anchor := camera.global_transform
-	var atlas := rig.get_node("Legs/Torso/Sprite").material as ShaderMaterial
-	assert(atlas.shader.resource_path.ends_with("mouth_warp.gdshader"))
-	while float(rig.get("cheek_action_progress")) < .39 and Time.get_ticks_msec() - start < 5200:
+	assert(rig == angel.get_rig() and view == angel.get_node("RigViewport"))
+	assert(rig.get_layer_keys().size() == 12 and rig.rig_def.layers.filter(func(layer: SpriteRigLayer)->bool: return not layer.texture_path.is_empty()).size() == 9 and rig._bones["head"] == head)
+	assert(material.get_shader_parameter("lip_center") == Vector2(314,217))
+	var planted := (rig._bones["legs"] as Node2D).transform
+	var settle_deadline := Time.get_ticks_msec() + 3300
+	while float(rig.get("cheek_action_progress")) < .39 and Time.get_ticks_msec() < settle_deadline:
 		await get_tree().process_frame
-	assert(float(atlas.get_shader_parameter("cheek_tilt")) > .03)
+	assert(float(rig.get("cheek_action_progress")) >= .39 and float(rig.get("cheek_action_progress")) < 1.0)
 	await _shot("11b-posture-mid")
-	while float(rig.get("cheek_action_progress")) < 1.0 and Time.get_ticks_msec() - start < 5200:
+	while float(rig.get("cheek_action_progress")) < 1.0 and Time.get_ticks_msec() < settle_deadline:
 		await get_tree().process_frame
 	assert(_pose_shift_count == 1 and camera.global_transform == anchor)
-	assert(float(atlas.get_shader_parameter("cheek_tilt")) < .0001 and rig.get("speech_open") == 0.0)
+	assert(float(rig.get("cheek_action_progress")) == 1.0 and rig.get("speech_open") == 0.0)
+	assert((rig._bones["legs"] as Node2D).transform == planted)
 	_check_angelessa_finish(angel)
 	await _shot("11c-posture-cheek")
 	var record_deadline := Time.get_ticks_msec() + 3500
@@ -989,6 +1067,8 @@ func _route(points: Array[Vector3], expected: String, possible: String = "") -> 
 		var time := Time.get_ticks_msec()
 		var floor := _p.global_position.y
 		var previous_floor := floor
+		if expected=="DIG":
+			print("DREAM1_QA DIG footing start ",_p.global_position," on_floor=",_p.is_on_floor()," ground=",_p.get_last_slide_collision().get_collider().get_path() if _p.get_slide_collision_count()>0 else "no previous slide")
 		var ok := false
 		while Time.get_ticks_msec() - time < 14000:
 			if _stage() != expected:

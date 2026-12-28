@@ -18,6 +18,8 @@ const HEIGHT := 5.18
 			_rebuild()
 
 
+@export var articulated_seam := false
+
 func _ready() -> void:
 	_rebuild()
 
@@ -27,6 +29,10 @@ func _rebuild() -> void:
 	surf.begin(Mesh.PRIMITIVE_TRIANGLES)
 	var strips := roundi(span * 26.0)
 	var rows := [0.0, 0.13, 0.38, 0.75, 1.0]
+	if articulated_seam:
+		rows.clear()
+		for row in 29:
+			rows.append(row / 28.0)
 	for col in range(strips):
 		var x := span * (float(col) / strips - 0.5)
 		var right := span * (float(col + 1) / strips - 0.5)

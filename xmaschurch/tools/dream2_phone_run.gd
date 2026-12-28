@@ -44,7 +44,7 @@ func _run() -> void:
 	if "bed-entry" in args:
 		entered = await _enter_through_bed(driver)
 	else:
-		tree.change_scene_to_file("res://scenes/dreams/dream_2.tscn")
+		tree.change_scene_to_file("res://scenes/dreams/dream_1.tscn")
 		await tree.scene_changed
 		entered = true
 	var ok := entered and await driver.play(tree.current_scene,route,all_topics)
@@ -55,7 +55,7 @@ func _run() -> void:
 		driver.test_portals = false
 		driver.test_intro_hold = false
 		driver.test_pause = false
-		tree.change_scene_to_file("res://scenes/dreams/dream_2.tscn")
+		tree.change_scene_to_file("res://scenes/dreams/dream_1.tscn")
 		await tree.scene_changed
 		ok = await driver.play(tree.current_scene,"ignore",false)
 	if ok and "repeat" in args:
@@ -114,7 +114,7 @@ func _enter_through_bed(driver: Node) -> bool:
 		push_error("DREAM2_FAIL real bed did not start the opening ring")
 		return false
 	driver._mark("bedroom_ring")
-	if not await driver._until(func(): return tree.current_scene != null and tree.current_scene.scene_file_path == "res://scenes/dreams/dream_2.tscn",5.0):
+	if not await driver._until(func(): return tree.current_scene != null and tree.current_scene.scene_file_path == "res://scenes/dreams/dream_1.tscn",5.0):
 		push_error("DREAM2_FAIL real bed did not hand off to the room")
 		return false
 	var room := tree.current_scene

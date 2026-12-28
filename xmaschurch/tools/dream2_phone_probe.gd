@@ -2,7 +2,7 @@ extends Node
 ## Real E / manual captions / topic GUI / mouse turn / Escape on Dream 1.
 ## Keep the driver outside current_scene so it can await the real morning.
 const C := preload("res://data/dialogues/dream_2_phone_lines.gd")
-const Flow := preload("res://scenes/dreams/dream_2_flow.gd")
+const Flow := preload("res://scenes/dreams/dream_1_flow.gd")
 const S := Flow.Stage
 
 var test_portals := false
@@ -290,7 +290,13 @@ func play(dream: Node, branch: String, all_topics := false) -> bool:
 			return _failed("fall did not reach full dark before laugh")
 		_mark("dark_laugh")
 	var old_room: WeakRef = weakref(dream)
-	await _until(func(): return old_room.get_ref() == null and not SceneHandoff.busy,10.)
+	# A cold probe (unlike the continuous campaign) may be loading both
+	# main and the required sauna on background threads. Bound that wait
+	# using real time, not only the animated/accelerated QA clock.
+	if not await preload("res://tools/festive_campaign_driver.gd").wait_scene(get_tree(), "res://main.tscn", 38.0):
+		return _failed("branch did not complete the covered Day 2 handoff")
+	if old_room.get_ref() != null:
+		return _failed("phone room survived the completed Day 2 handoff")
 	var world := get_tree().current_scene
 	if world == null or world.scene_file_path != "res://main.tscn" or GameState.day != 2 or GameState.phase != GameState.Phase.DAY:
 		return _failed("branch did not reach the playable Day 2 main world")
