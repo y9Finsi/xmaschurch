@@ -240,6 +240,7 @@ func setup(owner_story: Node, state: Dictionary) -> void:
 		add_child(seg)
 		_loose_segments.append(seg)
 
+	story.player.hand_occupancy_changed.connect(_on_hand_occupancy_changed)
 	refresh()
 
 
@@ -280,7 +281,7 @@ func is_open() -> bool:
 
 
 func _carton_text() -> String:
-	if not is_open() or wiring or story.other_cargo():
+	if not is_open() or wiring or not story.player.hands_available(self):
 		return ""
 	if carried >= 0:
 		return "[E] Вернуть игрушку в коробку"
@@ -288,6 +289,8 @@ func _carton_text() -> String:
 
 
 func _carton() -> void:
+	if _carton_text().is_empty():
+		return
 	if carried >= 0:
 		_set_hand(-1)
 	else:
@@ -301,7 +304,7 @@ func _carton() -> void:
 
 
 func _branch_text(i: int) -> String:
-	if not is_open() or wiring or story.other_cargo():
+	if not is_open() or wiring or not story.player.hands_available(self):
 		return ""
 	if _has_toy(i):
 		return "[E] Снять игрушку" if carried < 0 else ""
@@ -309,6 +312,8 @@ func _branch_text(i: int) -> String:
 
 
 func _branch(i: int) -> void:
+	if _branch_text(i).is_empty():
+		return
 	if _has_toy(i):
 		if carried >= 0:
 			return
@@ -329,23 +334,45 @@ func _branch(i: int) -> void:
 
 
 func _set_hand(id: int) -> void:
+	var player: Node = story.player
+	if id >= 0 and not player.claim_scripted_hands(self):
+		return
 	carried = id
+	_clear_held_model()
+	if id >= 0:
+		_held = ornament(id)
+		player.hand_slot.add_child(_held)
+		_held.position = Vector3(-0.035, 0.025, -0.10)
+	else:
+		player.release_scripted_hands(self)
+
+
+func _clear_held_model() -> void:
 	if is_instance_valid(_held):
+		_held.hide()
 		_held.queue_free()
 	_held = null
-	if id >= 0 and is_instance_valid(story.player):
-		_held = ornament(id)
-		story.player.hand_slot.add_child(_held)
-		_held.position = Vector3(-0.035, 0.025, -0.10)
+
+
+func _exit_tree() -> void:
+	_clear_held_model()
+	if is_instance_valid(story) and is_instance_valid(story.player):
+		story.player.release_scripted_hands(self)
 
 
 func _reel_text() -> String:
-	if not is_open() or _placed_count() < 6 or carried >= 0 or story.other_cargo() or _wire_count() >= SPANS:
+	if not is_open() or _placed_count() < 6 or carried >= 0 or not story.player.hands_available(self) or _wire_count() >= SPANS:
 		return ""
 	return "[E] Положить гирлянду" if wiring else "[E] Взять гирлянду"
 
 
 func _reel() -> void:
+	if _reel_text().is_empty():
+		return
+	if wiring:
+		story.player.release_scripted_hands(self)
+	elif not story.player.claim_scripted_hands(self):
+		return
 	wiring = not wiring
 	P.sound(self, CLICK, to_global(BOX + Vector3(-0.56, -0.08, 0.04)), -20.0, 1.05)
 	refresh()
@@ -365,6 +392,7 @@ func _wire_clip(j: int) -> void:
 	_light_span(j)
 	if record.wire >= SPANS:
 		wiring = false
+		story.player.release_scripted_hands(self)
 		record.tree_done = true
 		_presenting = true
 		_illuminate()
@@ -462,8 +490,17 @@ func refresh() -> void:
 			mat.emission_enabled = true
 			mat.emission = mat.albedo_color
 			mat.emission_energy_multiplier = 1.95
+	_sync_hand_targets()
+
+
+func _on_hand_occupancy_changed() -> void:
+	_sync_hand_targets.call_deferred()
+
+
+func _sync_hand_targets() -> void:
 	for target in targets:
-		target.sync()
+		if is_instance_valid(target):
+			target.sync()
 
 
 func _process(delta: float) -> void:
@@ -482,34 +519,45 @@ func _process(delta: float) -> void:
 
 	var start: Vector3 = holders[clampi(done_wires - 1, 0, SPANS - 1)] if done_wires > 0 else (BOX + Vector3(-0.56, -0.06, 0.04))
 	var end := to_local(story.player.hand_slot.global_position)
-	# Never silently drop the garland when the player walks around the tree.
+	_update_loose_cord(start, end)
+
+
+func _update_loose_cord(start: Vector3, end: Vector3) -> void:
+	# One continuous cord, attached to its reel / last anchor and the player's hand.
 	var v0 := Vector2(start.x, start.z)
 	var v1 := Vector2(end.x, end.z)
 	var delta_angle := angle_difference(v0.angle(), v1.angle())
-	var pts: Array[Vector3] = []
-	for i in _loose_segments.size() + 1:
-		var t := float(i) / float(_loose_segments.size())
-		var pt := start.lerp(end, t)
-		if absf(delta_angle) > PI * 0.30:
-			var arc := Vector2.from_angle(v0.angle() + delta_angle * t) * maxf(0.84, lerpf(v0.length(), v1.length(), t))
-			pt.x = arc.x
-			pt.z = arc.y
-		pts.append(pt - Vector3.UP * sin(PI * t) * 0.16)
-
+	var radius0 := v0.length()
+	var radius1 := v1.length()
+	var clearance := smoothstep(PI * 0.25, PI * 0.35, absf(delta_angle))
+	var a := start
 	for i in _loose_segments.size():
-		var a := pts[i]
-		var b := pts[i + 1]
-		var diff := b - a
-		var length := diff.length()
-		var seg := _loose_segments[i]
-		if length < 0.001:
-			seg.hide()
-			continue
-		seg.show()
-		seg.position = (a + b) * 0.5
-		seg.scale = Vector3(1.0, length, 1.0)
-		var up := diff / length
-		var ref := Vector3.RIGHT if absf(up.dot(Vector3.RIGHT)) < 0.9 else Vector3.FORWARD
-		var x_axis := up.cross(ref).normalized()
-		var z_axis := x_axis.cross(up).normalized()
-		seg.basis = Basis(x_axis, up, z_axis)
+		var t := float(i + 1) / float(_loose_segments.size())
+		var b := end
+		if i + 1 < _loose_segments.size():
+			var sag := sin(PI * t)
+			b = start.lerp(end, t) - Vector3.UP * sag * 0.16
+			if clearance > 0.0:
+				# Apply the branch clearance in the span, never push its endpoints out.
+				var radius := lerpf(radius0, radius1, t)
+				var arc := Vector2.from_angle(v0.angle() + delta_angle * t) * lerpf(radius, maxf(0.84, radius), sag)
+				var xz := Vector2(b.x, b.z).lerp(arc, clearance)
+				b.x = xz.x
+				b.z = xz.y
+		_fit_cord_segment(_loose_segments[i], a, b)
+		a = b
+
+
+static func _fit_cord_segment(seg: MeshInstance3D, a: Vector3, b: Vector3) -> void:
+	var diff := b - a
+	var length := diff.length()
+	if length < 0.001:
+		seg.hide()
+		return
+	var up := diff / length
+	var ref := Vector3.RIGHT if absf(up.dot(Vector3.RIGHT)) < 0.9 else Vector3.FORWARD
+	var x_axis := up.cross(ref).normalized()
+	var z_axis := x_axis.cross(up).normalized()
+	# Unit-height cylinder: scaling its Y axis in the basis preserves both endpoints.
+	seg.transform = Transform3D(Basis(x_axis, diff, z_axis), (a + b) * 0.5)
+	seg.show()

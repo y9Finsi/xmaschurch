@@ -65,21 +65,33 @@ func _take_and_cook(t: float) -> void:
 	await _frames(25)
 	_check(is_equal_approx(toaster.progress, before), "toaster clock waits under pause")
 	get_tree().paused = false
-	var n := 0
-	while toaster.progress < t and n < 200:
+	var deadline := get_tree().create_timer(4.0, false)
+	while toaster.state == toaster.State.TOASTING and toaster.progress < t and deadline.time_left > 0.0:
 		await get_tree().process_frame
-		n += 1
 	toaster.interact(player)
 	_check(toaster.state == toaster.State.READY, "real timing advances and lands at the chosen green band")
 
 func _run() -> void:
 	await _world(1)
 	_check(toaster.get_prompt().is_empty() and can.get_prompt().is_empty() and _raw().get_prompt().is_empty(), "Day 1 breakfast replaces bread, toaster and old can")
-	for day in [2, 3]:
+	await _world(3)
+	_check(toaster.get_prompt().is_empty() and can.get_prompt().is_empty() and _raw().get_prompt().is_empty(), "Day 3 chores do not offer the obsolete breakfast")
+	var day3_lamp := world.get_node("Жилое крыло/Кухня/Лампа")
+	_check(not day3_lamp.is_physics_processing() and not is_instance_valid(day3_lamp._figure), "Day 3 lamp stays ordinary; no impossible cook beat in live world")
+	for day in [2]:
 		await _world(day)
 		var sample: Vector2 = toaster._window()
 		_check(sample.x >= 0.0 and sample.y <= 1.0 and sample.x < sample.y, "Day %s valid green band" % day)
 		await _take_and_cook((sample.x + sample.y) * .5)
+		if not baseline:
+			var lock_owner := world.get_node("%Аналой")
+			var portions_before := counter.get_child_count()
+			_check(player.claim_scripted_hands(lock_owner), "claim a real scripted hand before taking toast")
+			toaster.interact(player)
+			_check(toaster.state == toaster.State.READY and counter.get_child_count() == portions_before \
+					and player.has_scripted_hands() and not is_instance_valid(player.held_item),
+					"occupied pickup cannot consume the ready toast or leave a duplicate")
+			player.release_scripted_hands(lock_owner)
 		toaster.interact(player)
 		var cooked: RigidBody3D = player.held_item
 		_check(is_instance_valid(cooked) and cooked.get("item_id") == "toasted_toast", "take finished toast")
@@ -133,7 +145,9 @@ func _burn_and_recover() -> void:
 	_check(toaster.state == toaster.State.IDLE and _raw() != null, "discarding early burn exposes one slice")
 	_raw().interact(player)
 	toaster.interact(player)
-	await _frames(145)
+	var burn_deadline := get_tree().create_timer(4.0, false)
+	while toaster.state == toaster.State.TOASTING and burn_deadline.time_left > 0.0:
+		await get_tree().process_frame
 	_check(toaster.state == toaster.State.BURNT, "ignoring timer still burns automatically")
 	toaster.interact(player)
 	await _frames(3)

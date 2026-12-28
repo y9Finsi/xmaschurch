@@ -2,6 +2,8 @@ extends StaticBody3D
 
 ## Задачу закрывает еда, а не открытие банки.
 
+const Breakfast := preload("res://scenes/living_wing/breakfast_rules.gd")
+
 var is_opened: bool = false
 
 
@@ -10,12 +12,12 @@ func _ready() -> void:
 
 
 func _on_state_changed() -> void:
-	if GameState.phase == GameState.Phase.DAY and not GameState.current_tasks.get("cook", false):
+	if not Breakfast.is_open():
 		is_opened = false
 
 
 func get_prompt() -> String:
-	if GameState.day == 1 or (GameState.day2_cemetery_pending() and GameState.day2_stage < GameState.Day2Stage.BREAKFAST):
+	if not Breakfast.is_open():
 		return ""
 	if is_opened:
 		return "[E] Съесть готовый тост с напитком"
@@ -23,7 +25,7 @@ func get_prompt() -> String:
 
 
 func interact(player: Node = null) -> void:
-	if GameState.day == 1 or (GameState.day2_cemetery_pending() and GameState.day2_stage < GameState.Day2Stage.BREAKFAST):
+	if not Breakfast.is_open():
 		return
 	if is_opened:
 		if player and player.has_method("consume_held_item"):
@@ -61,6 +63,4 @@ func interact(player: Node = null) -> void:
 
 
 func _after_meal() -> String:
-	if GameState.day == 3:
-		return "К лестнице за храмом." if GameState.roof_work_open() else "Расчищу проход к храму. Потом крест."
 	return "Поел. Пора дальше по делам."

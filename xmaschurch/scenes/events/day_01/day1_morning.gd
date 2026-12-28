@@ -12,7 +12,7 @@ const KitchenBeat := preload("res://scenes/events/day_01/day1_kitchen_beat.gd")
 const DISHES := [&"plate", &"cup", &"saucer"]
 const DISH_CLINK := preload("res://assets/audio/day1_v2/spoon.ogg")
 const CHAIR_SOUND := preload("res://assets/audio/foley_b/stool_move.ogg")
-const DREAM_1 := "res://scenes/dreams/dream_1.tscn"
+const DREAM_0 := "res://scenes/dreams/dream_0.tscn"
 const SEAT_TIME := 1.04
 const STAND_TIME := .94
 
@@ -199,7 +199,7 @@ func _on_state_changed() -> void:
 			_art_call(&"turn_cook")
 		else:
 			_art_call(&"prepare_kitchen")
-			_set_step("awaiting_dawn" if SceneHandoff.coming_from(DREAM_1) else "find_kitchen")
+			_set_step("awaiting_dawn" if SceneHandoff.coming_from(DREAM_0) else "find_kitchen")
 		if schedule_read():
 			for id: StringName in _stored_dishes():
 				_art_call(&"stack_dish", [id])
@@ -306,7 +306,7 @@ func action_prompt(action: StringName) -> String:
 		&"tea":
 			return "[E] Выпить чай" if morning_step() == "tea" else ""
 		&"plate", &"cup", &"saucer":
-			if morning_step() != "dishes" or not is_instance_valid(_player) or is_instance_valid(_player.held_item) or action in _stored_dishes():
+			if morning_step() != "dishes" or not is_instance_valid(_player) or not _player.hands_available() or action in _stored_dishes():
 				return ""
 			return {&"plate": "[E] Взять тарелку", &"cup": "[E] Взять кружку", &"saucer": "[E] Взять блюдце"}[action]
 		&"sink":
@@ -455,7 +455,9 @@ func _take_dish(id: StringName) -> void:
 	carrier.routine = self
 	carrier.source = id
 	carrier.item_id = "day1_dish"
-	_player.hold_item(carrier)
+	if not _player.hold_item(carrier):
+		carrier.free()
+		return
 	_cargo = carrier
 	item.reparent(carrier, false)
 	item.position = Vector3.ZERO

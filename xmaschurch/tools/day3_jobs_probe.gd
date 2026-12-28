@@ -134,7 +134,13 @@ func wood()->void:
 		var log_:Node=yard.get_node("Log%d"%(i+1));var t:Node=yard.get_node("ChopBlock")
 		log_.interact(p)
 		must(is_instance_valid(p.held_item),"picked log "+str(i))
-		t.interact(p);t.interact(p)
+		t.interact(p)
+		if i < 3:
+			var next_log: Node = yard.get_node("Log%d" % (i + 2))
+			must(next_log.get_prompt().is_empty(), "occupied block rejects another log")
+			next_log.interact(p)
+			must(p.held_item == null, "rejected log cannot fill hands")
+		t.interact(p)
 		await wait_(.51)
 		must(not is_instance_valid(p.held_item) and d.data.split.size()==i+1,"one split one increment")
 	must(GameState.current_tasks.chop_wood,"chop done")
@@ -145,7 +151,12 @@ func decorate()->void:
 	var fir:Node=d.tree_job
 	p.global_position=fir.global_position+Vector3(.9,0,.6);p.velocity=Vector3.ZERO
 	var t:Node=fir.get_node("ToyCarton")
-	t.interact(p);t.interact(p);must(fir.carried==-1 and d.data.toys.is_empty(),"return to box")
+	t.interact(p)
+	must(p.has_scripted_hands() and not p.hands_available(), "a tree ornament claims the shared hands")
+	var extra := Node3D.new()
+	must(not p.hold_item(extra), "a normal pickup cannot displace the ornament")
+	extra.free()
+	t.interact(p);must(fir.carried==-1 and d.data.toys.is_empty() and p.hands_available(),"return to box and release hands")
 	for i in [5,1,4,0,3,2]:
 		t.interact(p)
 		if i==1:
@@ -164,7 +175,10 @@ func decorate()->void:
 		must(fir.wiring and int(d.data.wire)==1,"E/ESC cannot restart wired span")
 	place_fixture_at_hook(fir,fir.get_node("GarlandTier1"));fir.get_node("GarlandTier1").interact(p)
 	p.global_position+=Vector3(5,0,2);await wait_(.1)
-	must(fir.wiring and d.data.wire == 2, "walking away preserves the clipped tiers and keeps the reel in hand")
+	must(fir.wiring and d.data.wire == 2 and p.has_scripted_hands(), "walking away preserves the clipped tiers and keeps the reel in hand")
+	var anchor: Vector3 = fir.holders[1]
+	# Force the old radius clamp to activate: second snap point is only 0.69m out.
+	_check_cord(fir, anchor, Vector3(-anchor.x, 1.24, -anchor.z) * 2.0)
 	p.global_position=fir.global_position+Vector3(.9,0,.6)
 	await wait_(.1)
 	for j in range(2, fir.SPANS):
@@ -173,7 +187,16 @@ func decorate()->void:
 		place_fixture_at_hook(fir, tier)
 		tier.interact(p)
 	await wait_(1.56)
-	must(GameState.current_tasks.decorate_tree and d.data.tree_done and fir._light.light_energy>.65,"plug and warm lighting")
+	must(GameState.current_tasks.decorate_tree and d.data.tree_done and fir._light.light_energy>.65 and p.hands_available(),"plug, warm lighting and hands released")
+func _check_cord(fir: Node, anchor: Vector3, hand: Vector3) -> void:
+	fir._update_loose_cord(anchor, hand)
+	var tip := anchor
+	var ok := true
+	for span: MeshInstance3D in fir._loose_segments:
+		var start := span.position - span.basis.y * 0.5
+		ok = ok and span.visible and start.is_equal_approx(tip) and span.basis.y.length() < 1.0
+		tip = span.position + span.basis.y * 0.5
+	must(ok and tip.is_equal_approx(hand), "loose cord fits every segment including sub-0.84m anchor and hand")
 func grab_world(world_:Node, player_:Node)->void:
 	w=world_;p=player_;d=w.get_node("Третьи сутки")
 func jobs(order:String,read_red:bool)->void:
@@ -289,7 +312,9 @@ func clock_out()->void:
 	var altar_gate:Node=w.get_node("%Аналой")
 	print("D3_CLOCKOUT pending=",altar_gate.has_pending_confessions()," phase=",GameState.phase," end prompt=",d._end_prompt()," p=",p.global_position)
 	if not must(not d._end_target.get_prompt().is_empty(),"desk offers end day"):return
-	d._end_target.interact(p);await wait_(2.15)
+	var white:Node=d.notes.get_node("ReadWhite")
+	if not must(white.get_prompt()=="[E] Закончить день","white note offers end day"):return
+	white.interact(p);await wait_(2.15)
 	must(GameState.phase==GameState.Phase.NIGHT,"explicit physical end day")
 func open_gates(reverse_order:bool)->void:
 	var first:Node=d.setroot.get_node("WorkGate"+("Churchyard" if reverse_order else "Main"))
@@ -314,14 +339,17 @@ func arrival_alt()->void:
 	await lines_until(func():return d.data.get("praised",false),24.)
 	must(not is_instance_valid(d.visit.actress) and not d.visit.locked and p.can_move,"praise once, returns controls")
 	if cinematic_recording:await photo("nave_empty")
+	await bed_to_dream()
+
+func bed_to_dream()->void:
 	var bed:Node=w.find_child("Кровать",true,false)
 	if not bed or not bed.has_method("can_sleep"):
 		for option in w.find_children("*","CSGBox3D",true,false):
 			if option.get_script()==preload("res://scenes/living_wing/bed.gd"):bed=option;break
 	if not must(bed and bed.can_sleep(),"real bed now permitted"):return
 	print("D3_BED_REAL ",bed.get_path());bed.interact()
-	await wait_(5.7)
-	must(get_tree().current_scene and get_tree().current_scene.scene_file_path=="res://scenes/dreams/dream_4.tscn","bed leads to Snow Road, no day skip")
+	var arrived := await preload("res://tools/festive_campaign_driver.gd").wait_scene(get_tree(), "res://scenes/dreams/dream_3.tscn")
+	must(arrived and GameState.day==3,"bed leads to Snow Road, no day skip")
 func late()->void:
 	var verdict:bool=index in [0,3,4]
 	p.global_position=Vector3(0,18.37,3.76);p.velocity=Vector3.ZERO;await wait_(.12)
@@ -339,21 +367,25 @@ func late()->void:
 	await night_setup(alternative or leave_one,leave_one)
 	p.global_position=d.notes.global_position+Vector3(0,.0,.65)
 	await clock_out()
-	var f:Node=w.get_node("Дни/День 3/Ночь/Финал")
-	must(d.data.get("route","")==("gates" if alternative else "old"),"selected correct night route")
+	must(not w.has_node("Дни/День 3/Ночь/Финал"),"legacy night encounter is absent")
+	must(d.data.get("route","")==("gates" if alternative else "sleep"),"selected correct night route")
 	if alternative:
-		must(f._stage==f.Stage.INACTIVE,"no simultaneous old finale")
+		var bed:Node=w.get_node("Жилое крыло/Спальня/Кровать")
+		must(bed.can_sleep(),"unfinished gate requests do not block bedtime")
 		p.global_position=Vector3(.2,-.1,19.);p.velocity=Vector3.ZERO
 		await open_gates(index%3==0)
+		must(not bed.can_sleep(),"a completed invitation cannot skip praise")
 		if index==4:
 			var target:Node=d.candles.targets[-1];_hold_candle(target);await wait_(.12)
-			must(d.data.route=="old" and f._stage==f.Stage.LIGHT_CANDLES and f._lit_count==1,"change mind by lighting actual wick")
+			must(not d.data.both_gates and not is_instance_valid(d.visit.actress) and bed.can_sleep(),"relighting a wick cancels praise, not bedtime")
+			await bed_to_dream()
 		else:await arrival_alt()
 	else:
-		must(f._stage==f.Stage.LIGHT_CANDLES and not d.data.get("praised",false),"legacy route without false praise")
+		must(not d.data.get("praised",false),"ordinary night without false praise")
 		if leave_one:
 			must(not is_instance_valid(d.visit.actress) and d.data.get("roof_answer","")=="curious" and d.candles.r.out.size()==d.candles.groups.size()-1,"interest cannot compensate for one candle")
-			print("D3_INCOMPLETE_CANDLES bath=",str(GameState.bath_answer)," roof=",d.data.roof_answer," remaining=",d.candles.groups.size()-d.candles.r.out.size()," praise=",d.data.get("praised",false)," old=",f._stage==f.Stage.LIGHT_CANDLES)
+			print("D3_INCOMPLETE_CANDLES bath=",str(GameState.bath_answer)," roof=",d.data.roof_answer," remaining=",d.candles.groups.size()-d.candles.r.out.size()," praise=",d.data.get("praised",false))
+		await bed_to_dream()
 	must(GameState.day==3 and GameState.red_room_answer==old_answer and GameState.snow_road_choice==GameState.SnowRoadChoice.UNSET,"independent ending choices")
 	print("D3_JOB_NIGHT order=",ctx," alt=",alternative," roof=",verdict," pass=",bad==0)
 
@@ -400,10 +432,10 @@ func rebuild_probe()->void:
 	if not must(not stop.get_prompt().is_empty(),"wedge offers an actual action after late paper"):return
 	stop.interact(p);await wait_(1.36)
 	if not must(d.data.door_stably_open and d.door.is_open,"wedge confirms already-open door"):return
-	for candle:Node in d.candles.targets:candle.hold_interact()
+	for candle:Node in d.candles.targets:_hold_candle(candle)
 	await clock_out();if bad:return
 	d.setroot.get_node("WorkGateChurchyard").hold_interact();await wait_(1.86)
-	if not must(d.data.gate_back_used and not GameState.churchyard_latched and not d.data.both_gates,"one actual gate before world rebuild"):return
+	if not must(d.data.get("gate_back_used",false) and not GameState.churchyard_latched and not d.data.get("both_gates",false),"one actual gate before world rebuild"):return
 	await reopen_church()
 	if not must(not GameState.churchyard_latched and d.data.gate_back_used and not d.data.both_gates and d.door.is_open and d.candles.extinguished(),"registry, hinged door and bolt survive new world instance"):return
 	p.global_position=Vector3(.25,-.12,20.0);p.velocity=Vector3.ZERO;frame_toward(Vector3(.25,1.5,26.));await wait_(.2)

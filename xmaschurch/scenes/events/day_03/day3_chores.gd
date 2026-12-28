@@ -18,12 +18,16 @@ var _swinging:=false
 
 func setup(d:Node, state:Dictionary, yard:Node3D) -> void:
 	director=d; record=state; art=yard
+	director.player.hand_occupancy_changed.connect(_on_hand_occupancy_changed)
 	for key in ["split","litter"]:
 		if not record.has(key):record[key]=[]
 	for id in ["Axe","ChopBlock","Log1","Log2","Log3","Log4"]:
 		var marker:=art.get_node(("Logs/" if id.begins_with("Log") else "")+id) as Node3D
 		var shift:=Vector3(0,.28,0) if id=="Axe" else (Vector3.UP*.48 if id=="ChopBlock" else Vector3.UP*.13)
 		fixtures.append(Target.attach(self,id,to_local(marker.global_position+shift),Vector3(.39,.45,.44),_wood_prompt.bind(id),_work.bind(id)))
+	if GameState.day == 4:
+		refresh()
+		return
 	var paper:=P.paint(Color("aa947e"),.95);var carton:=P.paint(Color("8a684c"),.95);var string:=P.paint(Color("8f856d"),.94)
 	var locations:=[Vector3(1.48,-.18,14.79),Vector3(-4.76,-.18,15.),Vector3(-1.18,-.18,21.4),Vector3(.1,-.16,26.74)]
 	for i in locations.size():
@@ -39,12 +43,16 @@ func setup(d:Node, state:Dictionary, yard:Node3D) -> void:
 				q.rotation=Vector3(.08*j,.22*i+j*.53,.13 if j%2==0 else -.18)
 		fixtures.append(Target.attach(v,"PickUp",Vector3.UP*.09,Vector3(.86,.48,.68),_litter_prompt.bind(i),_tidy.bind(i),1.05))
 	refresh()
-func busy() -> bool: return is_instance_valid(cargo) or _swinging
+func _hands_free() -> bool:
+	return is_instance_valid(director) and is_instance_valid(director.player) and director.player.hands_available(self)
+func _has_log() -> bool:
+	return is_instance_valid(cargo) and director.player.held_item == cargo
 func _litter_prompt(i:int) -> String:
-	if not director.jobs_open() or busy() or i in record.litter:return ""
+	if not director.jobs_open() or _swinging or not _hands_free() or i in record.litter:return ""
 	return ["[Удерживать E] Собрать обрывки упаковки","[Удерживать E] Свернуть шпагат","[Удерживать E] Поднять смятую коробку","[Удерживать E] Убрать сор и расчистить ворота"][i]
 func _tidy(i:int) -> void:
-	if i in record.litter:return
+	if _litter_prompt(i).is_empty():return
+	_unequip()
 	record.litter.append(i)
 	P.sound(self,SNOW if i==3 else RUB,litter[i].global_position,-17.)
 	if i==3:
@@ -54,54 +62,88 @@ func _tidy(i:int) -> void:
 			passage=drift.get_parent() if drift else null
 		if passage and passage.has_method("clear_for_day3"):passage.clear_for_day3()
 		record.gate_cleared=true
-	GameState.report_task_progress("clean_yard",record.litter.size()/4.)
+	var finished:bool=record.litter.size()==4
+	if not finished:GameState.report_task_progress("clean_yard",record.litter.size()/4.)
 	refresh()
-	if record.litter.size()==4:director.finish_job("clean_yard")
+	if finished:director.finish_job("clean_yard")
 	else:director.player.show_temp_hint("Уборка двора: %d из 4"%record.litter.size(),1.5,false,"")
 func _wood_prompt(id:String) -> String:
 	if not director.jobs_open() or GameState.current_tasks.get("chop_wood",false) or _swinging:return ""
-	if director.tree_cargo():return ""
-	if id=="Axe":return "[E] Взять топор" if not record.get("axe",false) and not busy() else ""
-	if not record.get("axe",false):return ""
-	if id=="ChopBlock":
-		if is_instance_valid(cargo) and str(record.get("block",""))=="":return "[E] Поставить полено на колоду"
-		if not is_instance_valid(cargo) and str(record.get("block",""))!="":return "[E] Разрубить полено"
+	var block_free := str(record.get("block", "")).is_empty()
+	var held_log := _has_log()
+	if id == "Axe":
+		return "[E] Взять топор" if not record.get("axe", false) and _hands_free() else ""
+	if not record.get("axe", false):return ""
+	if id == "ChopBlock":
+		if held_log and block_free:return "[E] Поставить полено на колоду"
+		if _hands_free() and not block_free:return "[E] Разрубить полено"
 		return ""
-	return "[E] Взять полено" if not busy() and not id in record.split and str(record.get("block",""))!=id else ""
+	# Taking another log with an occupied block creates a dead end: the
+	# first log cannot be cut, and there is nowhere to place the one in hand.
+	return "[E] Взять полено" if _hands_free() and block_free and id not in record.split else ""
 func _work(id:String) -> void:
-	var player=director.player
-	if id=="Axe":
-		record.axe=true;P.sound(self,WOOD,art.get_node("Axe").global_position,-19.)
-		_equip(); refresh();return
+	if _wood_prompt(id).is_empty():return
+	var player: Node = director.player
+	if id == "Axe":
+		if not _equip():return
+		record.axe = true
+		P.sound(self, WOOD, art.get_node("Axe").global_position, -19.)
+		_stow_presented_axe(_held_axe)
+		refresh()
+		return
 	if id.begins_with("Log"):
-		if cargo or player.held_item:return
-		_unequip();cargo=Cargo.new();cargo.routine=self;cargo.source=StringName(id);cargo.item_id="day3_log"
-		player.hold_item(cargo)
-		cargo.add_child(art.make_held_item(StringName(id)));P.sound(self,WOOD,player.global_position,-19.)
-	elif cargo:
-		var src:=str(cargo.source);cargo=null;player.consume_held_item();record.block=src
-		P.sound(self,WOOD,art.get_node("ChopBlock").global_position,-14.);_equip()
+		_unequip()
+		var carrier := Cargo.new()
+		carrier.routine = self
+		carrier.source = StringName(id)
+		carrier.item_id = "day3_log"
+		if not player.hold_item(carrier):
+			carrier.free()
+			return
+		cargo = carrier
+		cargo.add_child(art.make_held_item(StringName(id)))
+		P.sound(self, WOOD, player.global_position, -19.)
+	elif _has_log():
+		record.block = str(cargo.source)
+		cargo = null
+		player.consume_held_item()
+		P.sound(self, WOOD, art.get_node("ChopBlock").global_position, -14.)
 	else:
-		if _swinging or str(record.get("block",""))=="":return
-		_swinging=true;_equip()
-		var swing:=create_tween().set_trans(Tween.TRANS_CUBIC)
-		swing.tween_property(_held_axe,"rotation:x",-.74,.28).set_ease(Tween.EASE_OUT)
-		swing.tween_property(_held_axe,"rotation:x",.48,.12).set_ease(Tween.EASE_IN)
+		if not _equip():return
+		_swinging = true
+		_sync_hand_targets()
+		var swing := create_tween().set_trans(Tween.TRANS_CUBIC)
+		var windup:Transform3D = art.axe_windup_pose()
+		swing.tween_property(_held_axe, "transform", windup, .28).set_ease(Tween.EASE_OUT)
+		swing.tween_method(Callable(art, "axe_swing_step").bind(_held_axe, windup), 0.0, 1.0, .12).set_ease(Tween.EASE_IN)
 		await swing.finished
-		if not is_instance_valid(director) or GameState.day!=3:return
-		var src:=str(record.block)
+		_swinging = false
+		_unequip()
+		if not is_instance_valid(director) or GameState.day not in [3, 4]:return
+		var src := str(record.block)
 		if src not in record.split:record.split.append(src)
-		record.erase("block");P.sound(self,CHOP,art.get_node("ChopBlock").global_position,-12.,1.+.025*record.split.size())
-		_swinging=false;_unequip();GameState.report_task_progress("chop_wood",record.split.size()/4.)
-		if record.split.size()==4:director.finish_job("chop_wood")
+		record.erase("block")
+		P.sound(self, CHOP, art.get_node("ChopBlock").global_position, -12., 1. + .025 * record.split.size())
+		if record.split.size() == 4:director.finish_job("chop_wood")
+		else:GameState.report_task_progress("chop_wood", record.split.size() / 4.)
 	refresh()
-func _equip() -> void:
-	if is_instance_valid(_held_axe) or cargo:return
-	_held_axe=art.make_held_item(&"Axe")
+func _stow_presented_axe(sample: Node3D) -> void:
+	await get_tree().create_timer(.75, false).timeout
+	if is_instance_valid(sample) and sample == _held_axe and not _swinging:
+		_unequip()
+func _equip() -> bool:
+	if is_instance_valid(_held_axe):return true
+	if not director.player.claim_scripted_hands(self):return false
+	_held_axe = art.make_held_item(&"Axe")
 	director.player.hand_slot.add_child(_held_axe)
+	return true
 func _unequip() -> void:
-	if is_instance_valid(_held_axe):_held_axe.queue_free()
-	_held_axe=null
+	if is_instance_valid(_held_axe):
+		_held_axe.hide()
+		_held_axe.queue_free()
+	_held_axe = null
+	if is_instance_valid(director) and is_instance_valid(director.player):
+		director.player.release_scripted_hands(self)
 func restore_cargo(_id:StringName, item:Node3D) -> void:
 	if item==cargo:cargo=null;refresh()
 func refresh() -> void:
@@ -112,7 +154,12 @@ func refresh() -> void:
 	art.set_source_visible(&"Axe",not record.get("axe",false))
 	art.set_split_count(record.split.size());art.set_block_log(str(record.get("block",""))!="")
 	for i in litter.size():litter[i].visible=i not in record.litter
-	for t in fixtures:t.sync()
+	_sync_hand_targets()
+func _on_hand_occupancy_changed() -> void:
+	_sync_hand_targets.call_deferred()
+func _sync_hand_targets() -> void:
+	for t in fixtures:
+		if is_instance_valid(t):t.sync()
 func _physics_process(_dt:float) -> void:
 	if is_instance_valid(_held_axe) and not _swinging and GameState.current_tasks.get("chop_wood",false):_unequip()
 func _exit_tree() -> void:_unequip()
