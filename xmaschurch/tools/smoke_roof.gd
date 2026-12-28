@@ -131,7 +131,10 @@ func _key(pressed: bool) -> void:
 func walk(points: Array) -> bool:
 	Input.action_press("move_forward")
 	for point in points:
-		var remaining := 500
+		# The western leg is 27.6 m. The current walking profile moves at
+		# 3.15 m/s, so 500 ticks at 60 Hz expires while the player is still walking.
+		var distance := Vector2(player.position.x, player.position.z).distance_to(point)
+		var remaining := maxi(500, ceili(distance * 24.) + 90)
 		while true:
 			var delta: Vector2 = point - Vector2(player.position.x, player.position.z)
 			if delta.length() < 0.07:
@@ -145,6 +148,17 @@ func walk(points: Array) -> bool:
 				print("MOVE ", player.can_move, " ", player.is_fading, " ", player.speed, " ", player.velocity, " ", GameState.phase, " ", player.process_mode)
 				for index in player.get_slide_collision_count():
 					print("SLIDE ", player.get_slide_collision(index).get_collider().get_path())
+				var advance := Vector3(delta.x, 0., delta.y).normalized()
+				var sweep := KinematicCollision3D.new()
+				if player.test_move(player.global_transform, advance * .45, sweep, .001, true, 6):
+					for index in sweep.get_collision_count():
+						print("CAPSULE ", sweep.get_collider(index).get_path(), " ", sweep.get_position(index), " ", sweep.get_normal(index))
+				for height in [.08, .28, .64, 1.12]:
+					var from := player.global_position + Vector3.UP * float(height)
+					var ray := PhysicsRayQueryParameters3D.create(from, from + advance, 1, [player.get_rid()])
+					var hit := player.get_world_3d().direct_space_state.intersect_ray(ray)
+					if not hit.is_empty():
+						print("RAY ", hit.collider.get_path(), " ", hit.position, " ", hit.normal)
 				failed = true
 				get_tree().quit(1)
 				return false

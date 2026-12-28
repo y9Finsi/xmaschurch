@@ -2,7 +2,13 @@
 
 [ext_resource type="Script" path="res://scenes/church/roof_route.gd" id="1_route"]
 [ext_resource type="Script" path="res://scenes/church/roof_ladder_interact.gd" id="4_interact"]
-[ext_resource type="Script" path="res://scenes/church/roof_timber_art.gd" id="roof_art"]
+[ext_resource type="ArrayMesh" path="res://scenes/church/roof_timber_baked/roof_ladder.res" id="roof_ladder"]
+[ext_resource type="ArrayMesh" path="res://scenes/church/roof_timber_baked/roof_gate_bar.res" id="roof_gate_bar"]
+[ext_resource type="ArrayMesh" path="res://scenes/church/roof_timber_baked/roof_beam_a.res" id="roof_beam_a"]
+[ext_resource type="ArrayMesh" path="res://scenes/church/roof_timber_baked/roof_beam_b.res" id="roof_beam_b"]
+[ext_resource type="ArrayMesh" path="res://scenes/church/roof_timber_baked/roof_cross_footing.res" id="roof_cross_footing"]
+[ext_resource type="ArrayMesh" path="res://scenes/church/roof_timber_baked/roof_supports.res" id="roof_supports"]
+[ext_resource type="Material" path="res://assets/materials/grounds/well_limestone.tres" id="roof_sill"]
 
 [sub_resource type="BoxShape3D" id="GateStop"]
 size = Vector3(1.3, 1.7, 0.21)
@@ -21,6 +27,13 @@ size = Vector3(0.9, 0.25, 9.298785)
 
 [sub_resource type="BoxShape3D" id="CrossSupport"]
 size = Vector3(1.06, 0.25, 1.08)
+
+[sub_resource type="BoxShape3D" id="Shape_LadderBearing"]
+size = Vector3(0.232, 0.212, 0.31)
+
+[sub_resource type="BoxMesh" id="Mesh_LadderBearing"]
+material = ExtResource("roof_sill")
+size = Vector3(0.232, 0.212, 0.31)
 
 [node name="RoofRoute" type="Node3D"]
 script = ExtResource("1_route")
@@ -49,6 +62,7 @@ position = Vector3(0, 18.37, 3.76)
 [node name="Ladder" type="Node3D" parent="."]
 
 [node name="Timber" type="MeshInstance3D" parent="Ladder"]
+mesh = ExtResource("roof_ladder")
 
 [node name="Gate" type="StaticBody3D" parent="."]
 
@@ -58,9 +72,11 @@ shape = SubResource("GateStop")
 
 [node name="BarLow" type="MeshInstance3D" parent="Gate"]
 position = Vector3(2.05, 0.52, -13.68)
+mesh = ExtResource("roof_gate_bar")
 
 [node name="BarHigh" type="MeshInstance3D" parent="Gate"]
 position = Vector3(2.05, 1.13, -13.68)
+mesh = ExtResource("roof_gate_bar")
 
 [node name="LadderUp" type="StaticBody3D" parent="."]
 position = Vector3(2.05, 1, -13.72)
@@ -91,6 +107,7 @@ rotation = Vector3(0, 0, 0)
 shape = SubResource("Shape_BeamA")
 
 [node name="Mesh" type="MeshInstance3D" parent="Walk/BeamA"]
+mesh = ExtResource("roof_beam_a")
 
 [node name="BeamB" type="StaticBody3D" parent="Walk"]
 position = Vector3(1.025, 18.225, -0.675)
@@ -100,6 +117,7 @@ rotation = Vector3(0, -0.222285, 0)
 shape = SubResource("Shape_BeamB")
 
 [node name="Mesh" type="MeshInstance3D" parent="Walk/BeamB"]
+mesh = ExtResource("roof_beam_b")
 
 [node name="CrossFooting" type="StaticBody3D" parent="Walk"]
 position = Vector3(0, 18.224, 3.92)
@@ -108,11 +126,30 @@ position = Vector3(0, 18.224, 3.92)
 shape = SubResource("CrossSupport")
 
 [node name="Mesh" type="MeshInstance3D" parent="Walk/CrossFooting"]
+mesh = ExtResource("roof_cross_footing")
 
 [node name="Supports" type="MeshInstance3D" parent="Walk"]
+mesh = ExtResource("roof_supports")
 
 [node name="RoofTimberArt" type="Node3D" parent="."]
-script = ExtResource("roof_art")
+
+[node name="LadderBearing0" type="StaticBody3D" parent="RoofTimberArt"]
+position = Vector3(1.61, -0.211, -13.48)
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="RoofTimberArt/LadderBearing0"]
+shape = SubResource("Shape_LadderBearing")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="RoofTimberArt/LadderBearing0"]
+mesh = SubResource("Mesh_LadderBearing")
+
+[node name="LadderBearing1" type="StaticBody3D" parent="RoofTimberArt"]
+position = Vector3(2.49, -0.211, -13.48)
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="RoofTimberArt/LadderBearing1"]
+shape = SubResource("Shape_LadderBearing")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="RoofTimberArt/LadderBearing1"]
+mesh = SubResource("Mesh_LadderBearing")
 
 [node name="WorkLights" type="Node3D" parent="."]
 visible = false

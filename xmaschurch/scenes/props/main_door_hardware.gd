@@ -6,6 +6,17 @@ const FORM := preload("res://scenes/props/crafted_fixture_mesh.gd")
 const IRON := preload("res://assets/materials/finish_library/forged_iron.tres")
 const BRONZE := preload("res://assets/materials/finish_library/patinated_bronze.tres")
 const BODY := preload("res://assets/shaders/main_door_psx.gdshader")
+const PARISH_BODY := preload("res://assets/materials/temple_structure/parish_door.gdshader")
+const PARISH_WOOD := preload("res://assets/textures/parish_detail_2026/parish_oak_color_rough.png")
+const PARISH_WOOD_N := preload("res://assets/textures/parish_detail_2026/parish_oak_normal.png")
+const PARISH_IRON := preload("res://assets/textures/finish_library/iron.png")
+const PARISH_IRON_N := preload("res://assets/textures/final_world/rusty_iron_n.png")
+const PARISH_ATLASES := {
+	"Door_A": [preload("res://assets/textures/parish_detail_2026/door_a_parish.png"),preload("res://assets/LoafbrrAssets/GothicLikeStructures/textures/Door_A/Door_A_ORM_1k.png")],
+	"Door_B": [preload("res://assets/textures/parish_detail_2026/door_b_parish.png"),preload("res://assets/LoafbrrAssets/GothicLikeStructures/textures/Door_B/Door_B_ORM_1k.png")],
+	"Door_C": [preload("res://assets/textures/parish_detail_2026/door_c_parish.png"),preload("res://assets/LoafbrrAssets/GothicLikeStructures/textures/Door_C/Door_C_ORM_1k.png")],
+	"Door_D": [preload("res://assets/textures/parish_detail_2026/door_d_parish.png"),preload("res://assets/LoafbrrAssets/GothicLikeStructures/textures/Door_D/Door_D_ORM_1k.png")]
+}
 const OAK := preload("res://assets/textures/doors/medieval_oak.png")
 const OAK_N := preload("res://assets/textures/doors/medieval_oak_n.png")
 static var _hardware: Dictionary = {}
@@ -52,6 +63,28 @@ static func coat(leaf: MeshInstance3D, profile: int, frame := false, remove_old 
 	for i in leaf.mesh.get_surface_count():
 		var src := leaf.get_active_material(i) as BaseMaterial3D
 		if not src or not src.albedo_texture:
+			continue
+		# The shared bath/storage profiles stay unchanged. Only the five GLS
+		# temple door styles use the UV-rebuilt atlas and new wood/iron shader.
+		var family_name := src.albedo_texture.resource_path.get_base_dir().get_file()
+		if profile <= 4 and PARISH_ATLASES.has(family_name):
+			var pair: Array = PARISH_ATLASES[family_name]
+			var parish_mat := ShaderMaterial.new()
+			parish_mat.shader = PARISH_BODY
+			parish_mat.resource_name = "Parish door %s / aged wood & iron" % family_name
+			parish_mat.set_shader_parameter(&"finish_atlas",pair[0])
+			parish_mat.set_shader_parameter(&"base_orm",pair[1])
+			parish_mat.set_shader_parameter(&"use_base_relief",src.normal_enabled and src.normal_texture != null)
+			if src.normal_enabled and src.normal_texture:
+				parish_mat.set_shader_parameter(&"base_relief",src.normal_texture)
+			parish_mat.set_shader_parameter(&"wood_scan",PARISH_WOOD)
+			parish_mat.set_shader_parameter(&"wood_relief",PARISH_WOOD_N)
+			parish_mat.set_shader_parameter(&"iron_scan",PARISH_IRON)
+			parish_mat.set_shader_parameter(&"iron_relief",PARISH_IRON_N)
+			parish_mat.set_shader_parameter(&"family",profile)
+			parish_mat.set_shader_parameter(&"is_frame",frame)
+			parish_mat.set_shader_parameter(&"old_pull",remove_old)
+			leaf.set_surface_override_material(i,parish_mat)
 			continue
 		var mat := ShaderMaterial.new()
 		mat.shader = BODY
