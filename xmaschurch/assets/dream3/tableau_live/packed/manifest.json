@@ -1,0 +1,4522 @@
+{
+  "fields_out": "res://assets/dream3/tableau_live/tableau_fields.res",
+  "fields": {
+    "res://assets/dream3/tableau_live/boy_ground/sliced/legs.png": {
+      "field_path": "res://assets/dream3/tableau_live/packed/fields/boy_ground_legs_f.png",
+      "bounds": [
+        2,
+        562,
+        630,
+        294
+      ]
+    },
+    "res://assets/dream3/tableau_live/boy_ground/sliced/torso.png": {
+      "field_path": "res://assets/dream3/tableau_live/packed/fields/boy_ground_torso_f.png",
+      "bounds": [
+        120,
+        370,
+        452,
+        214
+      ]
+    },
+    "res://assets/dream3/tableau_live/boy_ground/sliced/arm_right.png": {
+      "field_path": "res://assets/dream3/tableau_live/packed/fields/boy_ground_arm_right_f.png",
+      "bounds": [
+        142,
+        374,
+        240,
+        460
+      ]
+    },
+    "res://assets/dream3/tableau_live/boy_ground/sliced/arm_left.png": {
+      "field_path": "res://assets/dream3/tableau_live/packed/fields/boy_ground_arm_left_f.png",
+      "bounds": [
+        370,
+        364,
+        208,
+        380
+      ]
+    },
+    "res://assets/dream3/tableau_live/boy_ground/sliced/head.png": {
+      "field_path": "res://assets/dream3/tableau_live/packed/fields/boy_ground_head_f.png",
+      "bounds": [
+        158,
+        2,
+        296,
+        402
+      ]
+    },
+    "res://assets/dream3/tableau_live/boy_ground/sliced/hair.png": {
+      "field_path": "res://assets/dream3/tableau_live/packed/fields/boy_ground_hair_f.png",
+      "bounds": [
+        162,
+        2,
+        294,
+        354
+      ]
+    },
+    "res://assets/dream3/tableau_live/father_seat/sliced/legs.png": {
+      "field_path": "res://assets/dream3/tableau_live/packed/fields/father_seat_legs_f.png",
+      "bounds": [
+        2,
+        588,
+        568,
+        446
+      ]
+    },
+    "res://assets/dream3/tableau_live/father_seat/sliced/torso.png": {
+      "field_path": "res://assets/dream3/tableau_live/packed/fields/father_seat_torso_f.png",
+      "bounds": [
+        40,
+        204,
+        538,
+        394
+      ]
+    },
+    "res://assets/dream3/tableau_live/father_seat/sliced/arm_right.png": {
+      "field_path": "res://assets/dream3/tableau_live/packed/fields/father_seat_arm_right_f.png",
+      "bounds": [
+        274,
+        242,
+        258,
+        372
+      ]
+    },
+    "res://assets/dream3/tableau_live/father_seat/sliced/arm_left.png": {
+      "field_path": "res://assets/dream3/tableau_live/packed/fields/father_seat_arm_left_f.png",
+      "bounds": [
+        86,
+        228,
+        180,
+        316
+      ]
+    },
+    "res://assets/dream3/tableau_live/father_seat/sliced/head.png": {
+      "field_path": "res://assets/dream3/tableau_live/packed/fields/father_seat_head_f.png",
+      "bounds": [
+        158,
+        72,
+        312,
+        182
+      ]
+    },
+    "res://assets/dream3/tableau_live/father_seat/sliced/hair.png": {
+      "field_path": "res://assets/dream3/tableau_live/packed/fields/father_seat_hair_f.png",
+      "bounds": [
+        156,
+        4,
+        302,
+        206
+      ]
+    },
+    "res://assets/dream3/tableau_live/liza_seat/sliced/legs.png": {
+      "field_path": "res://assets/dream3/tableau_live/packed/fields/liza_seat_legs_f.png",
+      "bounds": [
+        2,
+        526,
+        500,
+        504
+      ]
+    },
+    "res://assets/dream3/tableau_live/liza_seat/sliced/torso.png": {
+      "field_path": "res://assets/dream3/tableau_live/packed/fields/liza_seat_torso_f.png",
+      "bounds": [
+        142,
+        110,
+        352,
+        424
+      ]
+    },
+    "res://assets/dream3/tableau_live/liza_seat/sliced/arm_right.png": {
+      "field_path": "res://assets/dream3/tableau_live/packed/fields/liza_seat_arm_right_f.png",
+      "bounds": [
+        156,
+        222,
+        224,
+        278
+      ]
+    },
+    "res://assets/dream3/tableau_live/liza_seat/sliced/arm_left.png": {
+      "field_path": "res://assets/dream3/tableau_live/packed/fields/liza_seat_arm_left_f.png",
+      "bounds": [
+        156,
+        234,
+        122,
+        288
+      ]
+    },
+    "res://assets/dream3/tableau_live/liza_seat/sliced/head.png": {
+      "field_path": "res://assets/dream3/tableau_live/packed/fields/liza_seat_head_f.png",
+      "bounds": [
+        204,
+        54,
+        158,
+        194
+      ]
+    },
+    "res://assets/dream3/tableau_live/liza_seat/sliced/hair.png": {
+      "field_path": "res://assets/dream3/tableau_live/packed/fields/liza_seat_hair_f.png",
+      "bounds": [
+        194,
+        2,
+        216,
+        202
+      ]
+    },
+    "res://assets/dream3/tableau_live/swing_boy/sliced/legs.png": {
+      "field_path": "res://assets/dream3/tableau_live/packed/fields/swing_boy_legs_f.png",
+      "bounds": [
+        86,
+        622,
+        346,
+        412
+      ]
+    },
+    "res://assets/dream3/tableau_live/swing_boy/sliced/torso.png": {
+      "field_path": "res://assets/dream3/tableau_live/packed/fields/swing_boy_torso_f.png",
+      "bounds": [
+        14,
+        332,
+        492,
+        298
+      ]
+    },
+    "res://assets/dream3/tableau_live/swing_boy/sliced/arm_right.png": {
+      "field_path": "res://assets/dream3/tableau_live/packed/fields/swing_boy_arm_right_f.png",
+      "bounds": [
+        292,
+        336,
+        224,
+        220
+      ]
+    },
+    "res://assets/dream3/tableau_live/swing_boy/sliced/arm_left.png": {
+      "field_path": "res://assets/dream3/tableau_live/packed/fields/swing_boy_arm_left_f.png",
+      "bounds": [
+        2,
+        332,
+        208,
+        226
+      ]
+    },
+    "res://assets/dream3/tableau_live/swing_boy/sliced/head.png": {
+      "field_path": "res://assets/dream3/tableau_live/packed/fields/swing_boy_head_f.png",
+      "bounds": [
+        56,
+        2,
+        442,
+        396
+      ]
+    },
+    "res://assets/dream3/tableau_live/swing_boy/sliced/hair.png": {
+      "field_path": "res://assets/dream3/tableau_live/packed/fields/swing_boy_hair_f.png",
+      "bounds": [
+        126,
+        2,
+        268,
+        312
+      ]
+    },
+    "res://assets/dream3/tableau_live/father_push/sliced/legs.png": {
+      "field_path": "res://assets/dream3/tableau_live/packed/fields/father_push_legs_f.png",
+      "bounds": [
+        24,
+        496,
+        748,
+        536
+      ]
+    },
+    "res://assets/dream3/tableau_live/father_push/sliced/torso.png": {
+      "field_path": "res://assets/dream3/tableau_live/packed/fields/father_push_torso_f.png",
+      "bounds": [
+        4,
+        196,
+        646,
+        324
+      ]
+    },
+    "res://assets/dream3/tableau_live/father_push/sliced/arm_right.png": {
+      "field_path": "res://assets/dream3/tableau_live/packed/fields/father_push_arm_right_f.png",
+      "bounds": [
+        350,
+        256,
+        358,
+        448
+      ]
+    },
+    "res://assets/dream3/tableau_live/father_push/sliced/arm_left.png": {
+      "field_path": "res://assets/dream3/tableau_live/packed/fields/father_push_arm_left_f.png",
+      "bounds": [
+        448,
+        230,
+        200,
+        356
+      ]
+    },
+    "res://assets/dream3/tableau_live/father_push/sliced/head.png": {
+      "field_path": "res://assets/dream3/tableau_live/packed/fields/father_push_head_f.png",
+      "bounds": [
+        220,
+        112,
+        464,
+        138
+      ]
+    },
+    "res://assets/dream3/tableau_live/father_push/sliced/hair.png": {
+      "field_path": "res://assets/dream3/tableau_live/packed/fields/father_push_hair_f.png",
+      "bounds": [
+        218,
+        2,
+        480,
+        232
+      ]
+    },
+    "res://assets/dream3/tableau_live/young_tea/sliced/legs.png": {
+      "field_path": "res://assets/dream3/tableau_live/packed/fields/young_tea_legs_f.png",
+      "bounds": [
+        4,
+        334,
+        328,
+        322
+      ]
+    },
+    "res://assets/dream3/tableau_live/young_tea/sliced/torso.png": {
+      "field_path": "res://assets/dream3/tableau_live/packed/fields/young_tea_torso_f.png",
+      "bounds": [
+        96,
+        50,
+        206,
+        292
+      ]
+    },
+    "res://assets/dream3/tableau_live/young_tea/sliced/arm_right.png": {
+      "field_path": "res://assets/dream3/tableau_live/packed/fields/young_tea_arm_right_f.png",
+      "bounds": [
+        158,
+        132,
+        142,
+        208
+      ]
+    },
+    "res://assets/dream3/tableau_live/young_tea/sliced/arm_left.png": {
+      "field_path": "res://assets/dream3/tableau_live/packed/fields/young_tea_arm_left_f.png",
+      "bounds": [
+        16,
+        126,
+        168,
+        254
+      ]
+    },
+    "res://assets/dream3/tableau_live/young_tea/sliced/head.png": {
+      "field_path": "res://assets/dream3/tableau_live/packed/fields/young_tea_head_f.png",
+      "bounds": [
+        124,
+        36,
+        98,
+        94
+      ]
+    },
+    "res://assets/dream3/tableau_live/young_tea/sliced/hair.png": {
+      "field_path": "res://assets/dream3/tableau_live/packed/fields/young_tea_hair_f.png",
+      "bounds": [
+        96,
+        2,
+        142,
+        116
+      ]
+    },
+    "res://assets/dream3/tableau_live/liza_camera/sliced/legs.png": {
+      "field_path": "res://assets/dream3/tableau_live/packed/fields/liza_camera_legs_f.png",
+      "bounds": [
+        2,
+        422,
+        220,
+        424
+      ]
+    },
+    "res://assets/dream3/tableau_live/liza_camera/sliced/torso.png": {
+      "field_path": "res://assets/dream3/tableau_live/packed/fields/liza_camera_torso_f.png",
+      "bounds": [
+        2,
+        72,
+        236,
+        360
+      ]
+    },
+    "res://assets/dream3/tableau_live/liza_camera/sliced/arm_right.png": {
+      "field_path": "res://assets/dream3/tableau_live/packed/fields/liza_camera_arm_right_f.png",
+      "bounds": [
+        60,
+        124,
+        160,
+        172
+      ]
+    },
+    "res://assets/dream3/tableau_live/liza_camera/sliced/arm_left.png": {
+      "field_path": "res://assets/dream3/tableau_live/packed/fields/liza_camera_arm_left_f.png",
+      "bounds": [
+        28,
+        80,
+        58,
+        194
+      ]
+    },
+    "res://assets/dream3/tableau_live/liza_camera/sliced/head.png": {
+      "field_path": "res://assets/dream3/tableau_live/packed/fields/liza_camera_head_f.png",
+      "bounds": [
+        66,
+        4,
+        124,
+        156
+      ]
+    },
+    "res://assets/dream3/tableau_live/liza_camera/sliced/hair.png": {
+      "field_path": "res://assets/dream3/tableau_live/packed/fields/liza_camera_hair_f.png",
+      "bounds": [
+        66,
+        4,
+        150,
+        154
+      ]
+    },
+    "res://assets/dream3/tableau_live/son_down/sliced/legs.png": {
+      "field_path": "res://assets/dream3/tableau_live/packed/fields/son_down_legs_f.png",
+      "bounds": [
+        2,
+        246,
+        420,
+        236
+      ]
+    },
+    "res://assets/dream3/tableau_live/son_down/sliced/torso.png": {
+      "field_path": "res://assets/dream3/tableau_live/packed/fields/son_down_torso_f.png",
+      "bounds": [
+        60,
+        44,
+        298,
+        216
+      ]
+    },
+    "res://assets/dream3/tableau_live/son_down/sliced/arm_right.png": {
+      "field_path": "res://assets/dream3/tableau_live/packed/fields/son_down_arm_right_f.png",
+      "bounds": [
+        22,
+        160,
+        214,
+        304
+      ]
+    },
+    "res://assets/dream3/tableau_live/son_down/sliced/arm_left.png": {
+      "field_path": "res://assets/dream3/tableau_live/packed/fields/son_down_arm_left_f.png",
+      "bounds": [
+        246,
+        58,
+        140,
+        362
+      ]
+    },
+    "res://assets/dream3/tableau_live/son_down/sliced/head.png": {
+      "field_path": "res://assets/dream3/tableau_live/packed/fields/son_down_head_f.png",
+      "bounds": [
+        66,
+        4,
+        202,
+        184
+      ]
+    },
+    "res://assets/dream3/tableau_live/son_down/sliced/hair.png": {
+      "field_path": "res://assets/dream3/tableau_live/packed/fields/son_down_hair_f.png",
+      "bounds": [
+        66,
+        2,
+        202,
+        166
+      ]
+    },
+    "res://assets/dream3/tableau_live/son_up/sliced/legs.png": {
+      "field_path": "res://assets/dream3/tableau_live/packed/fields/son_up_legs_f.png",
+      "bounds": [
+        2,
+        292,
+        364,
+        280
+      ]
+    },
+    "res://assets/dream3/tableau_live/son_up/sliced/torso.png": {
+      "field_path": "res://assets/dream3/tableau_live/packed/fields/son_up_torso_f.png",
+      "bounds": [
+        48,
+        36,
+        402,
+        272
+      ]
+    },
+    "res://assets/dream3/tableau_live/son_up/sliced/arm_right.png": {
+      "field_path": "res://assets/dream3/tableau_live/packed/fields/son_up_arm_right_f.png",
+      "bounds": [
+        206,
+        130,
+        236,
+        130
+      ]
+    },
+    "res://assets/dream3/tableau_live/son_up/sliced/arm_left.png": {
+      "field_path": "res://assets/dream3/tableau_live/packed/fields/son_up_arm_left_f.png",
+      "bounds": [
+        6,
+        144,
+        148,
+        396
+      ]
+    },
+    "res://assets/dream3/tableau_live/son_up/sliced/head.png": {
+      "field_path": "res://assets/dream3/tableau_live/packed/fields/son_up_head_f.png",
+      "bounds": [
+        114,
+        28,
+        104,
+        96
+      ]
+    },
+    "res://assets/dream3/tableau_live/son_up/sliced/hair.png": {
+      "field_path": "res://assets/dream3/tableau_live/packed/fields/son_up_hair_f.png",
+      "bounds": [
+        94,
+        2,
+        124,
+        110
+      ]
+    },
+    "res://assets/dream3/tableau_live/friend_cap/sliced/legs.png": {
+      "field_path": "res://assets/dream3/tableau_live/packed/fields/friend_cap_legs_f.png",
+      "bounds": [
+        28,
+        348,
+        258,
+        348
+      ]
+    },
+    "res://assets/dream3/tableau_live/friend_cap/sliced/torso.png": {
+      "field_path": "res://assets/dream3/tableau_live/packed/fields/friend_cap_torso_f.png",
+      "bounds": [
+        4,
+        106,
+        434,
+        250
+      ]
+    },
+    "res://assets/dream3/tableau_live/friend_cap/sliced/arm_right.png": {
+      "field_path": "res://assets/dream3/tableau_live/packed/fields/friend_cap_arm_right_f.png",
+      "bounds": [
+        206,
+        134,
+        220,
+        136
+      ]
+    },
+    "res://assets/dream3/tableau_live/friend_cap/sliced/arm_left.png": {
+      "field_path": "res://assets/dream3/tableau_live/packed/fields/friend_cap_arm_left_f.png",
+      "bounds": [
+        4,
+        138,
+        120,
+        238
+      ]
+    },
+    "res://assets/dream3/tableau_live/friend_cap/sliced/head.png": {
+      "field_path": "res://assets/dream3/tableau_live/packed/fields/friend_cap_head_f.png",
+      "bounds": [
+        102,
+        38,
+        112,
+        92
+      ]
+    },
+    "res://assets/dream3/tableau_live/friend_cap/sliced/hair.png": {
+      "field_path": "res://assets/dream3/tableau_live/packed/fields/friend_cap_hair_f.png",
+      "bounds": [
+        102,
+        2,
+        122,
+        124
+      ]
+    },
+    "res://assets/dream3/tableau_live/hero_seat/sliced/legs.png": {
+      "field_path": "res://assets/dream3/tableau_live/packed/fields/hero_seat_legs_f.png",
+      "bounds": [
+        2,
+        284,
+        320,
+        276
+      ]
+    },
+    "res://assets/dream3/tableau_live/hero_seat/sliced/torso.png": {
+      "field_path": "res://assets/dream3/tableau_live/packed/fields/hero_seat_torso_f.png",
+      "bounds": [
+        8,
+        36,
+        314,
+        258
+      ]
+    },
+    "res://assets/dream3/tableau_live/hero_seat/sliced/arm_right.png": {
+      "field_path": "res://assets/dream3/tableau_live/packed/fields/hero_seat_arm_right_f.png",
+      "bounds": [
+        200,
+        148,
+        100,
+        128
+      ]
+    },
+    "res://assets/dream3/tableau_live/hero_seat/sliced/arm_left.png": {
+      "field_path": "res://assets/dream3/tableau_live/packed/fields/hero_seat_arm_left_f.png",
+      "bounds": [
+        40,
+        64,
+        136,
+        302
+      ]
+    },
+    "res://assets/dream3/tableau_live/hero_seat/sliced/head.png": {
+      "field_path": "res://assets/dream3/tableau_live/packed/fields/hero_seat_head_f.png",
+      "bounds": [
+        136,
+        40,
+        162,
+        128
+      ]
+    },
+    "res://assets/dream3/tableau_live/hero_seat/sliced/hair.png": {
+      "field_path": "res://assets/dream3/tableau_live/packed/fields/hero_seat_hair_f.png",
+      "bounds": [
+        136,
+        2,
+        168,
+        154
+      ]
+    },
+    "res://assets/dream3/tableau_live/hero_lying/sliced/legs.png": {
+      "field_path": "res://assets/dream3/tableau_live/packed/fields/hero_lying_legs_f.png",
+      "bounds": [
+        4,
+        120,
+        678,
+        118
+      ]
+    },
+    "res://assets/dream3/tableau_live/hero_lying/sliced/torso.png": {
+      "field_path": "res://assets/dream3/tableau_live/packed/fields/hero_lying_torso_f.png",
+      "bounds": [
+        98,
+        12,
+        578,
+        116
+      ]
+    },
+    "res://assets/dream3/tableau_live/hero_lying/sliced/arm_right.png": {
+      "field_path": "res://assets/dream3/tableau_live/packed/fields/hero_lying_arm_right_f.png",
+      "bounds": [
+        464,
+        134,
+        172,
+        44
+      ]
+    },
+    "res://assets/dream3/tableau_live/hero_lying/sliced/arm_left.png": {
+      "field_path": "res://assets/dream3/tableau_live/packed/fields/hero_lying_arm_left_f.png",
+      "bounds": [
+        430,
+        48,
+        238,
+        90
+      ]
+    },
+    "res://assets/dream3/tableau_live/hero_lying/sliced/head.png": {
+      "field_path": "res://assets/dream3/tableau_live/packed/fields/hero_lying_head_f.png",
+      "bounds": [
+        422,
+        4,
+        206,
+        150
+      ]
+    },
+    "res://assets/dream3/tableau_live/hero_lying/sliced/hair.png": {
+      "field_path": "res://assets/dream3/tableau_live/packed/fields/hero_lying_hair_f.png",
+      "bounds": [
+        422,
+        4,
+        244,
+        152
+      ]
+    },
+    "res://assets/dream3/tableau_live/hero_listen/sliced/legs.png": {
+      "field_path": "res://assets/dream3/tableau_live/packed/fields/hero_listen_legs_f.png",
+      "bounds": [
+        2,
+        318,
+        376,
+        316
+      ]
+    },
+    "res://assets/dream3/tableau_live/hero_listen/sliced/torso.png": {
+      "field_path": "res://assets/dream3/tableau_live/packed/fields/hero_listen_torso_f.png",
+      "bounds": [
+        8,
+        72,
+        344,
+        262
+      ]
+    },
+    "res://assets/dream3/tableau_live/hero_listen/sliced/arm_right.png": {
+      "field_path": "res://assets/dream3/tableau_live/packed/fields/hero_listen_arm_right_f.png",
+      "bounds": [
+        210,
+        160,
+        126,
+        234
+      ]
+    },
+    "res://assets/dream3/tableau_live/hero_listen/sliced/arm_left.png": {
+      "field_path": "res://assets/dream3/tableau_live/packed/fields/hero_listen_arm_left_f.png",
+      "bounds": [
+        14,
+        88,
+        190,
+        350
+      ]
+    },
+    "res://assets/dream3/tableau_live/hero_listen/sliced/head.png": {
+      "field_path": "res://assets/dream3/tableau_live/packed/fields/hero_listen_head_f.png",
+      "bounds": [
+        136,
+        58,
+        176,
+        126
+      ]
+    },
+    "res://assets/dream3/tableau_live/hero_listen/sliced/hair.png": {
+      "field_path": "res://assets/dream3/tableau_live/packed/fields/hero_listen_hair_f.png",
+      "bounds": [
+        136,
+        4,
+        176,
+        162
+      ]
+    },
+    "res://assets/dream3/tableau_live/girl_glass_reach/sliced/legs.png": {
+      "field_path": "res://assets/dream3/tableau_live/packed/fields/girl_glass_reach_legs_f.png",
+      "bounds": [
+        26,
+        656,
+        274,
+        376
+      ]
+    },
+    "res://assets/dream3/tableau_live/girl_glass_reach/sliced/torso.png": {
+      "field_path": "res://assets/dream3/tableau_live/packed/fields/girl_glass_reach_torso_f.png",
+      "bounds": [
+        2,
+        198,
+        318,
+        466
+      ]
+    },
+    "res://assets/dream3/tableau_live/girl_glass_reach/sliced/arm_right.png": {
+      "field_path": "res://assets/dream3/tableau_live/packed/fields/girl_glass_reach_arm_right_f.png",
+      "bounds": [
+        158,
+        216,
+        162,
+        246
+      ]
+    },
+    "res://assets/dream3/tableau_live/girl_glass_reach/sliced/arm_left.png": {
+      "field_path": "res://assets/dream3/tableau_live/packed/fields/girl_glass_reach_arm_left_f.png",
+      "bounds": [
+        32,
+        234,
+        82,
+        402
+      ]
+    },
+    "res://assets/dream3/tableau_live/girl_glass_reach/sliced/head.png": {
+      "field_path": "res://assets/dream3/tableau_live/packed/fields/girl_glass_reach_head_f.png",
+      "bounds": [
+        84,
+        70,
+        218,
+        208
+      ]
+    },
+    "res://assets/dream3/tableau_live/girl_glass_reach/sliced/hair.png": {
+      "field_path": "res://assets/dream3/tableau_live/packed/fields/girl_glass_reach_hair_f.png",
+      "bounds": [
+        8,
+        2,
+        294,
+        230
+      ]
+    },
+    "res://assets/dream3/tableau_live/girl_vision_down/sliced/legs.png": {
+      "field_path": "res://assets/dream3/tableau_live/packed/fields/girl_vision_down_legs_f.png",
+      "bounds": [
+        14,
+        644,
+        278,
+        390
+      ]
+    },
+    "res://assets/dream3/tableau_live/girl_vision_down/sliced/torso.png": {
+      "field_path": "res://assets/dream3/tableau_live/packed/fields/girl_vision_down_torso_f.png",
+      "bounds": [
+        2,
+        226,
+        244,
+        428
+      ]
+    },
+    "res://assets/dream3/tableau_live/girl_vision_down/sliced/arm_right.png": {
+      "field_path": "res://assets/dream3/tableau_live/packed/fields/girl_vision_down_arm_right_f.png",
+      "bounds": [
+        176,
+        228,
+        122,
+        438
+      ]
+    },
+    "res://assets/dream3/tableau_live/girl_vision_down/sliced/arm_left.png": {
+      "field_path": "res://assets/dream3/tableau_live/packed/fields/girl_vision_down_arm_left_f.png",
+      "bounds": [
+        30,
+        228,
+        76,
+        424
+      ]
+    },
+    "res://assets/dream3/tableau_live/girl_vision_down/sliced/head.png": {
+      "field_path": "res://assets/dream3/tableau_live/packed/fields/girl_vision_down_head_f.png",
+      "bounds": [
+        8,
+        38,
+        248,
+        232
+      ]
+    },
+    "res://assets/dream3/tableau_live/girl_vision_down/sliced/hair.png": {
+      "field_path": "res://assets/dream3/tableau_live/packed/fields/girl_vision_down_hair_f.png",
+      "bounds": [
+        2,
+        2,
+        264,
+        226
+      ]
+    },
+    "res://assets/dream3/tableau_live/father_carry/sliced/legs.png": {
+      "field_path": "res://assets/dream3/tableau_live/packed/fields/father_carry_legs_f.png",
+      "bounds": [
+        24,
+        506,
+        276,
+        528
+      ]
+    },
+    "res://assets/dream3/tableau_live/father_carry/sliced/torso.png": {
+      "field_path": "res://assets/dream3/tableau_live/packed/fields/father_carry_torso_f.png",
+      "bounds": [
+        2,
+        172,
+        280,
+        344
+      ]
+    },
+    "res://assets/dream3/tableau_live/father_carry/sliced/arm_right.png": {
+      "field_path": "res://assets/dream3/tableau_live/packed/fields/father_carry_arm_right_f.png",
+      "bounds": [
+        144,
+        180,
+        176,
+        300
+      ]
+    },
+    "res://assets/dream3/tableau_live/father_carry/sliced/arm_left.png": {
+      "field_path": "res://assets/dream3/tableau_live/packed/fields/father_carry_arm_left_f.png",
+      "bounds": [
+        162,
+        352,
+        58,
+        86
+      ]
+    },
+    "res://assets/dream3/tableau_live/father_carry/sliced/head.png": {
+      "field_path": "res://assets/dream3/tableau_live/packed/fields/father_carry_head_f.png",
+      "bounds": [
+        68,
+        2,
+        158,
+        220
+      ]
+    },
+    "res://assets/dream3/tableau_live/father_carry/sliced/hair.png": {
+      "field_path": "res://assets/dream3/tableau_live/packed/fields/father_carry_hair_f.png",
+      "bounds": [
+        68,
+        2,
+        158,
+        170
+      ]
+    },
+    "res://assets/dream3/tableau_live/father_floor/sliced/legs.png": {
+      "field_path": "res://assets/dream3/tableau_live/packed/fields/father_floor_legs_f.png",
+      "bounds": [
+        4,
+        290,
+        426,
+        278
+      ]
+    },
+    "res://assets/dream3/tableau_live/father_floor/sliced/torso.png": {
+      "field_path": "res://assets/dream3/tableau_live/packed/fields/father_floor_torso_f.png",
+      "bounds": [
+        20,
+        106,
+        418,
+        192
+      ]
+    },
+    "res://assets/dream3/tableau_live/father_floor/sliced/arm_right.png": {
+      "field_path": "res://assets/dream3/tableau_live/packed/fields/father_floor_arm_right_f.png",
+      "bounds": [
+        196,
+        140,
+        188,
+        134
+      ]
+    },
+    "res://assets/dream3/tableau_live/father_floor/sliced/arm_left.png": {
+      "field_path": "res://assets/dream3/tableau_live/packed/fields/father_floor_arm_left_f.png",
+      "bounds": [
+        266,
+        142,
+        170,
+        172
+      ]
+    },
+    "res://assets/dream3/tableau_live/father_floor/sliced/head.png": {
+      "field_path": "res://assets/dream3/tableau_live/packed/fields/father_floor_head_f.png",
+      "bounds": [
+        182,
+        40,
+        134,
+        120
+      ]
+    },
+    "res://assets/dream3/tableau_live/father_floor/sliced/hair.png": {
+      "field_path": "res://assets/dream3/tableau_live/packed/fields/father_floor_hair_f.png",
+      "bounds": [
+        176,
+        4,
+        140,
+        126
+      ]
+    },
+    "res://assets/dream3/tableau_live/friend_curls/sliced/legs.png": {
+      "field_path": "res://assets/dream3/tableau_live/packed/fields/friend_curls_legs_f.png",
+      "bounds": [
+        4,
+        350,
+        290,
+        354
+      ]
+    },
+    "res://assets/dream3/tableau_live/friend_curls/sliced/torso.png": {
+      "field_path": "res://assets/dream3/tableau_live/packed/fields/friend_curls_torso_f.png",
+      "bounds": [
+        12,
+        70,
+        292,
+        298
+      ]
+    },
+    "res://assets/dream3/tableau_live/friend_curls/sliced/arm_right.png": {
+      "field_path": "res://assets/dream3/tableau_live/packed/fields/friend_curls_arm_right_f.png",
+      "bounds": [
+        98,
+        126,
+        146,
+        268
+      ]
+    },
+    "res://assets/dream3/tableau_live/friend_curls/sliced/arm_left.png": {
+      "field_path": "res://assets/dream3/tableau_live/packed/fields/friend_curls_arm_left_f.png",
+      "bounds": [
+        14,
+        80,
+        126,
+        208
+      ]
+    },
+    "res://assets/dream3/tableau_live/friend_curls/sliced/head.png": {
+      "field_path": "res://assets/dream3/tableau_live/packed/fields/friend_curls_head_f.png",
+      "bounds": [
+        174,
+        4,
+        154,
+        138
+      ]
+    },
+    "res://assets/dream3/tableau_live/friend_curls/sliced/hair.png": {
+      "field_path": "res://assets/dream3/tableau_live/packed/fields/friend_curls_hair_f.png",
+      "bounds": [
+        174,
+        2,
+        154,
+        134
+      ]
+    },
+    "res://assets/dream3/tableau_live/mother/sliced/legs.png": {
+      "field_path": "res://assets/dream3/tableau_live/packed/fields/mother_legs_f.png",
+      "bounds": [
+        12,
+        392,
+        206,
+        392
+      ]
+    },
+    "res://assets/dream3/tableau_live/mother/sliced/torso.png": {
+      "field_path": "res://assets/dream3/tableau_live/packed/fields/mother_torso_f.png",
+      "bounds": [
+        2,
+        70,
+        332,
+        332
+      ]
+    },
+    "res://assets/dream3/tableau_live/mother/sliced/arm_right.png": {
+      "field_path": "res://assets/dream3/tableau_live/packed/fields/mother_arm_right_f.png",
+      "bounds": [
+        172,
+        150,
+        162,
+        130
+      ]
+    },
+    "res://assets/dream3/tableau_live/mother/sliced/arm_left.png": {
+      "field_path": "res://assets/dream3/tableau_live/packed/fields/mother_arm_left_f.png",
+      "bounds": [
+        34,
+        142,
+        160,
+        170
+      ]
+    },
+    "res://assets/dream3/tableau_live/mother/sliced/head.png": {
+      "field_path": "res://assets/dream3/tableau_live/packed/fields/mother_head_f.png",
+      "bounds": [
+        92,
+        36,
+        96,
+        100
+      ]
+    },
+    "res://assets/dream3/tableau_live/mother/sliced/hair.png": {
+      "field_path": "res://assets/dream3/tableau_live/packed/fields/mother_hair_f.png",
+      "bounds": [
+        62,
+        2,
+        142,
+        134
+      ]
+    },
+    "res://assets/dream3/tableau_live/girl_star/sliced/legs.png": {
+      "field_path": "res://assets/dream3/tableau_live/packed/fields/girl_star_legs_f.png",
+      "bounds": [
+        250,
+        676,
+        502,
+        358
+      ]
+    },
+    "res://assets/dream3/tableau_live/girl_star/sliced/torso.png": {
+      "field_path": "res://assets/dream3/tableau_live/packed/fields/girl_star_torso_f.png",
+      "bounds": [
+        220,
+        270,
+        574,
+        414
+      ]
+    },
+    "res://assets/dream3/tableau_live/girl_star/sliced/arm_right.png": {
+      "field_path": "res://assets/dream3/tableau_live/packed/fields/girl_star_arm_right_f.png",
+      "bounds": [
+        2,
+        74,
+        450,
+        292
+      ]
+    },
+    "res://assets/dream3/tableau_live/girl_star/sliced/arm_left.png": {
+      "field_path": "res://assets/dream3/tableau_live/packed/fields/girl_star_arm_left_f.png",
+      "bounds": [
+        434,
+        266,
+        382,
+        142
+      ]
+    },
+    "res://assets/dream3/tableau_live/girl_star/sliced/head.png": {
+      "field_path": "res://assets/dream3/tableau_live/packed/fields/girl_star_head_f.png",
+      "bounds": [
+        204,
+        4,
+        368,
+        302
+      ]
+    },
+    "res://assets/dream3/tableau_live/girl_star/sliced/hair.png": {
+      "field_path": "res://assets/dream3/tableau_live/packed/fields/girl_star_hair_f.png",
+      "bounds": [
+        204,
+        2,
+        372,
+        222
+      ]
+    },
+    "res://assets/dream3/tableau_live/holiday_hold/sliced/legs.png": {
+      "field_path": "res://assets/dream3/tableau_live/packed/fields/holiday_hold_legs_f.png",
+      "bounds": [
+        10,
+        512,
+        274,
+        522
+      ]
+    },
+    "res://assets/dream3/tableau_live/holiday_hold/sliced/torso.png": {
+      "field_path": "res://assets/dream3/tableau_live/packed/fields/holiday_hold_torso_f.png",
+      "bounds": [
+        2,
+        8,
+        336,
+        514
+      ]
+    },
+    "res://assets/dream3/tableau_live/holiday_hold/sliced/arm_right.png": {
+      "field_path": "res://assets/dream3/tableau_live/packed/fields/holiday_hold_arm_right_f.png",
+      "bounds": [
+        282,
+        88,
+        150,
+        140
+      ]
+    },
+    "res://assets/dream3/tableau_live/holiday_hold/sliced/arm_left.png": {
+      "field_path": "res://assets/dream3/tableau_live/packed/fields/holiday_hold_arm_left_f.png",
+      "bounds": [
+        48,
+        200,
+        214,
+        240
+      ]
+    },
+    "res://assets/dream3/tableau_live/holiday_hold/sliced/head.png": {
+      "field_path": "res://assets/dream3/tableau_live/packed/fields/holiday_hold_head_f.png",
+      "bounds": [
+        42,
+        2,
+        134,
+        224
+      ]
+    },
+    "res://assets/dream3/tableau_live/holiday_hold/sliced/hair.png": {
+      "field_path": "res://assets/dream3/tableau_live/packed/fields/holiday_hold_hair_f.png",
+      "bounds": [
+        40,
+        2,
+        136,
+        166
+      ]
+    }
+  },
+  "layers": {
+    "res://assets/dream3/tableau_live/boy_ground/sliced/legs.png": {
+      "source": "res://assets/dream3/tableau_live/boy_ground/sliced/legs.png",
+      "packed": "res://assets/dream3/tableau_live/packed/boy_ground/legs.png",
+      "content_offset": [
+        2,
+        562
+      ],
+      "content_size": [
+        630,
+        294
+      ],
+      "pixel_bbox": [
+        2,
+        562,
+        630,
+        294
+      ],
+      "orig_size": [
+        634,
+        859
+      ],
+      "normal_packed": "res://assets/dream3/tableau_live/packed/boy_ground/normals/legs_n.png"
+    },
+    "res://assets/dream3/tableau_live/boy_ground/sliced/torso.png": {
+      "source": "res://assets/dream3/tableau_live/boy_ground/sliced/torso.png",
+      "packed": "res://assets/dream3/tableau_live/packed/boy_ground/torso.png",
+      "content_offset": [
+        120,
+        370
+      ],
+      "content_size": [
+        452,
+        214
+      ],
+      "pixel_bbox": [
+        120,
+        370,
+        452,
+        214
+      ],
+      "orig_size": [
+        634,
+        859
+      ],
+      "normal_packed": "res://assets/dream3/tableau_live/packed/boy_ground/normals/torso_n.png"
+    },
+    "res://assets/dream3/tableau_live/boy_ground/sliced/arm_right.png": {
+      "source": "res://assets/dream3/tableau_live/boy_ground/sliced/arm_right.png",
+      "packed": "res://assets/dream3/tableau_live/packed/boy_ground/arm_right.png",
+      "content_offset": [
+        142,
+        374
+      ],
+      "content_size": [
+        240,
+        460
+      ],
+      "pixel_bbox": [
+        142,
+        374,
+        240,
+        460
+      ],
+      "orig_size": [
+        634,
+        859
+      ],
+      "normal_packed": "res://assets/dream3/tableau_live/packed/boy_ground/normals/arm_right_n.png"
+    },
+    "res://assets/dream3/tableau_live/boy_ground/sliced/arm_left.png": {
+      "source": "res://assets/dream3/tableau_live/boy_ground/sliced/arm_left.png",
+      "packed": "res://assets/dream3/tableau_live/packed/boy_ground/arm_left.png",
+      "content_offset": [
+        370,
+        364
+      ],
+      "content_size": [
+        208,
+        380
+      ],
+      "pixel_bbox": [
+        370,
+        364,
+        208,
+        380
+      ],
+      "orig_size": [
+        634,
+        859
+      ],
+      "normal_packed": "res://assets/dream3/tableau_live/packed/boy_ground/normals/arm_left_n.png"
+    },
+    "res://assets/dream3/tableau_live/boy_ground/sliced/head.png": {
+      "source": "res://assets/dream3/tableau_live/boy_ground/sliced/head.png",
+      "packed": "res://assets/dream3/tableau_live/packed/boy_ground/head.png",
+      "content_offset": [
+        158,
+        2
+      ],
+      "content_size": [
+        296,
+        402
+      ],
+      "pixel_bbox": [
+        158,
+        2,
+        296,
+        402
+      ],
+      "orig_size": [
+        634,
+        859
+      ],
+      "normal_packed": "res://assets/dream3/tableau_live/packed/boy_ground/normals/head_n.png"
+    },
+    "res://assets/dream3/tableau_live/boy_ground/sliced/eyes.png": {
+      "source": "res://assets/dream3/tableau_live/boy_ground/sliced/eyes.png",
+      "packed": "res://assets/dream3/tableau_live/packed/boy_ground/eyes.png",
+      "content_offset": [
+        272,
+        274
+      ],
+      "content_size": [
+        126,
+        26
+      ],
+      "pixel_bbox": [
+        272,
+        274,
+        126,
+        26
+      ],
+      "orig_size": [
+        634,
+        859
+      ],
+      "normal_packed": "res://assets/dream3/tableau_live/packed/boy_ground/normals/eyes_n.png"
+    },
+    "res://assets/dream3/tableau_live/boy_ground/sliced/hair.png": {
+      "source": "res://assets/dream3/tableau_live/boy_ground/sliced/hair.png",
+      "packed": "res://assets/dream3/tableau_live/packed/boy_ground/hair.png",
+      "content_offset": [
+        162,
+        2
+      ],
+      "content_size": [
+        294,
+        354
+      ],
+      "pixel_bbox": [
+        162,
+        2,
+        294,
+        354
+      ],
+      "orig_size": [
+        634,
+        859
+      ],
+      "normal_packed": "res://assets/dream3/tableau_live/packed/boy_ground/normals/hair_n.png"
+    },
+    "res://assets/dream3/tableau_live/father_seat/sliced/legs.png": {
+      "source": "res://assets/dream3/tableau_live/father_seat/sliced/legs.png",
+      "packed": "res://assets/dream3/tableau_live/packed/father_seat/legs.png",
+      "content_offset": [
+        2,
+        588
+      ],
+      "content_size": [
+        568,
+        446
+      ],
+      "pixel_bbox": [
+        2,
+        588,
+        568,
+        446
+      ],
+      "orig_size": [
+        580,
+        1036
+      ],
+      "normal_packed": "res://assets/dream3/tableau_live/packed/father_seat/normals/legs_n.png"
+    },
+    "res://assets/dream3/tableau_live/father_seat/sliced/torso.png": {
+      "source": "res://assets/dream3/tableau_live/father_seat/sliced/torso.png",
+      "packed": "res://assets/dream3/tableau_live/packed/father_seat/torso.png",
+      "content_offset": [
+        40,
+        204
+      ],
+      "content_size": [
+        538,
+        394
+      ],
+      "pixel_bbox": [
+        40,
+        204,
+        538,
+        394
+      ],
+      "orig_size": [
+        580,
+        1036
+      ],
+      "normal_packed": "res://assets/dream3/tableau_live/packed/father_seat/normals/torso_n.png"
+    },
+    "res://assets/dream3/tableau_live/father_seat/sliced/arm_right.png": {
+      "source": "res://assets/dream3/tableau_live/father_seat/sliced/arm_right.png",
+      "packed": "res://assets/dream3/tableau_live/packed/father_seat/arm_right.png",
+      "content_offset": [
+        274,
+        242
+      ],
+      "content_size": [
+        258,
+        372
+      ],
+      "pixel_bbox": [
+        274,
+        242,
+        258,
+        372
+      ],
+      "orig_size": [
+        580,
+        1036
+      ],
+      "normal_packed": "res://assets/dream3/tableau_live/packed/father_seat/normals/arm_right_n.png"
+    },
+    "res://assets/dream3/tableau_live/father_seat/sliced/arm_left.png": {
+      "source": "res://assets/dream3/tableau_live/father_seat/sliced/arm_left.png",
+      "packed": "res://assets/dream3/tableau_live/packed/father_seat/arm_left.png",
+      "content_offset": [
+        86,
+        228
+      ],
+      "content_size": [
+        180,
+        316
+      ],
+      "pixel_bbox": [
+        86,
+        228,
+        180,
+        316
+      ],
+      "orig_size": [
+        580,
+        1036
+      ],
+      "normal_packed": "res://assets/dream3/tableau_live/packed/father_seat/normals/arm_left_n.png"
+    },
+    "res://assets/dream3/tableau_live/father_seat/sliced/head.png": {
+      "source": "res://assets/dream3/tableau_live/father_seat/sliced/head.png",
+      "packed": "res://assets/dream3/tableau_live/packed/father_seat/head.png",
+      "content_offset": [
+        158,
+        72
+      ],
+      "content_size": [
+        312,
+        182
+      ],
+      "pixel_bbox": [
+        158,
+        72,
+        312,
+        182
+      ],
+      "orig_size": [
+        580,
+        1036
+      ],
+      "normal_packed": "res://assets/dream3/tableau_live/packed/father_seat/normals/head_n.png"
+    },
+    "res://assets/dream3/tableau_live/father_seat/sliced/eyes.png": {
+      "source": "res://assets/dream3/tableau_live/father_seat/sliced/eyes.png",
+      "packed": "res://assets/dream3/tableau_live/packed/father_seat/eyes.png",
+      "content_offset": [
+        218,
+        106
+      ],
+      "content_size": [
+        124,
+        74
+      ],
+      "pixel_bbox": [
+        218,
+        106,
+        124,
+        74
+      ],
+      "orig_size": [
+        580,
+        1036
+      ],
+      "normal_packed": "res://assets/dream3/tableau_live/packed/father_seat/normals/eyes_n.png"
+    },
+    "res://assets/dream3/tableau_live/father_seat/sliced/hair.png": {
+      "source": "res://assets/dream3/tableau_live/father_seat/sliced/hair.png",
+      "packed": "res://assets/dream3/tableau_live/packed/father_seat/hair.png",
+      "content_offset": [
+        156,
+        4
+      ],
+      "content_size": [
+        302,
+        206
+      ],
+      "pixel_bbox": [
+        156,
+        4,
+        302,
+        206
+      ],
+      "orig_size": [
+        580,
+        1036
+      ],
+      "normal_packed": "res://assets/dream3/tableau_live/packed/father_seat/normals/hair_n.png"
+    },
+    "res://assets/dream3/tableau_live/liza_seat/sliced/legs.png": {
+      "source": "res://assets/dream3/tableau_live/liza_seat/sliced/legs.png",
+      "packed": "res://assets/dream3/tableau_live/packed/liza_seat/legs.png",
+      "content_offset": [
+        2,
+        526
+      ],
+      "content_size": [
+        500,
+        504
+      ],
+      "pixel_bbox": [
+        2,
+        526,
+        500,
+        504
+      ],
+      "orig_size": [
+        504,
+        1032
+      ],
+      "normal_packed": "res://assets/dream3/tableau_live/packed/liza_seat/normals/legs_n.png"
+    },
+    "res://assets/dream3/tableau_live/liza_seat/sliced/torso.png": {
+      "source": "res://assets/dream3/tableau_live/liza_seat/sliced/torso.png",
+      "packed": "res://assets/dream3/tableau_live/packed/liza_seat/torso.png",
+      "content_offset": [
+        142,
+        110
+      ],
+      "content_size": [
+        352,
+        424
+      ],
+      "pixel_bbox": [
+        142,
+        110,
+        352,
+        424
+      ],
+      "orig_size": [
+        504,
+        1032
+      ],
+      "normal_packed": "res://assets/dream3/tableau_live/packed/liza_seat/normals/torso_n.png"
+    },
+    "res://assets/dream3/tableau_live/liza_seat/sliced/arm_right.png": {
+      "source": "res://assets/dream3/tableau_live/liza_seat/sliced/arm_right.png",
+      "packed": "res://assets/dream3/tableau_live/packed/liza_seat/arm_right.png",
+      "content_offset": [
+        156,
+        222
+      ],
+      "content_size": [
+        224,
+        278
+      ],
+      "pixel_bbox": [
+        156,
+        222,
+        224,
+        278
+      ],
+      "orig_size": [
+        504,
+        1032
+      ],
+      "normal_packed": "res://assets/dream3/tableau_live/packed/liza_seat/normals/arm_right_n.png"
+    },
+    "res://assets/dream3/tableau_live/liza_seat/sliced/arm_left.png": {
+      "source": "res://assets/dream3/tableau_live/liza_seat/sliced/arm_left.png",
+      "packed": "res://assets/dream3/tableau_live/packed/liza_seat/arm_left.png",
+      "content_offset": [
+        156,
+        234
+      ],
+      "content_size": [
+        122,
+        288
+      ],
+      "pixel_bbox": [
+        156,
+        234,
+        122,
+        288
+      ],
+      "orig_size": [
+        504,
+        1032
+      ],
+      "normal_packed": "res://assets/dream3/tableau_live/packed/liza_seat/normals/arm_left_n.png"
+    },
+    "res://assets/dream3/tableau_live/liza_seat/sliced/head.png": {
+      "source": "res://assets/dream3/tableau_live/liza_seat/sliced/head.png",
+      "packed": "res://assets/dream3/tableau_live/packed/liza_seat/head.png",
+      "content_offset": [
+        204,
+        54
+      ],
+      "content_size": [
+        158,
+        194
+      ],
+      "pixel_bbox": [
+        204,
+        54,
+        158,
+        194
+      ],
+      "orig_size": [
+        504,
+        1032
+      ],
+      "normal_packed": "res://assets/dream3/tableau_live/packed/liza_seat/normals/head_n.png"
+    },
+    "res://assets/dream3/tableau_live/liza_seat/sliced/eyes.png": {
+      "source": "res://assets/dream3/tableau_live/liza_seat/sliced/eyes.png",
+      "packed": "res://assets/dream3/tableau_live/packed/liza_seat/eyes.png",
+      "content_offset": [
+        220,
+        112
+      ],
+      "content_size": [
+        74,
+        24
+      ],
+      "pixel_bbox": [
+        220,
+        112,
+        74,
+        24
+      ],
+      "orig_size": [
+        504,
+        1032
+      ],
+      "normal_packed": "res://assets/dream3/tableau_live/packed/liza_seat/normals/eyes_n.png"
+    },
+    "res://assets/dream3/tableau_live/liza_seat/sliced/hair.png": {
+      "source": "res://assets/dream3/tableau_live/liza_seat/sliced/hair.png",
+      "packed": "res://assets/dream3/tableau_live/packed/liza_seat/hair.png",
+      "content_offset": [
+        194,
+        2
+      ],
+      "content_size": [
+        216,
+        202
+      ],
+      "pixel_bbox": [
+        194,
+        2,
+        216,
+        202
+      ],
+      "orig_size": [
+        504,
+        1032
+      ],
+      "normal_packed": "res://assets/dream3/tableau_live/packed/liza_seat/normals/hair_n.png"
+    },
+    "res://assets/dream3/tableau_live/swing_boy/sliced/legs.png": {
+      "source": "res://assets/dream3/tableau_live/swing_boy/sliced/legs.png",
+      "packed": "res://assets/dream3/tableau_live/packed/swing_boy/legs.png",
+      "content_offset": [
+        86,
+        622
+      ],
+      "content_size": [
+        346,
+        412
+      ],
+      "pixel_bbox": [
+        86,
+        622,
+        346,
+        412
+      ],
+      "orig_size": [
+        519,
+        1036
+      ],
+      "normal_packed": "res://assets/dream3/tableau_live/packed/swing_boy/normals/legs_n.png"
+    },
+    "res://assets/dream3/tableau_live/swing_boy/sliced/torso.png": {
+      "source": "res://assets/dream3/tableau_live/swing_boy/sliced/torso.png",
+      "packed": "res://assets/dream3/tableau_live/packed/swing_boy/torso.png",
+      "content_offset": [
+        14,
+        332
+      ],
+      "content_size": [
+        492,
+        298
+      ],
+      "pixel_bbox": [
+        14,
+        332,
+        492,
+        298
+      ],
+      "orig_size": [
+        519,
+        1036
+      ],
+      "normal_packed": "res://assets/dream3/tableau_live/packed/swing_boy/normals/torso_n.png"
+    },
+    "res://assets/dream3/tableau_live/swing_boy/sliced/arm_right.png": {
+      "source": "res://assets/dream3/tableau_live/swing_boy/sliced/arm_right.png",
+      "packed": "res://assets/dream3/tableau_live/packed/swing_boy/arm_right.png",
+      "content_offset": [
+        292,
+        336
+      ],
+      "content_size": [
+        224,
+        220
+      ],
+      "pixel_bbox": [
+        292,
+        336,
+        224,
+        220
+      ],
+      "orig_size": [
+        519,
+        1036
+      ],
+      "normal_packed": "res://assets/dream3/tableau_live/packed/swing_boy/normals/arm_right_n.png"
+    },
+    "res://assets/dream3/tableau_live/swing_boy/sliced/arm_left.png": {
+      "source": "res://assets/dream3/tableau_live/swing_boy/sliced/arm_left.png",
+      "packed": "res://assets/dream3/tableau_live/packed/swing_boy/arm_left.png",
+      "content_offset": [
+        2,
+        332
+      ],
+      "content_size": [
+        208,
+        226
+      ],
+      "pixel_bbox": [
+        2,
+        332,
+        208,
+        226
+      ],
+      "orig_size": [
+        519,
+        1036
+      ],
+      "normal_packed": "res://assets/dream3/tableau_live/packed/swing_boy/normals/arm_left_n.png"
+    },
+    "res://assets/dream3/tableau_live/swing_boy/sliced/head.png": {
+      "source": "res://assets/dream3/tableau_live/swing_boy/sliced/head.png",
+      "packed": "res://assets/dream3/tableau_live/packed/swing_boy/head.png",
+      "content_offset": [
+        56,
+        2
+      ],
+      "content_size": [
+        442,
+        396
+      ],
+      "pixel_bbox": [
+        56,
+        2,
+        442,
+        396
+      ],
+      "orig_size": [
+        519,
+        1036
+      ],
+      "normal_packed": "res://assets/dream3/tableau_live/packed/swing_boy/normals/head_n.png"
+    },
+    "res://assets/dream3/tableau_live/swing_boy/sliced/eyes.png": {
+      "source": "res://assets/dream3/tableau_live/swing_boy/sliced/eyes.png",
+      "packed": "res://assets/dream3/tableau_live/packed/swing_boy/eyes.png",
+      "content_offset": [
+        198,
+        228
+      ],
+      "content_size": [
+        124,
+        18
+      ],
+      "pixel_bbox": [
+        198,
+        228,
+        124,
+        18
+      ],
+      "orig_size": [
+        519,
+        1036
+      ],
+      "normal_packed": "res://assets/dream3/tableau_live/packed/swing_boy/normals/eyes_n.png"
+    },
+    "res://assets/dream3/tableau_live/swing_boy/sliced/hair.png": {
+      "source": "res://assets/dream3/tableau_live/swing_boy/sliced/hair.png",
+      "packed": "res://assets/dream3/tableau_live/packed/swing_boy/hair.png",
+      "content_offset": [
+        126,
+        2
+      ],
+      "content_size": [
+        268,
+        312
+      ],
+      "pixel_bbox": [
+        126,
+        2,
+        268,
+        312
+      ],
+      "orig_size": [
+        519,
+        1036
+      ],
+      "normal_packed": "res://assets/dream3/tableau_live/packed/swing_boy/normals/hair_n.png"
+    },
+    "res://assets/dream3/tableau_live/father_push/sliced/legs.png": {
+      "source": "res://assets/dream3/tableau_live/father_push/sliced/legs.png",
+      "packed": "res://assets/dream3/tableau_live/packed/father_push/legs.png",
+      "content_offset": [
+        24,
+        496
+      ],
+      "content_size": [
+        748,
+        536
+      ],
+      "pixel_bbox": [
+        24,
+        496,
+        748,
+        536
+      ],
+      "orig_size": [
+        775,
+        1036
+      ],
+      "normal_packed": "res://assets/dream3/tableau_live/packed/father_push/normals/legs_n.png"
+    },
+    "res://assets/dream3/tableau_live/father_push/sliced/torso.png": {
+      "source": "res://assets/dream3/tableau_live/father_push/sliced/torso.png",
+      "packed": "res://assets/dream3/tableau_live/packed/father_push/torso.png",
+      "content_offset": [
+        4,
+        196
+      ],
+      "content_size": [
+        646,
+        324
+      ],
+      "pixel_bbox": [
+        4,
+        196,
+        646,
+        324
+      ],
+      "orig_size": [
+        775,
+        1036
+      ],
+      "normal_packed": "res://assets/dream3/tableau_live/packed/father_push/normals/torso_n.png"
+    },
+    "res://assets/dream3/tableau_live/father_push/sliced/arm_right.png": {
+      "source": "res://assets/dream3/tableau_live/father_push/sliced/arm_right.png",
+      "packed": "res://assets/dream3/tableau_live/packed/father_push/arm_right.png",
+      "content_offset": [
+        350,
+        256
+      ],
+      "content_size": [
+        358,
+        448
+      ],
+      "pixel_bbox": [
+        350,
+        256,
+        358,
+        448
+      ],
+      "orig_size": [
+        775,
+        1036
+      ],
+      "normal_packed": "res://assets/dream3/tableau_live/packed/father_push/normals/arm_right_n.png"
+    },
+    "res://assets/dream3/tableau_live/father_push/sliced/arm_left.png": {
+      "source": "res://assets/dream3/tableau_live/father_push/sliced/arm_left.png",
+      "packed": "res://assets/dream3/tableau_live/packed/father_push/arm_left.png",
+      "content_offset": [
+        448,
+        230
+      ],
+      "content_size": [
+        200,
+        356
+      ],
+      "pixel_bbox": [
+        448,
+        230,
+        200,
+        356
+      ],
+      "orig_size": [
+        775,
+        1036
+      ],
+      "normal_packed": "res://assets/dream3/tableau_live/packed/father_push/normals/arm_left_n.png"
+    },
+    "res://assets/dream3/tableau_live/father_push/sliced/head.png": {
+      "source": "res://assets/dream3/tableau_live/father_push/sliced/head.png",
+      "packed": "res://assets/dream3/tableau_live/packed/father_push/head.png",
+      "content_offset": [
+        220,
+        112
+      ],
+      "content_size": [
+        464,
+        138
+      ],
+      "pixel_bbox": [
+        220,
+        112,
+        464,
+        138
+      ],
+      "orig_size": [
+        775,
+        1036
+      ],
+      "normal_packed": "res://assets/dream3/tableau_live/packed/father_push/normals/head_n.png"
+    },
+    "res://assets/dream3/tableau_live/father_push/sliced/eyes.png": {
+      "source": "res://assets/dream3/tableau_live/father_push/sliced/eyes.png",
+      "packed": "res://assets/dream3/tableau_live/packed/father_push/eyes.png",
+      "content_offset": [
+        582,
+        144
+      ],
+      "content_size": [
+        82,
+        64
+      ],
+      "pixel_bbox": [
+        582,
+        144,
+        82,
+        64
+      ],
+      "orig_size": [
+        775,
+        1036
+      ],
+      "normal_packed": "res://assets/dream3/tableau_live/packed/father_push/normals/eyes_n.png"
+    },
+    "res://assets/dream3/tableau_live/father_push/sliced/hair.png": {
+      "source": "res://assets/dream3/tableau_live/father_push/sliced/hair.png",
+      "packed": "res://assets/dream3/tableau_live/packed/father_push/hair.png",
+      "content_offset": [
+        218,
+        2
+      ],
+      "content_size": [
+        480,
+        232
+      ],
+      "pixel_bbox": [
+        218,
+        2,
+        480,
+        232
+      ],
+      "orig_size": [
+        775,
+        1036
+      ],
+      "normal_packed": "res://assets/dream3/tableau_live/packed/father_push/normals/hair_n.png"
+    },
+    "res://assets/dream3/tableau_live/young_tea/sliced/legs.png": {
+      "source": "res://assets/dream3/tableau_live/young_tea/sliced/legs.png",
+      "packed": "res://assets/dream3/tableau_live/packed/young_tea/legs.png",
+      "content_offset": [
+        4,
+        334
+      ],
+      "content_size": [
+        328,
+        322
+      ],
+      "pixel_bbox": [
+        4,
+        334,
+        328,
+        322
+      ],
+      "orig_size": [
+        335,
+        658
+      ],
+      "normal_packed": "res://assets/dream3/tableau_live/packed/young_tea/normals/legs_n.png"
+    },
+    "res://assets/dream3/tableau_live/young_tea/sliced/torso.png": {
+      "source": "res://assets/dream3/tableau_live/young_tea/sliced/torso.png",
+      "packed": "res://assets/dream3/tableau_live/packed/young_tea/torso.png",
+      "content_offset": [
+        96,
+        50
+      ],
+      "content_size": [
+        206,
+        292
+      ],
+      "pixel_bbox": [
+        96,
+        50,
+        206,
+        292
+      ],
+      "orig_size": [
+        335,
+        658
+      ],
+      "normal_packed": "res://assets/dream3/tableau_live/packed/young_tea/normals/torso_n.png"
+    },
+    "res://assets/dream3/tableau_live/young_tea/sliced/arm_right.png": {
+      "source": "res://assets/dream3/tableau_live/young_tea/sliced/arm_right.png",
+      "packed": "res://assets/dream3/tableau_live/packed/young_tea/arm_right.png",
+      "content_offset": [
+        158,
+        132
+      ],
+      "content_size": [
+        142,
+        208
+      ],
+      "pixel_bbox": [
+        158,
+        132,
+        142,
+        208
+      ],
+      "orig_size": [
+        335,
+        658
+      ],
+      "normal_packed": "res://assets/dream3/tableau_live/packed/young_tea/normals/arm_right_n.png"
+    },
+    "res://assets/dream3/tableau_live/young_tea/sliced/arm_left.png": {
+      "source": "res://assets/dream3/tableau_live/young_tea/sliced/arm_left.png",
+      "packed": "res://assets/dream3/tableau_live/packed/young_tea/arm_left.png",
+      "content_offset": [
+        16,
+        126
+      ],
+      "content_size": [
+        168,
+        254
+      ],
+      "pixel_bbox": [
+        16,
+        126,
+        168,
+        254
+      ],
+      "orig_size": [
+        335,
+        658
+      ],
+      "normal_packed": "res://assets/dream3/tableau_live/packed/young_tea/normals/arm_left_n.png"
+    },
+    "res://assets/dream3/tableau_live/young_tea/sliced/head.png": {
+      "source": "res://assets/dream3/tableau_live/young_tea/sliced/head.png",
+      "packed": "res://assets/dream3/tableau_live/packed/young_tea/head.png",
+      "content_offset": [
+        124,
+        36
+      ],
+      "content_size": [
+        98,
+        94
+      ],
+      "pixel_bbox": [
+        124,
+        36,
+        98,
+        94
+      ],
+      "orig_size": [
+        335,
+        658
+      ],
+      "normal_packed": "res://assets/dream3/tableau_live/packed/young_tea/normals/head_n.png"
+    },
+    "res://assets/dream3/tableau_live/young_tea/sliced/eyes.png": {
+      "source": "res://assets/dream3/tableau_live/young_tea/sliced/eyes.png",
+      "packed": "res://assets/dream3/tableau_live/packed/young_tea/eyes.png",
+      "content_offset": [
+        166,
+        68
+      ],
+      "content_size": [
+        52,
+        26
+      ],
+      "pixel_bbox": [
+        166,
+        68,
+        52,
+        26
+      ],
+      "orig_size": [
+        335,
+        658
+      ],
+      "normal_packed": "res://assets/dream3/tableau_live/packed/young_tea/normals/eyes_n.png"
+    },
+    "res://assets/dream3/tableau_live/young_tea/sliced/hair.png": {
+      "source": "res://assets/dream3/tableau_live/young_tea/sliced/hair.png",
+      "packed": "res://assets/dream3/tableau_live/packed/young_tea/hair.png",
+      "content_offset": [
+        96,
+        2
+      ],
+      "content_size": [
+        142,
+        116
+      ],
+      "pixel_bbox": [
+        96,
+        2,
+        142,
+        116
+      ],
+      "orig_size": [
+        335,
+        658
+      ],
+      "normal_packed": "res://assets/dream3/tableau_live/packed/young_tea/normals/hair_n.png"
+    },
+    "res://assets/dream3/tableau_live/liza_camera/sliced/legs.png": {
+      "source": "res://assets/dream3/tableau_live/liza_camera/sliced/legs.png",
+      "packed": "res://assets/dream3/tableau_live/packed/liza_camera/legs.png",
+      "content_offset": [
+        2,
+        422
+      ],
+      "content_size": [
+        220,
+        424
+      ],
+      "pixel_bbox": [
+        2,
+        422,
+        220,
+        424
+      ],
+      "orig_size": [
+        240,
+        849
+      ],
+      "normal_packed": "res://assets/dream3/tableau_live/packed/liza_camera/normals/legs_n.png"
+    },
+    "res://assets/dream3/tableau_live/liza_camera/sliced/torso.png": {
+      "source": "res://assets/dream3/tableau_live/liza_camera/sliced/torso.png",
+      "packed": "res://assets/dream3/tableau_live/packed/liza_camera/torso.png",
+      "content_offset": [
+        2,
+        72
+      ],
+      "content_size": [
+        236,
+        360
+      ],
+      "pixel_bbox": [
+        2,
+        72,
+        236,
+        360
+      ],
+      "orig_size": [
+        240,
+        849
+      ],
+      "normal_packed": "res://assets/dream3/tableau_live/packed/liza_camera/normals/torso_n.png"
+    },
+    "res://assets/dream3/tableau_live/liza_camera/sliced/arm_right.png": {
+      "source": "res://assets/dream3/tableau_live/liza_camera/sliced/arm_right.png",
+      "packed": "res://assets/dream3/tableau_live/packed/liza_camera/arm_right.png",
+      "content_offset": [
+        60,
+        124
+      ],
+      "content_size": [
+        160,
+        172
+      ],
+      "pixel_bbox": [
+        60,
+        124,
+        160,
+        172
+      ],
+      "orig_size": [
+        240,
+        849
+      ],
+      "normal_packed": "res://assets/dream3/tableau_live/packed/liza_camera/normals/arm_right_n.png"
+    },
+    "res://assets/dream3/tableau_live/liza_camera/sliced/arm_left.png": {
+      "source": "res://assets/dream3/tableau_live/liza_camera/sliced/arm_left.png",
+      "packed": "res://assets/dream3/tableau_live/packed/liza_camera/arm_left.png",
+      "content_offset": [
+        28,
+        80
+      ],
+      "content_size": [
+        58,
+        194
+      ],
+      "pixel_bbox": [
+        28,
+        80,
+        58,
+        194
+      ],
+      "orig_size": [
+        240,
+        849
+      ],
+      "normal_packed": "res://assets/dream3/tableau_live/packed/liza_camera/normals/arm_left_n.png"
+    },
+    "res://assets/dream3/tableau_live/liza_camera/sliced/head.png": {
+      "source": "res://assets/dream3/tableau_live/liza_camera/sliced/head.png",
+      "packed": "res://assets/dream3/tableau_live/packed/liza_camera/head.png",
+      "content_offset": [
+        66,
+        4
+      ],
+      "content_size": [
+        124,
+        156
+      ],
+      "pixel_bbox": [
+        66,
+        4,
+        124,
+        156
+      ],
+      "orig_size": [
+        240,
+        849
+      ],
+      "normal_packed": "res://assets/dream3/tableau_live/packed/liza_camera/normals/head_n.png"
+    },
+    "res://assets/dream3/tableau_live/liza_camera/sliced/eyes.png": {
+      "source": "res://assets/dream3/tableau_live/liza_camera/sliced/eyes.png",
+      "packed": "res://assets/dream3/tableau_live/packed/liza_camera/eyes.png",
+      "content_offset": [
+        128,
+        82
+      ],
+      "content_size": [
+        28,
+        20
+      ],
+      "pixel_bbox": [
+        128,
+        82,
+        28,
+        20
+      ],
+      "orig_size": [
+        240,
+        849
+      ],
+      "normal_packed": "res://assets/dream3/tableau_live/packed/liza_camera/normals/eyes_n.png"
+    },
+    "res://assets/dream3/tableau_live/liza_camera/sliced/hair.png": {
+      "source": "res://assets/dream3/tableau_live/liza_camera/sliced/hair.png",
+      "packed": "res://assets/dream3/tableau_live/packed/liza_camera/hair.png",
+      "content_offset": [
+        66,
+        4
+      ],
+      "content_size": [
+        150,
+        154
+      ],
+      "pixel_bbox": [
+        66,
+        4,
+        150,
+        154
+      ],
+      "orig_size": [
+        240,
+        849
+      ],
+      "normal_packed": "res://assets/dream3/tableau_live/packed/liza_camera/normals/hair_n.png"
+    },
+    "res://assets/dream3/tableau_live/son_down/sliced/legs.png": {
+      "source": "res://assets/dream3/tableau_live/son_down/sliced/legs.png",
+      "packed": "res://assets/dream3/tableau_live/packed/son_down/legs.png",
+      "content_offset": [
+        2,
+        246
+      ],
+      "content_size": [
+        420,
+        236
+      ],
+      "pixel_bbox": [
+        2,
+        246,
+        420,
+        236
+      ],
+      "orig_size": [
+        425,
+        486
+      ],
+      "normal_packed": "res://assets/dream3/tableau_live/packed/son_down/normals/legs_n.png"
+    },
+    "res://assets/dream3/tableau_live/son_down/sliced/torso.png": {
+      "source": "res://assets/dream3/tableau_live/son_down/sliced/torso.png",
+      "packed": "res://assets/dream3/tableau_live/packed/son_down/torso.png",
+      "content_offset": [
+        60,
+        44
+      ],
+      "content_size": [
+        298,
+        216
+      ],
+      "pixel_bbox": [
+        60,
+        44,
+        298,
+        216
+      ],
+      "orig_size": [
+        425,
+        486
+      ],
+      "normal_packed": "res://assets/dream3/tableau_live/packed/son_down/normals/torso_n.png"
+    },
+    "res://assets/dream3/tableau_live/son_down/sliced/arm_right.png": {
+      "source": "res://assets/dream3/tableau_live/son_down/sliced/arm_right.png",
+      "packed": "res://assets/dream3/tableau_live/packed/son_down/arm_right.png",
+      "content_offset": [
+        22,
+        160
+      ],
+      "content_size": [
+        214,
+        304
+      ],
+      "pixel_bbox": [
+        22,
+        160,
+        214,
+        304
+      ],
+      "orig_size": [
+        425,
+        486
+      ],
+      "normal_packed": "res://assets/dream3/tableau_live/packed/son_down/normals/arm_right_n.png"
+    },
+    "res://assets/dream3/tableau_live/son_down/sliced/arm_left.png": {
+      "source": "res://assets/dream3/tableau_live/son_down/sliced/arm_left.png",
+      "packed": "res://assets/dream3/tableau_live/packed/son_down/arm_left.png",
+      "content_offset": [
+        246,
+        58
+      ],
+      "content_size": [
+        140,
+        362
+      ],
+      "pixel_bbox": [
+        246,
+        58,
+        140,
+        362
+      ],
+      "orig_size": [
+        425,
+        486
+      ],
+      "normal_packed": "res://assets/dream3/tableau_live/packed/son_down/normals/arm_left_n.png"
+    },
+    "res://assets/dream3/tableau_live/son_down/sliced/head.png": {
+      "source": "res://assets/dream3/tableau_live/son_down/sliced/head.png",
+      "packed": "res://assets/dream3/tableau_live/packed/son_down/head.png",
+      "content_offset": [
+        66,
+        4
+      ],
+      "content_size": [
+        202,
+        184
+      ],
+      "pixel_bbox": [
+        66,
+        4,
+        202,
+        184
+      ],
+      "orig_size": [
+        425,
+        486
+      ],
+      "normal_packed": "res://assets/dream3/tableau_live/packed/son_down/normals/head_n.png"
+    },
+    "res://assets/dream3/tableau_live/son_down/sliced/eyes.png": {
+      "source": "res://assets/dream3/tableau_live/son_down/sliced/eyes.png",
+      "packed": "res://assets/dream3/tableau_live/packed/son_down/eyes.png",
+      "content_offset": [
+        92,
+        104
+      ],
+      "content_size": [
+        76,
+        32
+      ],
+      "pixel_bbox": [
+        92,
+        104,
+        76,
+        32
+      ],
+      "orig_size": [
+        425,
+        486
+      ],
+      "normal_packed": "res://assets/dream3/tableau_live/packed/son_down/normals/eyes_n.png"
+    },
+    "res://assets/dream3/tableau_live/son_down/sliced/hair.png": {
+      "source": "res://assets/dream3/tableau_live/son_down/sliced/hair.png",
+      "packed": "res://assets/dream3/tableau_live/packed/son_down/hair.png",
+      "content_offset": [
+        66,
+        2
+      ],
+      "content_size": [
+        202,
+        166
+      ],
+      "pixel_bbox": [
+        66,
+        2,
+        202,
+        166
+      ],
+      "orig_size": [
+        425,
+        486
+      ],
+      "normal_packed": "res://assets/dream3/tableau_live/packed/son_down/normals/hair_n.png"
+    },
+    "res://assets/dream3/tableau_live/son_up/sliced/legs.png": {
+      "source": "res://assets/dream3/tableau_live/son_up/sliced/legs.png",
+      "packed": "res://assets/dream3/tableau_live/packed/son_up/legs.png",
+      "content_offset": [
+        2,
+        292
+      ],
+      "content_size": [
+        364,
+        280
+      ],
+      "pixel_bbox": [
+        2,
+        292,
+        364,
+        280
+      ],
+      "orig_size": [
+        453,
+        576
+      ],
+      "normal_packed": "res://assets/dream3/tableau_live/packed/son_up/normals/legs_n.png"
+    },
+    "res://assets/dream3/tableau_live/son_up/sliced/torso.png": {
+      "source": "res://assets/dream3/tableau_live/son_up/sliced/torso.png",
+      "packed": "res://assets/dream3/tableau_live/packed/son_up/torso.png",
+      "content_offset": [
+        48,
+        36
+      ],
+      "content_size": [
+        402,
+        272
+      ],
+      "pixel_bbox": [
+        48,
+        36,
+        402,
+        272
+      ],
+      "orig_size": [
+        453,
+        576
+      ],
+      "normal_packed": "res://assets/dream3/tableau_live/packed/son_up/normals/torso_n.png"
+    },
+    "res://assets/dream3/tableau_live/son_up/sliced/arm_right.png": {
+      "source": "res://assets/dream3/tableau_live/son_up/sliced/arm_right.png",
+      "packed": "res://assets/dream3/tableau_live/packed/son_up/arm_right.png",
+      "content_offset": [
+        206,
+        130
+      ],
+      "content_size": [
+        236,
+        130
+      ],
+      "pixel_bbox": [
+        206,
+        130,
+        236,
+        130
+      ],
+      "orig_size": [
+        453,
+        576
+      ],
+      "normal_packed": "res://assets/dream3/tableau_live/packed/son_up/normals/arm_right_n.png"
+    },
+    "res://assets/dream3/tableau_live/son_up/sliced/arm_left.png": {
+      "source": "res://assets/dream3/tableau_live/son_up/sliced/arm_left.png",
+      "packed": "res://assets/dream3/tableau_live/packed/son_up/arm_left.png",
+      "content_offset": [
+        6,
+        144
+      ],
+      "content_size": [
+        148,
+        396
+      ],
+      "pixel_bbox": [
+        6,
+        144,
+        148,
+        396
+      ],
+      "orig_size": [
+        453,
+        576
+      ],
+      "normal_packed": "res://assets/dream3/tableau_live/packed/son_up/normals/arm_left_n.png"
+    },
+    "res://assets/dream3/tableau_live/son_up/sliced/head.png": {
+      "source": "res://assets/dream3/tableau_live/son_up/sliced/head.png",
+      "packed": "res://assets/dream3/tableau_live/packed/son_up/head.png",
+      "content_offset": [
+        114,
+        28
+      ],
+      "content_size": [
+        104,
+        96
+      ],
+      "pixel_bbox": [
+        114,
+        28,
+        104,
+        96
+      ],
+      "orig_size": [
+        453,
+        576
+      ],
+      "normal_packed": "res://assets/dream3/tableau_live/packed/son_up/normals/head_n.png"
+    },
+    "res://assets/dream3/tableau_live/son_up/sliced/eyes.png": {
+      "source": "res://assets/dream3/tableau_live/son_up/sliced/eyes.png",
+      "packed": "res://assets/dream3/tableau_live/packed/son_up/eyes.png",
+      "content_offset": [
+        148,
+        54
+      ],
+      "content_size": [
+        56,
+        28
+      ],
+      "pixel_bbox": [
+        148,
+        54,
+        56,
+        28
+      ],
+      "orig_size": [
+        453,
+        576
+      ],
+      "normal_packed": "res://assets/dream3/tableau_live/packed/son_up/normals/eyes_n.png"
+    },
+    "res://assets/dream3/tableau_live/son_up/sliced/hair.png": {
+      "source": "res://assets/dream3/tableau_live/son_up/sliced/hair.png",
+      "packed": "res://assets/dream3/tableau_live/packed/son_up/hair.png",
+      "content_offset": [
+        94,
+        2
+      ],
+      "content_size": [
+        124,
+        110
+      ],
+      "pixel_bbox": [
+        94,
+        2,
+        124,
+        110
+      ],
+      "orig_size": [
+        453,
+        576
+      ],
+      "normal_packed": "res://assets/dream3/tableau_live/packed/son_up/normals/hair_n.png"
+    },
+    "res://assets/dream3/tableau_live/friend_cap/sliced/legs.png": {
+      "source": "res://assets/dream3/tableau_live/friend_cap/sliced/legs.png",
+      "packed": "res://assets/dream3/tableau_live/packed/friend_cap/legs.png",
+      "content_offset": [
+        28,
+        348
+      ],
+      "content_size": [
+        258,
+        348
+      ],
+      "pixel_bbox": [
+        28,
+        348,
+        258,
+        348
+      ],
+      "orig_size": [
+        441,
+        699
+      ],
+      "normal_packed": "res://assets/dream3/tableau_live/packed/friend_cap/normals/legs_n.png"
+    },
+    "res://assets/dream3/tableau_live/friend_cap/sliced/torso.png": {
+      "source": "res://assets/dream3/tableau_live/friend_cap/sliced/torso.png",
+      "packed": "res://assets/dream3/tableau_live/packed/friend_cap/torso.png",
+      "content_offset": [
+        4,
+        106
+      ],
+      "content_size": [
+        434,
+        250
+      ],
+      "pixel_bbox": [
+        4,
+        106,
+        434,
+        250
+      ],
+      "orig_size": [
+        441,
+        699
+      ],
+      "normal_packed": "res://assets/dream3/tableau_live/packed/friend_cap/normals/torso_n.png"
+    },
+    "res://assets/dream3/tableau_live/friend_cap/sliced/arm_right.png": {
+      "source": "res://assets/dream3/tableau_live/friend_cap/sliced/arm_right.png",
+      "packed": "res://assets/dream3/tableau_live/packed/friend_cap/arm_right.png",
+      "content_offset": [
+        206,
+        134
+      ],
+      "content_size": [
+        220,
+        136
+      ],
+      "pixel_bbox": [
+        206,
+        134,
+        220,
+        136
+      ],
+      "orig_size": [
+        441,
+        699
+      ],
+      "normal_packed": "res://assets/dream3/tableau_live/packed/friend_cap/normals/arm_right_n.png"
+    },
+    "res://assets/dream3/tableau_live/friend_cap/sliced/arm_left.png": {
+      "source": "res://assets/dream3/tableau_live/friend_cap/sliced/arm_left.png",
+      "packed": "res://assets/dream3/tableau_live/packed/friend_cap/arm_left.png",
+      "content_offset": [
+        4,
+        138
+      ],
+      "content_size": [
+        120,
+        238
+      ],
+      "pixel_bbox": [
+        4,
+        138,
+        120,
+        238
+      ],
+      "orig_size": [
+        441,
+        699
+      ],
+      "normal_packed": "res://assets/dream3/tableau_live/packed/friend_cap/normals/arm_left_n.png"
+    },
+    "res://assets/dream3/tableau_live/friend_cap/sliced/head.png": {
+      "source": "res://assets/dream3/tableau_live/friend_cap/sliced/head.png",
+      "packed": "res://assets/dream3/tableau_live/packed/friend_cap/head.png",
+      "content_offset": [
+        102,
+        38
+      ],
+      "content_size": [
+        112,
+        92
+      ],
+      "pixel_bbox": [
+        102,
+        38,
+        112,
+        92
+      ],
+      "orig_size": [
+        441,
+        699
+      ],
+      "normal_packed": "res://assets/dream3/tableau_live/packed/friend_cap/normals/head_n.png"
+    },
+    "res://assets/dream3/tableau_live/friend_cap/sliced/eyes.png": {
+      "source": "res://assets/dream3/tableau_live/friend_cap/sliced/eyes.png",
+      "packed": "res://assets/dream3/tableau_live/packed/friend_cap/eyes.png",
+      "content_offset": [
+        154,
+        58
+      ],
+      "content_size": [
+        56,
+        24
+      ],
+      "pixel_bbox": [
+        154,
+        58,
+        56,
+        24
+      ],
+      "orig_size": [
+        441,
+        699
+      ],
+      "normal_packed": "res://assets/dream3/tableau_live/packed/friend_cap/normals/eyes_n.png"
+    },
+    "res://assets/dream3/tableau_live/friend_cap/sliced/hair.png": {
+      "source": "res://assets/dream3/tableau_live/friend_cap/sliced/hair.png",
+      "packed": "res://assets/dream3/tableau_live/packed/friend_cap/hair.png",
+      "content_offset": [
+        102,
+        2
+      ],
+      "content_size": [
+        122,
+        124
+      ],
+      "pixel_bbox": [
+        102,
+        2,
+        122,
+        124
+      ],
+      "orig_size": [
+        441,
+        699
+      ],
+      "normal_packed": "res://assets/dream3/tableau_live/packed/friend_cap/normals/hair_n.png"
+    },
+    "res://assets/dream3/tableau_live/hero_seat/sliced/legs.png": {
+      "source": "res://assets/dream3/tableau_live/hero_seat/sliced/legs.png",
+      "packed": "res://assets/dream3/tableau_live/packed/hero_seat/legs.png",
+      "content_offset": [
+        2,
+        284
+      ],
+      "content_size": [
+        320,
+        276
+      ],
+      "pixel_bbox": [
+        2,
+        284,
+        320,
+        276
+      ],
+      "orig_size": [
+        325,
+        563
+      ],
+      "normal_packed": "res://assets/dream3/tableau_live/packed/hero_seat/normals/legs_n.png"
+    },
+    "res://assets/dream3/tableau_live/hero_seat/sliced/torso.png": {
+      "source": "res://assets/dream3/tableau_live/hero_seat/sliced/torso.png",
+      "packed": "res://assets/dream3/tableau_live/packed/hero_seat/torso.png",
+      "content_offset": [
+        8,
+        36
+      ],
+      "content_size": [
+        314,
+        258
+      ],
+      "pixel_bbox": [
+        8,
+        36,
+        314,
+        258
+      ],
+      "orig_size": [
+        325,
+        563
+      ],
+      "normal_packed": "res://assets/dream3/tableau_live/packed/hero_seat/normals/torso_n.png"
+    },
+    "res://assets/dream3/tableau_live/hero_seat/sliced/arm_right.png": {
+      "source": "res://assets/dream3/tableau_live/hero_seat/sliced/arm_right.png",
+      "packed": "res://assets/dream3/tableau_live/packed/hero_seat/arm_right.png",
+      "content_offset": [
+        200,
+        148
+      ],
+      "content_size": [
+        100,
+        128
+      ],
+      "pixel_bbox": [
+        200,
+        148,
+        100,
+        128
+      ],
+      "orig_size": [
+        325,
+        563
+      ],
+      "normal_packed": "res://assets/dream3/tableau_live/packed/hero_seat/normals/arm_right_n.png"
+    },
+    "res://assets/dream3/tableau_live/hero_seat/sliced/arm_left.png": {
+      "source": "res://assets/dream3/tableau_live/hero_seat/sliced/arm_left.png",
+      "packed": "res://assets/dream3/tableau_live/packed/hero_seat/arm_left.png",
+      "content_offset": [
+        40,
+        64
+      ],
+      "content_size": [
+        136,
+        302
+      ],
+      "pixel_bbox": [
+        40,
+        64,
+        136,
+        302
+      ],
+      "orig_size": [
+        325,
+        563
+      ],
+      "normal_packed": "res://assets/dream3/tableau_live/packed/hero_seat/normals/arm_left_n.png"
+    },
+    "res://assets/dream3/tableau_live/hero_seat/sliced/head.png": {
+      "source": "res://assets/dream3/tableau_live/hero_seat/sliced/head.png",
+      "packed": "res://assets/dream3/tableau_live/packed/hero_seat/head.png",
+      "content_offset": [
+        136,
+        40
+      ],
+      "content_size": [
+        162,
+        128
+      ],
+      "pixel_bbox": [
+        136,
+        40,
+        162,
+        128
+      ],
+      "orig_size": [
+        325,
+        563
+      ],
+      "normal_packed": "res://assets/dream3/tableau_live/packed/hero_seat/normals/head_n.png"
+    },
+    "res://assets/dream3/tableau_live/hero_seat/sliced/eyes.png": {
+      "source": "res://assets/dream3/tableau_live/hero_seat/sliced/eyes.png",
+      "packed": "res://assets/dream3/tableau_live/packed/hero_seat/eyes.png",
+      "content_offset": [
+        206,
+        86
+      ],
+      "content_size": [
+        56,
+        32
+      ],
+      "pixel_bbox": [
+        206,
+        86,
+        56,
+        32
+      ],
+      "orig_size": [
+        325,
+        563
+      ],
+      "normal_packed": "res://assets/dream3/tableau_live/packed/hero_seat/normals/eyes_n.png"
+    },
+    "res://assets/dream3/tableau_live/hero_seat/sliced/hair.png": {
+      "source": "res://assets/dream3/tableau_live/hero_seat/sliced/hair.png",
+      "packed": "res://assets/dream3/tableau_live/packed/hero_seat/hair.png",
+      "content_offset": [
+        136,
+        2
+      ],
+      "content_size": [
+        168,
+        154
+      ],
+      "pixel_bbox": [
+        136,
+        2,
+        168,
+        154
+      ],
+      "orig_size": [
+        325,
+        563
+      ],
+      "normal_packed": "res://assets/dream3/tableau_live/packed/hero_seat/normals/hair_n.png"
+    },
+    "res://assets/dream3/tableau_live/hero_lying/sliced/legs.png": {
+      "source": "res://assets/dream3/tableau_live/hero_lying/sliced/legs.png",
+      "packed": "res://assets/dream3/tableau_live/packed/hero_lying/legs.png",
+      "content_offset": [
+        4,
+        120
+      ],
+      "content_size": [
+        678,
+        118
+      ],
+      "pixel_bbox": [
+        4,
+        120,
+        678,
+        118
+      ],
+      "orig_size": [
+        685,
+        241
+      ],
+      "normal_packed": "res://assets/dream3/tableau_live/packed/hero_lying/normals/legs_n.png"
+    },
+    "res://assets/dream3/tableau_live/hero_lying/sliced/torso.png": {
+      "source": "res://assets/dream3/tableau_live/hero_lying/sliced/torso.png",
+      "packed": "res://assets/dream3/tableau_live/packed/hero_lying/torso.png",
+      "content_offset": [
+        98,
+        12
+      ],
+      "content_size": [
+        578,
+        116
+      ],
+      "pixel_bbox": [
+        98,
+        12,
+        578,
+        116
+      ],
+      "orig_size": [
+        685,
+        241
+      ],
+      "normal_packed": "res://assets/dream3/tableau_live/packed/hero_lying/normals/torso_n.png"
+    },
+    "res://assets/dream3/tableau_live/hero_lying/sliced/arm_right.png": {
+      "source": "res://assets/dream3/tableau_live/hero_lying/sliced/arm_right.png",
+      "packed": "res://assets/dream3/tableau_live/packed/hero_lying/arm_right.png",
+      "content_offset": [
+        464,
+        134
+      ],
+      "content_size": [
+        172,
+        44
+      ],
+      "pixel_bbox": [
+        464,
+        134,
+        172,
+        44
+      ],
+      "orig_size": [
+        685,
+        241
+      ],
+      "normal_packed": "res://assets/dream3/tableau_live/packed/hero_lying/normals/arm_right_n.png"
+    },
+    "res://assets/dream3/tableau_live/hero_lying/sliced/arm_left.png": {
+      "source": "res://assets/dream3/tableau_live/hero_lying/sliced/arm_left.png",
+      "packed": "res://assets/dream3/tableau_live/packed/hero_lying/arm_left.png",
+      "content_offset": [
+        430,
+        48
+      ],
+      "content_size": [
+        238,
+        90
+      ],
+      "pixel_bbox": [
+        430,
+        48,
+        238,
+        90
+      ],
+      "orig_size": [
+        685,
+        241
+      ],
+      "normal_packed": "res://assets/dream3/tableau_live/packed/hero_lying/normals/arm_left_n.png"
+    },
+    "res://assets/dream3/tableau_live/hero_lying/sliced/head.png": {
+      "source": "res://assets/dream3/tableau_live/hero_lying/sliced/head.png",
+      "packed": "res://assets/dream3/tableau_live/packed/hero_lying/head.png",
+      "content_offset": [
+        422,
+        4
+      ],
+      "content_size": [
+        206,
+        150
+      ],
+      "pixel_bbox": [
+        422,
+        4,
+        206,
+        150
+      ],
+      "orig_size": [
+        685,
+        241
+      ],
+      "normal_packed": "res://assets/dream3/tableau_live/packed/hero_lying/normals/head_n.png"
+    },
+    "res://assets/dream3/tableau_live/hero_lying/sliced/eyes.png": {
+      "source": "res://assets/dream3/tableau_live/hero_lying/sliced/eyes.png",
+      "packed": "res://assets/dream3/tableau_live/packed/hero_lying/eyes.png",
+      "content_offset": [
+        566,
+        96
+      ],
+      "content_size": [
+        42,
+        48
+      ],
+      "pixel_bbox": [
+        566,
+        96,
+        42,
+        48
+      ],
+      "orig_size": [
+        685,
+        241
+      ],
+      "normal_packed": "res://assets/dream3/tableau_live/packed/hero_lying/normals/eyes_n.png"
+    },
+    "res://assets/dream3/tableau_live/hero_lying/sliced/hair.png": {
+      "source": "res://assets/dream3/tableau_live/hero_lying/sliced/hair.png",
+      "packed": "res://assets/dream3/tableau_live/packed/hero_lying/hair.png",
+      "content_offset": [
+        422,
+        4
+      ],
+      "content_size": [
+        244,
+        152
+      ],
+      "pixel_bbox": [
+        422,
+        4,
+        244,
+        152
+      ],
+      "orig_size": [
+        685,
+        241
+      ],
+      "normal_packed": "res://assets/dream3/tableau_live/packed/hero_lying/normals/hair_n.png"
+    },
+    "res://assets/dream3/tableau_live/hero_listen/sliced/legs.png": {
+      "source": "res://assets/dream3/tableau_live/hero_listen/sliced/legs.png",
+      "packed": "res://assets/dream3/tableau_live/packed/hero_listen/legs.png",
+      "content_offset": [
+        2,
+        318
+      ],
+      "content_size": [
+        376,
+        316
+      ],
+      "pixel_bbox": [
+        2,
+        318,
+        376,
+        316
+      ],
+      "orig_size": [
+        380,
+        638
+      ],
+      "normal_packed": "res://assets/dream3/tableau_live/packed/hero_listen/normals/legs_n.png"
+    },
+    "res://assets/dream3/tableau_live/hero_listen/sliced/torso.png": {
+      "source": "res://assets/dream3/tableau_live/hero_listen/sliced/torso.png",
+      "packed": "res://assets/dream3/tableau_live/packed/hero_listen/torso.png",
+      "content_offset": [
+        8,
+        72
+      ],
+      "content_size": [
+        344,
+        262
+      ],
+      "pixel_bbox": [
+        8,
+        72,
+        344,
+        262
+      ],
+      "orig_size": [
+        380,
+        638
+      ],
+      "normal_packed": "res://assets/dream3/tableau_live/packed/hero_listen/normals/torso_n.png"
+    },
+    "res://assets/dream3/tableau_live/hero_listen/sliced/arm_right.png": {
+      "source": "res://assets/dream3/tableau_live/hero_listen/sliced/arm_right.png",
+      "packed": "res://assets/dream3/tableau_live/packed/hero_listen/arm_right.png",
+      "content_offset": [
+        210,
+        160
+      ],
+      "content_size": [
+        126,
+        234
+      ],
+      "pixel_bbox": [
+        210,
+        160,
+        126,
+        234
+      ],
+      "orig_size": [
+        380,
+        638
+      ],
+      "normal_packed": "res://assets/dream3/tableau_live/packed/hero_listen/normals/arm_right_n.png"
+    },
+    "res://assets/dream3/tableau_live/hero_listen/sliced/arm_left.png": {
+      "source": "res://assets/dream3/tableau_live/hero_listen/sliced/arm_left.png",
+      "packed": "res://assets/dream3/tableau_live/packed/hero_listen/arm_left.png",
+      "content_offset": [
+        14,
+        88
+      ],
+      "content_size": [
+        190,
+        350
+      ],
+      "pixel_bbox": [
+        14,
+        88,
+        190,
+        350
+      ],
+      "orig_size": [
+        380,
+        638
+      ],
+      "normal_packed": "res://assets/dream3/tableau_live/packed/hero_listen/normals/arm_left_n.png"
+    },
+    "res://assets/dream3/tableau_live/hero_listen/sliced/head.png": {
+      "source": "res://assets/dream3/tableau_live/hero_listen/sliced/head.png",
+      "packed": "res://assets/dream3/tableau_live/packed/hero_listen/head.png",
+      "content_offset": [
+        136,
+        58
+      ],
+      "content_size": [
+        176,
+        126
+      ],
+      "pixel_bbox": [
+        136,
+        58,
+        176,
+        126
+      ],
+      "orig_size": [
+        380,
+        638
+      ],
+      "normal_packed": "res://assets/dream3/tableau_live/packed/hero_listen/normals/head_n.png"
+    },
+    "res://assets/dream3/tableau_live/hero_listen/sliced/eyes.png": {
+      "source": "res://assets/dream3/tableau_live/hero_listen/sliced/eyes.png",
+      "packed": "res://assets/dream3/tableau_live/packed/hero_listen/eyes.png",
+      "content_offset": [
+        210,
+        98
+      ],
+      "content_size": [
+        80,
+        26
+      ],
+      "pixel_bbox": [
+        210,
+        98,
+        80,
+        26
+      ],
+      "orig_size": [
+        380,
+        638
+      ],
+      "normal_packed": "res://assets/dream3/tableau_live/packed/hero_listen/normals/eyes_n.png"
+    },
+    "res://assets/dream3/tableau_live/hero_listen/sliced/hair.png": {
+      "source": "res://assets/dream3/tableau_live/hero_listen/sliced/hair.png",
+      "packed": "res://assets/dream3/tableau_live/packed/hero_listen/hair.png",
+      "content_offset": [
+        136,
+        4
+      ],
+      "content_size": [
+        176,
+        162
+      ],
+      "pixel_bbox": [
+        136,
+        4,
+        176,
+        162
+      ],
+      "orig_size": [
+        380,
+        638
+      ],
+      "normal_packed": "res://assets/dream3/tableau_live/packed/hero_listen/normals/hair_n.png"
+    },
+    "res://assets/dream3/tableau_live/girl_glass_reach/sliced/legs.png": {
+      "source": "res://assets/dream3/tableau_live/girl_glass_reach/sliced/legs.png",
+      "packed": "res://assets/dream3/tableau_live/packed/girl_glass_reach/legs.png",
+      "content_offset": [
+        26,
+        656
+      ],
+      "content_size": [
+        274,
+        376
+      ],
+      "pixel_bbox": [
+        26,
+        656,
+        274,
+        376
+      ],
+      "orig_size": [
+        323,
+        1036
+      ],
+      "normal_packed": "res://assets/dream3/tableau_live/packed/girl_glass_reach/normals/legs_n.png"
+    },
+    "res://assets/dream3/tableau_live/girl_glass_reach/sliced/torso.png": {
+      "source": "res://assets/dream3/tableau_live/girl_glass_reach/sliced/torso.png",
+      "packed": "res://assets/dream3/tableau_live/packed/girl_glass_reach/torso.png",
+      "content_offset": [
+        2,
+        198
+      ],
+      "content_size": [
+        318,
+        466
+      ],
+      "pixel_bbox": [
+        2,
+        198,
+        318,
+        466
+      ],
+      "orig_size": [
+        323,
+        1036
+      ],
+      "normal_packed": "res://assets/dream3/tableau_live/packed/girl_glass_reach/normals/torso_n.png"
+    },
+    "res://assets/dream3/tableau_live/girl_glass_reach/sliced/arm_right.png": {
+      "source": "res://assets/dream3/tableau_live/girl_glass_reach/sliced/arm_right.png",
+      "packed": "res://assets/dream3/tableau_live/packed/girl_glass_reach/arm_right.png",
+      "content_offset": [
+        158,
+        216
+      ],
+      "content_size": [
+        162,
+        246
+      ],
+      "pixel_bbox": [
+        158,
+        216,
+        162,
+        246
+      ],
+      "orig_size": [
+        323,
+        1036
+      ],
+      "normal_packed": "res://assets/dream3/tableau_live/packed/girl_glass_reach/normals/arm_right_n.png"
+    },
+    "res://assets/dream3/tableau_live/girl_glass_reach/sliced/arm_left.png": {
+      "source": "res://assets/dream3/tableau_live/girl_glass_reach/sliced/arm_left.png",
+      "packed": "res://assets/dream3/tableau_live/packed/girl_glass_reach/arm_left.png",
+      "content_offset": [
+        32,
+        234
+      ],
+      "content_size": [
+        82,
+        402
+      ],
+      "pixel_bbox": [
+        32,
+        234,
+        82,
+        402
+      ],
+      "orig_size": [
+        323,
+        1036
+      ],
+      "normal_packed": "res://assets/dream3/tableau_live/packed/girl_glass_reach/normals/arm_left_n.png"
+    },
+    "res://assets/dream3/tableau_live/girl_glass_reach/sliced/head.png": {
+      "source": "res://assets/dream3/tableau_live/girl_glass_reach/sliced/head.png",
+      "packed": "res://assets/dream3/tableau_live/packed/girl_glass_reach/head.png",
+      "content_offset": [
+        84,
+        70
+      ],
+      "content_size": [
+        218,
+        208
+      ],
+      "pixel_bbox": [
+        84,
+        70,
+        218,
+        208
+      ],
+      "orig_size": [
+        323,
+        1036
+      ],
+      "normal_packed": "res://assets/dream3/tableau_live/packed/girl_glass_reach/normals/head_n.png"
+    },
+    "res://assets/dream3/tableau_live/girl_glass_reach/sliced/eyes.png": {
+      "source": "res://assets/dream3/tableau_live/girl_glass_reach/sliced/eyes.png",
+      "packed": "res://assets/dream3/tableau_live/packed/girl_glass_reach/eyes.png",
+      "content_offset": [
+        84,
+        90
+      ],
+      "content_size": [
+        110,
+        116
+      ],
+      "pixel_bbox": [
+        84,
+        90,
+        110,
+        116
+      ],
+      "orig_size": [
+        323,
+        1036
+      ],
+      "normal_packed": "res://assets/dream3/tableau_live/packed/girl_glass_reach/normals/eyes_n.png"
+    },
+    "res://assets/dream3/tableau_live/girl_glass_reach/sliced/hair.png": {
+      "source": "res://assets/dream3/tableau_live/girl_glass_reach/sliced/hair.png",
+      "packed": "res://assets/dream3/tableau_live/packed/girl_glass_reach/hair.png",
+      "content_offset": [
+        8,
+        2
+      ],
+      "content_size": [
+        294,
+        230
+      ],
+      "pixel_bbox": [
+        8,
+        2,
+        294,
+        230
+      ],
+      "orig_size": [
+        323,
+        1036
+      ],
+      "normal_packed": "res://assets/dream3/tableau_live/packed/girl_glass_reach/normals/hair_n.png"
+    },
+    "res://assets/dream3/tableau_live/girl_vision_down/sliced/legs.png": {
+      "source": "res://assets/dream3/tableau_live/girl_vision_down/sliced/legs.png",
+      "packed": "res://assets/dream3/tableau_live/packed/girl_vision_down/legs.png",
+      "content_offset": [
+        14,
+        644
+      ],
+      "content_size": [
+        278,
+        390
+      ],
+      "pixel_bbox": [
+        14,
+        644,
+        278,
+        390
+      ],
+      "orig_size": [
+        300,
+        1036
+      ],
+      "normal_packed": "res://assets/dream3/tableau_live/packed/girl_vision_down/normals/legs_n.png"
+    },
+    "res://assets/dream3/tableau_live/girl_vision_down/sliced/torso.png": {
+      "source": "res://assets/dream3/tableau_live/girl_vision_down/sliced/torso.png",
+      "packed": "res://assets/dream3/tableau_live/packed/girl_vision_down/torso.png",
+      "content_offset": [
+        2,
+        226
+      ],
+      "content_size": [
+        244,
+        428
+      ],
+      "pixel_bbox": [
+        2,
+        226,
+        244,
+        428
+      ],
+      "orig_size": [
+        300,
+        1036
+      ],
+      "normal_packed": "res://assets/dream3/tableau_live/packed/girl_vision_down/normals/torso_n.png"
+    },
+    "res://assets/dream3/tableau_live/girl_vision_down/sliced/arm_right.png": {
+      "source": "res://assets/dream3/tableau_live/girl_vision_down/sliced/arm_right.png",
+      "packed": "res://assets/dream3/tableau_live/packed/girl_vision_down/arm_right.png",
+      "content_offset": [
+        176,
+        228
+      ],
+      "content_size": [
+        122,
+        438
+      ],
+      "pixel_bbox": [
+        176,
+        228,
+        122,
+        438
+      ],
+      "orig_size": [
+        300,
+        1036
+      ],
+      "normal_packed": "res://assets/dream3/tableau_live/packed/girl_vision_down/normals/arm_right_n.png"
+    },
+    "res://assets/dream3/tableau_live/girl_vision_down/sliced/arm_left.png": {
+      "source": "res://assets/dream3/tableau_live/girl_vision_down/sliced/arm_left.png",
+      "packed": "res://assets/dream3/tableau_live/packed/girl_vision_down/arm_left.png",
+      "content_offset": [
+        30,
+        228
+      ],
+      "content_size": [
+        76,
+        424
+      ],
+      "pixel_bbox": [
+        30,
+        228,
+        76,
+        424
+      ],
+      "orig_size": [
+        300,
+        1036
+      ],
+      "normal_packed": "res://assets/dream3/tableau_live/packed/girl_vision_down/normals/arm_left_n.png"
+    },
+    "res://assets/dream3/tableau_live/girl_vision_down/sliced/head.png": {
+      "source": "res://assets/dream3/tableau_live/girl_vision_down/sliced/head.png",
+      "packed": "res://assets/dream3/tableau_live/packed/girl_vision_down/head.png",
+      "content_offset": [
+        8,
+        38
+      ],
+      "content_size": [
+        248,
+        232
+      ],
+      "pixel_bbox": [
+        8,
+        38,
+        248,
+        232
+      ],
+      "orig_size": [
+        300,
+        1036
+      ],
+      "normal_packed": "res://assets/dream3/tableau_live/packed/girl_vision_down/normals/head_n.png"
+    },
+    "res://assets/dream3/tableau_live/girl_vision_down/sliced/eyes.png": {
+      "source": "res://assets/dream3/tableau_live/girl_vision_down/sliced/eyes.png",
+      "packed": "res://assets/dream3/tableau_live/packed/girl_vision_down/eyes.png",
+      "content_offset": [
+        82,
+        80
+      ],
+      "content_size": [
+        110,
+        120
+      ],
+      "pixel_bbox": [
+        82,
+        80,
+        110,
+        120
+      ],
+      "orig_size": [
+        300,
+        1036
+      ],
+      "normal_packed": "res://assets/dream3/tableau_live/packed/girl_vision_down/normals/eyes_n.png"
+    },
+    "res://assets/dream3/tableau_live/girl_vision_down/sliced/hair.png": {
+      "source": "res://assets/dream3/tableau_live/girl_vision_down/sliced/hair.png",
+      "packed": "res://assets/dream3/tableau_live/packed/girl_vision_down/hair.png",
+      "content_offset": [
+        2,
+        2
+      ],
+      "content_size": [
+        264,
+        226
+      ],
+      "pixel_bbox": [
+        2,
+        2,
+        264,
+        226
+      ],
+      "orig_size": [
+        300,
+        1036
+      ],
+      "normal_packed": "res://assets/dream3/tableau_live/packed/girl_vision_down/normals/hair_n.png"
+    },
+    "res://assets/dream3/tableau_live/father_carry/sliced/legs.png": {
+      "source": "res://assets/dream3/tableau_live/father_carry/sliced/legs.png",
+      "packed": "res://assets/dream3/tableau_live/packed/father_carry/legs.png",
+      "content_offset": [
+        24,
+        506
+      ],
+      "content_size": [
+        276,
+        528
+      ],
+      "pixel_bbox": [
+        24,
+        506,
+        276,
+        528
+      ],
+      "orig_size": [
+        322,
+        1036
+      ],
+      "normal_packed": "res://assets/dream3/tableau_live/packed/father_carry/normals/legs_n.png"
+    },
+    "res://assets/dream3/tableau_live/father_carry/sliced/torso.png": {
+      "source": "res://assets/dream3/tableau_live/father_carry/sliced/torso.png",
+      "packed": "res://assets/dream3/tableau_live/packed/father_carry/torso.png",
+      "content_offset": [
+        2,
+        172
+      ],
+      "content_size": [
+        280,
+        344
+      ],
+      "pixel_bbox": [
+        2,
+        172,
+        280,
+        344
+      ],
+      "orig_size": [
+        322,
+        1036
+      ],
+      "normal_packed": "res://assets/dream3/tableau_live/packed/father_carry/normals/torso_n.png"
+    },
+    "res://assets/dream3/tableau_live/father_carry/sliced/arm_right.png": {
+      "source": "res://assets/dream3/tableau_live/father_carry/sliced/arm_right.png",
+      "packed": "res://assets/dream3/tableau_live/packed/father_carry/arm_right.png",
+      "content_offset": [
+        144,
+        180
+      ],
+      "content_size": [
+        176,
+        300
+      ],
+      "pixel_bbox": [
+        144,
+        180,
+        176,
+        300
+      ],
+      "orig_size": [
+        322,
+        1036
+      ],
+      "normal_packed": "res://assets/dream3/tableau_live/packed/father_carry/normals/arm_right_n.png"
+    },
+    "res://assets/dream3/tableau_live/father_carry/sliced/arm_left.png": {
+      "source": "res://assets/dream3/tableau_live/father_carry/sliced/arm_left.png",
+      "packed": "res://assets/dream3/tableau_live/packed/father_carry/arm_left.png",
+      "content_offset": [
+        162,
+        352
+      ],
+      "content_size": [
+        58,
+        86
+      ],
+      "pixel_bbox": [
+        162,
+        352,
+        58,
+        86
+      ],
+      "orig_size": [
+        322,
+        1036
+      ],
+      "normal_packed": "res://assets/dream3/tableau_live/packed/father_carry/normals/arm_left_n.png"
+    },
+    "res://assets/dream3/tableau_live/father_carry/sliced/head.png": {
+      "source": "res://assets/dream3/tableau_live/father_carry/sliced/head.png",
+      "packed": "res://assets/dream3/tableau_live/packed/father_carry/head.png",
+      "content_offset": [
+        68,
+        2
+      ],
+      "content_size": [
+        158,
+        220
+      ],
+      "pixel_bbox": [
+        68,
+        2,
+        158,
+        220
+      ],
+      "orig_size": [
+        322,
+        1036
+      ],
+      "normal_packed": "res://assets/dream3/tableau_live/packed/father_carry/normals/head_n.png"
+    },
+    "res://assets/dream3/tableau_live/father_carry/sliced/eyes.png": {
+      "source": "res://assets/dream3/tableau_live/father_carry/sliced/eyes.png",
+      "packed": "res://assets/dream3/tableau_live/packed/father_carry/eyes.png",
+      "content_offset": [
+        138,
+        82
+      ],
+      "content_size": [
+        66,
+        22
+      ],
+      "pixel_bbox": [
+        138,
+        82,
+        66,
+        22
+      ],
+      "orig_size": [
+        322,
+        1036
+      ],
+      "normal_packed": "res://assets/dream3/tableau_live/packed/father_carry/normals/eyes_n.png"
+    },
+    "res://assets/dream3/tableau_live/father_carry/sliced/hair.png": {
+      "source": "res://assets/dream3/tableau_live/father_carry/sliced/hair.png",
+      "packed": "res://assets/dream3/tableau_live/packed/father_carry/hair.png",
+      "content_offset": [
+        68,
+        2
+      ],
+      "content_size": [
+        158,
+        170
+      ],
+      "pixel_bbox": [
+        68,
+        2,
+        158,
+        170
+      ],
+      "orig_size": [
+        322,
+        1036
+      ],
+      "normal_packed": "res://assets/dream3/tableau_live/packed/father_carry/normals/hair_n.png"
+    },
+    "res://assets/dream3/tableau_live/father_floor/sliced/legs.png": {
+      "source": "res://assets/dream3/tableau_live/father_floor/sliced/legs.png",
+      "packed": "res://assets/dream3/tableau_live/packed/father_floor/legs.png",
+      "content_offset": [
+        4,
+        290
+      ],
+      "content_size": [
+        426,
+        278
+      ],
+      "pixel_bbox": [
+        4,
+        290,
+        426,
+        278
+      ],
+      "orig_size": [
+        440,
+        572
+      ],
+      "normal_packed": "res://assets/dream3/tableau_live/packed/father_floor/normals/legs_n.png"
+    },
+    "res://assets/dream3/tableau_live/father_floor/sliced/torso.png": {
+      "source": "res://assets/dream3/tableau_live/father_floor/sliced/torso.png",
+      "packed": "res://assets/dream3/tableau_live/packed/father_floor/torso.png",
+      "content_offset": [
+        20,
+        106
+      ],
+      "content_size": [
+        418,
+        192
+      ],
+      "pixel_bbox": [
+        20,
+        106,
+        418,
+        192
+      ],
+      "orig_size": [
+        440,
+        572
+      ],
+      "normal_packed": "res://assets/dream3/tableau_live/packed/father_floor/normals/torso_n.png"
+    },
+    "res://assets/dream3/tableau_live/father_floor/sliced/arm_right.png": {
+      "source": "res://assets/dream3/tableau_live/father_floor/sliced/arm_right.png",
+      "packed": "res://assets/dream3/tableau_live/packed/father_floor/arm_right.png",
+      "content_offset": [
+        196,
+        140
+      ],
+      "content_size": [
+        188,
+        134
+      ],
+      "pixel_bbox": [
+        196,
+        140,
+        188,
+        134
+      ],
+      "orig_size": [
+        440,
+        572
+      ],
+      "normal_packed": "res://assets/dream3/tableau_live/packed/father_floor/normals/arm_right_n.png"
+    },
+    "res://assets/dream3/tableau_live/father_floor/sliced/arm_left.png": {
+      "source": "res://assets/dream3/tableau_live/father_floor/sliced/arm_left.png",
+      "packed": "res://assets/dream3/tableau_live/packed/father_floor/arm_left.png",
+      "content_offset": [
+        266,
+        142
+      ],
+      "content_size": [
+        170,
+        172
+      ],
+      "pixel_bbox": [
+        266,
+        142,
+        170,
+        172
+      ],
+      "orig_size": [
+        440,
+        572
+      ],
+      "normal_packed": "res://assets/dream3/tableau_live/packed/father_floor/normals/arm_left_n.png"
+    },
+    "res://assets/dream3/tableau_live/father_floor/sliced/head.png": {
+      "source": "res://assets/dream3/tableau_live/father_floor/sliced/head.png",
+      "packed": "res://assets/dream3/tableau_live/packed/father_floor/head.png",
+      "content_offset": [
+        182,
+        40
+      ],
+      "content_size": [
+        134,
+        120
+      ],
+      "pixel_bbox": [
+        182,
+        40,
+        134,
+        120
+      ],
+      "orig_size": [
+        440,
+        572
+      ],
+      "normal_packed": "res://assets/dream3/tableau_live/packed/father_floor/normals/head_n.png"
+    },
+    "res://assets/dream3/tableau_live/father_floor/sliced/eyes.png": {
+      "source": "res://assets/dream3/tableau_live/father_floor/sliced/eyes.png",
+      "packed": "res://assets/dream3/tableau_live/packed/father_floor/eyes.png",
+      "content_offset": [
+        248,
+        80
+      ],
+      "content_size": [
+        48,
+        22
+      ],
+      "pixel_bbox": [
+        248,
+        80,
+        48,
+        22
+      ],
+      "orig_size": [
+        440,
+        572
+      ],
+      "normal_packed": "res://assets/dream3/tableau_live/packed/father_floor/normals/eyes_n.png"
+    },
+    "res://assets/dream3/tableau_live/father_floor/sliced/hair.png": {
+      "source": "res://assets/dream3/tableau_live/father_floor/sliced/hair.png",
+      "packed": "res://assets/dream3/tableau_live/packed/father_floor/hair.png",
+      "content_offset": [
+        176,
+        4
+      ],
+      "content_size": [
+        140,
+        126
+      ],
+      "pixel_bbox": [
+        176,
+        4,
+        140,
+        126
+      ],
+      "orig_size": [
+        440,
+        572
+      ],
+      "normal_packed": "res://assets/dream3/tableau_live/packed/father_floor/normals/hair_n.png"
+    },
+    "res://assets/dream3/tableau_live/friend_curls/sliced/legs.png": {
+      "source": "res://assets/dream3/tableau_live/friend_curls/sliced/legs.png",
+      "packed": "res://assets/dream3/tableau_live/packed/friend_curls/legs.png",
+      "content_offset": [
+        4,
+        350
+      ],
+      "content_size": [
+        290,
+        354
+      ],
+      "pixel_bbox": [
+        4,
+        350,
+        290,
+        354
+      ],
+      "orig_size": [
+        330,
+        706
+      ],
+      "normal_packed": "res://assets/dream3/tableau_live/packed/friend_curls/normals/legs_n.png"
+    },
+    "res://assets/dream3/tableau_live/friend_curls/sliced/torso.png": {
+      "source": "res://assets/dream3/tableau_live/friend_curls/sliced/torso.png",
+      "packed": "res://assets/dream3/tableau_live/packed/friend_curls/torso.png",
+      "content_offset": [
+        12,
+        70
+      ],
+      "content_size": [
+        292,
+        298
+      ],
+      "pixel_bbox": [
+        12,
+        70,
+        292,
+        298
+      ],
+      "orig_size": [
+        330,
+        706
+      ],
+      "normal_packed": "res://assets/dream3/tableau_live/packed/friend_curls/normals/torso_n.png"
+    },
+    "res://assets/dream3/tableau_live/friend_curls/sliced/arm_right.png": {
+      "source": "res://assets/dream3/tableau_live/friend_curls/sliced/arm_right.png",
+      "packed": "res://assets/dream3/tableau_live/packed/friend_curls/arm_right.png",
+      "content_offset": [
+        98,
+        126
+      ],
+      "content_size": [
+        146,
+        268
+      ],
+      "pixel_bbox": [
+        98,
+        126,
+        146,
+        268
+      ],
+      "orig_size": [
+        330,
+        706
+      ],
+      "normal_packed": "res://assets/dream3/tableau_live/packed/friend_curls/normals/arm_right_n.png"
+    },
+    "res://assets/dream3/tableau_live/friend_curls/sliced/arm_left.png": {
+      "source": "res://assets/dream3/tableau_live/friend_curls/sliced/arm_left.png",
+      "packed": "res://assets/dream3/tableau_live/packed/friend_curls/arm_left.png",
+      "content_offset": [
+        14,
+        80
+      ],
+      "content_size": [
+        126,
+        208
+      ],
+      "pixel_bbox": [
+        14,
+        80,
+        126,
+        208
+      ],
+      "orig_size": [
+        330,
+        706
+      ],
+      "normal_packed": "res://assets/dream3/tableau_live/packed/friend_curls/normals/arm_left_n.png"
+    },
+    "res://assets/dream3/tableau_live/friend_curls/sliced/head.png": {
+      "source": "res://assets/dream3/tableau_live/friend_curls/sliced/head.png",
+      "packed": "res://assets/dream3/tableau_live/packed/friend_curls/head.png",
+      "content_offset": [
+        174,
+        4
+      ],
+      "content_size": [
+        154,
+        138
+      ],
+      "pixel_bbox": [
+        174,
+        4,
+        154,
+        138
+      ],
+      "orig_size": [
+        330,
+        706
+      ],
+      "normal_packed": "res://assets/dream3/tableau_live/packed/friend_curls/normals/head_n.png"
+    },
+    "res://assets/dream3/tableau_live/friend_curls/sliced/eyes.png": {
+      "source": "res://assets/dream3/tableau_live/friend_curls/sliced/eyes.png",
+      "packed": "res://assets/dream3/tableau_live/packed/friend_curls/eyes.png",
+      "content_offset": [
+        254,
+        70
+      ],
+      "content_size": [
+        48,
+        26
+      ],
+      "pixel_bbox": [
+        254,
+        70,
+        48,
+        26
+      ],
+      "orig_size": [
+        330,
+        706
+      ],
+      "normal_packed": "res://assets/dream3/tableau_live/packed/friend_curls/normals/eyes_n.png"
+    },
+    "res://assets/dream3/tableau_live/friend_curls/sliced/hair.png": {
+      "source": "res://assets/dream3/tableau_live/friend_curls/sliced/hair.png",
+      "packed": "res://assets/dream3/tableau_live/packed/friend_curls/hair.png",
+      "content_offset": [
+        174,
+        2
+      ],
+      "content_size": [
+        154,
+        134
+      ],
+      "pixel_bbox": [
+        174,
+        2,
+        154,
+        134
+      ],
+      "orig_size": [
+        330,
+        706
+      ],
+      "normal_packed": "res://assets/dream3/tableau_live/packed/friend_curls/normals/hair_n.png"
+    },
+    "res://assets/dream3/tableau_live/mother/sliced/legs.png": {
+      "source": "res://assets/dream3/tableau_live/mother/sliced/legs.png",
+      "packed": "res://assets/dream3/tableau_live/packed/mother/legs.png",
+      "content_offset": [
+        12,
+        392
+      ],
+      "content_size": [
+        206,
+        392
+      ],
+      "pixel_bbox": [
+        12,
+        392,
+        206,
+        392
+      ],
+      "orig_size": [
+        337,
+        788
+      ],
+      "normal_packed": "res://assets/dream3/tableau_live/packed/mother/normals/legs_n.png"
+    },
+    "res://assets/dream3/tableau_live/mother/sliced/torso.png": {
+      "source": "res://assets/dream3/tableau_live/mother/sliced/torso.png",
+      "packed": "res://assets/dream3/tableau_live/packed/mother/torso.png",
+      "content_offset": [
+        2,
+        70
+      ],
+      "content_size": [
+        332,
+        332
+      ],
+      "pixel_bbox": [
+        2,
+        70,
+        332,
+        332
+      ],
+      "orig_size": [
+        337,
+        788
+      ],
+      "normal_packed": "res://assets/dream3/tableau_live/packed/mother/normals/torso_n.png"
+    },
+    "res://assets/dream3/tableau_live/mother/sliced/arm_right.png": {
+      "source": "res://assets/dream3/tableau_live/mother/sliced/arm_right.png",
+      "packed": "res://assets/dream3/tableau_live/packed/mother/arm_right.png",
+      "content_offset": [
+        172,
+        150
+      ],
+      "content_size": [
+        162,
+        130
+      ],
+      "pixel_bbox": [
+        172,
+        150,
+        162,
+        130
+      ],
+      "orig_size": [
+        337,
+        788
+      ],
+      "normal_packed": "res://assets/dream3/tableau_live/packed/mother/normals/arm_right_n.png"
+    },
+    "res://assets/dream3/tableau_live/mother/sliced/arm_left.png": {
+      "source": "res://assets/dream3/tableau_live/mother/sliced/arm_left.png",
+      "packed": "res://assets/dream3/tableau_live/packed/mother/arm_left.png",
+      "content_offset": [
+        34,
+        142
+      ],
+      "content_size": [
+        160,
+        170
+      ],
+      "pixel_bbox": [
+        34,
+        142,
+        160,
+        170
+      ],
+      "orig_size": [
+        337,
+        788
+      ],
+      "normal_packed": "res://assets/dream3/tableau_live/packed/mother/normals/arm_left_n.png"
+    },
+    "res://assets/dream3/tableau_live/mother/sliced/head.png": {
+      "source": "res://assets/dream3/tableau_live/mother/sliced/head.png",
+      "packed": "res://assets/dream3/tableau_live/packed/mother/head.png",
+      "content_offset": [
+        92,
+        36
+      ],
+      "content_size": [
+        96,
+        100
+      ],
+      "pixel_bbox": [
+        92,
+        36,
+        96,
+        100
+      ],
+      "orig_size": [
+        337,
+        788
+      ],
+      "normal_packed": "res://assets/dream3/tableau_live/packed/mother/normals/head_n.png"
+    },
+    "res://assets/dream3/tableau_live/mother/sliced/eyes.png": {
+      "source": "res://assets/dream3/tableau_live/mother/sliced/eyes.png",
+      "packed": "res://assets/dream3/tableau_live/packed/mother/eyes.png",
+      "content_offset": [
+        132,
+        72
+      ],
+      "content_size": [
+        50,
+        24
+      ],
+      "pixel_bbox": [
+        132,
+        72,
+        50,
+        24
+      ],
+      "orig_size": [
+        337,
+        788
+      ],
+      "normal_packed": "res://assets/dream3/tableau_live/packed/mother/normals/eyes_n.png"
+    },
+    "res://assets/dream3/tableau_live/mother/sliced/hair.png": {
+      "source": "res://assets/dream3/tableau_live/mother/sliced/hair.png",
+      "packed": "res://assets/dream3/tableau_live/packed/mother/hair.png",
+      "content_offset": [
+        62,
+        2
+      ],
+      "content_size": [
+        142,
+        134
+      ],
+      "pixel_bbox": [
+        62,
+        2,
+        142,
+        134
+      ],
+      "orig_size": [
+        337,
+        788
+      ],
+      "normal_packed": "res://assets/dream3/tableau_live/packed/mother/normals/hair_n.png"
+    },
+    "res://assets/dream3/tableau_live/girl_star/sliced/legs.png": {
+      "source": "res://assets/dream3/tableau_live/girl_star/sliced/legs.png",
+      "packed": "res://assets/dream3/tableau_live/packed/girl_star/legs.png",
+      "content_offset": [
+        250,
+        676
+      ],
+      "content_size": [
+        502,
+        358
+      ],
+      "pixel_bbox": [
+        250,
+        676,
+        502,
+        358
+      ],
+      "orig_size": [
+        819,
+        1036
+      ],
+      "normal_packed": "res://assets/dream3/tableau_live/packed/girl_star/normals/legs_n.png"
+    },
+    "res://assets/dream3/tableau_live/girl_star/sliced/torso.png": {
+      "source": "res://assets/dream3/tableau_live/girl_star/sliced/torso.png",
+      "packed": "res://assets/dream3/tableau_live/packed/girl_star/torso.png",
+      "content_offset": [
+        220,
+        270
+      ],
+      "content_size": [
+        574,
+        414
+      ],
+      "pixel_bbox": [
+        220,
+        270,
+        574,
+        414
+      ],
+      "orig_size": [
+        819,
+        1036
+      ],
+      "normal_packed": "res://assets/dream3/tableau_live/packed/girl_star/normals/torso_n.png"
+    },
+    "res://assets/dream3/tableau_live/girl_star/sliced/arm_right.png": {
+      "source": "res://assets/dream3/tableau_live/girl_star/sliced/arm_right.png",
+      "packed": "res://assets/dream3/tableau_live/packed/girl_star/arm_right.png",
+      "content_offset": [
+        2,
+        74
+      ],
+      "content_size": [
+        450,
+        292
+      ],
+      "pixel_bbox": [
+        2,
+        74,
+        450,
+        292
+      ],
+      "orig_size": [
+        819,
+        1036
+      ],
+      "normal_packed": "res://assets/dream3/tableau_live/packed/girl_star/normals/arm_right_n.png"
+    },
+    "res://assets/dream3/tableau_live/girl_star/sliced/arm_left.png": {
+      "source": "res://assets/dream3/tableau_live/girl_star/sliced/arm_left.png",
+      "packed": "res://assets/dream3/tableau_live/packed/girl_star/arm_left.png",
+      "content_offset": [
+        434,
+        266
+      ],
+      "content_size": [
+        382,
+        142
+      ],
+      "pixel_bbox": [
+        434,
+        266,
+        382,
+        142
+      ],
+      "orig_size": [
+        819,
+        1036
+      ],
+      "normal_packed": "res://assets/dream3/tableau_live/packed/girl_star/normals/arm_left_n.png"
+    },
+    "res://assets/dream3/tableau_live/girl_star/sliced/head.png": {
+      "source": "res://assets/dream3/tableau_live/girl_star/sliced/head.png",
+      "packed": "res://assets/dream3/tableau_live/packed/girl_star/head.png",
+      "content_offset": [
+        204,
+        4
+      ],
+      "content_size": [
+        368,
+        302
+      ],
+      "pixel_bbox": [
+        204,
+        4,
+        368,
+        302
+      ],
+      "orig_size": [
+        819,
+        1036
+      ],
+      "normal_packed": "res://assets/dream3/tableau_live/packed/girl_star/normals/head_n.png"
+    },
+    "res://assets/dream3/tableau_live/girl_star/sliced/eyes.png": {
+      "source": "res://assets/dream3/tableau_live/girl_star/sliced/eyes.png",
+      "packed": "res://assets/dream3/tableau_live/packed/girl_star/eyes.png",
+      "content_offset": [
+        380,
+        94
+      ],
+      "content_size": [
+        170,
+        96
+      ],
+      "pixel_bbox": [
+        380,
+        94,
+        170,
+        96
+      ],
+      "orig_size": [
+        819,
+        1036
+      ],
+      "normal_packed": "res://assets/dream3/tableau_live/packed/girl_star/normals/eyes_n.png"
+    },
+    "res://assets/dream3/tableau_live/girl_star/sliced/hair.png": {
+      "source": "res://assets/dream3/tableau_live/girl_star/sliced/hair.png",
+      "packed": "res://assets/dream3/tableau_live/packed/girl_star/hair.png",
+      "content_offset": [
+        204,
+        2
+      ],
+      "content_size": [
+        372,
+        222
+      ],
+      "pixel_bbox": [
+        204,
+        2,
+        372,
+        222
+      ],
+      "orig_size": [
+        819,
+        1036
+      ],
+      "normal_packed": "res://assets/dream3/tableau_live/packed/girl_star/normals/hair_n.png"
+    },
+    "res://assets/dream3/tableau_live/holiday_hold/sliced/legs.png": {
+      "source": "res://assets/dream3/tableau_live/holiday_hold/sliced/legs.png",
+      "packed": "res://assets/dream3/tableau_live/packed/holiday_hold/legs.png",
+      "content_offset": [
+        10,
+        512
+      ],
+      "content_size": [
+        274,
+        522
+      ],
+      "pixel_bbox": [
+        10,
+        512,
+        274,
+        522
+      ],
+      "orig_size": [
+        434,
+        1036
+      ],
+      "normal_packed": "res://assets/dream3/tableau_live/packed/holiday_hold/normals/legs_n.png"
+    },
+    "res://assets/dream3/tableau_live/holiday_hold/sliced/torso.png": {
+      "source": "res://assets/dream3/tableau_live/holiday_hold/sliced/torso.png",
+      "packed": "res://assets/dream3/tableau_live/packed/holiday_hold/torso.png",
+      "content_offset": [
+        2,
+        8
+      ],
+      "content_size": [
+        336,
+        514
+      ],
+      "pixel_bbox": [
+        2,
+        8,
+        336,
+        514
+      ],
+      "orig_size": [
+        434,
+        1036
+      ],
+      "normal_packed": "res://assets/dream3/tableau_live/packed/holiday_hold/normals/torso_n.png"
+    },
+    "res://assets/dream3/tableau_live/holiday_hold/sliced/arm_right.png": {
+      "source": "res://assets/dream3/tableau_live/holiday_hold/sliced/arm_right.png",
+      "packed": "res://assets/dream3/tableau_live/packed/holiday_hold/arm_right.png",
+      "content_offset": [
+        282,
+        88
+      ],
+      "content_size": [
+        150,
+        140
+      ],
+      "pixel_bbox": [
+        282,
+        88,
+        150,
+        140
+      ],
+      "orig_size": [
+        434,
+        1036
+      ],
+      "normal_packed": "res://assets/dream3/tableau_live/packed/holiday_hold/normals/arm_right_n.png"
+    },
+    "res://assets/dream3/tableau_live/holiday_hold/sliced/arm_left.png": {
+      "source": "res://assets/dream3/tableau_live/holiday_hold/sliced/arm_left.png",
+      "packed": "res://assets/dream3/tableau_live/packed/holiday_hold/arm_left.png",
+      "content_offset": [
+        48,
+        200
+      ],
+      "content_size": [
+        214,
+        240
+      ],
+      "pixel_bbox": [
+        48,
+        200,
+        214,
+        240
+      ],
+      "orig_size": [
+        434,
+        1036
+      ],
+      "normal_packed": "res://assets/dream3/tableau_live/packed/holiday_hold/normals/arm_left_n.png"
+    },
+    "res://assets/dream3/tableau_live/holiday_hold/sliced/head.png": {
+      "source": "res://assets/dream3/tableau_live/holiday_hold/sliced/head.png",
+      "packed": "res://assets/dream3/tableau_live/packed/holiday_hold/head.png",
+      "content_offset": [
+        42,
+        2
+      ],
+      "content_size": [
+        134,
+        224
+      ],
+      "pixel_bbox": [
+        42,
+        2,
+        134,
+        224
+      ],
+      "orig_size": [
+        434,
+        1036
+      ],
+      "normal_packed": "res://assets/dream3/tableau_live/packed/holiday_hold/normals/head_n.png"
+    },
+    "res://assets/dream3/tableau_live/holiday_hold/sliced/eyes.png": {
+      "source": "res://assets/dream3/tableau_live/holiday_hold/sliced/eyes.png",
+      "packed": "res://assets/dream3/tableau_live/packed/holiday_hold/eyes.png",
+      "content_offset": [
+        124,
+        86
+      ],
+      "content_size": [
+        32,
+        20
+      ],
+      "pixel_bbox": [
+        124,
+        86,
+        32,
+        20
+      ],
+      "orig_size": [
+        434,
+        1036
+      ],
+      "normal_packed": "res://assets/dream3/tableau_live/packed/holiday_hold/normals/eyes_n.png"
+    },
+    "res://assets/dream3/tableau_live/holiday_hold/sliced/hair.png": {
+      "source": "res://assets/dream3/tableau_live/holiday_hold/sliced/hair.png",
+      "packed": "res://assets/dream3/tableau_live/packed/holiday_hold/hair.png",
+      "content_offset": [
+        40,
+        2
+      ],
+      "content_size": [
+        136,
+        166
+      ],
+      "pixel_bbox": [
+        40,
+        2,
+        136,
+        166
+      ],
+      "orig_size": [
+        434,
+        1036
+      ],
+      "normal_packed": "res://assets/dream3/tableau_live/packed/holiday_hold/normals/hair_n.png"
+    }
+  }
+}

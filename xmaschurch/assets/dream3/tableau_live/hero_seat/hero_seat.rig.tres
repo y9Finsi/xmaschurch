@@ -1,0 +1,123 @@
+[gd_resource type="Resource" script_class="SpriteRigDef" load_steps=11 format=3]
+
+[ext_resource type="Script" path="res://addons/sprite_rig/rig/sprite_rig_def.gd" id="Def"]
+[ext_resource type="Script" path="res://addons/sprite_rig/rig/sprite_rig_layer.gd" id="Layer"]
+[ext_resource type="Resource" path="res://assets/dream3/tableau_live/hero_seat/live.tres" id="Profile"]
+
+[sub_resource type="Resource" id="legs"]
+script = ExtResource("Layer")
+key = "legs"
+parent = ""
+pivot = Vector2(162.50000, 559.00000)
+z_index = 0
+parallax = Vector2(0.00000, 0.00000)
+depth = 0.320
+texture_path = "res://assets/dream3/tableau_live/hero_seat/sliced/legs.png"
+packed_texture_path = "res://assets/dream3/tableau_live/packed/hero_seat/legs.png"
+packed_normal_path = "res://assets/dream3/tableau_live/packed/hero_seat/normals/legs_n.png"
+content_offset = Vector2(2, 284)
+content_size = Vector2(320, 276)
+normal_path = "res://assets/dream3/tableau_live/hero_seat/sliced/legs_n.png"
+
+[sub_resource type="Resource" id="torso"]
+script = ExtResource("Layer")
+key = "torso"
+parent = "legs"
+pivot = Vector2(162.50000, 306.47500)
+z_index = 1
+parallax = Vector2(0.60000, 0.26400)
+depth = 0.380
+texture_path = "res://assets/dream3/tableau_live/hero_seat/sliced/torso.png"
+packed_texture_path = "res://assets/dream3/tableau_live/packed/hero_seat/torso.png"
+packed_normal_path = "res://assets/dream3/tableau_live/packed/hero_seat/normals/torso_n.png"
+content_offset = Vector2(8, 36)
+content_size = Vector2(314, 258)
+normal_path = "res://assets/dream3/tableau_live/hero_seat/sliced/torso_n.png"
+
+[sub_resource type="Resource" id="arm_right"]
+script = ExtResource("Layer")
+key = "arm_right"
+parent = "torso"
+pivot = Vector2(225.90000, 159.40000)
+z_index = 2
+parallax = Vector2(1.20000, 0.52800)
+depth = 0.550
+texture_path = "res://assets/dream3/tableau_live/hero_seat/sliced/arm_right.png"
+packed_texture_path = "res://assets/dream3/tableau_live/packed/hero_seat/arm_right.png"
+packed_normal_path = "res://assets/dream3/tableau_live/packed/hero_seat/normals/arm_right_n.png"
+content_offset = Vector2(200, 148)
+content_size = Vector2(100, 128)
+normal_path = "res://assets/dream3/tableau_live/hero_seat/sliced/arm_right_n.png"
+
+[sub_resource type="Resource" id="arm_left"]
+script = ExtResource("Layer")
+key = "arm_left"
+parent = "torso"
+pivot = Vector2(110.50000, 121.04500)
+z_index = 3
+parallax = Vector2(1.80000, 0.79200)
+depth = 0.590
+texture_path = "res://assets/dream3/tableau_live/hero_seat/sliced/arm_left.png"
+packed_texture_path = "res://assets/dream3/tableau_live/packed/hero_seat/arm_left.png"
+packed_normal_path = "res://assets/dream3/tableau_live/packed/hero_seat/normals/arm_left_n.png"
+content_offset = Vector2(40, 64)
+content_size = Vector2(136, 302)
+normal_path = "res://assets/dream3/tableau_live/hero_seat/sliced/arm_left_n.png"
+
+[sub_resource type="Resource" id="head"]
+script = ExtResource("Layer")
+key = "head"
+parent = "torso"
+pivot = Vector2(219.56000, 148.85500)
+z_index = 4
+parallax = Vector2(2.40000, 1.05600)
+depth = 0.650
+texture_path = "res://assets/dream3/tableau_live/hero_seat/sliced/head.png"
+packed_texture_path = "res://assets/dream3/tableau_live/packed/hero_seat/head.png"
+packed_normal_path = "res://assets/dream3/tableau_live/packed/hero_seat/normals/head_n.png"
+content_offset = Vector2(136, 40)
+content_size = Vector2(162, 128)
+normal_path = "res://assets/dream3/tableau_live/hero_seat/sliced/head_n.png"
+
+[sub_resource type="Resource" id="eyes"]
+script = ExtResource("Layer")
+key = "eyes"
+parent = "head"
+pivot = Vector2(233.83744, 103.10753)
+z_index = 5
+parallax = Vector2(0.00000, 0.00000)
+depth = 0.700
+texture_path = "res://assets/dream3/tableau_live/hero_seat/sliced/eyes.png"
+packed_texture_path = "res://assets/dream3/tableau_live/packed/hero_seat/eyes.png"
+packed_normal_path = "res://assets/dream3/tableau_live/packed/hero_seat/normals/eyes_n.png"
+content_offset = Vector2(206, 86)
+content_size = Vector2(56, 32)
+normal_path = "res://assets/dream3/tableau_live/hero_seat/sliced/eyes_n.png"
+
+[sub_resource type="Resource" id="hair"]
+script = ExtResource("Layer")
+key = "hair"
+parent = "head"
+pivot = Vector2(219.56000, 148.85500)
+z_index = 6
+parallax = Vector2(3.60000, 1.58400)
+depth = 0.780
+texture_path = "res://assets/dream3/tableau_live/hero_seat/sliced/hair.png"
+packed_texture_path = "res://assets/dream3/tableau_live/packed/hero_seat/hair.png"
+packed_normal_path = "res://assets/dream3/tableau_live/packed/hero_seat/normals/hair_n.png"
+content_offset = Vector2(136, 2)
+content_size = Vector2(168, 154)
+normal_path = "res://assets/dream3/tableau_live/hero_seat/sliced/hair_n.png"
+
+[resource]
+script = ExtResource("Def")
+id = "hero_seat"
+display_name = "hero_seat — registered family plate"
+motion_profile = ExtResource("Profile")
+canvas_size = Vector2i(325, 563)
+feet_pivot = Vector2(162.50000, 559.00000)
+ground_pivot = Vector2(162.50000, 559.00000)
+composite_normal = "res://assets/dream3/shadow_cast/hero_seat/normal.png"
+reference_texture = "res://assets/dream3/shadow_cast/hero_seat/drawing.png"
+layers = Array[ExtResource("Layer")]([SubResource("legs"), SubResource("torso"), SubResource("arm_right"), SubResource("arm_left"), SubResource("head"), SubResource("eyes"), SubResource("hair")])
+metadata/texels_per_m = 491.15044

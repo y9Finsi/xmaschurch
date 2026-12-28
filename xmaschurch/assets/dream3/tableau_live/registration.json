@@ -1,0 +1,447 @@
+{
+  "boy_ground": {
+    "raw_silhouette_iou": 1.0,
+    "exact_rgba_mismatch": 0,
+    "visible_pixels": {
+      "legs": 93153,
+      "torso": 27627,
+      "arm_right": 37757,
+      "arm_left": 30380,
+      "head": 29602,
+      "eyes": 599,
+      "hair": 50997
+    },
+    "source": "res://assets/dream3/characters/boy_ground/drawing.png",
+    "source_sha256": {
+      "drawing": "6273676a35bce4a708e2f2bbffb1bcaa414f8b68031940af582ddc38d3078085",
+      "legs": "a7efb6c4814debc2511e32589fdeefc9d7b9ba65eddef26eb352b551117db449",
+      "torso": "dcd080b2b44b75acc3ee36c188c89cb02cfd60fe51a27180bf597559c58b975e",
+      "head": "cc43d229bf653b8662f0aed7b709bdd4b3c107ae0be4cab0699748fd7f977929",
+      "arm_right": "33b726a8f31f88319dee7cdff6b3a620d9fb6da8a5241b73ac47d53c5fc4e869"
+    }
+  },
+  "father_seat": {
+    "raw_silhouette_iou": 1.0,
+    "exact_rgba_mismatch": 0,
+    "visible_pixels": {
+      "legs": 102641,
+      "torso": 83853,
+      "arm_right": 46749,
+      "arm_left": 25418,
+      "head": 29871,
+      "eyes": 979,
+      "hair": 8575
+    },
+    "source": "res://assets/dream3/characters/father_seat/drawing.png",
+    "source_sha256": {
+      "drawing": "182ba3f3cbf0331abffa6e3db63cd542586e58852b45d3612a4f161b8465908e",
+      "legs": "748c80caa521b022b177f528c98addb2b717b5b09fa7a2b8fb08cc942377db3d",
+      "torso": "2df63d4647d3a5edfbaa167f0049bd7e592814c3b12d3f0ec92768a157e07c83",
+      "head": "8baaa88e6f159d3f64009c66571e8525c284787df29c4cf9097c4104cf08beba",
+      "arm_right": "b95fd834a21fafcc9ede0447180ff463cdf8eaf06c1f8d3feb42d6c133b2c02f"
+    }
+  },
+  "liza_seat": {
+    "raw_silhouette_iou": 1.0,
+    "exact_rgba_mismatch": 0,
+    "visible_pixels": {
+      "legs": 104487,
+      "torso": 39552,
+      "arm_right": 22940,
+      "arm_left": 7170,
+      "head": 10517,
+      "eyes": 419,
+      "hair": 23139
+    },
+    "source": "res://assets/dream3/shadow_cast/liza_seat/drawing.png",
+    "source_sha256": {
+      "drawing": "0c332e9a55efcfb4364a8986360dc96d0a1b3c8bba8912d438734a70d165d292",
+      "legs": "d159b24e9167e416176f9f247e0ca075032df20340ec24f06e985587cc491c94",
+      "torso": "17175bea9559f4367004847061a4ac00058ef9d68b387fcf0d197c3b556ee131",
+      "head": "1712b975c112cdb96fa1e9749327208a6166d3986e26ce580f1d99c88cf7bd10",
+      "arm_right": "5b733c776db29eb21dea7e5f4844234326ab66070881fe73b8a5bff9bd31e050"
+    }
+  },
+  "swing_boy": {
+    "raw_silhouette_iou": 1.0,
+    "exact_rgba_mismatch": 0,
+    "visible_pixels": {
+      "legs": 95547,
+      "torso": 46152,
+      "arm_right": 25521,
+      "arm_left": 29089,
+      "head": 33525,
+      "eyes": 424,
+      "hair": 35992
+    },
+    "source": "res://assets/dream3/characters/swing_boy/drawing.png",
+    "source_sha256": {
+      "drawing": "de44b7ee9d674c0f09c6d8d755f2044b16ff9b807ab4029a3b846d9d2eca5d1e",
+      "legs": "9febbf0d8e3f06c7f93fd6192350de4ac9c88744e2ca55a9f63a6590a0063327",
+      "torso": "9a56096e538d889803cd68625311129313c0f3487abe5de63723c216df4fccdd",
+      "head": "88de40521e58b277dd64c2ccf163fe45b0417f3932c49e7ab160f8fe544ddd6b",
+      "arm_right": "72cd97beddf4691cd072028aaad6c487fdd0247e683ca63bb0ce7a5431cb16f7"
+    }
+  },
+  "father_push": {
+    "raw_silhouette_iou": 1.0,
+    "exact_rgba_mismatch": 0,
+    "visible_pixels": {
+      "legs": 139684,
+      "torso": 90104,
+      "arm_right": 48441,
+      "arm_left": 15248,
+      "head": 41208,
+      "eyes": 358,
+      "hair": 19213
+    },
+    "source": "res://assets/dream3/characters/father_push/drawing.png",
+    "source_sha256": {
+      "drawing": "85432545a350243056574c464d9c99137d8023c848bc644612cd6bd22eb8c7f3",
+      "legs": "dc1851f842dc179898e1797229083c856ff332539bac4a66c5d1741fe5774a40",
+      "torso": "a78d413275bac11c805c9d74932a77425994346194910d95b2f4381d124b2e51",
+      "head": "cfb3568011a1d272d62316720b84958cc6762a56a7c6f276dbd382ecf1d00ff3",
+      "arm_right": "d38ff6033e0622c1a95d1aea2425c5e622cdb0b1276e39c518ebb202833beab3"
+    }
+  },
+  "young_tea": {
+    "raw_silhouette_iou": 1.0,
+    "exact_rgba_mismatch": 0,
+    "visible_pixels": {
+      "legs": 53005,
+      "torso": 16130,
+      "arm_right": 14570,
+      "arm_left": 24056,
+      "head": 4251,
+      "eyes": 266,
+      "hair": 7445
+    },
+    "sleeve_contour_reassigned": {
+      "arm_left": 4136,
+      "arm_right": 2275
+    },
+    "source": "res://assets/dream3/shadow_cast/young_tea/drawing.png",
+    "source_sha256": {
+      "drawing": "c7ed0d984ffdff1674ee52a4c5bf5d0920be96099098aa6b1baa5a2e9079b902",
+      "legs": "a022b3cac47d6f43c86e484262f1464a53b2932f7984f5bd7a0d529d515bce6d",
+      "torso": "78b7b37c2ec63254700d1ec362657669df27a50549d8ec895f79d3af25c47d44",
+      "head": "856dafe9377f29adb3f97381f42a6fd3aae2e522b45298b3024a0994f61758c2",
+      "arm_right": "2eb94a8ccb8a83f7aa1f2e4b6fc63e9ee57f53739ebc4819dee25a42da1d6532"
+    }
+  },
+  "liza_camera": {
+    "raw_silhouette_iou": 1.0,
+    "exact_rgba_mismatch": 0,
+    "visible_pixels": {
+      "legs": 51576,
+      "torso": 33099,
+      "arm_right": 10021,
+      "arm_left": 6621,
+      "head": 6130,
+      "eyes": 173,
+      "hair": 9056
+    },
+    "source": "res://assets/dream3/shadow_cast/liza_camera/drawing.png",
+    "source_sha256": {
+      "drawing": "9951579d9196eff4d0397af686f10c91d085b7a8e007dc2b60cf98f9203c504f",
+      "legs": "f0622671974eb24224f4cf547bc35ca71e50a57d97126d5e8bd67af1bc4765bd",
+      "torso": "08376f6ba92ad913c6d96c887bc7e04255ac2c054e26601de9cdcea879455078",
+      "head": "0cfb31511c55c607678eff6d71d146faec56b9a4e3e38faec2d3a5a943f945b5",
+      "arm_right": "1beabe480b3beb39201efa274e565fbd575ab92b61f8d9ef72883a0233b95c19"
+    }
+  },
+  "son_down": {
+    "raw_silhouette_iou": 1.0,
+    "exact_rgba_mismatch": 0,
+    "visible_pixels": {
+      "legs": 47119,
+      "torso": 22105,
+      "arm_right": 10926,
+      "arm_left": 19173,
+      "head": 9167,
+      "eyes": 240,
+      "hair": 15554
+    },
+    "source": "res://assets/dream3/shadow_cast/son_down/drawing.png",
+    "source_sha256": {
+      "drawing": "983582b30706759b88393dc3322a77b60d0b22f275639c6041705644ba57b1e6",
+      "legs": "4c862ecb15762bb5c522c135b7a6239a49f36041bbcca6fc39dfc0d72b840c19",
+      "torso": "3464d233441b2f5c9a7d05404230652b3ecdb8ddf660805b2be4f6054ce6948e",
+      "head": "46df90a73379a13737e79451a31ca751e147628f087ad10a6fda9ab6552a7b07",
+      "arm_right": "513e9e4aa1e1e0747d9cf595148657c9a9deeb5a6231802b00bd913035451dce"
+    }
+  },
+  "son_up": {
+    "raw_silhouette_iou": 1.0,
+    "exact_rgba_mismatch": 0,
+    "visible_pixels": {
+      "legs": 59953,
+      "torso": 29574,
+      "arm_right": 9776,
+      "arm_left": 25088,
+      "head": 4893,
+      "eyes": 286,
+      "hair": 5365
+    },
+    "source": "res://assets/dream3/shadow_cast/son_up/drawing.png",
+    "source_sha256": {
+      "drawing": "63f1b16d4d324a9036dec68819381f52002bf6f02e59abafdf6880c14717a3a1",
+      "legs": "f5f75596d944206e379731f7e3c0fc3ef72ef8e92f0a6595ea1ce5dd596a4c0d",
+      "torso": "d8f3621c1572c4b20eceab300201d158637bfdfbdd84c4ac7d7b5e865269cbe0",
+      "head": "80d8ff91a611968943ffbad3b8dd05813d604fbb730ce5923920d356aba670ed",
+      "arm_right": "ccaded75ddef1b0894429f55807042842bb8758cfb65e45a7bee750aa49c812c"
+    }
+  },
+  "friend_cap": {
+    "raw_silhouette_iou": 1.0,
+    "exact_rgba_mismatch": 0,
+    "visible_pixels": {
+      "legs": 59230,
+      "torso": 43723,
+      "arm_right": 12426,
+      "arm_left": 12142,
+      "head": 4871,
+      "eyes": 227,
+      "hair": 5782
+    },
+    "source": "res://assets/dream3/shadow_cast/friend_cap/drawing.png",
+    "source_sha256": {
+      "drawing": "d72783088d4db1d01f6e8f00ad2ff53257f036b0be368b35f318b64d97b05b52",
+      "legs": "9e13d3d8d3fbf22ef3a23ac5259eb3f2eb3fc11d849f48d1eda96dcc7d78a0da",
+      "torso": "b7813a0ae1f67637fb8d7067382fa20c6351bf37a5d85d482ddf223644f61aff",
+      "head": "10e71df8a36cced88cf7e5b80d4b6e9ee28b65f2f52a1dbffede757ff0905501",
+      "arm_right": "690b1ffae89caf8becd9630cb5acd83378195b88a60d92f5f8871e3e00dc9967"
+    }
+  },
+  "hero_seat": {
+    "raw_silhouette_iou": 1.0,
+    "exact_rgba_mismatch": 0,
+    "visible_pixels": {
+      "legs": 48419,
+      "torso": 22441,
+      "arm_right": 5457,
+      "arm_left": 17520,
+      "head": 5480,
+      "eyes": 194,
+      "hair": 11962
+    },
+    "source": "res://assets/dream3/shadow_cast/hero_seat/drawing.png",
+    "source_sha256": {
+      "drawing": "d51088ba7b622e7fdb79596f85a71d915295e4dfcf2913d46046799e7af678bb",
+      "legs": "26842535367aa77e7d820aab77790c77122b475f4218433b3407351fd854cdc4",
+      "torso": "37c983d69aea9d10a91f4f05ad34df70a7d8d46bdeb5e170b00027b5091e40df",
+      "head": "80a99df6fe07f7703b74c611d00431876a1e7c260a723c7c141d2568c83f8887",
+      "arm_right": "0ab8e4163592985f35c3d6b7957e55d664868545b9f2e3206b516ff24d00eb68"
+    }
+  },
+  "hero_lying": {
+    "raw_silhouette_iou": 1.0,
+    "exact_rgba_mismatch": 0,
+    "visible_pixels": {
+      "legs": 48779,
+      "torso": 24947,
+      "arm_right": 3342,
+      "arm_left": 403,
+      "head": 4633,
+      "eyes": 186,
+      "hair": 19598
+    },
+    "source": "res://assets/dream3/shadow_cast/hero_lying/drawing.png",
+    "source_sha256": {
+      "drawing": "ed7fc21d7f14776244364c65d9622a0e856b4f1aff7a64c5bedf2f3d315f93c7",
+      "legs": "6bb9fc33b577ba2a20aae6a1ae2a24965bd28ba6931b2e926dbd0fe52d0ac349",
+      "torso": "01eac66a5f28a22a4faa2fdddf54b3ff87dfc91fcf7ea4b0df81ae2d481afa58",
+      "head": "2657884396579395f5bdedc2486599f45b4a826f7fb1b847ad16accc0de35390",
+      "arm_right": "a3decbd7a1570618327dbc9200e88a18bd3d87e4547502453a00b89eb654133a"
+    }
+  },
+  "hero_listen": {
+    "raw_silhouette_iou": 1.0,
+    "exact_rgba_mismatch": 0,
+    "visible_pixels": {
+      "legs": 57895,
+      "torso": 25358,
+      "arm_right": 12262,
+      "arm_left": 26235,
+      "head": 6989,
+      "eyes": 224,
+      "hair": 13645
+    },
+    "source": "res://assets/dream3/shadow_cast/hero_listen/drawing.png",
+    "source_sha256": {
+      "drawing": "4cc5e3d9973659fac06995982c1127374bfe4a62f711647f2f7f3a7f63b4fcca",
+      "legs": "c8d1b3aebdf419f818314eb7d0f5ab13b267c4f51d1cbbcca20e2605d04bb851",
+      "torso": "793cd2ae875f1e0cddd3605e06fa93ab773e595a39a1824200ddade0f1c8162a",
+      "head": "584d5537e5d3d9ebe37698494876cba65225d0aa7c304914bf4c79b5d8543318",
+      "arm_right": "44cd1d72f28e9853ef500c16c00f0029972cf107172e550635fa8ac969610894"
+    }
+  },
+  "girl_glass_reach": {
+    "raw_silhouette_iou": 1.0,
+    "exact_rgba_mismatch": 0,
+    "visible_pixels": {
+      "legs": 53251,
+      "torso": 71001,
+      "arm_right": 17302,
+      "arm_left": 13477,
+      "head": 14188,
+      "eyes": 1972,
+      "hair": 29532
+    },
+    "source": "res://assets/dream3/characters/girl_glass_reach/drawing.png",
+    "source_sha256": {
+      "drawing": "045c6a30504f838fb2e8c92b7ae68504f9862458af7e766b1028eb889dd67b8b",
+      "legs": "64eb153b34898e787066ef1a2a35b349795d728a361e8cb315950037c97c2ad8",
+      "torso": "9ad1d9b74d4df0ad538042cb69a9b607b31f23e9c6bde665e67e10b7439a9407",
+      "head": "c4ba61e6efa4a19232d916a74dc7df7b990344e2422be451d9f58118d93c039d",
+      "arm_right": "8f761852a949a3803a1b0260b56af99a6c87c6c58de11ada8e210040fdef45cd"
+    }
+  },
+  "girl_vision_down": {
+    "raw_silhouette_iou": 1.0,
+    "exact_rgba_mismatch": 0,
+    "visible_pixels": {
+      "legs": 54885,
+      "torso": 59187,
+      "arm_right": 30222,
+      "arm_left": 14004,
+      "head": 11555,
+      "eyes": 2314,
+      "hair": 28756
+    },
+    "source": "res://assets/dream3/characters/girl_vision_down/drawing.png",
+    "source_sha256": {
+      "drawing": "c25409195361d3e02e661a28acd5af85e22bfe5fdcc445d9b96248f22070c25e",
+      "legs": "20bd692b58b8bc9f59da0c33b058894028c556f8b97525399434607b6a04fd8f",
+      "torso": "0c5d4b4369c9d22853614a49feb5878896ef24d9094fb89bd983effce5890780",
+      "head": "6d7d1b4984ae8018b7908bdcc5970180cdf23fd1de06b34d4792edbb1813cdf4",
+      "arm_right": "0b7f6d62404ecf2d62596d53eb51c398f2206e604f5ae77a76056bb370bf269c"
+    }
+  },
+  "father_carry": {
+    "raw_silhouette_iou": 1.0,
+    "exact_rgba_mismatch": 0,
+    "visible_pixels": {
+      "legs": 87751,
+      "torso": 53912,
+      "arm_right": 26743,
+      "arm_left": 2395,
+      "head": 13433,
+      "eyes": 315,
+      "hair": 8421
+    },
+    "source": "res://assets/dream3/characters/father_carry/drawing.png",
+    "source_sha256": {
+      "drawing": "bbd5f6ff9de2de562eb5085d5dd62d181eb18ed0790892bba97559dbbca811a2",
+      "legs": "ba15026f368d2bf9b4187b71618e4a5f4680e0b635bad9ed99d7898d01fe40d5",
+      "torso": "476a9ab338cf1eac42c42970bf425ab658efdfc8ebcb1d32e07d17e2c846b810",
+      "head": "3a7f391e4d81e8a3f3ce95d3f56cc3946afe36342fdbed1afd8f5517c84b33d1",
+      "arm_right": "09cb92a2cfbb3bf54ef156c859e0532aee6849ad1baa59adbc8aa2453127e5a2"
+    }
+  },
+  "father_floor": {
+    "raw_silhouette_iou": 1.0,
+    "exact_rgba_mismatch": 0,
+    "visible_pixels": {
+      "legs": 70042,
+      "torso": 28618,
+      "arm_right": 8330,
+      "arm_left": 4230,
+      "head": 6672,
+      "eyes": 246,
+      "hair": 7665
+    },
+    "source": "res://assets/dream3/shadow_cast/father_floor/drawing.png",
+    "source_sha256": {
+      "drawing": "8223388e64c666c4b193144ea6dbfdaf2a606a40f6b67bbcc58d730f440e3e0d",
+      "legs": "85dccf58c74235351d62fb442ae8203a03e31063f3466d32570dcbd69cdae362",
+      "torso": "8bacdca786e560043cf427a2962fa439ebdba88bd6c864c96a6d30bb0aec096c",
+      "head": "ba1bd6f9ffd0f3679064c024aab0eb0eefcad96d6d2cf9b5247c9299779ecc08",
+      "arm_right": "245a07c35ef1ba7309fac040f303c0804875cefcc726d38ec8eceac34fa8fe93"
+    }
+  },
+  "friend_curls": {
+    "raw_silhouette_iou": 1.0,
+    "exact_rgba_mismatch": 0,
+    "visible_pixels": {
+      "legs": 50486,
+      "torso": 33412,
+      "arm_right": 14272,
+      "arm_left": 13274,
+      "head": 6323,
+      "eyes": 191,
+      "hair": 7262
+    },
+    "source": "res://assets/dream3/shadow_cast/friend_curls/drawing.png",
+    "source_sha256": {
+      "drawing": "6b07d4629d76c40ffc13ec30c7e0ec3622d2fdc1317e9c390ee262474d1102a1",
+      "legs": "93c38616fbb1135cee8e58c7a160d1a04b24da64ef7cfa6cf6881bfff29c1477",
+      "torso": "f4dd84816fea6ba830d103e2e4c23f8b57b099d6714a402f21fbf653dd090e34",
+      "head": "66b81ed2a04d34ff12c9f8234ebe6d69295db881f5f8e5f17ea2a9773e2ca2a8",
+      "arm_right": "2717d4f91a31bc07091f00d422a2b1e80ff006d9533cba6f38479afb61b039c9"
+    }
+  },
+  "mother": {
+    "raw_silhouette_iou": 1.0,
+    "exact_rgba_mismatch": 0,
+    "visible_pixels": {
+      "legs": 57853,
+      "torso": 33061,
+      "arm_right": 5435,
+      "arm_left": 12371,
+      "head": 4135,
+      "eyes": 254,
+      "hair": 8379
+    },
+    "source": "res://assets/dream3/shadow_cast/mother/drawing.png",
+    "source_sha256": {
+      "drawing": "155f95eb52b025828ccfd80f207967953dc3911e7e775d9a2d08520029a699f3",
+      "legs": "f53c302545ad92486a6a843844a08a844e69d73f3e906923fc0853ef2bd09a54",
+      "torso": "fb4e07ef4c32e17026ed1a05626e11f05aa21339a5a10b63ee6d13e50e922786",
+      "head": "c68b445e5626295cf4c3a4bd27af37b5ab4d129d3da63f8161ff5b88072079d4",
+      "arm_right": "5c2c03c98dad00e3904918bf8cb481ef2e03fbd1fbed40d3e3853a2b83610979"
+    }
+  },
+  "girl_star": {
+    "raw_silhouette_iou": 1.0,
+    "exact_rgba_mismatch": 0,
+    "visible_pixels": {
+      "legs": 63994,
+      "torso": 82916,
+      "arm_right": 22015,
+      "arm_left": 21396,
+      "head": 43094,
+      "eyes": 4834,
+      "hair": 31621
+    },
+    "source": "res://assets/dream3/characters/girl_star/drawing.png",
+    "source_sha256": {
+      "drawing": "0ebd8d3ff234ee77c98c20a2fe217a234a9e32dfc78552c5588650bd3decb3e8",
+      "legs": "88d720559c3e3e076c0bc0c26d2b08640ee1c8726a810dda9be05ae601bd25e0",
+      "torso": "3119b0ba7a3d8eb283188620beaceea6c0171910cde22efaa5cf878895fc8596",
+      "head": "e3ddf73ce6beb65a1d904b4b69f5d3807d6afce6a09fb40c64d3f26ce1df1903",
+      "arm_right": "a506b4b373a47dee8121009028e5087bbc84c2cdc0bd13b791b3683932a20552"
+    }
+  },
+  "holiday_hold": {
+    "raw_silhouette_iou": 1.0,
+    "exact_rgba_mismatch": 0,
+    "visible_pixels": {
+      "legs": 83130,
+      "torso": 70989,
+      "arm_right": 4520,
+      "arm_left": 29450,
+      "head": 12701,
+      "eyes": 189,
+      "hair": 8788
+    },
+    "source": "res://assets/dream3/characters/holiday_hold/drawing.png",
+    "source_sha256": {
+      "drawing": "3a39af6b2d8b9f7cec0f9696b414161ebaa83ca030d86b695c6edf4638a49e57",
+      "legs": "b7a28bc4bcf8ab1544a4da420c88798fe1ba7457e401b8b915d921114ab7a808",
+      "torso": "136602cfa2f87ede423fb23f10304c51dae66d040bcdd8a41e343ec7b987c716",
+      "head": "07fc0e7d045c5331f9b9a0459eeaeb36cc3633422cefc2add3a3741044f4ffec",
+      "arm_right": "9d8359ca10d2d6a9f7100fee74c4b6e4ee4810bf1be6681442fc6c5657f64d7e"
+    }
+  }
+}

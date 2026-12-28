@@ -3,19 +3,20 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://d174vwur2kpqw"
-path="res://.godot/imported/legs.png-2c18775d2bb6a71bbf916ee3f1e3bcbf.ctex"
+path.s3tc="res://.godot/imported/legs.png-2c18775d2bb6a71bbf916ee3f1e3bcbf.s3tc.ctex"
 metadata={
-"vram_texture": false
+"imported_formats": ["s3tc_bptc"],
+"vram_texture": true
 }
 
 [deps]
 
 source_file="res://assets/dream3/shadow_cast/liza_seat/legs.png"
-dest_files=["res://.godot/imported/legs.png-2c18775d2bb6a71bbf916ee3f1e3bcbf.ctex"]
+dest_files=["res://.godot/imported/legs.png-2c18775d2bb6a71bbf916ee3f1e3bcbf.s3tc.ctex"]
 
 [params]
 
-compress/mode=0
+compress/mode=2
 compress/high_quality=false
 compress/high_quality_mode=0
 compress/lossy_quality=0.7

@@ -3,19 +3,20 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://be0qc8f8iyvwe"
-path="res://.godot/imported/paper_field.png-68c0c7b62f370a8e233783b5e3fc1dd7.ctex"
+path.s3tc="res://.godot/imported/paper_field.png-68c0c7b62f370a8e233783b5e3fc1dd7.s3tc.ctex"
 metadata={
-"vram_texture": false
+"imported_formats": ["s3tc_bptc"],
+"vram_texture": true
 }
 
 [deps]
 
 source_file="res://assets/dream3/shadow_cast/father_push/paper_field.png"
-dest_files=["res://.godot/imported/paper_field.png-68c0c7b62f370a8e233783b5e3fc1dd7.ctex"]
+dest_files=["res://.godot/imported/paper_field.png-68c0c7b62f370a8e233783b5e3fc1dd7.s3tc.ctex"]
 
 [params]
 
-compress/mode=0
+compress/mode=2
 compress/high_quality=false
 compress/high_quality_mode=0
 compress/lossy_quality=0.7

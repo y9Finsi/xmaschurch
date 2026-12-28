@@ -3,19 +3,20 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://cxlonc2wjwx3w"
-path="res://.godot/imported/drawing.png-e9213d54ced79aefdf8170f79487a49d.ctex"
+path.s3tc="res://.godot/imported/drawing.png-e9213d54ced79aefdf8170f79487a49d.s3tc.ctex"
 metadata={
-"vram_texture": false
+"imported_formats": ["s3tc_bptc"],
+"vram_texture": true
 }
 
 [deps]
 
 source_file="res://assets/dream3/shadow_cast/guest_jacket/drawing.png"
-dest_files=["res://.godot/imported/drawing.png-e9213d54ced79aefdf8170f79487a49d.ctex"]
+dest_files=["res://.godot/imported/drawing.png-e9213d54ced79aefdf8170f79487a49d.s3tc.ctex"]
 
 [params]
 
-compress/mode=0
+compress/mode=2
 compress/high_quality=false
 compress/high_quality_mode=0
 compress/lossy_quality=0.7

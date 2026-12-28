@@ -3,19 +3,20 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://bndelo5hfifqd"
-path="res://.godot/imported/drawing.png-241a0e3c5d24b6cc9422d608bb8dd644.ctex"
+path.s3tc="res://.godot/imported/drawing.png-241a0e3c5d24b6cc9422d608bb8dd644.s3tc.ctex"
 metadata={
-"vram_texture": false
+"imported_formats": ["s3tc_bptc"],
+"vram_texture": true
 }
 
 [deps]
 
 source_file="res://assets/dream3/shadow_cast/girl_glass/drawing.png"
-dest_files=["res://.godot/imported/drawing.png-241a0e3c5d24b6cc9422d608bb8dd644.ctex"]
+dest_files=["res://.godot/imported/drawing.png-241a0e3c5d24b6cc9422d608bb8dd644.s3tc.ctex"]
 
 [params]
 
-compress/mode=0
+compress/mode=2
 compress/high_quality=false
 compress/high_quality_mode=0
 compress/lossy_quality=0.7

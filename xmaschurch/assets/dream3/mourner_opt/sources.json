@@ -1,0 +1,296 @@
+{
+  "res://assets/dream3/mourner_opt/guest_woman/drawing.png": {
+    "source": "res://assets/dream3/characters/guest_woman/drawing.png",
+    "size": [
+      464,
+      1036
+    ]
+  },
+  "res://assets/dream3/mourner_opt/guest_woman/legs.png": {
+    "source": "res://assets/dream3/characters/guest_woman/legs.png",
+    "size": [
+      464,
+      1036
+    ]
+  },
+  "res://assets/dream3/mourner_opt/guest_woman/torso.png": {
+    "source": "res://assets/dream3/characters/guest_woman/torso.png",
+    "size": [
+      464,
+      1036
+    ]
+  },
+  "res://assets/dream3/mourner_opt/guest_woman/head.png": {
+    "source": "res://assets/dream3/characters/guest_woman/head.png",
+    "size": [
+      464,
+      1036
+    ]
+  },
+  "res://assets/dream3/mourner_opt/guest_woman/arm_right.png": {
+    "source": "res://assets/dream3/characters/guest_woman/arm_right.png",
+    "size": [
+      464,
+      1036
+    ]
+  },
+  "res://assets/dream3/mourner_opt/guest_woman/normal.png": {
+    "source": "res://assets/dream3/characters/guest_woman/normal.png",
+    "size": [
+      464,
+      1036
+    ]
+  },
+  "res://assets/dream3/mourner_opt/guest_woman/paper_field.png": {
+    "source": "res://assets/dream3/characters/guest_woman/paper_field.png",
+    "size": [
+      464,
+      1036
+    ]
+  },
+  "res://assets/dream3/mourner_opt/guest_cap/drawing.png": {
+    "source": "res://assets/dream3/characters/guest_cap/drawing.png",
+    "size": [
+      508,
+      1036
+    ]
+  },
+  "res://assets/dream3/mourner_opt/guest_cap/legs.png": {
+    "source": "res://assets/dream3/characters/guest_cap/legs.png",
+    "size": [
+      508,
+      1036
+    ]
+  },
+  "res://assets/dream3/mourner_opt/guest_cap/torso.png": {
+    "source": "res://assets/dream3/characters/guest_cap/torso.png",
+    "size": [
+      508,
+      1036
+    ]
+  },
+  "res://assets/dream3/mourner_opt/guest_cap/head.png": {
+    "source": "res://assets/dream3/characters/guest_cap/head.png",
+    "size": [
+      508,
+      1036
+    ]
+  },
+  "res://assets/dream3/mourner_opt/guest_cap/arm_right.png": {
+    "source": "res://assets/dream3/characters/guest_cap/arm_right.png",
+    "size": [
+      508,
+      1036
+    ]
+  },
+  "res://assets/dream3/mourner_opt/guest_cap/normal.png": {
+    "source": "res://assets/dream3/characters/guest_cap/normal.png",
+    "size": [
+      508,
+      1036
+    ]
+  },
+  "res://assets/dream3/mourner_opt/guest_cap/paper_field.png": {
+    "source": "res://assets/dream3/characters/guest_cap/paper_field.png",
+    "size": [
+      508,
+      1036
+    ]
+  },
+  "res://assets/dream3/mourner_opt/guest_scarf/drawing.png": {
+    "source": "res://assets/dream3/characters/guest_scarf/drawing.png",
+    "size": [
+      221,
+      1036
+    ]
+  },
+  "res://assets/dream3/mourner_opt/guest_scarf/legs.png": {
+    "source": "res://assets/dream3/characters/guest_scarf/legs.png",
+    "size": [
+      221,
+      1036
+    ]
+  },
+  "res://assets/dream3/mourner_opt/guest_scarf/torso.png": {
+    "source": "res://assets/dream3/characters/guest_scarf/torso.png",
+    "size": [
+      221,
+      1036
+    ]
+  },
+  "res://assets/dream3/mourner_opt/guest_scarf/head.png": {
+    "source": "res://assets/dream3/characters/guest_scarf/head.png",
+    "size": [
+      221,
+      1036
+    ]
+  },
+  "res://assets/dream3/mourner_opt/guest_scarf/arm_right.png": {
+    "source": "res://assets/dream3/characters/guest_scarf/arm_right.png",
+    "size": [
+      221,
+      1036
+    ]
+  },
+  "res://assets/dream3/mourner_opt/guest_scarf/normal.png": {
+    "source": "res://assets/dream3/characters/guest_scarf/normal.png",
+    "size": [
+      221,
+      1036
+    ]
+  },
+  "res://assets/dream3/mourner_opt/guest_scarf/paper_field.png": {
+    "source": "res://assets/dream3/characters/guest_scarf/paper_field.png",
+    "size": [
+      221,
+      1036
+    ]
+  },
+  "res://assets/dream3/mourner_opt/guest_man/drawing.png": {
+    "source": "res://assets/dream3/characters/guest_man/drawing.png",
+    "size": [
+      430,
+      1036
+    ]
+  },
+  "res://assets/dream3/mourner_opt/guest_man/legs.png": {
+    "source": "res://assets/dream3/characters/guest_man/legs.png",
+    "size": [
+      430,
+      1036
+    ]
+  },
+  "res://assets/dream3/mourner_opt/guest_man/torso.png": {
+    "source": "res://assets/dream3/characters/guest_man/torso.png",
+    "size": [
+      430,
+      1036
+    ]
+  },
+  "res://assets/dream3/mourner_opt/guest_man/head.png": {
+    "source": "res://assets/dream3/characters/guest_man/head.png",
+    "size": [
+      430,
+      1036
+    ]
+  },
+  "res://assets/dream3/mourner_opt/guest_man/arm_right.png": {
+    "source": "res://assets/dream3/characters/guest_man/arm_right.png",
+    "size": [
+      430,
+      1036
+    ]
+  },
+  "res://assets/dream3/mourner_opt/guest_man/normal.png": {
+    "source": "res://assets/dream3/characters/guest_man/normal.png",
+    "size": [
+      430,
+      1036
+    ]
+  },
+  "res://assets/dream3/mourner_opt/guest_man/paper_field.png": {
+    "source": "res://assets/dream3/characters/guest_man/paper_field.png",
+    "size": [
+      430,
+      1036
+    ]
+  },
+  "res://assets/dream3/mourner_opt/guest_jacket/drawing.png": {
+    "source": "res://assets/dream3/characters/guest_jacket/drawing.png",
+    "size": [
+      266,
+      1036
+    ]
+  },
+  "res://assets/dream3/mourner_opt/guest_jacket/legs.png": {
+    "source": "res://assets/dream3/characters/guest_jacket/legs.png",
+    "size": [
+      266,
+      1036
+    ]
+  },
+  "res://assets/dream3/mourner_opt/guest_jacket/torso.png": {
+    "source": "res://assets/dream3/characters/guest_jacket/torso.png",
+    "size": [
+      266,
+      1036
+    ]
+  },
+  "res://assets/dream3/mourner_opt/guest_jacket/head.png": {
+    "source": "res://assets/dream3/characters/guest_jacket/head.png",
+    "size": [
+      266,
+      1036
+    ]
+  },
+  "res://assets/dream3/mourner_opt/guest_jacket/arm_right.png": {
+    "source": "res://assets/dream3/characters/guest_jacket/arm_right.png",
+    "size": [
+      266,
+      1036
+    ]
+  },
+  "res://assets/dream3/mourner_opt/guest_jacket/normal.png": {
+    "source": "res://assets/dream3/characters/guest_jacket/normal.png",
+    "size": [
+      266,
+      1036
+    ]
+  },
+  "res://assets/dream3/mourner_opt/guest_jacket/paper_field.png": {
+    "source": "res://assets/dream3/characters/guest_jacket/paper_field.png",
+    "size": [
+      266,
+      1036
+    ]
+  },
+  "res://assets/dream3/mourner_opt/guest_braid/drawing.png": {
+    "source": "res://assets/dream3/characters/guest_braid/drawing.png",
+    "size": [
+      255,
+      1036
+    ]
+  },
+  "res://assets/dream3/mourner_opt/guest_braid/legs.png": {
+    "source": "res://assets/dream3/characters/guest_braid/legs.png",
+    "size": [
+      255,
+      1036
+    ]
+  },
+  "res://assets/dream3/mourner_opt/guest_braid/torso.png": {
+    "source": "res://assets/dream3/characters/guest_braid/torso.png",
+    "size": [
+      255,
+      1036
+    ]
+  },
+  "res://assets/dream3/mourner_opt/guest_braid/head.png": {
+    "source": "res://assets/dream3/characters/guest_braid/head.png",
+    "size": [
+      255,
+      1036
+    ]
+  },
+  "res://assets/dream3/mourner_opt/guest_braid/arm_right.png": {
+    "source": "res://assets/dream3/characters/guest_braid/arm_right.png",
+    "size": [
+      255,
+      1036
+    ]
+  },
+  "res://assets/dream3/mourner_opt/guest_braid/normal.png": {
+    "source": "res://assets/dream3/characters/guest_braid/normal.png",
+    "size": [
+      255,
+      1036
+    ]
+  },
+  "res://assets/dream3/mourner_opt/guest_braid/paper_field.png": {
+    "source": "res://assets/dream3/characters/guest_braid/paper_field.png",
+    "size": [
+      255,
+      1036
+    ]
+  }
+}

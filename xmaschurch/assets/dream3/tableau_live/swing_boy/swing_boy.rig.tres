@@ -1,0 +1,127 @@
+[gd_resource type="Resource" script_class="SpriteRigDef" load_steps=11 format=3]
+
+[ext_resource type="Script" path="res://addons/sprite_rig/rig/sprite_rig_def.gd" id="Def"]
+[ext_resource type="Script" path="res://addons/sprite_rig/rig/sprite_rig_layer.gd" id="Layer"]
+[ext_resource type="Resource" path="res://assets/dream3/tableau_live/swing_boy/live.tres" id="Profile"]
+
+[sub_resource type="Resource" id="legs"]
+script = ExtResource("Layer")
+key = "legs"
+parent = ""
+pivot = Vector2(260.51400, 666.48000)
+z_index = 0
+parallax = Vector2(0.00000, 0.00000)
+depth = 0.320
+texture_path = "res://assets/dream3/tableau_live/swing_boy/sliced/legs.png"
+packed_texture_path = "res://assets/dream3/tableau_live/packed/swing_boy/legs.png"
+packed_normal_path = "res://assets/dream3/tableau_live/packed/swing_boy/normals/legs_n.png"
+content_offset = Vector2(86, 622)
+content_size = Vector2(346, 412)
+normal_path = "res://assets/dream3/tableau_live/swing_boy/sliced/legs_n.png"
+
+[sub_resource type="Resource" id="torso"]
+script = ExtResource("Layer")
+key = "torso"
+parent = "legs"
+pivot = Vector2(269.64000, 652.14400)
+z_index = 1
+parallax = Vector2(0.60000, 0.26400)
+depth = 0.380
+texture_path = "res://assets/dream3/tableau_live/swing_boy/sliced/torso.png"
+packed_texture_path = "res://assets/dream3/tableau_live/packed/swing_boy/torso.png"
+packed_normal_path = "res://assets/dream3/tableau_live/packed/swing_boy/normals/torso_n.png"
+content_offset = Vector2(14, 332)
+content_size = Vector2(492, 298)
+normal_path = "res://assets/dream3/tableau_live/swing_boy/sliced/torso_n.png"
+
+[sub_resource type="Resource" id="arm_right"]
+script = ExtResource("Layer")
+key = "arm_right"
+parent = "torso"
+pivot = Vector2(353.29500, 379.76000)
+z_index = 2
+parallax = Vector2(1.20000, 0.52800)
+depth = 0.550
+texture_path = "res://assets/dream3/tableau_live/swing_boy/sliced/arm_right.png"
+packed_texture_path = "res://assets/dream3/tableau_live/packed/swing_boy/arm_right.png"
+packed_normal_path = "res://assets/dream3/tableau_live/packed/swing_boy/normals/arm_right_n.png"
+content_offset = Vector2(292, 336)
+content_size = Vector2(224, 220)
+normal_path = "res://assets/dream3/tableau_live/swing_boy/sliced/arm_right_n.png"
+
+[sub_resource type="Resource" id="arm_left"]
+script = ExtResource("Layer")
+key = "arm_left"
+parent = "torso"
+pivot = Vector2(186.84000, 378.14000)
+z_index = 3
+parallax = Vector2(1.80000, 0.79200)
+depth = 0.590
+texture_path = "res://assets/dream3/tableau_live/swing_boy/sliced/arm_left.png"
+packed_texture_path = "res://assets/dream3/tableau_live/packed/swing_boy/arm_left.png"
+packed_normal_path = "res://assets/dream3/tableau_live/packed/swing_boy/normals/arm_left_n.png"
+content_offset = Vector2(2, 332)
+content_size = Vector2(208, 226)
+normal_path = "res://assets/dream3/tableau_live/swing_boy/sliced/arm_left_n.png"
+
+[sub_resource type="Resource" id="head"]
+script = ExtResource("Layer")
+key = "head"
+parent = "torso"
+pivot = Vector2(259.50000, 355.18400)
+z_index = 4
+parallax = Vector2(2.40000, 1.05600)
+depth = 0.650
+texture_path = "res://assets/dream3/tableau_live/swing_boy/sliced/head.png"
+packed_texture_path = "res://assets/dream3/tableau_live/packed/swing_boy/head.png"
+packed_normal_path = "res://assets/dream3/tableau_live/packed/swing_boy/normals/head_n.png"
+content_offset = Vector2(56, 2)
+content_size = Vector2(442, 396)
+normal_path = "res://assets/dream3/tableau_live/swing_boy/sliced/head_n.png"
+
+[sub_resource type="Resource" id="eyes"]
+script = ExtResource("Layer")
+key = "eyes"
+parent = "head"
+pivot = Vector2(259.99125, 236.33877)
+z_index = 5
+parallax = Vector2(0.00000, 0.00000)
+depth = 0.700
+texture_path = "res://assets/dream3/tableau_live/swing_boy/sliced/eyes.png"
+packed_texture_path = "res://assets/dream3/tableau_live/packed/swing_boy/eyes.png"
+packed_normal_path = "res://assets/dream3/tableau_live/packed/swing_boy/normals/eyes_n.png"
+content_offset = Vector2(198, 228)
+content_size = Vector2(124, 18)
+normal_path = "res://assets/dream3/tableau_live/swing_boy/sliced/eyes_n.png"
+
+[sub_resource type="Resource" id="hair"]
+script = ExtResource("Layer")
+key = "hair"
+parent = "head"
+pivot = Vector2(259.50000, 355.18400)
+z_index = 6
+parallax = Vector2(3.60000, 1.58400)
+depth = 0.780
+texture_path = "res://assets/dream3/tableau_live/swing_boy/sliced/hair.png"
+packed_texture_path = "res://assets/dream3/tableau_live/packed/swing_boy/hair.png"
+packed_normal_path = "res://assets/dream3/tableau_live/packed/swing_boy/normals/hair_n.png"
+content_offset = Vector2(126, 2)
+content_size = Vector2(268, 312)
+normal_path = "res://assets/dream3/tableau_live/swing_boy/sliced/hair_n.png"
+
+[resource]
+script = ExtResource("Def")
+id = "swing_boy"
+display_name = "swing_boy — registered family plate"
+motion_profile = ExtResource("Profile")
+canvas_size = Vector2i(519, 1036)
+feet_pivot = Vector2(260.51400, 666.48000)
+ground_pivot = Vector2(260.51400, 666.48000)
+composite_normal = "res://assets/dream3/characters/swing_boy/normal.png"
+reference_texture = "res://assets/dream3/characters/swing_boy/drawing.png"
+layers = Array[ExtResource("Layer")]([SubResource("legs"), SubResource("torso"), SubResource("arm_right"), SubResource("arm_left"), SubResource("head"), SubResource("eyes"), SubResource("hair")])
+metadata/texels_per_m = 1150.56180
+metadata/seat_uv = Vector2(0.50195, 0.64332)
+metadata/back_contact_uv = Vector2(0.53908, 0.57314)
+metadata/left_grip_uv = Vector2(0.07897, 0.37546)
+metadata/right_grip_uv = Vector2(0.91908, 0.37546)

@@ -1,0 +1,36 @@
+[gd_resource type="Resource" script_class="LivePaintingProfile" load_steps=3 format=3]
+
+[ext_resource type="Script" path="res://addons/sprite_rig/live/profile.gd" id="Profile"]
+[ext_resource type="Resource" path="res://assets/dream3/tableau_live/tableau_fields.res" id="Fields"]
+
+[resource]
+script = ExtResource("Profile")
+resource_name = "Registered family ink"
+moving_normals = true
+continuous_relief = true
+repair_join_coverage = true
+layer_fields = ExtResource("Fields")
+volume = 1.0
+bounce = 0.56
+relief = 1.44
+line = 0.9
+rim = 1.44
+contact = 0.56
+highlights = 1.44
+cel = 0.54
+parallax = 0.66
+hair = 0.21
+inertia = 0.32
+tempo = 0.84
+breathing = 0.78
+paint_fps = 24
+lod = true
+feet = false
+follow = false
+gaze = 0.0
+curvature = 0.0
+head_pivot = Vector2(0.67557, 0.26440)
+hair_span = Vector2(0.00888, 0.26440)
+left_eye = Vector2(0.67269, 0.17176)
+right_eye = Vector2(0.76631, 0.19452)
+layer_depths = {"legs": 0.32, "torso": 0.38, "arm_right": 0.55, "arm_left": 0.59, "head": 0.65, "eyes": 0.7, "hair": 0.78}

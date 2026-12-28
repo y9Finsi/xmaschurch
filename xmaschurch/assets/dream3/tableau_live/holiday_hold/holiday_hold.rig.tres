@@ -1,0 +1,130 @@
+[gd_resource type="Resource" script_class="SpriteRigDef" load_steps=11 format=3]
+
+[ext_resource type="Script" path="res://addons/sprite_rig/rig/sprite_rig_def.gd" id="Def"]
+[ext_resource type="Script" path="res://addons/sprite_rig/rig/sprite_rig_layer.gd" id="Layer"]
+[ext_resource type="Resource" path="res://assets/dream3/tableau_live/holiday_hold/live.tres" id="Profile"]
+
+[sub_resource type="Resource" id="legs"]
+script = ExtResource("Layer")
+key = "legs"
+parent = ""
+pivot = Vector2(128.80200, 1030.00000)
+z_index = 0
+parallax = Vector2(0.00000, 0.00000)
+depth = 0.320
+texture_path = "res://assets/dream3/tableau_live/holiday_hold/sliced/legs.png"
+packed_texture_path = "res://assets/dream3/tableau_live/packed/holiday_hold/legs.png"
+packed_normal_path = "res://assets/dream3/tableau_live/packed/holiday_hold/normals/legs_n.png"
+content_offset = Vector2(10, 512)
+content_size = Vector2(274, 522)
+normal_path = "res://assets/dream3/tableau_live/holiday_hold/sliced/legs_n.png"
+
+[sub_resource type="Resource" id="torso"]
+script = ExtResource("Layer")
+key = "torso"
+parent = "legs"
+pivot = Vector2(225.44000, 542.57600)
+z_index = 1
+parallax = Vector2(0.60000, 0.26400)
+depth = 0.380
+texture_path = "res://assets/dream3/tableau_live/holiday_hold/sliced/torso.png"
+packed_texture_path = "res://assets/dream3/tableau_live/packed/holiday_hold/torso.png"
+packed_normal_path = "res://assets/dream3/tableau_live/packed/holiday_hold/normals/torso_n.png"
+content_offset = Vector2(2, 8)
+content_size = Vector2(336, 514)
+normal_path = "res://assets/dream3/tableau_live/holiday_hold/sliced/torso_n.png"
+
+[sub_resource type="Resource" id="arm_right"]
+script = ExtResource("Layer")
+key = "arm_right"
+parent = "torso"
+pivot = Vector2(281.98800, 188.27200)
+z_index = 2
+parallax = Vector2(1.20000, 0.52800)
+depth = 0.550
+texture_path = "res://assets/dream3/tableau_live/holiday_hold/sliced/arm_right.png"
+packed_texture_path = "res://assets/dream3/tableau_live/packed/holiday_hold/arm_right.png"
+packed_normal_path = "res://assets/dream3/tableau_live/packed/holiday_hold/normals/arm_right_n.png"
+content_offset = Vector2(282, 88)
+content_size = Vector2(150, 140)
+normal_path = "res://assets/dream3/tableau_live/holiday_hold/sliced/arm_right_n.png"
+
+[sub_resource type="Resource" id="arm_left"]
+script = ExtResource("Layer")
+key = "arm_left"
+parent = "torso"
+pivot = Vector2(104.16000, 217.56000)
+z_index = 3
+parallax = Vector2(1.80000, 0.79200)
+depth = 0.590
+texture_path = "res://assets/dream3/tableau_live/holiday_hold/sliced/arm_left.png"
+packed_texture_path = "res://assets/dream3/tableau_live/packed/holiday_hold/arm_left.png"
+packed_normal_path = "res://assets/dream3/tableau_live/packed/holiday_hold/normals/arm_left_n.png"
+content_offset = Vector2(48, 200)
+content_size = Vector2(214, 240)
+normal_path = "res://assets/dream3/tableau_live/holiday_hold/sliced/arm_left_n.png"
+
+[sub_resource type="Resource" id="head"]
+script = ExtResource("Layer")
+key = "head"
+parent = "torso"
+pivot = Vector2(137.66400, 194.41600)
+z_index = 4
+parallax = Vector2(2.40000, 1.05600)
+depth = 0.650
+texture_path = "res://assets/dream3/tableau_live/holiday_hold/sliced/head.png"
+packed_texture_path = "res://assets/dream3/tableau_live/packed/holiday_hold/head.png"
+packed_normal_path = "res://assets/dream3/tableau_live/packed/holiday_hold/normals/head_n.png"
+content_offset = Vector2(42, 2)
+content_size = Vector2(134, 224)
+normal_path = "res://assets/dream3/tableau_live/holiday_hold/sliced/head_n.png"
+
+[sub_resource type="Resource" id="eyes"]
+script = ExtResource("Layer")
+key = "eyes"
+parent = "head"
+pivot = Vector2(140.70021, 95.64459)
+z_index = 5
+parallax = Vector2(0.00000, 0.00000)
+depth = 0.700
+texture_path = "res://assets/dream3/tableau_live/holiday_hold/sliced/eyes.png"
+packed_texture_path = "res://assets/dream3/tableau_live/packed/holiday_hold/eyes.png"
+packed_normal_path = "res://assets/dream3/tableau_live/packed/holiday_hold/normals/eyes_n.png"
+content_offset = Vector2(124, 86)
+content_size = Vector2(32, 20)
+normal_path = "res://assets/dream3/tableau_live/holiday_hold/sliced/eyes_n.png"
+
+[sub_resource type="Resource" id="hair"]
+script = ExtResource("Layer")
+key = "hair"
+parent = "head"
+pivot = Vector2(137.66400, 194.41600)
+z_index = 6
+parallax = Vector2(3.60000, 1.58400)
+depth = 0.780
+texture_path = "res://assets/dream3/tableau_live/holiday_hold/sliced/hair.png"
+packed_texture_path = "res://assets/dream3/tableau_live/packed/holiday_hold/hair.png"
+packed_normal_path = "res://assets/dream3/tableau_live/packed/holiday_hold/normals/hair_n.png"
+content_offset = Vector2(40, 2)
+content_size = Vector2(136, 166)
+normal_path = "res://assets/dream3/tableau_live/holiday_hold/sliced/hair_n.png"
+
+[resource]
+script = ExtResource("Def")
+id = "holiday_hold"
+display_name = "holiday_hold — registered family plate"
+motion_profile = ExtResource("Profile")
+canvas_size = Vector2i(434, 1036)
+feet_pivot = Vector2(128.80200, 1030.00000)
+ground_pivot = Vector2(128.80200, 1030.00000)
+composite_normal = "res://assets/dream3/characters/holiday_hold/normal.png"
+reference_texture = "res://assets/dream3/characters/holiday_hold/drawing.png"
+layers = Array[ExtResource("Layer")]([SubResource("legs"), SubResource("torso"), SubResource("arm_right"), SubResource("arm_left"), SubResource("head"), SubResource("eyes"), SubResource("hair")])
+metadata/texels_per_m = 559.56284
+metadata/palm_uv = Vector2(0.89964, 0.12539)
+metadata/support_arm_uv = Vector2(0.55737, 0.36656)
+metadata/child_seat_uv = Vector2(0.55348, 0.36261)
+metadata/brace_arm_uv = Vector2(0.59626, 0.28156)
+metadata/child_back_uv = Vector2(0.59335, 0.27761)
+metadata/frame_uv = Vector2(0.53403, 0.34383)
+metadata/foot_root_uv = Vector2(0.29678, 0.99421)

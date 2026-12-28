@@ -3,9 +3,10 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://caqqcp63rn2nq"
-path="res://.godot/imported/covered_car_covered_car_color.png-cba58e498e41acf7016e98a6ead73b9d.ctex"
+path.s3tc="res://.godot/imported/covered_car_covered_car_color.png-cba58e498e41acf7016e98a6ead73b9d.s3tc.ctex"
 metadata={
-"vram_texture": false
+"imported_formats": ["s3tc_bptc"],
+"vram_texture": true
 }
 generator_parameters={
 "md5": "28c362a02134d89568164c4503d3f4f7"
@@ -14,11 +15,11 @@ generator_parameters={
 [deps]
 
 source_file="res://assets/dream3/drift_catalogue/covered_car_covered_car_color.png"
-dest_files=["res://.godot/imported/covered_car_covered_car_color.png-cba58e498e41acf7016e98a6ead73b9d.ctex"]
+dest_files=["res://.godot/imported/covered_car_covered_car_color.png-cba58e498e41acf7016e98a6ead73b9d.s3tc.ctex"]
 
 [params]
 
-compress/mode=0
+compress/mode=2
 compress/high_quality=false
 compress/high_quality_mode=0
 compress/lossy_quality=0.7
@@ -43,4 +44,4 @@ process/normal_map_invert_y=false
 process/hdr_as_srgb=false
 process/hdr_clamp_exposure=false
 process/size_limit=0
-detect_3d/compress_to=1
+detect_3d/compress_to=0

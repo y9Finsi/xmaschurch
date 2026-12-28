@@ -1,6 +1,6 @@
 # The Snow Road: assets, licenses and credits
 
-**Scene:** `res://scenes/dreams/dream_4.tscn` (player-facing title: Сон 3 — Снежная дорога). The unrelated internal scene `dream_3.tscn` still serves Dream 2.
+**Scene:** `res://scenes/dreams/dream_3.tscn` (player-facing title: Сон 3 — Снежная дорога). The unrelated internal scene `dream_2.tscn` still serves Dream 2.
 
 ## New third-party imports
 
@@ -16,7 +16,7 @@ The public permission links were checked on the creator pages before importing. 
 
 ## Reused resources
 
-- The actual Dream 0 room/props from `scenes/dreams/dream_1/apartment.tscn`: same wallpaper, sofa, CRT TV, kitchen entrance, light fixture/floor, furniture and now the original photo frame. The holiday, supper and empty-room memories use three cutaways of that room. Opening apartment intentionally has only a slice, a sofa/pendant and the block tower.
+- The actual Dream 0 room/props from `scenes/dreams/dream_0/apartment.tscn`: same wallpaper, sofa, CRT TV, kitchen entrance, light fixture/floor, furniture and now the original photo frame. The holiday, supper and empty-room memories use three cutaways of that room. Opening apartment intentionally has only a slice, a sofa/pendant and the block tower.
 - Same Dream 0 courtyard swing geometry from `courtyard.gd`; split into fixed frame and two seats for two stepped poses. The existing swing is unchanged; as of art pass 4 the human figures use the illustrated cast below. The Demon at the bottle uses `scenes/characters/demon_girl_3d.tscn`.
 - `assets/dream1_apartment/toy_red_cube.glb` is the optional fallen toy. RetroWorld Douglas Fir and thermal flask, PSX floral sofa/television, the existing room furniture and dirty plate, glass/beer bottle and winter cemetery crosses stay in their original project directories. The facades, garage rows and open garage come from `assets/world_rework_art/dream_1/`; see the [original sources list](../world_rework_art/ASSET_SOURCES.md).
 - Dream 3 score: owner-supplied `Add-Ons.wav` → `sound/dream3_add_ons.ogg` (stereo, 44.1 kHz). The source peaks above digital full scale, so the export keeps its dynamics with a fixed −6 dB trim. An overlap at the quiet tail and a 1.82 s loop entry remove the trailing gap without restarting the opening on each repeat. Artist and redistribution license were not supplied; clear rights before public distribution. The cemetery raises the score and lowers only the wind bed, without restarting either stream. Dream 0 retains its original [Devtrap score](../audio/dream_1/SOURCES.md).
@@ -38,7 +38,7 @@ The public permission links were checked on the creator pages before importing. 
 ## Author cast update — family and mourners
 
 - Eleven owner-supplied source PNGs are retained unchanged under `characters/sources/` (excluded from import/export): both poses of the daughter, younger daughter with the star, the father, six mourners/garage extras, and the young protagonist. The map from original filename to in-game role and source checksum is in [characters/provenance.json](characters/provenance.json).
-- Six additional pose-only edits use the same originals or the existing adult-protagonist painting as reference: hand raised to the glass, child cross-legged at the blocks, child upright on the swing, father seated, father bending to the swing, adult protagonist holding his daughter. They add no new costume, face, character, environment, or prop.
+- Seven additional pose-only edits use the same originals or the existing adult-protagonist painting as reference: hand raised to the glass, child cross-legged at the blocks, child upright on the swing, father seated, father bending to the swing, adult protagonist holding his daughter, and the older daughter standing with both arms lowered for the bath vision. They add no new costume, face, character, environment, or prop.
 - `tools/dream3_art/build_author_cast.py` builds cropped antialiased cutouts, four matched layers (lower body, torso, head, arm), normal and paint-field maps, and per-pose palm/seat/hand anchors. There is no pixel filter or color replacement. Godot uses the same Liza material and local lighting. The alcove photo is the new real exposure from Liza's in-game camera, shared by Dream 0 and the submerged photograph.
 - `tools/dream3_art/probe_author_cast.tscn` adds a camera-proof pass to the normal F1/W/E route through Runtime MCP. Use `qa=mcp_family art=cast4_direction_coverage62_authorcast_gallery` for actor/garage stills and `qa=mcp_family art=cast4_authorcast_contacts` for the live gesture sequences. The regular smoke scene tests both story branches.
 
