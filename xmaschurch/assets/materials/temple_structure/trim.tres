@@ -7,7 +7,7 @@
 
 [resource]
 resource_name = "Matt dressed stone"
-albedo_color = Color(0.96, 0.96, 0.96, 1)
+albedo_color = Color(0.82, 0.84, 0.87, 1)
 albedo_texture = ExtResource("1")
 roughness = 0.92
 roughness_texture = ExtResource("stone_orm")

@@ -15,6 +15,7 @@ shader_parameter/reference_tone = 0.08
 shader_parameter/grain_strength = 1.32
 shader_parameter/relief_strength = 0.19
 shader_parameter/sky_bounce = 0.068
+shader_parameter/reduce_near_emission = 0.94
 shader_parameter/inherit_vertex_color = true
 shader_parameter/mapped_roughness = 0.44
 shader_parameter/roughness_minimum = 0.69

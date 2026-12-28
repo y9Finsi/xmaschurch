@@ -3,6 +3,10 @@ render_mode cull_disabled, diffuse_lambert, specular_disabled;
 uniform sampler2D atlas : source_color, filter_nearest_mipmap;
 uniform bool needles = false;
 instance uniform bool fixed_frost = false;
+instance uniform float forest_contact_strength : hint_range(0., 1.) = 0.0;
+// Standalone close trees only. All far MultiMesh batches retain the authored
+// normal, contact and emission path (default 0, no per-instance change).
+instance uniform float near_light_response : hint_range(0., 1.) = 0.0;
 varying vec3 pos;
 varying float light_side;
 varying float variation;
@@ -51,6 +55,37 @@ void fragment() {
 	// saturated blue pigment baked into every tree.
 	vec3 frost = vec3(.57,.586,.59)*(.82+.18*grit);
 	ALBEDO = mix(base,frost,snow) * mix(.57,1.,height) * mix(.76,1.12,variation);
-	EMISSION = ALBEDO*.019;
+	float distant = smoothstep(36.0, 76.0, length(pos.xz - CAMERA_POSITION_WORLD.xz));
+	float root_contact = 1.0 - smoothstep(.55, 4.2, branch_height);
+	float canopy_contact = distant * forest_contact_strength * mix(.25, .92, root_contact);
+	AO = 1.0 - .34 * canopy_contact;
+	AO_LIGHT_AFFECT = .14;
+	ALBEDO *= 1.0 - .12 * canopy_contact;
+	EMISSION = ALBEDO * .019 * (1.0 - .65 * canopy_contact);
 	ROUGHNESS = .98;
+	if (near_light_response > .001 && !fixed_frost) {
+		float root_distance = length(CAMERA_POSITION_WORLD.xz - MODEL_MATRIX[3].xz);
+		float response = near_light_response * (1.0 - smoothstep(18.0, 34.0, root_distance));
+		if (response > .001) {
+			// Bend the card normal gently towards the actual crown volume. No
+			// new texture, no fake highlight, and solid bark keeps mesh normals.
+			if (needles) {
+				vec2 radial = pos.xz - MODEL_MATRIX[3].xz;
+				float spread = length(radial);
+				vec3 volume_normal = normalize(vec3(radial.x, max(.16, spread * .32), radial.y));
+				vec3 facing = (VIEW_MATRIX * vec4(volume_normal, 0.0)).xyz;
+				NORMAL = normalize(normalize(NORMAL) + facing * (.55 * response * smoothstep(.10,.62,spread)));
+			}
+			// Root/inner-crown contact occludes ambient only. Existing local
+			// light shadows, frost, card alpha and source geometry are unchanged.
+			AO *= 1.0 - .14 * response * root_contact * (needles ? .60 : 1.0);
+			AO_LIGHT_AFFECT *= 1.0 - response;
+			EMISSION *= 1.0 - .87 * response;
+			// Near cards take their cold hue from the light. Snow only rests on
+			// the crown shelves and separates the dark needles below.
+			float snow_shelf = snow * response * smoothstep(.24,.74,lift);
+			ALBEDO = mix(ALBEDO, ALBEDO * vec3(.93, .97, .96), snow_shelf);
+			ROUGHNESS = mix(.98, needles ? mix(.91,.97,snow) : .90, response);
+		}
+	}
 }

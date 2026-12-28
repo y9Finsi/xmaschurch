@@ -5,6 +5,29 @@ uniform sampler2D cloth_grain : source_color, filter_linear_mipmap, repeat_enabl
 uniform sampler2D cloth_normal : hint_normal, filter_linear_mipmap, repeat_enable;
 uniform vec4 velvet : source_color = vec4(0.331, 0.078, 0.102, 1.0);
 
+// Only the two face seams set this. By default the room drapes are unchanged.
+// x = signed opening at the inner hem, y = strip span, zw = bow and eye height.
+instance uniform vec4 peek_seam = vec4(0.);
+
+vec2 lip_flex(vec2 p) {
+	float u = clamp(p.x / max(peek_seam.y,.01),0.,1.);
+	float inner = peek_seam.x < 0. ? u : 1.-u;
+	float weight = smoothstep(.18,1.,inner);
+	float mid = p.y - peek_seam.w;
+	float pocket = exp(-mid * mid * (mid < 0. ? 7.5 : 2.8));
+	return vec2(peek_seam.x,peek_seam.z) * weight * pocket;
+}
+
+void vertex() {
+	if (peek_seam.x != 0.) {
+		vec2 bow = lip_flex(UV);
+		vec2 dx = (lip_flex(UV + vec2(.005,0.)) - bow) / .005;
+		vec2 dy = (lip_flex(UV + vec2(0.,.005)) - bow) / .005;
+		VERTEX.xz += bow;
+		NORMAL = normalize(NORMAL - vec3(dx.y / max(.40,1.+dx.x),dy.y,0.));
+	}
+}
+
 float hash21(vec2 p) {
 	return fract(sin(dot(p, vec2(127.1, 311.7))) * 43758.5453);
 }

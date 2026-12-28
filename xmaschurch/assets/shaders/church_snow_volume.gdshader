@@ -24,8 +24,8 @@ bool covered(vec3 p) {
 	}
 	if (shell_mask == 2) {
 		return inside(p,vec3(9.35,-.1,29.31),vec3(14.24,2.56,32.69))
-			|| inside(p,vec3(14.94,0.32,98.88),vec3(17.06,5.70,105.17))
-			|| inside(p,vec3(3.65,0.0,78.15),vec3(6.35,3.32,87.85));
+			|| inside(p,vec3(5.05,1.15,98.74),vec3(21.56,33.75,108.31))
+			|| inside(p,vec3(3.18,0.0,74.18),vec3(6.82,3.47,81.82));
 	}
 	return false;
 }

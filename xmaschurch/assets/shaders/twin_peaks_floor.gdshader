@@ -3,6 +3,8 @@ render_mode diffuse_burley;
 
 uniform vec4 ink : source_color = vec4(0.12, 0.105, 0.12, 1.0);
 uniform vec4 chalk : source_color = vec4(0.64, 0.596, 0.549, 1.0);
+uniform sampler2D ceramic : source_color, repeat_enable, filter_linear_mipmap;
+uniform sampler2D ceramic_relief : hint_normal, repeat_enable, filter_linear_mipmap;
 
 varying vec3 world_at;
 
@@ -61,4 +63,18 @@ void fragment() {
 	vec3 gradient = (dFdx(depth_m)*tangent_x + dFdy(depth_m)*tangent_y)
 		* (sign(denom) / max(abs(denom),.000002));
 	NORMAL = normalize(n - gradient * min(1.0,.11/max(.0001,length(gradient))));
+	float close_tile = 1.0 - smoothstep(5.5, 11.0, length(VERTEX));
+	if (close_tile > .001) {
+		// Per-tile displacement is fixed in world-space while the printed
+		// zigzag still shifts. No chart of seams is baked into the image.
+		vec2 tile_uv = tile + vec2(.15,.31) * hash21(floor(tile));
+		vec4 finish = texture(ceramic, tile_uv);
+		float patina = smoothstep(.41,.72,finish.a);
+		ALBEDO *= 1.0 + (patina-.52) * .085 * close_tile * (1.0-grout);
+		ROUGHNESS = mix(ROUGHNESS, clamp(.70 + finish.a*.26 + grout*.08,.76,.98), close_tile*.82);
+		AO = 1.0 - .19*grout*close_tile;
+		vec2 detail_slope = texture(ceramic_relief,tile_uv).rg*2.0-1.0;
+		vec3 micro = (VIEW_MATRIX*vec4(detail_slope.x,0.0,-detail_slope.y,0.0)).xyz;
+		NORMAL = normalize(NORMAL + (micro-n*dot(n,micro)) * (.19 * close_tile * (1.0-grout)));
+	}
 }

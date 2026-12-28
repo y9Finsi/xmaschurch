@@ -3,26 +3,27 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://b31sa22v3tssr"
-path="res://.godot/imported/watchman_hooded_n.png-7cb75c9973f1de6b428e681a5056c5b0.ctex"
+path.s3tc="res://.godot/imported/watchman_hooded_n.png-7cb75c9973f1de6b428e681a5056c5b0.s3tc.ctex"
 metadata={
-"vram_texture": false
+"imported_formats": ["s3tc_bptc"],
+"vram_texture": true
 }
 
 [deps]
 
 source_file="res://assets/textures/characters/watchman/watchman_hooded_n.png"
-dest_files=["res://.godot/imported/watchman_hooded_n.png-7cb75c9973f1de6b428e681a5056c5b0.ctex"]
+dest_files=["res://.godot/imported/watchman_hooded_n.png-7cb75c9973f1de6b428e681a5056c5b0.s3tc.ctex"]
 
 [params]
 
-compress/mode=0
+compress/mode=2
 compress/high_quality=false
 compress/high_quality_mode=0
 compress/lossy_quality=0.7
 compress/uastc_level=0
 compress/rdo_quality_loss=0.0
 compress/hdr_compression=1
-compress/normal_map=0
+compress/normal_map=1
 compress/channel_pack=0
 mipmaps/generate=false
 mipmaps/limit=-1
